@@ -1,2 +1,14 @@
-// workbook module: filled in by its own issue.
-export {};
+// src/workbook: saving and opening workbooks. See README.md in this folder.
+export { saveWorkbook } from './save.ts';
+export { openWorkbook, type OpenOptions, type Result } from './open.ts';
+export {
+    packWorkbook,
+    unpackWorkbook,
+    MANIFEST_PATH,
+    WORKBOOK_PATH,
+    PACKAGE_FORMAT,
+    PACKAGE_VERSION,
+    type ExportData,
+    type Manifest,
+    type Unpacked,
+} from './pack.ts';
