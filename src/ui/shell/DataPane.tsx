@@ -2,12 +2,15 @@
 // It is also where a pill goes to be removed: drop it back here.
 import { useEffect, useRef, useState } from 'react';
 import type { DataSource, Field } from '../../spec/index.ts';
+import { AnalyticsPane, pillCaptions } from '../analytics/index.ts';
 import { useCalcEditor } from '../calc-editor/index.ts';
+import { useEditor } from '../context.ts';
 import { DialogHost } from '../data-pane/DialogHost.tsx';
 import { useFieldActions } from '../data-pane/FieldActions.tsx';
 import { FieldTree, ParametersSection } from '../data-pane/FieldTree.tsx';
 import { useDragSource, useDropTarget } from '../dnd/hooks.ts';
 import { fieldIcon } from '../labels.ts';
+import { activeSheet } from '../lookups.ts';
 import { modKey } from '../shortcuts.ts';
 import { Icon } from './Icon.tsx';
 
@@ -108,6 +111,8 @@ function FieldGroup({
 
 export function DataPane({ dataSource }: { dataSource: DataSource }) {
     const [query, setQuery] = useState('');
+    const [tab, setTab] = useState<'data' | 'analytics'>('data');
+    const sheet = useEditor((s) => activeSheet(s.workbook, s.activeId));
     const searchRef = useRef<HTMLInputElement>(null);
     const calcEditor = useCalcEditor(dataSource);
     const { setNode: setDropNode, attributes: dropAttributes } = useDropTarget(
@@ -149,62 +154,87 @@ export function DataPane({ dataSource }: { dataSource: DataSource }) {
         >
             <div className="dm-data-head">
                 <div className="dm-segmented" role="tablist" aria-label="Pane">
-                    <button type="button" role="tab" aria-selected="true">
-                        Data
-                    </button>
-                    <button
-                        type="button"
-                        role="tab"
-                        aria-selected="false"
-                        aria-disabled="true"
-                        title="The Analytics pane is not built yet"
-                    >
-                        Analytics
-                    </button>
+                    {(['data', 'analytics'] as const).map((key) => (
+                        <button
+                            key={key}
+                            type="button"
+                            role="tab"
+                            id={`pane-tab-${key}`}
+                            aria-selected={tab === key}
+                            aria-controls={`pane-panel-${key}`}
+                            data-testid={`pane-tab-${key}`}
+                            onClick={() => setTab(key)}
+                        >
+                            {key === 'data' ? 'Data' : 'Analytics'}
+                        </button>
+                    ))}
                 </div>
-                <label className="dm-search">
-                    <Icon name="search" size={12} />
-                    <span className="dm-visually-hidden">Search fields</span>
-                    <input
-                        ref={searchRef}
-                        type="search"
-                        placeholder="Search fields"
-                        value={query}
-                        onChange={(event) => setQuery(event.target.value)}
-                        onKeyDown={(event) => {
-                            if (event.key === 'Escape') setQuery('');
-                        }}
-                    />
-                    <kbd>{modKey}F</kbd>
-                </label>
-                <button
-                    type="button"
-                    className="dm-btn dm-create-calc"
-                    onClick={calcEditor.create}
-                    data-testid="create-calc"
-                >
-                    <Icon name="calc" size={14} />
-                    Create calculated field
-                </button>
-            </div>
-            <div className="dm-fields">
-                <FieldGroup
-                    title="Dimensions"
-                    fields={dimensions}
-                    dataSource={dataSource}
-                    onEdit={calcEditor.edit}
-                />
-                <FieldGroup
-                    title="Measures"
-                    fields={measures}
-                    dataSource={dataSource}
-                    onEdit={calcEditor.edit}
-                />
-                <ParametersSection search={search} />
-                {shown.length === 0 ? (
-                    <p className="dm-fields-empty">No field matches “{query}”</p>
+                {tab === 'data' ? (
+                    <>
+                        <label className="dm-search">
+                            <Icon name="search" size={12} />
+                            <span className="dm-visually-hidden">Search fields</span>
+                            <input
+                                ref={searchRef}
+                                type="search"
+                                placeholder="Search fields"
+                                value={query}
+                                onChange={(event) => setQuery(event.target.value)}
+                                onKeyDown={(event) => {
+                                    if (event.key === 'Escape') setQuery('');
+                                }}
+                            />
+                            <kbd>{modKey}F</kbd>
+                        </label>
+                        <button
+                            type="button"
+                            className="dm-btn dm-create-calc"
+                            onClick={calcEditor.create}
+                            data-testid="create-calc"
+                        >
+                            <Icon name="calc" size={14} />
+                            Create calculated field
+                        </button>
+                    </>
                 ) : null}
             </div>
+            {tab === 'data' ? (
+                <div
+                    className="dm-fields"
+                    role="tabpanel"
+                    id="pane-panel-data"
+                    aria-labelledby="pane-tab-data"
+                >
+                    <FieldGroup
+                        title="Dimensions"
+                        fields={dimensions}
+                        dataSource={dataSource}
+                        onEdit={calcEditor.edit}
+                    />
+                    <FieldGroup
+                        title="Measures"
+                        fields={measures}
+                        dataSource={dataSource}
+                        onEdit={calcEditor.edit}
+                    />
+                    <ParametersSection search={search} />
+                    {shown.length === 0 ? (
+                        <p className="dm-fields-empty">No field matches “{query}”</p>
+                    ) : null}
+                </div>
+            ) : (
+                <div
+                    className="dm-fields"
+                    role="tabpanel"
+                    id="pane-panel-analytics"
+                    aria-labelledby="pane-tab-analytics"
+                >
+                    <AnalyticsPane
+                        sheet={sheet}
+                        captions={sheet ? pillCaptions(sheet, dataSource) : {}}
+                    />
+                </div>
+            )}
             <div className="dm-remove-hint" aria-hidden="true">
                 Drop to remove from the view
             </div>
