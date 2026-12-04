@@ -39,7 +39,8 @@ export interface PipelineOptions {
 
 export interface ViewPipeline {
     // parameters: the workbook's, whose current values calcs read (#22)
-    update(sheet: Sheet, dataSource: DataSource, parameters?: Parameter[]): void;
+    // now: today, as an ISO date, for relative date filters (#21)
+    update(sheet: Sheet, dataSource: DataSource, parameters?: Parameter[], now?: string): void;
     readonly state: ViewState;
     dispose(): void;
 }
@@ -94,7 +95,7 @@ export function createViewPipeline(options: PipelineOptions): ViewPipeline {
             return state;
         },
 
-        update(sheet, dataSource, parameters = []) {
+        update(sheet, dataSource, parameters = [], now) {
             cancelPending();
             const revision = state.revision + 1;
             state = { ...state, revision };
@@ -102,7 +103,7 @@ export function createViewPipeline(options: PipelineOptions): ViewPipeline {
             const last = state.view?.sheetId === sheet.id ? state.view : undefined;
 
             // 1. Compile. Pure and fast, so it runs right away.
-            const compiled = compile(sheet, dataSource, { parameters });
+            const compiled = compile(sheet, dataSource, { parameters, now });
             if (!compiled.ok) {
                 set({ phase: 'invalid', view: last, diagnostics: compiled.diagnostics }, revision);
                 return;

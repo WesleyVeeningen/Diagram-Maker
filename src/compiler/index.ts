@@ -12,3 +12,12 @@ export { formatAlgebra, shelfAlgebra } from './algebra.ts';
 export { literal, quoteId, SqlError } from './sql.ts';
 export { emptyStages, relationBefore, renderSql, type Cte, type QueryStages } from './stages.ts';
 export * from './types.ts';
+export {
+    dataSourcePredicates,
+    extractFilterPredicates,
+    fieldExpression,
+    formatIso,
+    parseIso,
+    relativeDateRange,
+    type MarkTest,
+} from './filters/index.ts';

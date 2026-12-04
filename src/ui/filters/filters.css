@@ -1,0 +1,390 @@
+/* Filters: the quick filter column next to the sheet, and the filter dialog.
+   Semantic tokens only (src/ui/theme/tokens.css). Motion: the dialog is occasional, so it
+   gets a short entrance; everything clicked often (checkboxes, tabs, slider) is instant. */
+
+/* ---------- the sheet and its quick filters, side by side ---------- */
+.dm-work-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-width: 0;
+    min-height: 0;
+}
+.dm-quick {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    width: var(--pane-legend-w);
+    min-height: 0;
+    padding: var(--space-6) var(--space-5) var(--space-6) 0;
+    overflow: auto;
+}
+.dm-quick-filter h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+.dm-quick-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---------- small pieces ---------- */
+.dm-link {
+    flex: none;
+    height: 22px;
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--accent-strong);
+    font: inherit;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0;
+    text-transform: none;
+    cursor: pointer;
+    transition:
+        background-color var(--dur-fast) ease,
+        transform var(--dur-fast) var(--ease-out);
+}
+.dm-link:active {
+    transform: scale(0.97);
+}
+.dm-input {
+    min-width: 0;
+    height: 28px;
+    padding: 0 var(--space-4);
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background: var(--surface-canvas);
+    color: var(--ink-1);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+}
+.dm-input::placeholder {
+    color: var(--ink-3);
+}
+.dm-input:focus {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+}
+textarea.dm-input {
+    height: auto;
+    padding: var(--space-3) var(--space-4);
+    resize: vertical;
+}
+.dm-filter-formula {
+    font-family: var(--font-mono);
+}
+.dm-filter-select {
+    min-width: 0;
+}
+.dm-filter-note {
+    margin: 0;
+    font-size: var(--text-xs);
+    line-height: var(--leading-ui);
+    color: var(--ink-3);
+}
+.dm-filter-lead {
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+}
+.dm-filter-check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 24px;
+    font-size: var(--text-sm);
+    color: var(--ink-1);
+    cursor: pointer;
+}
+.dm-filter-check input,
+.dm-filter-member input {
+    margin: 0;
+    accent-color: var(--accent-strong);
+}
+.dm-filter-field {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+}
+.dm-filter-field .dm-input {
+    width: 80px;
+}
+.dm-filter-modes {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+/* ---------- list ---------- */
+.dm-filter-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+}
+.dm-filter-list-tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-left: calc(-1 * var(--space-3));
+}
+.dm-filter-count {
+    margin-left: auto;
+    font-size: var(--text-xs);
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+}
+.dm-filter-members {
+    display: flex;
+    flex-direction: column;
+    max-height: 260px;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    list-style: none;
+}
+.dm-filter-list[data-compact] .dm-filter-members {
+    max-height: 220px;
+}
+.dm-filter-member {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+    border-radius: var(--radius-pill);
+}
+.dm-filter-member label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: 0 var(--space-2);
+    font-size: var(--text-sm);
+    cursor: pointer;
+}
+.dm-filter-member label span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.dm-filter-member .is-null {
+    font-style: italic;
+    color: var(--ink-2);
+}
+/* "Only" shows on the row you point at or tab into. Touch screens always show it. */
+.dm-filter-only {
+    flex: none;
+    height: 20px;
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--accent-strong);
+    font: inherit;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+    .dm-filter-only {
+        opacity: 0;
+    }
+    .dm-filter-member:hover {
+        background: var(--surface-hover);
+    }
+    .dm-filter-member:hover .dm-filter-only,
+    .dm-filter-member:focus-within .dm-filter-only {
+        opacity: 1;
+    }
+    .dm-link:hover,
+    .dm-filter-only:hover {
+        background: var(--accent-wash);
+        color: var(--accent-ink);
+    }
+}
+
+/* ---------- range: a slider with two thumbs ---------- */
+.dm-filter-range {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+.dm-filter-bounds {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+}
+.dm-filter-dash {
+    color: var(--ink-3);
+}
+.dm-range {
+    position: relative;
+    height: 20px;
+}
+.dm-range-track {
+    position: absolute;
+    top: 50%;
+    right: 7px;
+    left: 7px;
+    height: 4px;
+    margin-top: -2px;
+    border-radius: 2px;
+    background: linear-gradient(
+        to right,
+        var(--surface-selected) var(--from),
+        var(--accent) var(--from),
+        var(--accent) var(--to),
+        var(--surface-selected) var(--to)
+    );
+}
+/* Two native range inputs on top of each other: keyboard and screen readers work as usual.
+   Only the thumbs take the pointer, so each one can be grabbed. */
+.dm-range input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    pointer-events: none;
+    appearance: none;
+}
+.dm-range input::-webkit-slider-runnable-track {
+    background: transparent;
+}
+.dm-range input::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--accent-strong);
+    border-radius: 50%;
+    background: var(--surface-canvas);
+    box-shadow: var(--shadow-pop);
+    pointer-events: auto;
+    cursor: grab;
+    appearance: none;
+}
+.dm-range input::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--accent-strong);
+    border-radius: 50%;
+    background: var(--surface-canvas);
+    pointer-events: auto;
+    cursor: grab;
+}
+.dm-range input:active::-webkit-slider-thumb {
+    cursor: grabbing;
+}
+.dm-range input:focus {
+    outline: none;
+}
+.dm-range input:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+}
+.dm-range input:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+}
+
+/* ---------- wildcard, relative dates, condition, top ---------- */
+.dm-filter-wildcard,
+.dm-filter-relative,
+.dm-filter-rank {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+.dm-filter-row {
+    display: flex;
+    gap: var(--space-3);
+}
+.dm-filter-row > * {
+    flex: 1;
+}
+.dm-filter-row > .dm-input {
+    width: 96px;
+}
+
+/* ---------- the dialog ---------- */
+/* A native <dialog>, so focus stays inside and Escape cancels. Looks like the calculated
+   field dialog (src/ui/calc-editor), narrower. */
+.dm-filter-dialog {
+    width: min(460px, calc(100vw - var(--space-8)));
+    max-height: calc(100vh - var(--space-8));
+    padding: 0;
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-window);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-pop);
+    color: var(--ink-1);
+    font-size: var(--text-md);
+}
+/* Opens now and then, so it animates: a short scale and fade from the middle of the
+   screen. Closing is instant: the user already decided. */
+.dm-filter-dialog[open] {
+    transform-origin: center;
+    animation: dm-filter-dialog-in var(--dur-base) var(--ease-out);
+}
+.dm-filter-dialog::backdrop {
+    background: color-mix(in srgb, var(--surface-app), transparent 40%);
+    animation: dm-filter-backdrop-in var(--dur-fast) ease;
+}
+@keyframes dm-filter-dialog-in {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+}
+@keyframes dm-filter-backdrop-in {
+    from {
+        opacity: 0;
+    }
+}
+.dm-filter-dialog-head {
+    padding: var(--space-5) var(--space-6) var(--space-4);
+}
+.dm-filter-dialog-head h2 {
+    margin: 0;
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+}
+.dm-filter-dialog-tabs {
+    margin: 0 var(--space-6);
+}
+.dm-filter-dialog-tabs button {
+    flex: auto;
+    padding: 0 var(--space-3);
+    white-space: nowrap;
+}
+.dm-filter-dialog-tabs button:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+}
+/* Fixed height, so switching tabs doesn't make the dialog jump */
+.dm-filter-dialog-body {
+    height: 320px;
+    padding: var(--space-6);
+    overflow: auto;
+}
+.dm-filter-dialog-foot {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5) var(--space-5) var(--space-6);
+    border-top: var(--hairline) solid var(--rule);
+}
+.dm-filter-dialog-foot .dm-spacer {
+    flex: 1;
+}

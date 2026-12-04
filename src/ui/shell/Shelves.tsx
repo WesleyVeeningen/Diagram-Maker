@@ -4,6 +4,7 @@ import { findField, type DataSource, type Filter, type Sheet } from '../../spec/
 import { useEditorStore } from '../context.ts';
 import { useDragSource, useDropTarget } from '../dnd/hooks.ts';
 import { dropCommand, shelfLabels } from '../dnd/rules.ts';
+import { describeCondition, useOpenFilterDialog } from '../filters/index.ts';
 import { aggregationLabels, type PillText } from '../labels.ts';
 import { Icon } from './Icon.tsx';
 import { PillChip } from './PillChip.tsx';
@@ -118,6 +119,7 @@ function filterText(filter: Filter, dataSource: DataSource): PillText {
 
 function FilterChip({ filter, sheet, dataSource }: SheetProps & { filter: Filter }) {
     const store = useEditorStore();
+    const openDialog = useOpenFilterDialog();
     const text = filterText(filter, dataSource);
     const title = text.prefix ? `${text.prefix}(${text.name})` : text.name;
     const { setNode, handlers, attributes, dragging } = useDragSource(
@@ -126,6 +128,11 @@ function FilterChip({ filter, sheet, dataSource }: SheetProps & { filter: Filter
     );
 
     function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            openDialog(filter.id);
+            return;
+        }
         if (event.key === 'Delete' || event.key === 'Backspace') {
             event.preventDefault();
             const { workbook } = store.getState();
@@ -149,7 +156,10 @@ function FilterChip({ filter, sheet, dataSource }: SheetProps & { filter: Filter
             {...attributes}
             {...handlers}
             onKeyDown={onKeyDown}
-            aria-label={`Filter on ${title}. Drag off or press Delete to remove.`}
+            onClick={() => openDialog(filter.id)}
+            title={describeCondition(filter.condition, dataSource, filter.date)}
+            aria-label={`Filter on ${title}. Press Enter to edit, drag off or press Delete to remove.`}
+            data-stage={filter.stage}
             className={dragging ? 'is-dragging' : undefined}
             data-slot-item=""
             data-settle-id={`filter:${filter.id}`}
