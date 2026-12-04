@@ -302,9 +302,11 @@ class Translator {
     private visitCall(expr: CallExpr): string {
         const def = findFunction(expr.name);
         if (def?.category === 'tableCalc') {
-            // TODO(#23): table calcs run on the marks after the query (architecture.md §7.4)
+            // Table calcs run on the marks after the query (architecture.md §7.4). The
+            // compiler routes them to src/calc/table-calcs, which only sends the aggregate
+            // parts of a formula here.
             throw new CalcSpanError(
-                `Table calculations like ${def.name} aren't supported yet.`,
+                `${def.name} is a table calculation: it runs on the marks, not in SQL.`,
                 expr.nameSpan,
             );
         }

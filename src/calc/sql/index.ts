@@ -1,6 +1,6 @@
 // src/calc/sql (#22): a checked calc → one DuckDB SQL expression, for row-level and
-// aggregate calcs. LOD expressions (#24) and table calcs (#23) are reported as not
-// supported yet.
+// aggregate calcs. LOD expressions (#24) are reported as not supported yet. Table calcs
+// run on the marks (src/calc/table-calcs, #23), which compiles their aggregate parts here.
 export {
     calcFieldToSql,
     formulaToSql,

@@ -17,6 +17,7 @@ import {
     type Pill,
     type ResolvedPill,
 } from '../spec/index.ts';
+import { quickCaption } from '../calc/table-calcs/quick.ts';
 import { calcFieldToSql, type SqlResult, type SqlScope } from '../calc/sql/index.ts';
 import {
     aggregateSql,
@@ -183,6 +184,9 @@ export function pillCaption(resolved: ResolvedPill, aggregate = true): string {
     if (resolved.role === 'measure' && resolved.aggregation && aggregate) {
         caption = `${aggregationCaptions[resolved.aggregation]}(${caption})`;
     }
+    // A quick table calc names what it does: "Running Sum of SUM(Sales)"
+    const quick = resolved.pill.tableCalc?.quick;
+    if (quick) caption = quickCaption(quick, caption);
     return caption;
 }
 

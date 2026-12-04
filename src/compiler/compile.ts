@@ -14,6 +14,7 @@ import {
     type ResolvedPill,
     type Sheet,
 } from '../spec/index.ts';
+import { createTableCalcPlanner } from '../calc/table-calcs/plan.ts';
 import { autoMarkType } from '../showme/index.ts';
 import { formatAlgebra, shelfAlgebra } from './algebra.ts';
 import {
@@ -61,6 +62,7 @@ export function compile(
     const aggregate = sheet.options.aggregateMeasures;
     const parameters = options.parameters ?? [];
     const set = createColumnSet(dataSource, report, parameters);
+    const tableCalcs = createTableCalcPlanner({ dataSource, parameters, aggregate, report });
     // Every pill we resolved, for the Automatic mark rule
     const resolvedPills = new Map<Id, ResolvedPill>();
 
@@ -78,6 +80,16 @@ export function compile(
         if (resolved.pill.field === MEASURE_NAMES) return MEASURE_NAMES_COLUMN;
         if (resolved.pill.field === MEASURE_VALUES) return MEASURE_VALUES_COLUMN;
 
+        // A table calc pill reads the calc's column, which assemble() fills (#23). A quick
+        // table calc's input is the column the pill reads without it.
+        if (tableCalcs.handles(resolved)) {
+            const plain = { ...resolved, pill: { ...resolved.pill, tableCalc: undefined } };
+            return tableCalcs.pillColumn(resolved, path, () => plainColumn(plain, path, onTooltip));
+        }
+        return plainColumn(resolved, path, onTooltip);
+    }
+
+    function plainColumn(resolved: ResolvedPill, path: Path, onTooltip: boolean) {
         if (resolved.role === 'dimension') {
             if (onTooltip && aggregate) {
                 return set.add(resolved, { role: 'measure', aggregation: 'attr' }, path)?.name;
@@ -308,7 +320,7 @@ export function compile(
     stages.marks.groupBy = aggregate && lod.length > 0;
     stages.orderBy = sortTerms([...pages, ...rows.headers, ...columns.headers], lod, set.columns);
 
-    // The later stages: filters, LODs, calcs, sorts, table calcs, totals
+    // The later stages: filters, LODs, calcs, sorts, table calcs, totals, table calc filters
     const context = {
         sheet,
         dataSource,
@@ -319,6 +331,8 @@ export function compile(
         post,
         sorts,
         report,
+        layout: { columns, rows, pages, layers },
+        tableCalcs,
     };
     for (const extension of stageExtensions) extension(context);
 
