@@ -5,37 +5,55 @@
 
 export type ThemeMode = 'light' | 'dark';
 
-/** Cool graphite neutrals, OKLCH hue 250 at chroma 0.006. Index 0 is lightest. */
-export const graphite = [
-    '#fafcfe',
-    '#f4f7fb',
-    '#edf0f4',
-    '#e3e7ea',
-    '#d5d8db',
-    '#bbbec1',
-    '#95999c',
-    '#727578',
-    '#535659',
-    '#3b3d40',
-    '#292c2e',
-    '#1c1e21',
-    '#15171a',
-    '#101214',
-] as const;
+/**
+ * Surfaces and ink per theme: near-black and white with hairline rules.
+ * Light is faintly cool, dark is neutral.
+ */
+export const ui = {
+    light: {
+        app: '#fafafb',
+        panel: '#f6f6f8',
+        canvas: '#ffffff',
+        sunken: '#efeff1',
+        raised: '#ffffff',
+        ink1: '#111113',
+        ink2: '#45454d',
+        ink3: '#6a6a73',
+        chartGrid: '#ededef',
+        chartAxis: '#c7c7cc',
+    },
+    dark: {
+        app: '#0b0b0d',
+        panel: '#0e0e0f',
+        canvas: '#09090a',
+        sunken: '#151517',
+        raised: '#18181a',
+        ink1: '#f5f5f5',
+        ink2: '#b3b3b3',
+        ink3: '#8c8c8c',
+        chartGrid: '#18181a',
+        chartAxis: '#34343a',
+    },
+} as const satisfies Record<ThemeMode, Record<string, string>>;
 
-/** UI accent. Reserved for interaction: focus, drop targets, the active shelf. Never a data color. */
-export const vermilion = {
-    50: '#fee9e4',
-    400: '#f57050',
-    500: '#ec4f27',
-    600: '#d23f18',
-    900: '#4b1f14',
+/**
+ * UI accent, ultraviolet (OKLCH hue 292). Reserved for interaction: focus, drop targets,
+ * the active tab, the one primary button. Never a data colour. 500 is the fill (black text
+ * on it), 600 the ink on light surfaces, 400 the ink on dark ones.
+ */
+export const violet = {
+    50: '#f3f0ff',
+    300: '#bfafff',
+    400: '#ae96ff',
+    500: '#9d7cff',
+    600: '#733bde',
+    700: '#5623ae',
 } as const;
 
 /** Chart surfaces the palettes were validated against. */
 export const chartSurface: Record<ThemeMode, string> = {
-    light: graphite[0],
-    dark: graphite[11],
+    light: ui.light.canvas,
+    dark: ui.dark.canvas,
 };
 
 /**
@@ -63,8 +81,8 @@ export const categoricalNames = [
 
 /** Colour for the folded "Other" bucket once a chart runs out of slots. */
 export const otherSeries: Record<ThemeMode, string> = {
-    light: graphite[6],
-    dark: graphite[7],
+    light: '#8e8e93',
+    dark: '#6e6e73',
 };
 
 /**
@@ -111,21 +129,23 @@ export const sequential = [
 /** Diverging: rust (negative) to cobalt (positive) through a neutral grey. Equal steps per arm. */
 export const diverging = {
     negative: ['#b74b21', '#d6673f', '#eb9070', '#f9b9a3', '#fee0d6'], // strongest first
-    midpoint: { light: graphite[3], dark: graphite[9] },
+    midpoint: { light: '#e3e3e6', dark: '#2e2e32' },
     positive: ['#dde8ff', '#b4cbf9', '#89a9f1', '#5981e0', '#325ac2'], // weakest first
 } as const;
 
-/** Status: reserved meaning, never a series colour, always shown with an icon and a label. */
+/**
+ * Status: reserved meaning, never a series colour, always shown with an icon and a label.
+ * Each mode has its own steps so status text stays readable on its surfaces.
+ */
 export const status = {
-    good: '#1c8742',
-    warning: '#e6ad00',
-    serious: '#e16c10',
-    critical: '#cc272e',
-} as const;
+    light: { good: '#0e7a4a', warning: '#8a6000', serious: '#b4530a', critical: '#c9202c' },
+    dark: { good: '#30d158', warning: '#ffd60a', serious: '#ff9f33', critical: '#ff6b66' },
+} as const satisfies Record<ThemeMode, Record<string, string>>;
 
+/** The platform's own UI fonts: SF Pro and SF Mono on a Mac, Segoe UI and Consolas on Windows. */
 export const font = {
-    sans: '"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
-    mono: '"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace',
+    sans: '-apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif',
+    mono: 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace',
 } as const;
 
 /** Type scale in px. 13 is the UI body size: this is a dense tool, not a document. */
@@ -134,12 +154,13 @@ export const fontSize = { xs: 11, sm: 12, md: 13, lg: 15, xl: 18, xxl: 22 } as c
 /** 4px grid. */
 export const space = { 0: 0, 1: 2, 2: 4, 3: 6, 4: 8, 5: 12, 6: 16, 7: 24, 8: 32, 9: 48 } as const;
 
-export const radius = { pill: 2, control: 4, panel: 6 } as const;
+export const radius = { pill: 6, control: 7, panel: 9, window: 13 } as const;
 
 export const motion = {
-    easeOut: 'cubic-bezier(0.23, 1, 0.32, 1)',
+    easeOut: 'cubic-bezier(0.165, 0.84, 0.44, 1)',
+    easeOutStrong: 'cubic-bezier(0.19, 1, 0.22, 1)',
     easeInOut: 'cubic-bezier(0.77, 0, 0.175, 1)',
-    fast: 120,
-    base: 180,
+    fast: 150,
+    base: 200,
     slow: 240,
 } as const;
