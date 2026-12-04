@@ -20,7 +20,8 @@
     "dependencies": {
         "@duckdb/duckdb-wasm": "1.33.1-dev57.0",
         "react": "^19.3.1",
-        "react-dom": "^19.3.1"
+        "react-dom": "^19.3.1",
+        "zod": "^4.6.7"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",

@@ -1,0 +1,2164 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$ref": "#/$defs/Workbook",
+    "$defs": {
+        "Workbook": {
+            "type": "object",
+            "properties": {
+                "version": { "type": "number", "const": 1 },
+                "dataSources": { "type": "array", "items": { "$ref": "#/$defs/DataSource" } },
+                "parameters": { "type": "array", "items": { "$ref": "#/$defs/Parameter" } },
+                "sheets": { "type": "array", "items": { "$ref": "#/$defs/Sheet" } },
+                "dashboards": { "type": "array", "items": { "$ref": "#/$defs/Dashboard" } },
+                "order": { "type": "array", "items": { "$ref": "#/$defs/Id" } }
+            },
+            "required": ["version", "dataSources", "parameters", "sheets", "dashboards", "order"],
+            "additionalProperties": false,
+            "title": "Diagram Maker workbook",
+            "description": "The worksheet spec: the shared JSON contract stored in .dmw files."
+        },
+        "DataSource": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "name": { "type": "string", "minLength": 1 },
+                "connection": { "$ref": "#/$defs/Connection" },
+                "extractFilters": { "type": "array", "items": { "$ref": "#/$defs/SourceFilter" } },
+                "dataSourceFilters": {
+                    "type": "array",
+                    "items": { "$ref": "#/$defs/SourceFilter" }
+                },
+                "transforms": { "type": "array", "items": { "$ref": "#/$defs/Transform" } },
+                "fields": { "type": "array", "items": { "$ref": "#/$defs/Field" } },
+                "hierarchies": { "type": "array", "items": { "$ref": "#/$defs/Hierarchy" } },
+                "weekStart": { "type": "string", "enum": ["sunday", "monday"] }
+            },
+            "required": [
+                "id",
+                "name",
+                "connection",
+                "extractFilters",
+                "dataSourceFilters",
+                "transforms",
+                "fields",
+                "hierarchies",
+                "weekStart"
+            ],
+            "additionalProperties": false
+        },
+        "Id": { "type": "string", "minLength": 1 },
+        "Connection": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "file" },
+                        "fileName": { "type": "string", "minLength": 1 },
+                        "format": { "type": "string", "enum": ["csv", "parquet", "json"] },
+                        "embedded": { "type": "boolean" }
+                    },
+                    "required": ["kind", "fileName", "format", "embedded"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "server" },
+                        "server": { "type": "string", "minLength": 1 },
+                        "database": { "type": "string", "minLength": 1 },
+                        "table": { "type": "string", "minLength": 1 },
+                        "mode": { "type": "string", "enum": ["live", "extract"] }
+                    },
+                    "required": ["kind", "server", "database", "table", "mode"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "SourceFilter": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "field": { "$ref": "#/$defs/Id" },
+                "date": { "$ref": "#/$defs/DateOption" },
+                "condition": { "$ref": "#/$defs/RowFilterCondition" }
+            },
+            "required": ["id", "field", "condition"],
+            "additionalProperties": false
+        },
+        "DateOption": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "mode": { "type": "string", "const": "part" },
+                        "part": { "$ref": "#/$defs/DatePart" }
+                    },
+                    "required": ["mode", "part"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "mode": { "type": "string", "const": "trunc" },
+                        "level": { "$ref": "#/$defs/DateTrunc" }
+                    },
+                    "required": ["mode", "level"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": { "mode": { "type": "string", "const": "exact" } },
+                    "required": ["mode"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "DatePart": {
+            "type": "string",
+            "enum": [
+                "year",
+                "quarter",
+                "month",
+                "week",
+                "weekday",
+                "day",
+                "hour",
+                "minute",
+                "second"
+            ]
+        },
+        "DateTrunc": {
+            "type": "string",
+            "enum": ["year", "quarter", "month", "week", "day", "hour", "minute", "second"]
+        },
+        "RowFilterCondition": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "list" },
+                        "values": { "type": "array", "items": { "$ref": "#/$defs/Scalar" } },
+                        "exclude": { "type": "boolean" }
+                    },
+                    "required": ["kind", "values", "exclude"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "range" },
+                        "min": {
+                            "anyOf": [
+                                { "type": "number" },
+                                { "type": "string" },
+                                { "$ref": "#/$defs/ParameterRef" }
+                            ]
+                        },
+                        "max": {
+                            "anyOf": [
+                                { "type": "number" },
+                                { "type": "string" },
+                                { "$ref": "#/$defs/ParameterRef" }
+                            ]
+                        },
+                        "includeNull": { "type": "boolean" }
+                    },
+                    "required": ["kind", "includeNull"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "special" },
+                        "keep": { "type": "string", "enum": ["null", "nonNull"] }
+                    },
+                    "required": ["kind", "keep"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "wildcard" },
+                        "mode": {
+                            "type": "string",
+                            "enum": ["contains", "startsWith", "endsWith", "exact"]
+                        },
+                        "pattern": { "type": "string" },
+                        "exclude": { "type": "boolean" }
+                    },
+                    "required": ["kind", "mode", "pattern", "exclude"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "relativeDate" },
+                        "unit": { "$ref": "#/$defs/DateTrunc" },
+                        "mode": {
+                            "type": "string",
+                            "enum": ["previous", "this", "next", "lastN", "nextN", "toDate"]
+                        },
+                        "n": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                        },
+                        "anchor": {
+                            "anyOf": [{ "type": "string" }, { "$ref": "#/$defs/ParameterRef" }]
+                        },
+                        "includeNull": { "type": "boolean" }
+                    },
+                    "required": ["kind", "unit", "mode", "includeNull"],
+                    "additionalProperties": false
+                },
+                { "$ref": "#/$defs/FormulaCondition" }
+            ]
+        },
+        "Scalar": { "type": ["string", "number", "boolean", "null"] },
+        "ParameterRef": {
+            "type": "object",
+            "properties": { "parameter": { "$ref": "#/$defs/Id" } },
+            "required": ["parameter"],
+            "additionalProperties": false
+        },
+        "FormulaCondition": {
+            "type": "object",
+            "properties": {
+                "kind": { "type": "string", "const": "formula" },
+                "formula": { "type": "string" }
+            },
+            "required": ["kind", "formula"],
+            "additionalProperties": false
+        },
+        "Transform": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "pivot" },
+                        "columns": {
+                            "minItems": 2,
+                            "type": "array",
+                            "items": { "type": "string" }
+                        },
+                        "namesColumn": { "type": "string", "minLength": 1 },
+                        "valuesColumn": { "type": "string", "minLength": 1 }
+                    },
+                    "required": ["kind", "columns", "namesColumn", "valuesColumn"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "split" },
+                        "column": { "type": "string", "minLength": 1 },
+                        "separator": { "type": "string", "minLength": 1 },
+                        "keep": {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "properties": { "mode": { "type": "string", "const": "all" } },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "first" },
+                                        "count": {
+                                            "type": "integer",
+                                            "exclusiveMinimum": 0,
+                                            "maximum": 9007199254740991
+                                        }
+                                    },
+                                    "required": ["mode", "count"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "last" },
+                                        "count": {
+                                            "type": "integer",
+                                            "exclusiveMinimum": 0,
+                                            "maximum": 9007199254740991
+                                        }
+                                    },
+                                    "required": ["mode", "count"],
+                                    "additionalProperties": false
+                                }
+                            ]
+                        },
+                        "into": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": { "type": "string", "minLength": 1 }
+                        }
+                    },
+                    "required": ["kind", "column", "separator", "keep", "into"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "Field": {
+            "oneOf": [
+                { "$ref": "#/$defs/ColumnField" },
+                { "$ref": "#/$defs/CalcField" },
+                { "$ref": "#/$defs/GroupField" },
+                { "$ref": "#/$defs/BinField" },
+                { "$ref": "#/$defs/SetField" }
+            ]
+        },
+        "ColumnField": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "name": { "type": "string", "minLength": 1 },
+                "dataType": { "$ref": "#/$defs/DataType" },
+                "role": { "$ref": "#/$defs/Role" },
+                "kind": { "$ref": "#/$defs/Kind" },
+                "defaultAggregation": { "$ref": "#/$defs/Aggregation" },
+                "geoRole": { "$ref": "#/$defs/GeoRole" },
+                "hidden": { "type": "boolean" },
+                "aliases": {
+                    "type": "object",
+                    "propertyNames": { "type": "string" },
+                    "additionalProperties": { "type": "string" }
+                },
+                "format": { "type": "string" },
+                "description": { "type": "string" },
+                "source": { "type": "string", "const": "column" },
+                "column": { "type": "string", "minLength": 1 },
+                "table": { "$ref": "#/$defs/Id" }
+            },
+            "required": [
+                "id",
+                "name",
+                "dataType",
+                "role",
+                "kind",
+                "defaultAggregation",
+                "source",
+                "column"
+            ],
+            "additionalProperties": false
+        },
+        "DataType": {
+            "type": "string",
+            "enum": ["string", "integer", "float", "boolean", "date", "datetime"]
+        },
+        "Role": { "type": "string", "enum": ["dimension", "measure"] },
+        "Kind": { "type": "string", "enum": ["discrete", "continuous"] },
+        "Aggregation": {
+            "type": "string",
+            "enum": [
+                "sum",
+                "avg",
+                "median",
+                "count",
+                "countd",
+                "min",
+                "max",
+                "attr",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp",
+                "agg"
+            ]
+        },
+        "GeoRole": {
+            "type": "string",
+            "enum": ["country", "state", "county", "city", "postcode", "latitude", "longitude"]
+        },
+        "CalcField": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "name": { "type": "string", "minLength": 1 },
+                "dataType": { "$ref": "#/$defs/DataType" },
+                "role": { "$ref": "#/$defs/Role" },
+                "kind": { "$ref": "#/$defs/Kind" },
+                "defaultAggregation": { "$ref": "#/$defs/Aggregation" },
+                "geoRole": { "$ref": "#/$defs/GeoRole" },
+                "hidden": { "type": "boolean" },
+                "aliases": {
+                    "type": "object",
+                    "propertyNames": { "type": "string" },
+                    "additionalProperties": { "type": "string" }
+                },
+                "format": { "type": "string" },
+                "description": { "type": "string" },
+                "source": { "type": "string", "const": "calc" },
+                "formula": { "type": "string" }
+            },
+            "required": [
+                "id",
+                "name",
+                "dataType",
+                "role",
+                "kind",
+                "defaultAggregation",
+                "source",
+                "formula"
+            ],
+            "additionalProperties": false
+        },
+        "GroupField": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "name": { "type": "string", "minLength": 1 },
+                "dataType": { "$ref": "#/$defs/DataType" },
+                "role": { "$ref": "#/$defs/Role" },
+                "kind": { "$ref": "#/$defs/Kind" },
+                "defaultAggregation": { "$ref": "#/$defs/Aggregation" },
+                "geoRole": { "$ref": "#/$defs/GeoRole" },
+                "hidden": { "type": "boolean" },
+                "aliases": {
+                    "type": "object",
+                    "propertyNames": { "type": "string" },
+                    "additionalProperties": { "type": "string" }
+                },
+                "format": { "type": "string" },
+                "description": { "type": "string" },
+                "source": { "type": "string", "const": "group" },
+                "of": { "$ref": "#/$defs/Id" },
+                "groups": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "label": { "type": "string" },
+                            "members": { "type": "array", "items": { "$ref": "#/$defs/Scalar" } }
+                        },
+                        "required": ["label", "members"],
+                        "additionalProperties": false
+                    }
+                },
+                "includeOther": { "type": "boolean" }
+            },
+            "required": [
+                "id",
+                "name",
+                "dataType",
+                "role",
+                "kind",
+                "defaultAggregation",
+                "source",
+                "of",
+                "groups",
+                "includeOther"
+            ],
+            "additionalProperties": false
+        },
+        "BinField": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "name": { "type": "string", "minLength": 1 },
+                "dataType": { "$ref": "#/$defs/DataType" },
+                "role": { "$ref": "#/$defs/Role" },
+                "kind": { "$ref": "#/$defs/Kind" },
+                "defaultAggregation": { "$ref": "#/$defs/Aggregation" },
+                "geoRole": { "$ref": "#/$defs/GeoRole" },
+                "hidden": { "type": "boolean" },
+                "aliases": {
+                    "type": "object",
+                    "propertyNames": { "type": "string" },
+                    "additionalProperties": { "type": "string" }
+                },
+                "format": { "type": "string" },
+                "description": { "type": "string" },
+                "source": { "type": "string", "const": "bin" },
+                "of": { "$ref": "#/$defs/Id" },
+                "size": {
+                    "anyOf": [
+                        { "type": "number", "exclusiveMinimum": 0 },
+                        { "$ref": "#/$defs/ParameterRef" }
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "name",
+                "dataType",
+                "role",
+                "kind",
+                "defaultAggregation",
+                "source",
+                "of",
+                "size"
+            ],
+            "additionalProperties": false
+        },
+        "SetField": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "name": { "type": "string", "minLength": 1 },
+                "dataType": { "$ref": "#/$defs/DataType" },
+                "role": { "$ref": "#/$defs/Role" },
+                "kind": { "$ref": "#/$defs/Kind" },
+                "defaultAggregation": { "$ref": "#/$defs/Aggregation" },
+                "geoRole": { "$ref": "#/$defs/GeoRole" },
+                "hidden": { "type": "boolean" },
+                "aliases": {
+                    "type": "object",
+                    "propertyNames": { "type": "string" },
+                    "additionalProperties": { "type": "string" }
+                },
+                "format": { "type": "string" },
+                "description": { "type": "string" },
+                "source": { "type": "string", "const": "set" },
+                "of": { "$ref": "#/$defs/Id" },
+                "definition": { "$ref": "#/$defs/SetDefinition" }
+            },
+            "required": [
+                "id",
+                "name",
+                "dataType",
+                "role",
+                "kind",
+                "defaultAggregation",
+                "source",
+                "of",
+                "definition"
+            ],
+            "additionalProperties": false
+        },
+        "SetDefinition": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "fixed" },
+                        "members": { "type": "array", "items": { "$ref": "#/$defs/Scalar" } }
+                    },
+                    "required": ["kind", "members"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "condition" },
+                        "condition": {
+                            "oneOf": [
+                                { "$ref": "#/$defs/CompareCondition" },
+                                { "$ref": "#/$defs/FormulaCondition" }
+                            ]
+                        }
+                    },
+                    "required": ["kind", "condition"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "direction": { "type": "string", "enum": ["top", "bottom"] },
+                        "n": {
+                            "anyOf": [
+                                {
+                                    "type": "integer",
+                                    "exclusiveMinimum": 0,
+                                    "maximum": 9007199254740991
+                                },
+                                { "$ref": "#/$defs/ParameterRef" }
+                            ]
+                        },
+                        "by": { "$ref": "#/$defs/Id" },
+                        "aggregation": { "$ref": "#/$defs/Aggregation" },
+                        "kind": { "type": "string", "const": "topN" }
+                    },
+                    "required": ["direction", "n", "by", "aggregation", "kind"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "combined" },
+                        "left": { "$ref": "#/$defs/Id" },
+                        "right": { "$ref": "#/$defs/Id" },
+                        "op": {
+                            "type": "string",
+                            "enum": ["union", "intersect", "leftExcept", "rightExcept"]
+                        }
+                    },
+                    "required": ["kind", "left", "right", "op"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "CompareCondition": {
+            "type": "object",
+            "properties": {
+                "kind": { "type": "string", "const": "compare" },
+                "by": { "$ref": "#/$defs/Id" },
+                "aggregation": { "$ref": "#/$defs/Aggregation" },
+                "op": { "$ref": "#/$defs/Comparison" },
+                "value": { "anyOf": [{ "type": "number" }, { "$ref": "#/$defs/ParameterRef" }] }
+            },
+            "required": ["kind", "by", "aggregation", "op", "value"],
+            "additionalProperties": false
+        },
+        "Comparison": { "type": "string", "enum": ["=", "<>", "<", "<=", ">", ">="] },
+        "Hierarchy": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "name": { "type": "string", "minLength": 1 },
+                "levels": { "minItems": 2, "type": "array", "items": { "$ref": "#/$defs/Id" } }
+            },
+            "required": ["id", "name", "levels"],
+            "additionalProperties": false
+        },
+        "Parameter": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "name": { "type": "string", "minLength": 1 },
+                "dataType": {
+                    "type": "string",
+                    "enum": ["string", "integer", "float", "boolean", "date", "datetime"]
+                },
+                "value": { "$ref": "#/$defs/Scalar" },
+                "allowed": {
+                    "oneOf": [
+                        {
+                            "type": "object",
+                            "properties": { "kind": { "type": "string", "const": "all" } },
+                            "required": ["kind"],
+                            "additionalProperties": false
+                        },
+                        {
+                            "type": "object",
+                            "properties": {
+                                "kind": { "type": "string", "const": "list" },
+                                "values": {
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "value": { "$ref": "#/$defs/Scalar" },
+                                            "alias": { "type": "string" }
+                                        },
+                                        "required": ["value"],
+                                        "additionalProperties": false
+                                    }
+                                }
+                            },
+                            "required": ["kind", "values"],
+                            "additionalProperties": false
+                        },
+                        {
+                            "type": "object",
+                            "properties": {
+                                "kind": { "type": "string", "const": "range" },
+                                "min": { "type": ["number", "string"] },
+                                "max": { "type": ["number", "string"] },
+                                "step": { "type": "number", "exclusiveMinimum": 0 }
+                            },
+                            "required": ["kind"],
+                            "additionalProperties": false
+                        }
+                    ]
+                },
+                "onOpen": {
+                    "type": "object",
+                    "properties": {
+                        "dataSourceId": { "$ref": "#/$defs/Id" },
+                        "field": { "$ref": "#/$defs/Id" },
+                        "aggregation": { "$ref": "#/$defs/Aggregation" }
+                    },
+                    "required": ["dataSourceId", "field", "aggregation"],
+                    "additionalProperties": false
+                },
+                "format": { "type": "string" }
+            },
+            "required": ["id", "name", "dataType", "value", "allowed"],
+            "additionalProperties": false
+        },
+        "Sheet": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "name": { "type": "string", "minLength": 1 },
+                "dataSourceId": { "$ref": "#/$defs/Id" },
+                "columns": { "type": "array", "items": { "$ref": "#/$defs/Pill" } },
+                "rows": { "type": "array", "items": { "$ref": "#/$defs/Pill" } },
+                "pages": { "type": "array", "items": { "$ref": "#/$defs/Pill" } },
+                "filters": { "type": "array", "items": { "$ref": "#/$defs/Filter" } },
+                "measureValues": { "type": "array", "items": { "$ref": "#/$defs/Pill" } },
+                "layers": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": { "$ref": "#/$defs/MarksLayer" }
+                },
+                "options": { "$ref": "#/$defs/SheetOptions" },
+                "totals": { "$ref": "#/$defs/Totals" },
+                "analytics": { "type": "array", "items": { "$ref": "#/$defs/AnalyticsItem" } }
+            },
+            "required": [
+                "id",
+                "name",
+                "dataSourceId",
+                "columns",
+                "rows",
+                "pages",
+                "filters",
+                "measureValues",
+                "layers",
+                "options",
+                "totals",
+                "analytics"
+            ],
+            "additionalProperties": false
+        },
+        "Pill": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "field": { "$ref": "#/$defs/Id" },
+                "role": { "$ref": "#/$defs/Role" },
+                "kind": { "$ref": "#/$defs/Kind" },
+                "aggregation": { "$ref": "#/$defs/Aggregation" },
+                "date": { "$ref": "#/$defs/DateOption" },
+                "tableCalc": { "$ref": "#/$defs/TableCalc" },
+                "sort": { "$ref": "#/$defs/Sort" },
+                "hiddenValues": { "type": "array", "items": { "$ref": "#/$defs/Scalar" } },
+                "subtotals": { "type": "boolean" },
+                "dualAxis": {
+                    "type": "object",
+                    "properties": { "synchronized": { "type": "boolean" } },
+                    "required": ["synchronized"],
+                    "additionalProperties": false
+                }
+            },
+            "required": ["id", "field"],
+            "additionalProperties": false
+        },
+        "TableCalc": {
+            "type": "object",
+            "properties": {
+                "quick": { "$ref": "#/$defs/QuickTableCalc" },
+                "compute": { "$ref": "#/$defs/Addressing" },
+                "nested": {
+                    "type": "object",
+                    "propertyNames": { "$ref": "#/$defs/Id" },
+                    "additionalProperties": { "$ref": "#/$defs/Addressing" }
+                }
+            },
+            "required": ["compute"],
+            "additionalProperties": false
+        },
+        "QuickTableCalc": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "type": { "type": "string", "const": "runningTotal" },
+                        "aggregation": { "type": "string", "enum": ["sum", "avg", "min", "max"] }
+                    },
+                    "required": ["type", "aggregation"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "type": { "type": "string", "const": "difference" },
+                        "relativeTo": {
+                            "type": "string",
+                            "enum": ["previous", "next", "first", "last"]
+                        }
+                    },
+                    "required": ["type", "relativeTo"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "type": { "type": "string", "const": "percentDifference" },
+                        "relativeTo": {
+                            "type": "string",
+                            "enum": ["previous", "next", "first", "last"]
+                        }
+                    },
+                    "required": ["type", "relativeTo"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": { "type": { "type": "string", "const": "percentOfTotal" } },
+                    "required": ["type"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "type": { "type": "string", "const": "rank" },
+                        "direction": { "type": "string", "enum": ["asc", "desc"] },
+                        "variant": {
+                            "type": "string",
+                            "enum": ["competition", "modified", "dense", "unique"]
+                        }
+                    },
+                    "required": ["type", "direction", "variant"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "type": { "type": "string", "const": "percentile" },
+                        "direction": { "type": "string", "enum": ["asc", "desc"] }
+                    },
+                    "required": ["type", "direction"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "type": { "type": "string", "const": "movingCalc" },
+                        "aggregation": { "type": "string", "enum": ["sum", "avg", "min", "max"] },
+                        "previous": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                        },
+                        "next": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                        "includeCurrent": { "type": "boolean" }
+                    },
+                    "required": ["type", "aggregation", "previous", "next", "includeCurrent"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "Addressing": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "using": {
+                            "type": "string",
+                            "enum": [
+                                "tableAcross",
+                                "tableDown",
+                                "tableAcrossThenDown",
+                                "tableDownThenAcross",
+                                "paneAcross",
+                                "paneDown",
+                                "paneAcrossThenDown",
+                                "paneDownThenAcross",
+                                "cell"
+                            ]
+                        }
+                    },
+                    "required": ["using"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "using": { "type": "string", "const": "specific" },
+                        "fields": { "type": "array", "items": { "$ref": "#/$defs/DimRef" } },
+                        "atLevel": { "$ref": "#/$defs/DimRef" },
+                        "restartEvery": { "$ref": "#/$defs/DimRef" },
+                        "sort": {
+                            "type": "object",
+                            "properties": {
+                                "field": { "$ref": "#/$defs/Id" },
+                                "aggregation": { "$ref": "#/$defs/Aggregation" },
+                                "direction": { "type": "string", "enum": ["asc", "desc"] }
+                            },
+                            "required": ["field", "aggregation", "direction"],
+                            "additionalProperties": false
+                        }
+                    },
+                    "required": ["using", "fields"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "DimRef": {
+            "type": "object",
+            "properties": {
+                "field": { "$ref": "#/$defs/Id" },
+                "date": { "$ref": "#/$defs/DateOption" }
+            },
+            "required": ["field"],
+            "additionalProperties": false
+        },
+        "Sort": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": { "by": { "type": "string", "const": "dataSource" } },
+                    "required": ["by"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "by": { "type": "string", "const": "alphabetic" },
+                        "direction": { "type": "string", "enum": ["asc", "desc"] }
+                    },
+                    "required": ["by", "direction"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "by": { "type": "string", "const": "field" },
+                        "field": { "$ref": "#/$defs/Id" },
+                        "aggregation": { "$ref": "#/$defs/Aggregation" },
+                        "direction": { "type": "string", "enum": ["asc", "desc"] }
+                    },
+                    "required": ["by", "field", "aggregation", "direction"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "by": { "type": "string", "const": "nested" },
+                        "field": { "$ref": "#/$defs/Id" },
+                        "aggregation": { "$ref": "#/$defs/Aggregation" },
+                        "direction": { "type": "string", "enum": ["asc", "desc"] }
+                    },
+                    "required": ["by", "field", "aggregation", "direction"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "by": { "type": "string", "const": "manual" },
+                        "values": { "type": "array", "items": { "$ref": "#/$defs/Scalar" } }
+                    },
+                    "required": ["by", "values"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "Filter": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "field": { "$ref": "#/$defs/Id" },
+                "date": { "$ref": "#/$defs/DateOption" },
+                "stage": { "$ref": "#/$defs/FilterStage" },
+                "aggregation": { "$ref": "#/$defs/Aggregation" },
+                "tableCalc": { "$ref": "#/$defs/TableCalc" },
+                "condition": { "$ref": "#/$defs/FilterCondition" },
+                "origin": {
+                    "type": "object",
+                    "properties": { "actionId": { "$ref": "#/$defs/Id" } },
+                    "required": ["actionId"],
+                    "additionalProperties": false
+                }
+            },
+            "required": ["id", "field", "stage", "condition"],
+            "additionalProperties": false
+        },
+        "FilterStage": {
+            "type": "string",
+            "enum": ["context", "dimension", "measure", "tableCalc"]
+        },
+        "FilterCondition": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "list" },
+                        "values": { "type": "array", "items": { "$ref": "#/$defs/Scalar" } },
+                        "exclude": { "type": "boolean" }
+                    },
+                    "required": ["kind", "values", "exclude"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "range" },
+                        "min": {
+                            "anyOf": [
+                                { "type": "number" },
+                                { "type": "string" },
+                                { "$ref": "#/$defs/ParameterRef" }
+                            ]
+                        },
+                        "max": {
+                            "anyOf": [
+                                { "type": "number" },
+                                { "type": "string" },
+                                { "$ref": "#/$defs/ParameterRef" }
+                            ]
+                        },
+                        "includeNull": { "type": "boolean" }
+                    },
+                    "required": ["kind", "includeNull"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "special" },
+                        "keep": { "type": "string", "enum": ["null", "nonNull"] }
+                    },
+                    "required": ["kind", "keep"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "wildcard" },
+                        "mode": {
+                            "type": "string",
+                            "enum": ["contains", "startsWith", "endsWith", "exact"]
+                        },
+                        "pattern": { "type": "string" },
+                        "exclude": { "type": "boolean" }
+                    },
+                    "required": ["kind", "mode", "pattern", "exclude"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "relativeDate" },
+                        "unit": { "$ref": "#/$defs/DateTrunc" },
+                        "mode": {
+                            "type": "string",
+                            "enum": ["previous", "this", "next", "lastN", "nextN", "toDate"]
+                        },
+                        "n": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                        },
+                        "anchor": {
+                            "anyOf": [{ "type": "string" }, { "$ref": "#/$defs/ParameterRef" }]
+                        },
+                        "includeNull": { "type": "boolean" }
+                    },
+                    "required": ["kind", "unit", "mode", "includeNull"],
+                    "additionalProperties": false
+                },
+                { "$ref": "#/$defs/FormulaCondition" },
+                { "$ref": "#/$defs/CompareCondition" },
+                {
+                    "type": "object",
+                    "properties": {
+                        "direction": { "type": "string", "enum": ["top", "bottom"] },
+                        "n": {
+                            "anyOf": [
+                                {
+                                    "type": "integer",
+                                    "exclusiveMinimum": 0,
+                                    "maximum": 9007199254740991
+                                },
+                                { "$ref": "#/$defs/ParameterRef" }
+                            ]
+                        },
+                        "by": { "$ref": "#/$defs/Id" },
+                        "aggregation": { "$ref": "#/$defs/Aggregation" },
+                        "kind": { "type": "string", "const": "topN" }
+                    },
+                    "required": ["direction", "n", "by", "aggregation", "kind"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "tuples" },
+                        "fields": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": { "$ref": "#/$defs/DimRef" }
+                        },
+                        "values": {
+                            "type": "array",
+                            "items": { "type": "array", "items": { "$ref": "#/$defs/Scalar" } }
+                        },
+                        "exclude": { "type": "boolean" }
+                    },
+                    "required": ["kind", "fields", "values", "exclude"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "MarksLayer": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "pillId": { "$ref": "#/$defs/Id" },
+                "markType": { "$ref": "#/$defs/MarkType" },
+                "encodings": { "$ref": "#/$defs/Encodings" }
+            },
+            "required": ["id", "markType", "encodings"],
+            "additionalProperties": false
+        },
+        "MarkType": {
+            "type": "string",
+            "enum": [
+                "auto",
+                "bar",
+                "line",
+                "area",
+                "square",
+                "circle",
+                "shape",
+                "text",
+                "map",
+                "pie",
+                "gantt",
+                "polygon"
+            ]
+        },
+        "Encodings": {
+            "type": "object",
+            "properties": {
+                "color": { "$ref": "#/$defs/Pill" },
+                "size": { "$ref": "#/$defs/Pill" },
+                "shape": { "$ref": "#/$defs/Pill" },
+                "path": { "$ref": "#/$defs/Pill" },
+                "angle": { "$ref": "#/$defs/Pill" },
+                "label": { "type": "array", "items": { "$ref": "#/$defs/Pill" } },
+                "detail": { "type": "array", "items": { "$ref": "#/$defs/Pill" } },
+                "tooltip": { "type": "array", "items": { "$ref": "#/$defs/Pill" } }
+            },
+            "required": ["label", "detail", "tooltip"],
+            "additionalProperties": false
+        },
+        "SheetOptions": {
+            "type": "object",
+            "properties": {
+                "showEmptyRows": { "type": "boolean" },
+                "showEmptyColumns": { "type": "boolean" },
+                "stack": { "type": "string", "enum": ["auto", "on", "off"] },
+                "aggregateMeasures": { "type": "boolean" }
+            },
+            "required": ["showEmptyRows", "showEmptyColumns", "stack", "aggregateMeasures"],
+            "additionalProperties": false
+        },
+        "Totals": {
+            "type": "object",
+            "properties": {
+                "rowGrandTotals": { "type": "boolean" },
+                "columnGrandTotals": { "type": "boolean" },
+                "rowGrandTotalsAt": { "type": "string", "enum": ["left", "right"] },
+                "columnGrandTotalsAt": { "type": "string", "enum": ["top", "bottom"] },
+                "using": { "type": "string", "enum": ["automatic", "sum", "avg", "min", "max"] }
+            },
+            "required": [
+                "rowGrandTotals",
+                "columnGrandTotals",
+                "rowGrandTotalsAt",
+                "columnGrandTotalsAt",
+                "using"
+            ],
+            "additionalProperties": false
+        },
+        "AnalyticsItem": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "referenceLine" },
+                        "id": { "$ref": "#/$defs/Id" },
+                        "scope": { "type": "string", "enum": ["table", "pane", "cell"] },
+                        "axisPillId": { "$ref": "#/$defs/Id" },
+                        "value": { "$ref": "#/$defs/AnalyticsValue" },
+                        "label": {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "properties": { "mode": { "type": "string", "const": "none" } },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "value" }
+                                    },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "computation" }
+                                    },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "custom" },
+                                        "text": { "type": "string" }
+                                    },
+                                    "required": ["mode", "text"],
+                                    "additionalProperties": false
+                                }
+                            ]
+                        },
+                        "confidence": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "exclusiveMaximum": 1
+                        }
+                    },
+                    "required": ["kind", "id", "scope", "axisPillId", "value", "label"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "referenceBand" },
+                        "id": { "$ref": "#/$defs/Id" },
+                        "scope": { "type": "string", "enum": ["table", "pane", "cell"] },
+                        "axisPillId": { "$ref": "#/$defs/Id" },
+                        "from": { "$ref": "#/$defs/AnalyticsValue" },
+                        "to": { "$ref": "#/$defs/AnalyticsValue" },
+                        "label": {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "properties": { "mode": { "type": "string", "const": "none" } },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "value" }
+                                    },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "computation" }
+                                    },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "custom" },
+                                        "text": { "type": "string" }
+                                    },
+                                    "required": ["mode", "text"],
+                                    "additionalProperties": false
+                                }
+                            ]
+                        }
+                    },
+                    "required": ["kind", "id", "scope", "axisPillId", "from", "to", "label"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "distributionBand" },
+                        "id": { "$ref": "#/$defs/Id" },
+                        "scope": { "type": "string", "enum": ["table", "pane", "cell"] },
+                        "axisPillId": { "$ref": "#/$defs/Id" },
+                        "distribution": {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": { "type": "string", "const": "percentages" },
+                                        "values": {
+                                            "minItems": 1,
+                                            "type": "array",
+                                            "items": { "type": "number" }
+                                        },
+                                        "of": { "$ref": "#/$defs/AnalyticsValue" }
+                                    },
+                                    "required": ["type", "values", "of"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": { "type": "string", "const": "percentiles" },
+                                        "values": {
+                                            "minItems": 1,
+                                            "type": "array",
+                                            "items": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100
+                                            }
+                                        }
+                                    },
+                                    "required": ["type", "values"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": { "type": "string", "const": "quantiles" },
+                                        "tiles": { "type": "integer", "minimum": 3, "maximum": 10 }
+                                    },
+                                    "required": ["type", "tiles"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": { "type": "string", "const": "stdDev" },
+                                        "factors": {
+                                            "minItems": 1,
+                                            "type": "array",
+                                            "items": { "type": "number" }
+                                        },
+                                        "sample": { "type": "boolean" }
+                                    },
+                                    "required": ["type", "factors", "sample"],
+                                    "additionalProperties": false
+                                }
+                            ]
+                        },
+                        "symmetric": { "type": "boolean" },
+                        "label": {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "properties": { "mode": { "type": "string", "const": "none" } },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "value" }
+                                    },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "computation" }
+                                    },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "custom" },
+                                        "text": { "type": "string" }
+                                    },
+                                    "required": ["mode", "text"],
+                                    "additionalProperties": false
+                                }
+                            ]
+                        }
+                    },
+                    "required": [
+                        "kind",
+                        "id",
+                        "scope",
+                        "axisPillId",
+                        "distribution",
+                        "symmetric",
+                        "label"
+                    ],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "boxPlot" },
+                        "id": { "$ref": "#/$defs/Id" },
+                        "scope": { "type": "string", "enum": ["table", "pane", "cell"] },
+                        "axisPillId": { "$ref": "#/$defs/Id" },
+                        "whiskers": { "type": "string", "enum": ["iqr", "extent"] },
+                        "hideUnderlyingMarks": { "type": "boolean" }
+                    },
+                    "required": [
+                        "kind",
+                        "id",
+                        "scope",
+                        "axisPillId",
+                        "whiskers",
+                        "hideUnderlyingMarks"
+                    ],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "trendLine" },
+                        "id": { "$ref": "#/$defs/Id" },
+                        "model": {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": {
+                                            "type": "string",
+                                            "enum": [
+                                                "linear",
+                                                "logarithmic",
+                                                "exponential",
+                                                "power"
+                                            ]
+                                        }
+                                    },
+                                    "required": ["type"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": { "type": "string", "const": "polynomial" },
+                                        "degree": { "type": "integer", "minimum": 2, "maximum": 8 }
+                                    },
+                                    "required": ["type", "degree"],
+                                    "additionalProperties": false
+                                }
+                            ]
+                        },
+                        "perColor": { "type": "boolean" },
+                        "confidenceBands": { "type": "boolean" },
+                        "forceZeroIntercept": { "type": "boolean" }
+                    },
+                    "required": [
+                        "kind",
+                        "id",
+                        "model",
+                        "perColor",
+                        "confidenceBands",
+                        "forceZeroIntercept"
+                    ],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "forecast" },
+                        "id": { "$ref": "#/$defs/Id" },
+                        "length": {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "properties": { "mode": { "type": "string", "const": "auto" } },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "exact" },
+                                        "periods": {
+                                            "type": "integer",
+                                            "exclusiveMinimum": 0,
+                                            "maximum": 9007199254740991
+                                        }
+                                    },
+                                    "required": ["mode", "periods"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "until" },
+                                        "date": { "type": "string" }
+                                    },
+                                    "required": ["mode", "date"],
+                                    "additionalProperties": false
+                                }
+                            ]
+                        },
+                        "model": {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": {
+                                            "type": "string",
+                                            "enum": ["auto", "autoNoSeason"]
+                                        }
+                                    },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "custom" },
+                                        "trend": {
+                                            "type": "string",
+                                            "enum": ["none", "additive", "multiplicative"]
+                                        },
+                                        "season": {
+                                            "type": "string",
+                                            "enum": ["none", "additive", "multiplicative"]
+                                        }
+                                    },
+                                    "required": ["mode", "trend", "season"],
+                                    "additionalProperties": false
+                                }
+                            ]
+                        },
+                        "ignoreLast": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                        },
+                        "fillMissingWithZero": { "type": "boolean" },
+                        "predictionInterval": {
+                            "anyOf": [
+                                { "type": "number", "const": 0.9 },
+                                { "type": "number", "const": 0.95 },
+                                { "type": "number", "const": 0.99 },
+                                { "type": "null" }
+                            ]
+                        }
+                    },
+                    "required": [
+                        "kind",
+                        "id",
+                        "length",
+                        "model",
+                        "ignoreLast",
+                        "fillMissingWithZero",
+                        "predictionInterval"
+                    ],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "cluster" },
+                        "id": { "$ref": "#/$defs/Id" },
+                        "clusters": {
+                            "anyOf": [
+                                { "type": "string", "const": "auto" },
+                                { "type": "integer", "minimum": 2, "maximum": 9007199254740991 }
+                            ]
+                        },
+                        "variables": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": { "$ref": "#/$defs/Id" }
+                        }
+                    },
+                    "required": ["kind", "id", "clusters", "variables"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "AnalyticsValue": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "source": { "type": "string", "const": "constant" },
+                        "value": { "type": "number" }
+                    },
+                    "required": ["source", "value"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "source": { "type": "string", "const": "parameter" },
+                        "parameter": { "$ref": "#/$defs/Id" }
+                    },
+                    "required": ["source", "parameter"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "source": { "type": "string", "const": "measure" },
+                        "field": { "$ref": "#/$defs/Id" },
+                        "aggregation": { "$ref": "#/$defs/Aggregation" },
+                        "computation": {
+                            "type": "string",
+                            "enum": ["total", "sum", "min", "max", "avg", "median"]
+                        }
+                    },
+                    "required": ["source", "field", "aggregation", "computation"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "Dashboard": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "name": { "type": "string", "minLength": 1 },
+                "size": { "$ref": "#/$defs/DashboardSize" },
+                "root": { "$ref": "#/$defs/LayoutNode" },
+                "floating": { "type": "array", "items": { "$ref": "#/$defs/Floating" } },
+                "actions": { "type": "array", "items": { "$ref": "#/$defs/Action" } },
+                "deviceLayouts": {
+                    "type": "object",
+                    "properties": {
+                        "desktop": { "$ref": "#/$defs/DeviceLayout" },
+                        "tablet": { "$ref": "#/$defs/DeviceLayout" },
+                        "phone": { "$ref": "#/$defs/DeviceLayout" }
+                    },
+                    "additionalProperties": false
+                }
+            },
+            "required": ["id", "name", "size", "root", "floating", "actions"],
+            "additionalProperties": false
+        },
+        "DashboardSize": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "mode": { "type": "string", "const": "fixed" },
+                        "width": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                        "height": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+                    },
+                    "required": ["mode", "width", "height"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": { "mode": { "type": "string", "const": "automatic" } },
+                    "required": ["mode"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "mode": { "type": "string", "const": "range" },
+                        "minWidth": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                        },
+                        "minHeight": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                        },
+                        "maxWidth": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                        },
+                        "maxHeight": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                        }
+                    },
+                    "required": ["mode", "minWidth", "minHeight", "maxWidth", "maxHeight"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "LayoutNode": {
+            "oneOf": [{ "$ref": "#/$defs/LayoutContainer" }, { "$ref": "#/$defs/LayoutItem" }]
+        },
+        "LayoutContainer": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "type": { "type": "string", "const": "container" },
+                "direction": { "type": "string", "enum": ["horizontal", "vertical"] },
+                "distributeEvenly": { "type": "boolean" },
+                "children": { "type": "array", "items": { "$ref": "#/$defs/LayoutNode" } },
+                "size": {
+                    "oneOf": [
+                        {
+                            "type": "object",
+                            "properties": {
+                                "mode": { "type": "string", "const": "fill" },
+                                "weight": { "type": "number", "exclusiveMinimum": 0 }
+                            },
+                            "required": ["mode", "weight"],
+                            "additionalProperties": false
+                        },
+                        {
+                            "type": "object",
+                            "properties": {
+                                "mode": { "type": "string", "const": "fixed" },
+                                "px": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                }
+                            },
+                            "required": ["mode", "px"],
+                            "additionalProperties": false
+                        }
+                    ]
+                }
+            },
+            "required": ["id", "type", "direction", "distributeEvenly", "children"],
+            "additionalProperties": false
+        },
+        "LayoutItem": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "type": { "type": "string", "const": "item" },
+                "item": { "$ref": "#/$defs/DashboardItem" },
+                "size": {
+                    "oneOf": [
+                        {
+                            "type": "object",
+                            "properties": {
+                                "mode": { "type": "string", "const": "fill" },
+                                "weight": { "type": "number", "exclusiveMinimum": 0 }
+                            },
+                            "required": ["mode", "weight"],
+                            "additionalProperties": false
+                        },
+                        {
+                            "type": "object",
+                            "properties": {
+                                "mode": { "type": "string", "const": "fixed" },
+                                "px": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                }
+                            },
+                            "required": ["mode", "px"],
+                            "additionalProperties": false
+                        }
+                    ]
+                }
+            },
+            "required": ["id", "type", "item"],
+            "additionalProperties": false
+        },
+        "DashboardItem": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "sheet" },
+                        "sheetId": { "$ref": "#/$defs/Id" },
+                        "fit": {
+                            "type": "string",
+                            "enum": ["standard", "fitWidth", "fitHeight", "entire"]
+                        },
+                        "showTitle": { "type": "boolean" }
+                    },
+                    "required": ["kind", "sheetId", "fit", "showTitle"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "legend" },
+                        "sheetId": { "$ref": "#/$defs/Id" },
+                        "layerId": { "$ref": "#/$defs/Id" },
+                        "encoding": { "type": "string", "enum": ["color", "size", "shape"] }
+                    },
+                    "required": ["kind", "sheetId", "encoding"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "filterCard" },
+                        "sheetId": { "$ref": "#/$defs/Id" },
+                        "filterId": { "$ref": "#/$defs/Id" },
+                        "display": {
+                            "type": "string",
+                            "enum": [
+                                "singleList",
+                                "singleDropdown",
+                                "singleSlider",
+                                "multiList",
+                                "multiDropdown",
+                                "wildcard",
+                                "range",
+                                "relativeDate"
+                            ]
+                        },
+                        "values": { "type": "string", "enum": ["all", "relevant", "context"] },
+                        "showApply": { "type": "boolean" }
+                    },
+                    "required": ["kind", "sheetId", "filterId", "display", "values", "showApply"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "parameterControl" },
+                        "parameterId": { "$ref": "#/$defs/Id" },
+                        "display": {
+                            "type": "string",
+                            "enum": ["list", "dropdown", "slider", "typeIn"]
+                        }
+                    },
+                    "required": ["kind", "parameterId", "display"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "text" },
+                        "text": { "type": "string" }
+                    },
+                    "required": ["kind", "text"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "image" },
+                        "src": { "type": "string" },
+                        "fit": { "type": "string", "enum": ["fit", "fill", "center"] },
+                        "link": { "type": "string" }
+                    },
+                    "required": ["kind", "src", "fit"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "webPage" },
+                        "url": { "type": "string" }
+                    },
+                    "required": ["kind", "url"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": { "kind": { "type": "string", "const": "blank" } },
+                    "required": ["kind"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": { "type": "string", "const": "navigation" },
+                        "target": { "$ref": "#/$defs/Id" },
+                        "label": { "type": "string" }
+                    },
+                    "required": ["kind", "target", "label"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "Floating": {
+            "type": "object",
+            "properties": {
+                "node": { "$ref": "#/$defs/LayoutNode" },
+                "x": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                },
+                "y": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                },
+                "width": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                "height": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                "hidden": { "type": "boolean" }
+            },
+            "required": ["node", "x", "y", "width", "height"],
+            "additionalProperties": false
+        },
+        "Action": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "id": { "$ref": "#/$defs/Id" },
+                        "name": { "type": "string", "minLength": 1 },
+                        "sources": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": { "$ref": "#/$defs/Id" }
+                        },
+                        "runOn": { "type": "string", "enum": ["hover", "select", "menu"] },
+                        "kind": { "type": "string", "const": "filter" },
+                        "targets": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": { "$ref": "#/$defs/Id" }
+                        },
+                        "targetDashboard": { "$ref": "#/$defs/Id" },
+                        "singleSelectOnly": { "type": "boolean" },
+                        "fields": {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "properties": { "mode": { "type": "string", "const": "all" } },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "selected" },
+                                        "pairs": {
+                                            "minItems": 1,
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "source": { "$ref": "#/$defs/Id" },
+                                                    "target": { "$ref": "#/$defs/Id" }
+                                                },
+                                                "required": ["source", "target"],
+                                                "additionalProperties": false
+                                            }
+                                        }
+                                    },
+                                    "required": ["mode", "pairs"],
+                                    "additionalProperties": false
+                                }
+                            ]
+                        },
+                        "onClear": { "type": "string", "enum": ["keep", "showAll", "excludeAll"] }
+                    },
+                    "required": [
+                        "id",
+                        "name",
+                        "sources",
+                        "runOn",
+                        "kind",
+                        "targets",
+                        "singleSelectOnly",
+                        "fields",
+                        "onClear"
+                    ],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "id": { "$ref": "#/$defs/Id" },
+                        "name": { "type": "string", "minLength": 1 },
+                        "sources": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": { "$ref": "#/$defs/Id" }
+                        },
+                        "runOn": { "type": "string", "enum": ["hover", "select", "menu"] },
+                        "kind": { "type": "string", "const": "highlight" },
+                        "targets": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": { "$ref": "#/$defs/Id" }
+                        },
+                        "fields": {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "properties": { "mode": { "type": "string", "const": "all" } },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "selected" },
+                                        "fields": {
+                                            "minItems": 1,
+                                            "type": "array",
+                                            "items": { "$ref": "#/$defs/Id" }
+                                        }
+                                    },
+                                    "required": ["mode", "fields"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "dates" },
+                                        "part": { "$ref": "#/$defs/DatePart" }
+                                    },
+                                    "required": ["mode", "part"],
+                                    "additionalProperties": false
+                                }
+                            ]
+                        }
+                    },
+                    "required": ["id", "name", "sources", "runOn", "kind", "targets", "fields"],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "id": { "$ref": "#/$defs/Id" },
+                        "name": { "type": "string", "minLength": 1 },
+                        "sources": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": { "$ref": "#/$defs/Id" }
+                        },
+                        "runOn": { "type": "string", "enum": ["hover", "select", "menu"] },
+                        "kind": { "type": "string", "const": "url" },
+                        "template": { "type": "string" },
+                        "target": {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "newTab" }
+                                    },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "sameTab" }
+                                    },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "webPage" },
+                                        "itemId": { "$ref": "#/$defs/Id" }
+                                    },
+                                    "required": ["mode", "itemId"],
+                                    "additionalProperties": false
+                                }
+                            ]
+                        },
+                        "encodeValues": { "type": "boolean" },
+                        "multipleValues": {
+                            "type": "object",
+                            "properties": {
+                                "delimiter": { "type": "string", "minLength": 1 },
+                                "escape": { "type": "string" }
+                            },
+                            "required": ["delimiter", "escape"],
+                            "additionalProperties": false
+                        }
+                    },
+                    "required": [
+                        "id",
+                        "name",
+                        "sources",
+                        "runOn",
+                        "kind",
+                        "template",
+                        "target",
+                        "encodeValues"
+                    ],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "id": { "$ref": "#/$defs/Id" },
+                        "name": { "type": "string", "minLength": 1 },
+                        "sources": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": { "$ref": "#/$defs/Id" }
+                        },
+                        "runOn": { "type": "string", "enum": ["hover", "select", "menu"] },
+                        "kind": { "type": "string", "const": "parameter" },
+                        "parameterId": { "$ref": "#/$defs/Id" },
+                        "field": { "$ref": "#/$defs/Id" },
+                        "aggregation": { "$ref": "#/$defs/Aggregation" },
+                        "onClear": {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "properties": { "mode": { "type": "string", "const": "keep" } },
+                                    "required": ["mode"],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "mode": { "type": "string", "const": "set" },
+                                        "value": { "$ref": "#/$defs/Scalar" }
+                                    },
+                                    "required": ["mode", "value"],
+                                    "additionalProperties": false
+                                }
+                            ]
+                        }
+                    },
+                    "required": [
+                        "id",
+                        "name",
+                        "sources",
+                        "runOn",
+                        "kind",
+                        "parameterId",
+                        "field",
+                        "onClear"
+                    ],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "id": { "$ref": "#/$defs/Id" },
+                        "name": { "type": "string", "minLength": 1 },
+                        "sources": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": { "$ref": "#/$defs/Id" }
+                        },
+                        "runOn": { "type": "string", "enum": ["hover", "select", "menu"] },
+                        "kind": { "type": "string", "const": "set" },
+                        "setField": { "$ref": "#/$defs/Id" },
+                        "mode": { "type": "string", "const": "assign" },
+                        "onClear": { "type": "string", "enum": ["keep", "addAll", "removeAll"] }
+                    },
+                    "required": [
+                        "id",
+                        "name",
+                        "sources",
+                        "runOn",
+                        "kind",
+                        "setField",
+                        "mode",
+                        "onClear"
+                    ],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "id": { "$ref": "#/$defs/Id" },
+                        "name": { "type": "string", "minLength": 1 },
+                        "sources": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": { "$ref": "#/$defs/Id" }
+                        },
+                        "runOn": { "type": "string", "enum": ["hover", "select", "menu"] },
+                        "kind": { "type": "string", "const": "goToSheet" },
+                        "target": { "$ref": "#/$defs/Id" }
+                    },
+                    "required": ["id", "name", "sources", "runOn", "kind", "target"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "DeviceLayout": {
+            "type": "object",
+            "properties": {
+                "size": { "$ref": "#/$defs/DashboardSize" },
+                "root": { "$ref": "#/$defs/LayoutNode" },
+                "floating": { "type": "array", "items": { "$ref": "#/$defs/Floating" } }
+            },
+            "additionalProperties": false
+        }
+    }
+}
