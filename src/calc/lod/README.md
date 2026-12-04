@@ -24,6 +24,7 @@ The calc compiler (`src/calc/sql`) knows nothing about stages. For an LOD node i
 - **Nesting.** INCLUDE and EXCLUDE are relative to the LOD around them, or to the view at the top. Everything inside a FIXED runs over `ctx`, like the FIXED. A FIXED can be the dim of another FIXED.
 - **Matching dims.** Dims are matched by field and date level, since a YEAR pill and `YEAR([Order Date])` compile to different SQL. `EXCLUDE [Order Date]` drops the date at any level, `EXCLUDE YEAR([Order Date])` (or `DATEPART('year', …)`) only the year, and `DATETRUNC('month', …)` the month truncation. INCLUDE of a dim the view already has adds nothing. Any other expression is matched by its SQL.
 - **The view's level of detail** is every dimension in the query: headers, pages, Color, Detail and the other Marks card fields. Dimensions on Tooltip are `ATTR` and don't count.
+- **Sets and Top N.** #25's set CTEs and the FIXED CTEs share step 4 and both read `ctx`; the sets come first, so a FIXED can be grouped by a set. A set filter is a dimension filter (step 5), so it hides members without changing a FIXED.
 - **Filters and sorts on a row-level calc** (FIXED results included) put the calc in the `rows` stage even when it isn't on a shelf, so step 5 can read it.
 
 ## What isn't supported yet
@@ -34,4 +35,3 @@ Each is an error on the pill or filter, never a wrong number:
 - Top N and condition filters (step 4 CTEs over `ctx`, #21) that read an LOD.
 - Dimension, measure and table calc filters, and sorts, on INCLUDE or EXCLUDE results.
 - INCLUDE or EXCLUDE as a dimension, or with measures disaggregated.
-- LODs over groups and sets (#25), and the table calc rows of calculations.md §4.4 (#23).

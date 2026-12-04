@@ -58,8 +58,9 @@ formulaToSql('SUM([Profit]) / SUM([Sales])', { fields, parameters, weekStart: 's
 
 The compiler reads calc pills through it (`compileCalc` in `src/compiler/columns.ts`): row-level
 calcs become columns of the `rows` stage named by field id (`addRowCalcs`), aggregate calcs are
-`AGG` measures compiled inline in `marks`. LOD expressions (#24) and table calc functions (#23)
-give a "not supported yet" error with the span of the expression.
+`AGG` measures compiled inline in `marks`. An LOD expression compiles to the column
+`src/calc/lod` (#24) computes in its step and joins in. Table calc functions run on the marks
+(`src/calc/table-calcs`, #23).
 
 Semantics we spell out instead of trusting DuckDB (calculations.md §1.3, architecture.md §7.2):
 

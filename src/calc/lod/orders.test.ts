@@ -7,7 +7,7 @@ import path from 'node:path';
 import { openOrders } from '../../compiler/duckdbTesting.ts';
 import type { Row } from '../../compiler/types.ts';
 import { ordersDataSource } from '../../spec/examples/orders.ts';
-import type { Filter, Scalar, Sheet } from '../../spec/index.ts';
+import type { Filter, Scalar, SetField, Sheet } from '../../spec/index.ts';
 import {
     calc,
     compileSheet,
@@ -417,5 +417,73 @@ describe('next to other filters and sorts', () => {
             readExpected('sales-by-region').map((row) => [row.region, row.sum_sales]),
         );
         for (const row of rows) expect(row.m0).toBe(totals.get(row.d0));
+    });
+});
+
+// #67's set CTEs and the FIXED CTEs share step 4: both read ctx, and the sets come first
+describe('next to a Top N set', () => {
+    const topCustomers: SetField = {
+        id: 'top_customers',
+        name: 'Top Customers',
+        source: 'set',
+        of: 'customer_name',
+        definition: { kind: 'topN', direction: 'top', n: 3, by: 'sales', aggregation: 'sum' },
+        dataType: 'boolean',
+        role: 'dimension',
+        kind: 'discrete',
+        defaultAggregation: 'countd',
+    };
+    const source = withCalcs(
+        { ...ordersDataSource, fields: [...ordersDataSource.fields, topCustomers] },
+        customerSales,
+        calc('set_sales', 'Set Sales', '{FIXED [Top Customers] : SUM([Sales])}'),
+    );
+    const compileOn = (parts: Partial<Sheet>) => compileSheet(sheetOn(source, parts), source).sql;
+    const stepFour = (sql: string) =>
+        [...sql.matchAll(/^("?[$\w]+"?) AS \($/gm)]
+            .map((match) => match[1])
+            .filter((name) => name.includes('$set_') || name.startsWith('lod_'));
+
+    // duckdb: the top 3 customers by SUM(sales), with that sum
+    const topThree = () =>
+        query(`
+            SELECT customer_name, SUM(sales) AS total FROM dsv_orders
+            GROUP BY 1 ORDER BY total DESC LIMIT 3`)
+            .map((row) => [row.customer_name, row.total])
+            .sort();
+
+    it('a set filter keeps the top customers, each with their FIXED total', () => {
+        const sql = compileOn({
+            rows: [dim('p1', 'customer_name')],
+            columns: [measure('p2', 'customer_sales', 'min')],
+            filters: [
+                {
+                    id: 'f1',
+                    field: 'top_customers',
+                    stage: 'dimension',
+                    condition: { kind: 'list', values: [true], exclude: false },
+                },
+            ],
+        });
+        expect(stepFour(sql)).toEqual([`"$set_top_customers"`, expect.stringMatching(/^lod_/)]);
+        const rows = rounded(db.run(sql)).map((row) => [row.d0, row.m0]);
+        expect(rows.sort()).toEqual(topThree());
+    });
+
+    it('a FIXED can be grouped by the set', () => {
+        const sql = compileOn({
+            rows: [dim('p1', 'top_customers')],
+            columns: [measure('p2', 'set_sales', 'min')],
+        });
+        expect(stepFour(sql)).toEqual([`"$set_top_customers"`, expect.stringMatching(/^lod_/)]);
+        const rows = rounded(db.run(sql));
+        const inTotal = topThree().reduce((sum, [, total]) => sum + Number(total), 0);
+        const [all] = query('SELECT SUM(sales) AS total FROM dsv_orders');
+        expect(rows.map((row) => [row.d0, row.m0])).toEqual(
+            rounded([
+                { set: 'In', total: inTotal },
+                { set: 'Out', total: Number(all.total) - inTotal },
+            ]).map((row) => [row.set, row.total]),
+        );
     });
 });

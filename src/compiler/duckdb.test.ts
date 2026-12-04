@@ -318,13 +318,56 @@ const expectedCases: ExpectedCase[] = [
             running_sum_sales: { pill: 'p3', column: '$tc_p3' },
         },
     },
+    {
+        file: 'fixed-lod-sales-per-customer',
+        // A FIXED LOD (#24) is row level: one customer total on each of their rows, so MIN
+        // reads it back once
+        calcs: [
+            calc(
+                'customer_sales',
+                'Customer Sales',
+                '{FIXED [Customer Name] : SUM([Sales])}',
+                'float',
+                false,
+            ),
+        ],
+        sheet: {
+            rows: [dim('p1', 'customer_name')],
+            layers: label([{ id: 'p2', field: 'customer_sales', aggregation: 'min' }]),
+        },
+        keys: { customer_name: { pill: 'p1' }, customer_sales: { pill: 'p2' } },
+    },
+    {
+        file: 'fixed-lod-customer-cohort-by-year',
+        // The year of a customer's first order, as a dimension
+        calcs: [
+            {
+                ...calc(
+                    'first_order',
+                    'First Order',
+                    '{FIXED [Customer Name] : MIN([Order Date])}',
+                    'date',
+                    false,
+                ),
+                role: 'dimension',
+                kind: 'discrete',
+                defaultAggregation: 'min',
+            },
+        ],
+        sheet: {
+            rows: [dim('p1', 'first_order', { date: { mode: 'part', part: 'year' } })],
+            layers: label([asMeasure('p2', 'customer_name', 'countd'), sum('p3', 'sales')]),
+        },
+        keys: {
+            cohort_year: { pill: 'p1', format: (value) => String(value) },
+            countd_customers: { pill: 'p2' },
+            sum_sales: { pill: 'p3' },
+        },
+    },
 ];
 
 // Expected answers that need features later issues build
-const laterCases: { file: string; issue: string; needs: string }[] = [
-    { file: 'fixed-lod-sales-per-customer', issue: '#24', needs: 'a FIXED LOD' },
-    { file: 'fixed-lod-customer-cohort-by-year', issue: '#24', needs: 'a FIXED LOD' },
-];
+const laterCases: { file: string; issue: string; needs: string }[] = [];
 
 // Same rows as the expected file, in the same order (the fixtures sort the way the view does)
 function checkExpected(testCase: ExpectedCase, compiled: CompiledSheet, rows: Row[]) {

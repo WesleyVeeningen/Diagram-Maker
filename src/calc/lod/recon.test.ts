@@ -2,6 +2,7 @@
 // Every LOD example of docs/recon/calculations.md (#4), compiled with compile() and run in
 // DuckDB on the sample tables of §0. The expected numbers are the ones the recon works out
 // by hand (§2.1, §4.2–4.4, §8, §9), not anything this code computed.
+import { runPostSteps } from '../../compiler/assemble.ts';
 import type { Field, Filter, Sheet } from '../../spec/index.ts';
 import {
     calc,
@@ -289,6 +290,31 @@ describe('§4.4 LOD and filters: Category = Tech, view by Region', () => {
             { d0: 'West', m0: 520, m1: 520, m2: 520 },
         ]);
     });
+
+    // The table calc runs on the marks the Tech filter left, either way:
+    // 450 / 970 = 46.39% and 520 / 970 = 53.61%
+    it.each(['dimension', 'context'] as const)(
+        'SUM([Sales]) / TOTAL(SUM([Sales])), Table (down), as a %s filter',
+        (stage) => {
+            const share = calc('share', 'Share', 'SUM([Sales]) / TOTAL(SUM([Sales]))', agg);
+            const sheet = sheetOn(withCalcs(source, share), {
+                rows: [dim('p1', 'region')],
+                columns: [
+                    {
+                        ...measure('p2', 'share', 'agg'),
+                        tableCalc: { compute: { using: 'tableDown' } },
+                    },
+                ],
+                filters: tech(stage),
+            });
+            const { sql, plan } = compileSheet(sheet, withCalcs(source, share));
+            const marks = rounded(runPostSteps(plan.post, db.run(sql)));
+            expect(marks.map((mark) => [mark.d0, mark.$tc_p2])).toEqual([
+                ['East', 0.4639],
+                ['West', 0.5361],
+            ]);
+        },
+    );
 });
 
 describe('§8 a bin of a FIXED result: customers by total sales', () => {

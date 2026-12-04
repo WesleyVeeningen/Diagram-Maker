@@ -40,19 +40,20 @@ source → dsf → ctx → step 4 CTEs → rows → dimf → step 6 CTEs → mar
 
 Stages with nothing in them are left out, so a simple sheet is just `WITH marks AS (...) SELECT * FROM marks`. Each issue fills its own stage in `QueryStages` (see `stages.ts`) by replacing the body of its function in `extensions.ts`, and never reorders the chain. `relationBefore(stages, stage)` gives the name a stage reads from.
 
-| Stage                       | `QueryStages` field                                       | Function in `extensions.ts` | Owner         |
-| --------------------------- | --------------------------------------------------------- | --------------------------- | ------------- |
-| 2 data source filters       | `dataSourceFilters`                                       | `addDataSourceFilters`      | #21           |
-| 3, 5, 7 sheet filters       | `contextFilters`, `dimensionFilters`, marks.`having`      | `addSheetFilters`           | #21           |
-| 4 FIXED, sets, Top N        | `fixed`                                                   | `addFixedStage`             | #24, #25, #21 |
-| sort by field               | `viewLod` (CTE only), marks.`select`                      | `addSorts`                  | #21           |
-| 9 table calc filters        | `post` steps                                              | `addTableCalcFilters`       | #21           |
-| 4 computed sets (runs last) | `fixed`: CTE `"$set_<id>"`, first in the stage            | `addSetCtes`                | #25           |
-| row-level calcs             | `rowColumns`, `rowJoins`                                  | `addRowCalcs` (done)        | #22           |
-| 6 INCLUDE / EXCLUDE         | `viewLod`, `viewLodColumns`, `viewLodJoins`               | `addViewLod`                | #24           |
-| 8 table calcs               | `post` steps                                              | `addTableCalcs`             | #23           |
-| 8 totals                    | a totals query, `post` steps                              | `addTotals`                 | #29           |
-| calc, group, set, bin field | `fieldSql()`, `compileCalc()`, `setEnv()` in `columns.ts` | (done)                      | #22, #25      |
+| Stage                       | `QueryStages` field                                         | Function in `extensions.ts`                     | Owner    |
+| --------------------------- | ----------------------------------------------------------- | ----------------------------------------------- | -------- |
+| 2 data source filters       | `dataSourceFilters`                                         | `addDataSourceFilters`                          | #21      |
+| 3, 5, 7 sheet filters       | `contextFilters`, `dimensionFilters`, marks.`having`        | `addSheetFilters`                               | #21      |
+| 4 Top N, condition filters  | `fixed`                                                     | `addFixedStage`                                 | #21      |
+| sort by field               | `viewLod` (CTE only), marks.`select`                        | `addSorts`                                      | #21      |
+| 9 table calc filters        | `post` steps                                                | `addTableCalcFilters`                           | #21      |
+| 4 computed sets (runs last) | `fixed`: CTE `"$set_<id>"`, first in the stage              | `addSetCtes`                                    | #25      |
+| row-level calcs             | `rowColumns`, `rowJoins`                                    | `addRowCalcs` (done)                            | #22      |
+| 4 FIXED                     | `fixed`: CTE `lod_<hash>`, `LEFT JOIN`ed through `rowJoins` | `addRowCalcs` → `addFixedLods` (`src/calc/lod`) | #24      |
+| 6 INCLUDE / EXCLUDE         | `viewLod` CTEs, looked up per mark in marks.`select`        | `addViewLod` → `addViewLods` (`src/calc/lod`)   | #24      |
+| 8 table calcs               | `post` steps                                                | `addTableCalcs`                                 | #23      |
+| 8 totals                    | a totals query, `post` steps                                | `addTotals`                                     | #29      |
+| calc, group, set, bin field | `fieldSql()`, `compileCalc()`, `setEnv()` in `columns.ts`   | (done)                                          | #22, #25 |
 
 Until then those functions report what the sheet needs as an error diagnostic, so a view never shows unfiltered or uncalculated numbers as if they were right. Totals are a warning: leaving them out doesn't change any mark.
 
@@ -75,7 +76,7 @@ Every filter goes to the step of [docs/recon/filters-analytics.md §1](../../doc
 - **Formulas** compile through the calc compiler (`src/calc/sql`, with the same `calcScope()` as calculated fields). A row-level formula runs in WHERE, an aggregate one as a member filter or in HAVING.
 - **Table calc filters** on a plain field or aggregate work now. On a quick table calc they report "needs table calcs (#23)".
 - **Sorting.** Alphabetic and data source order sort by value; manual puts the listed members first. A field sort is a `sort_<i>` CTE over `dimf` (it sees context and dimension filters, not measure filters), looked up into each mark as `s<i>`; nested sorts key it on the outer headers too. `assemble()` orders headers by those values, and the SQL `ORDER BY` matches.
-- **Open for #24:** with a view-level LOD joined in, `renderSql` moves `marks.having` into an outer `WHERE`. Measure filter predicates are aggregate SQL (`SUM("sales") >= 1000`), so #24 needs to select those aggregates as columns before that move works.
+- **LODs and measure filters** (#24): an INCLUDE or EXCLUDE is looked up per mark by a correlated subquery in marks.`select`, not joined in through `viewLodJoins`, so `marks.having` stays where it is and measure filters work unchanged. FIXED results are `rows` columns like any row-level calc. See [src/calc/lod/README.md](../calc/lod/README.md).
 
 ## Choices worth knowing
 
