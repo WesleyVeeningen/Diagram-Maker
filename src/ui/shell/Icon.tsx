@@ -108,6 +108,10 @@ const paths = {
     close: <path d="m4 4 8 8M12 4l-8 8" />,
     bar: <path d="M2.5 3.5h7M2.5 8h11M2.5 12.5h5" />,
     check: <path d="m3.5 8.5 3 3 6-7" />,
+    minus: <path d="M3 8h10" />,
+    more: <path d="M3.5 8h.01M8 8h.01M12.5 8h.01" strokeWidth="2.5" strokeLinecap="round" />,
+    param: <path d="M2.5 5h6M11.5 5h2M2.5 11h2M7.5 11h6M10 3.5v3M6 9.5v3" />,
+    hierarchy: <path d="M3.5 3v10M3.5 6h4M3.5 11h4M9 4.5h4.5M9 9.5h4.5" />,
 } as const;
 
 export type IconName = keyof typeof paths;

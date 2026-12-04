@@ -19,6 +19,7 @@ import {
 import { useRef, useState, type ReactNode } from 'react';
 import { findField, findPill, type Sheet, type Workbook } from '../../spec/index.ts';
 import { useEditorStore } from '../context.ts';
+import { hierarchyDropAt, showHierarchyTarget } from '../data-pane/hierarchyDrop.ts';
 import { pillText, previewPill, type PillText } from '../labels.ts';
 import { activeSheet, sheetSource } from '../lookups.ts';
 import { activeLayerId } from '../marks/cardState.ts';
@@ -272,6 +273,13 @@ export function DragLayer({ children }: { children: ReactNode }) {
     // which arrives one event after the move that reached a target.
     function handleMove(event: DragMoveEvent) {
         const ui = useDragUi.getState();
+        // A field over another field in the data pane: a hierarchy drop (#25)
+        if (ui.item?.kind === 'field') {
+            const { workbook, sheet } = sheetNow();
+            const point = dragPoint(event);
+            const source = sheet ? sheetSource(workbook, sheet) : workbook.dataSources[0];
+            showHierarchyTarget(hierarchyDropAt(ui.item.fieldId, point, workbook, source), point);
+        }
         const found = locate(event);
         if (!found) {
             if (ui.over) useDragUi.setState({ over: undefined });
@@ -300,7 +308,20 @@ export function DragLayer({ children }: { children: ReactNode }) {
         const found = locate(event);
         const over = found && { targetId: found.targetId, slot: found.slot?.index };
         finish();
+        showHierarchyTarget(undefined, null);
         if (!dragged || !sheet) return;
+
+        // A field dropped on another field in the data pane builds a hierarchy (#25)
+        if (dragged.item.kind === 'field') {
+            const point = dragPoint(event);
+            const source = sheetSource(workbook, sheet);
+            const command = hierarchyDropAt(dragged.item.fieldId, point, workbook, source);
+            if (command) {
+                store.getState().dispatch(command);
+                dropPlan.current = { kind: viaKeyboard.current ? 'none' : 'remove' };
+                return;
+            }
+        }
 
         // Letting go of a pill outside every target takes it off, like dragging it away.
         // Keyboard drops never remove: Space over nothing is a no-op.

@@ -1,10 +1,12 @@
 // The sheet on its drafting table: the chart for the sheet on screen, drawn by the renderer
 // from the query result. Spec changes go through the pipeline (compile → DuckDB →
 // assemble); the theme, a resize, hover and selection only redraw.
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createChart, toSVG, type Chart, type Scene, type Size } from '../../render/index.ts';
 import type { DataSource, Diagnostic, Sheet } from '../../spec/index.ts';
 import { useEditor } from '../context.ts';
+import { HeaderDrill } from '../data-pane/HeaderDrill.tsx';
+import { ParameterControls } from '../data-pane/ParameterControls.tsx';
 import { today } from '../filters/model.ts';
 import { Legend } from '../marks/index.ts';
 import { createViewPipeline, type View, type ViewPipeline, type ViewState } from './pipeline.ts';
@@ -159,6 +161,9 @@ export function SheetView({ sheet, dataSource }: { sheet: Sheet; dataSource: Dat
         };
     }, []);
 
+    // Headers drawn last, for the drill + / − (src/ui/data-pane)
+    const sceneOf = useCallback(() => chartRef.current?.scene ?? null, []);
+
     // Only a view that is still about this sheet and its shelves is drawn
     const drawn = view !== undefined && state.phase !== 'empty';
 
@@ -186,6 +191,14 @@ export function SheetView({ sheet, dataSource }: { sheet: Sheet; dataSource: Dat
                         data-testid="chart"
                     />
                     <ViewMessage state={state} />
+                    {drawn ? (
+                        <HeaderDrill
+                            sheet={sheet}
+                            dataSource={dataSource}
+                            host={hostRef}
+                            scene={sceneOf}
+                        />
+                    ) : null}
                 </div>
             </article>
             {drawn && drawing ? (
@@ -196,6 +209,7 @@ export function SheetView({ sheet, dataSource }: { sheet: Sheet; dataSource: Dat
                     onHighlight={(keys) => chartRef.current?.setHighlight(keys)}
                 />
             ) : null}
+            <ParameterControls />
         </div>
     );
 }
