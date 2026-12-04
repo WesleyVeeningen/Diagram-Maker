@@ -4,13 +4,13 @@ Our own made-up test dataset. Every engine test checks its answers against these
 
 ## Files
 
-| File | What it is |
-| --- | --- |
-| `orders.csv` | 50 order lines (46 orders, 12 customers), small enough to check by hand |
-| `expected/*.json` | The right answers for common queries on `orders.csv` |
-| `scripts/read-orders.js` | Reads `orders.csv` into objects (empty field = `null`) |
-| `scripts/expected.js` | Reference calculation that writes or checks `expected/` |
-| `scripts/generate-orders.js` | Generates a large CSV (1M rows by default), not committed |
+| File                         | What it is                                                              |
+| ---------------------------- | ----------------------------------------------------------------------- |
+| `orders.csv`                 | 50 order lines (46 orders, 12 customers), small enough to check by hand |
+| `expected/*.json`            | The right answers for common queries on `orders.csv`                    |
+| `scripts/read-orders.js`     | Reads `orders.csv` into objects (empty field = `null`)                  |
+| `scripts/expected.js`        | Reference calculation that writes or checks `expected/`                 |
+| `scripts/generate-orders.js` | Generates a large CSV (1M rows by default), not committed               |
 
 ## Columns
 
@@ -22,20 +22,20 @@ Our own made-up test dataset. Every engine test checks its answers against these
 
 ## Edge cases in orders.csv
 
-| Case | Where |
-| --- | --- |
-| Leap day | ORD-1028 ordered 2024-02-29 |
-| Ship date in the next year | ORD-1024 (2023-12-30 to 2024-01-03) |
-| Null ship_date | ORD-1046 |
-| Null city | ORD-1043 |
-| Null segment | ORD-1041 |
-| Null discount | ORD-1012, ORD-1034 |
-| Null profit | ORD-1021, ORD-1038 |
-| Profit exactly 0 | ORD-1014 |
-| Negative profit | 8 lines, see `expected/negative-profit-lines.json` |
-| Orders with several lines | ORD-1002, ORD-1008, ORD-1019, ORD-1028 |
-| Unicode places | Kraków, Łódź, 東京, Zürich, São Paulo, Malmö, Reykjavík, San José, ... |
-| Comma and quote in a value | `"Desk Lamp, Brass"`, `"Monitor 27"" 4K"` |
+| Case                       | Where                                                                  |
+| -------------------------- | ---------------------------------------------------------------------- |
+| Leap day                   | ORD-1028 ordered 2024-02-29                                            |
+| Ship date in the next year | ORD-1024 (2023-12-30 to 2024-01-03)                                    |
+| Null ship_date             | ORD-1046                                                               |
+| Null city                  | ORD-1043                                                               |
+| Null segment               | ORD-1041                                                               |
+| Null discount              | ORD-1012, ORD-1034                                                     |
+| Null profit                | ORD-1021, ORD-1038                                                     |
+| Profit exactly 0           | ORD-1014                                                               |
+| Negative profit            | 8 lines, see `expected/negative-profit-lines.json`                     |
+| Orders with several lines  | ORD-1002, ORD-1008, ORD-1019, ORD-1028                                 |
+| Unicode places             | Kraków, Łódź, 東京, Zürich, São Paulo, Malmö, Reykjavík, San José, ... |
+| Comma and quote in a value | `"Desk Lamp, Brass"`, `"Monitor 27"" 4K"`                              |
 
 ## Expected answers
 
