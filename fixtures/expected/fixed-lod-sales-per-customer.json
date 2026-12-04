@@ -1,0 +1,63 @@
+{
+  "name": "fixed-lod-sales-per-customer",
+  "description": "{FIXED [customer_name] : SUM([sales])}. One row per customer, independent of any other dimension in the view.",
+  "query": {
+    "rows": [
+      "customer_name"
+    ],
+    "measures": [
+      "{FIXED [customer_name] : SUM([sales])}"
+    ],
+    "sort": "customer_name ascending"
+  },
+  "result": [
+    {
+      "customer_name": "Anna de Vries",
+      "customer_sales": 1447.5
+    },
+    {
+      "customer_name": "Bram Jansen",
+      "customer_sales": 1022
+    },
+    {
+      "customer_name": "Chloé Martin",
+      "customer_sales": 1048.75
+    },
+    {
+      "customer_name": "Dmitri Volkov",
+      "customer_sales": 1801.9
+    },
+    {
+      "customer_name": "Eva Lindqvist",
+      "customer_sales": 363.3
+    },
+    {
+      "customer_name": "Farah Haddad",
+      "customer_sales": 1116
+    },
+    {
+      "customer_name": "Gustavo Peña",
+      "customer_sales": 274
+    },
+    {
+      "customer_name": "Hiro Tanaka",
+      "customer_sales": 1880.3
+    },
+    {
+      "customer_name": "Ines Kowalczyk",
+      "customer_sales": 390.8
+    },
+    {
+      "customer_name": "Jonas Müller",
+      "customer_sales": 3145.7
+    },
+    {
+      "customer_name": "Lucia Russo",
+      "customer_sales": 1261.6
+    },
+    {
+      "customer_name": "Mateo Alvarez",
+      "customer_sales": 2245.9
+    }
+  ]
+}

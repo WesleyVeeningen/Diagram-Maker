@@ -1,0 +1,35 @@
+{
+  "name": "profit-ratio-by-category",
+  "description": "Profit ratio = SUM(profit) / SUM(sales) per category. Aggregate first, then divide. Null profits are skipped in SUM(profit) but their sales still count in SUM(sales).",
+  "query": {
+    "rows": [
+      "category"
+    ],
+    "measures": [
+      "SUM(profit)",
+      "SUM(sales)",
+      "SUM(profit) / SUM(sales)"
+    ],
+    "sort": "category ascending"
+  },
+  "result": [
+    {
+      "category": "Furniture",
+      "sum_sales": 3862,
+      "sum_profit": 162.82,
+      "profit_ratio": 0.0422
+    },
+    {
+      "category": "Office Supplies",
+      "sum_sales": 865.7,
+      "sum_profit": 200.24,
+      "profit_ratio": 0.2313
+    },
+    {
+      "category": "Technology",
+      "sum_sales": 11270.05,
+      "sum_profit": 1277.42,
+      "profit_ratio": 0.1133
+    }
+  ]
+}

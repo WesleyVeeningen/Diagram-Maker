@@ -1,0 +1,55 @@
+{
+  "name": "negative-profit-lines",
+  "description": "Row-level filter profit < 0. Null profit does not pass the filter, profit = 0 (ORD-1014) does not either.",
+  "query": {
+    "columns": [
+      "order_id",
+      "product",
+      "profit"
+    ],
+    "filter": "profit < 0",
+    "sort": "profit ascending"
+  },
+  "result": [
+    {
+      "order_id": "ORD-1019",
+      "product": "Ergo Mesh Chair",
+      "profit": -77.8
+    },
+    {
+      "order_id": "ORD-1036",
+      "product": "Laser Printer L200",
+      "profit": -50
+    },
+    {
+      "order_id": "ORD-1005",
+      "product": "Fold Desk 120",
+      "profit": -38.4
+    },
+    {
+      "order_id": "ORD-1019",
+      "product": "Fold Desk 120",
+      "profit": -25.6
+    },
+    {
+      "order_id": "ORD-1029",
+      "product": "Fold Desk 120",
+      "profit": -12.8
+    },
+    {
+      "order_id": "ORD-1010",
+      "product": "Pine Bookcase 5-Shelf",
+      "profit": -12.53
+    },
+    {
+      "order_id": "ORD-1033",
+      "product": "Pine Bookcase 5-Shelf",
+      "profit": -8.95
+    },
+    {
+      "order_id": "ORD-1006",
+      "product": "Ring Binder 4cm",
+      "profit": -2.34
+    }
+  ]
+}

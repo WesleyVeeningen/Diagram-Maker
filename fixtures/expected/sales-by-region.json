@@ -1,0 +1,31 @@
+{
+  "name": "sales-by-region",
+  "description": "SUM(sales) per region.",
+  "query": {
+    "rows": [
+      "region"
+    ],
+    "measures": [
+      "SUM(sales)"
+    ],
+    "sort": "region ascending"
+  },
+  "result": [
+    {
+      "region": "East",
+      "sum_sales": 4073
+    },
+    {
+      "region": "North",
+      "sum_sales": 2832.8
+    },
+    {
+      "region": "South",
+      "sum_sales": 2651.6
+    },
+    {
+      "region": "West",
+      "sum_sales": 6440.35
+    }
+  ]
+}

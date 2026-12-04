@@ -1,0 +1,55 @@
+{
+  "name": "avg-discount-by-sub-category",
+  "description": "AVG(discount) per sub_category. Null discounts (ORD-1012, ORD-1034, both Binders) are skipped, not counted as 0.",
+  "query": {
+    "rows": [
+      "sub_category"
+    ],
+    "measures": [
+      "AVG(discount)"
+    ],
+    "sort": "sub_category ascending"
+  },
+  "result": [
+    {
+      "sub_category": "Accessories",
+      "avg_discount": 0.0125
+    },
+    {
+      "sub_category": "Binders",
+      "avg_discount": 0.0667
+    },
+    {
+      "sub_category": "Bookcases",
+      "avg_discount": 0.1167
+    },
+    {
+      "sub_category": "Chairs",
+      "avg_discount": 0.0583
+    },
+    {
+      "sub_category": "Furnishings",
+      "avg_discount": 0
+    },
+    {
+      "sub_category": "Machines",
+      "avg_discount": 0.075
+    },
+    {
+      "sub_category": "Paper",
+      "avg_discount": 0.0143
+    },
+    {
+      "sub_category": "Phones",
+      "avg_discount": 0.02
+    },
+    {
+      "sub_category": "Storage",
+      "avg_discount": 0
+    },
+    {
+      "sub_category": "Tables",
+      "avg_discount": 0.2167
+    }
+  ]
+}

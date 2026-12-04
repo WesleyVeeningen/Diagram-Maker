@@ -1,0 +1,41 @@
+{
+  "name": "orders-by-segment",
+  "description": "COUNTD(order_id), COUNT of lines and SUM(quantity) per segment. One line (ORD-1041) has a null segment and forms its own group.",
+  "query": {
+    "rows": [
+      "segment"
+    ],
+    "measures": [
+      "COUNTD(order_id)",
+      "COUNT(order_id)",
+      "SUM(quantity)"
+    ],
+    "sort": "segment ascending, null last"
+  },
+  "result": [
+    {
+      "segment": "Consumer",
+      "countd_orders": 19,
+      "count_lines": 19,
+      "sum_quantity": 44
+    },
+    {
+      "segment": "Corporate",
+      "countd_orders": 15,
+      "count_lines": 18,
+      "sum_quantity": 122
+    },
+    {
+      "segment": "Home Office",
+      "countd_orders": 11,
+      "count_lines": 12,
+      "sum_quantity": 17
+    },
+    {
+      "segment": null,
+      "countd_orders": 1,
+      "count_lines": 1,
+      "sum_quantity": 3
+    }
+  ]
+}
