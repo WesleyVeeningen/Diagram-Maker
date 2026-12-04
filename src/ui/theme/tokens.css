@@ -1,0 +1,282 @@
+/*
+ * Diagram Maker design tokens. Rationale and usage rules: docs/design.md.
+ * Raw values for chart code live in tokens.ts; check-tokens.mjs keeps them equal.
+ *
+ * Theming: light by default. Dark follows the OS unless the root carries
+ * data-theme="light" or data-theme="dark", which always wins.
+ */
+
+:root {
+  /* ---------- primitives ---------- */
+  --dm-graphite-0: #fafcfe;
+  --dm-graphite-1: #f4f7fb;
+  --dm-graphite-2: #edf0f4;
+  --dm-graphite-3: #e3e7ea;
+  --dm-graphite-4: #d5d8db;
+  --dm-graphite-5: #bbbec1;
+  --dm-graphite-6: #95999c;
+  --dm-graphite-7: #727578;
+  --dm-graphite-8: #535659;
+  --dm-graphite-9: #3b3d40;
+  --dm-graphite-10: #292c2e;
+  --dm-graphite-11: #1c1e21;
+  --dm-graphite-12: #15171a;
+  --dm-graphite-13: #101214;
+
+  --dm-vermilion-50: #fee9e4;
+  --dm-vermilion-400: #f57050;
+  --dm-vermilion-500: #ec4f27;
+  --dm-vermilion-600: #d23f18;
+  --dm-vermilion-700: #96290a;
+  --dm-vermilion-900: #4b1f14;
+
+  /* sequential (cobalt), 100 light to 900 dark */
+  --dm-seq-100: #e7effe;
+  --dm-seq-200: #c5d8ff;
+  --dm-seq-300: #a1bdf9;
+  --dm-seq-400: #7d9fed;
+  --dm-seq-500: #5981e0;
+  --dm-seq-600: #3a63cd;
+  --dm-seq-700: #284cac;
+  --dm-seq-800: #1c3a8b;
+  --dm-seq-900: #142b67;
+
+  /* diverging: rust (negative) / grey midpoint / cobalt (positive), 5 steps per arm */
+  --dm-div-neg-5: #b74b21;
+  --dm-div-neg-4: #d6673f;
+  --dm-div-neg-3: #eb9070;
+  --dm-div-neg-2: #f9b9a3;
+  --dm-div-neg-1: #fee0d6;
+  --dm-div-pos-1: #dde8ff;
+  --dm-div-pos-2: #b4cbf9;
+  --dm-div-pos-3: #89a9f1;
+  --dm-div-pos-4: #5981e0;
+  --dm-div-pos-5: #325ac2;
+
+  /* status: reserved meaning, always with an icon and a label */
+  --dm-status-good: #1c8742;
+  --dm-status-warning: #e6ad00;
+  --dm-status-serious: #e16c10;
+  --dm-status-critical: #cc272e;
+
+  /* ---------- type ---------- */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-xs: 11px;   /* axis ticks, captions, status bar */
+  --text-sm: 12px;   /* pills, field list, shelf labels */
+  --text-md: 13px;   /* UI body */
+  --text-lg: 15px;   /* panel titles */
+  --text-xl: 18px;   /* sheet title */
+  --text-xxl: 22px;  /* dashboard title, empty states */
+
+  --leading-tight: 1.2;
+  --leading-ui: 1.4;
+  --leading-prose: 1.55;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --tracking-caps: 0.06em; /* small caps labels only */
+
+  /* ---------- space (4px grid) ---------- */
+  --space-0: 0;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 12px;
+  --space-6: 16px;
+  --space-7: 24px;
+  --space-8: 32px;
+  --space-9: 48px;
+
+  /* ---------- shape ---------- */
+  --radius-pill: 2px;
+  --radius-control: 4px;
+  --radius-panel: 6px;
+  --hairline: 1px;
+
+  /* ---------- layout ---------- */
+  --topbar-h: 44px;
+  --statusbar-h: 26px;
+  --tabbar-h: 30px;
+  --pane-data-w: 248px;
+  --pane-cards-w: 196px;
+  --pane-legend-w: 188px;
+  --shelf-h: 32px;
+  --pill-h: 22px;
+
+  /* ---------- motion ---------- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast: 120ms;  /* press, hover */
+  --dur-base: 180ms;  /* menus, popovers */
+  --dur-slow: 240ms;  /* panels */
+
+  /* ---------- semantic: light ---------- */
+  color-scheme: light;
+
+  --surface-app: var(--dm-graphite-2);      /* the drafting table behind everything */
+  --surface-panel: var(--dm-graphite-1);    /* data pane, cards, shelves */
+  --surface-canvas: var(--dm-graphite-0);   /* the sheet, chart surface */
+  --surface-sunken: var(--dm-graphite-3);   /* inputs, empty shelf wells */
+  --surface-raised: #ffffff;                /* menus, tooltips */
+  --surface-hover: rgb(28 30 33 / 0.05);
+  --surface-selected: rgb(28 30 33 / 0.09);
+
+  --ink-1: var(--dm-graphite-11);           /* primary text */
+  --ink-2: var(--dm-graphite-8);            /* secondary text, axis titles */
+  --ink-3: #66696c;                         /* tertiary, still >= 4.5:1 on panels */
+  --ink-inverse: var(--dm-graphite-0);
+
+  --rule: var(--dm-graphite-4);             /* hairlines between regions */
+  --rule-strong: var(--dm-graphite-5);      /* control borders */
+  --grid-dot: rgb(28 30 33 / 0.10);         /* drafting dot grid */
+
+  --accent: var(--dm-vermilion-500);
+  --accent-strong: var(--dm-vermilion-600);
+  --accent-wash: var(--dm-vermilion-50);
+  --accent-ink: var(--dm-vermilion-700);    /* text on accent wash */
+  --focus-ring: var(--dm-vermilion-600);
+
+  /* pills: discrete fields are outlined; continuous fields are filled */
+  --pill-discrete-bg: var(--surface-canvas);
+  --pill-discrete-border: var(--dm-graphite-9);
+  --pill-discrete-ink: var(--ink-1);
+  --pill-continuous-bg: var(--dm-seq-100);
+  --pill-continuous-border: var(--dm-seq-600);
+  --pill-continuous-ink: var(--dm-seq-800);
+
+  /* chart chrome */
+  --chart-surface: var(--surface-canvas);
+  --chart-grid: var(--dm-graphite-3);
+  --chart-axis: var(--dm-graphite-5);
+  --chart-label: var(--ink-2);
+  --chart-gap: var(--surface-canvas);       /* 2px separator between adjacent marks */
+
+  /* categorical, fixed order: never cycle, never reorder */
+  --series-1: #325ac2; /* cobalt */
+  --series-2: #0d8f73; /* viridian */
+  --series-3: #d79700; /* ochre */
+  --series-4: #a43687; /* plum */
+  --series-5: #679725; /* moss */
+  --series-6: #3bacda; /* cerulean */
+  --series-7: #ba4e25; /* rust */
+  --series-8: #aa84d4; /* heather */
+  --series-other: var(--dm-graphite-6);
+
+  --div-mid: var(--dm-graphite-3);
+
+  --shadow-pop: 0 1px 2px rgb(16 18 20 / 0.08), 0 8px 24px -6px rgb(16 18 20 / 0.18);
+  --shadow-drag: 0 2px 4px rgb(16 18 20 / 0.10), 0 12px 28px -8px rgb(16 18 20 / 0.28);
+}
+
+/* ---------- semantic: dark ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+
+    --surface-app: var(--dm-graphite-13);
+    --surface-panel: var(--dm-graphite-12);
+    --surface-canvas: var(--dm-graphite-11);
+    --surface-sunken: var(--dm-graphite-13);
+    --surface-raised: var(--dm-graphite-10);
+    --surface-hover: rgb(237 240 244 / 0.06);
+    --surface-selected: rgb(237 240 244 / 0.11);
+
+    --ink-1: var(--dm-graphite-2);
+    --ink-2: var(--dm-graphite-5);
+    --ink-3: var(--dm-graphite-6);
+    --ink-inverse: var(--dm-graphite-12);
+
+    --rule: var(--dm-graphite-10);
+    --rule-strong: var(--dm-graphite-9);
+    --grid-dot: rgb(237 240 244 / 0.07);
+
+    --accent: var(--dm-vermilion-500);
+    --accent-strong: var(--dm-vermilion-400);
+    --accent-wash: var(--dm-vermilion-900);
+    --accent-ink: var(--dm-vermilion-50);
+    --focus-ring: var(--dm-vermilion-400);
+
+    --pill-discrete-bg: var(--dm-graphite-11);
+    --pill-discrete-border: var(--dm-graphite-6);
+    --pill-discrete-ink: var(--ink-1);
+    --pill-continuous-bg: #1e305b;
+    --pill-continuous-border: var(--dm-seq-500);
+    --pill-continuous-ink: var(--dm-seq-200);
+
+    --chart-grid: var(--dm-graphite-10);
+    --chart-axis: var(--dm-graphite-9);
+
+    --series-1: #5981e0;
+    --series-2: #23aa8a;
+    --series-3: #cd9219;
+    --series-4: #c35aa4;
+    --series-5: #73a434;
+    --series-6: #45a8d2;
+    --series-7: #cf6139;
+    --series-8: #ad87d7;
+    --series-other: var(--dm-graphite-7);
+
+    --div-mid: var(--dm-graphite-9);
+
+    --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -6px rgb(0 0 0 / 0.6);
+    --shadow-drag: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px -8px rgb(0 0 0 / 0.7);
+  }
+}
+
+/* Same dark values for an explicit toggle. Keep in step with the block above. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface-app: var(--dm-graphite-13);
+  --surface-panel: var(--dm-graphite-12);
+  --surface-canvas: var(--dm-graphite-11);
+  --surface-sunken: var(--dm-graphite-13);
+  --surface-raised: var(--dm-graphite-10);
+  --surface-hover: rgb(237 240 244 / 0.06);
+  --surface-selected: rgb(237 240 244 / 0.11);
+
+  --ink-1: var(--dm-graphite-2);
+  --ink-2: var(--dm-graphite-5);
+  --ink-3: var(--dm-graphite-6);
+  --ink-inverse: var(--dm-graphite-12);
+
+  --rule: var(--dm-graphite-10);
+  --rule-strong: var(--dm-graphite-9);
+  --grid-dot: rgb(237 240 244 / 0.07);
+
+  --accent: var(--dm-vermilion-500);
+  --accent-strong: var(--dm-vermilion-400);
+  --accent-wash: var(--dm-vermilion-900);
+  --accent-ink: var(--dm-vermilion-50);
+  --focus-ring: var(--dm-vermilion-400);
+
+  --pill-discrete-bg: var(--dm-graphite-11);
+  --pill-discrete-border: var(--dm-graphite-6);
+  --pill-discrete-ink: var(--ink-1);
+  --pill-continuous-bg: #1e305b;
+  --pill-continuous-border: var(--dm-seq-500);
+  --pill-continuous-ink: var(--dm-seq-200);
+
+  --chart-grid: var(--dm-graphite-10);
+  --chart-axis: var(--dm-graphite-9);
+
+  --series-1: #5981e0;
+  --series-2: #23aa8a;
+  --series-3: #cd9219;
+  --series-4: #c35aa4;
+  --series-5: #73a434;
+  --series-6: #45a8d2;
+  --series-7: #cf6139;
+  --series-8: #ad87d7;
+  --series-other: var(--dm-graphite-7);
+
+  --div-mid: var(--dm-graphite-9);
+
+  --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -6px rgb(0 0 0 / 0.6);
+  --shadow-drag: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px -8px rgb(0 0 0 / 0.7);
+}
