@@ -76,7 +76,10 @@ describe('titleFromUrl', () => {
     });
 });
 
-describe('openViewerWorkbook', () => {
+// Each case boots fresh DuckDB engines like a fresh page would (one per open, and
+// openViewerWorkbook starts it alongside the download). That's about 1.5 s apiece on a
+// shared CI runner, so four in one case runs past Vitest's 5 s default.
+describe('openViewerWorkbook', { timeout: 30_000 }, () => {
     it('opens a hosted .dmwx and loads its data into DuckDB', async () => {
         const url = 'https://files.example/Sales.dmwx';
         const { engine, result } = await openWith(
