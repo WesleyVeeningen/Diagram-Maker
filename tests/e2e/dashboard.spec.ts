@@ -122,28 +122,14 @@ test('two sheets on a dashboard, one tiled and one floating, survive save and re
     await expect(page.locator('#tab-sheet2')).toHaveAttribute('aria-selected', 'true');
     await drag(page, page.getByTestId('field-order_date'), await endOf(columns(page)));
     await drag(page, page.getByTestId('field-sales'), await endOf(rows(page)));
-    // The pill menu can't pick Month yet (#21), so set the date level through the store
-    await page.evaluate(() => {
-        const store = window.__dmEditor!;
-        store.getState().dispatch({
-            label: 'Change Order Date to Month',
-            apply: (wb) => ({
-                ...wb,
-                sheets: wb.sheets.map((sheet) =>
-                    sheet.id !== 'sheet2'
-                        ? sheet
-                        : {
-                              ...sheet,
-                              columns: sheet.columns.map((pill) =>
-                                  pill.field === 'order_date'
-                                      ? { ...pill, date: { mode: 'trunc', level: 'month' } }
-                                      : pill,
-                              ),
-                          },
-                ),
-            }),
-        });
-    });
+    // Month as a continuous date, from the pill menu
+    await columns(page).getByTestId('pill').click();
+    await page
+        .getByRole('menu', { name: 'YEAR(Order Date) options' })
+        .getByRole('group', { name: 'Date value' })
+        .getByRole('menuitemradio', { name: 'Month' })
+        .click();
+    await expect(columns(page).getByTestId('pill')).toHaveText(['MONTH(Order Date)']);
     await renameTab(page, 'sheet2', 'Sales by month');
 
     // A dashboard: Sales by region tiled, Sales by month floating (Shift flips the mode)
