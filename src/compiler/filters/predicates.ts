@@ -39,7 +39,7 @@ export function fieldExpression(
         env.report('error', path, `Field "${fieldId}" doesn't exist`);
         return undefined;
     }
-    const sql = fieldSql(field, env.dataSource, path, env.report);
+    const sql = fieldSql(field, env.dataSource, path, env.report, [], env.options.parameters);
     if (sql === undefined) return undefined;
     return withDate({ sql, dataType: field.dataType }, date, env.dataSource.weekStart);
 }

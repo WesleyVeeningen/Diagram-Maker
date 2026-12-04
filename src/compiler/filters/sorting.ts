@@ -96,7 +96,8 @@ export function addSorts(context: StageContext) {
             .filter((column): column is QueryColumn => column?.role === 'dimension');
 
         const field = findField(dataSource, request.field);
-        const value = field && fieldSql(field, dataSource, request.path, report);
+        const value =
+            field && fieldSql(field, dataSource, request.path, report, [], context.parameters);
         if (!field || value === undefined || keys.length === 0) return;
         const { aggregation } = request;
         if (aggregation === 'agg' || !aggregationFits(aggregation, field.dataType)) {

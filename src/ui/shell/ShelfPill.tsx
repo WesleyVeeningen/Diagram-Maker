@@ -4,6 +4,7 @@ import { useCallback, useRef, useState, type KeyboardEvent } from 'react';
 import type { DataSource, Pill } from '../../spec/index.ts';
 import { removePillCommand } from '../commands.ts';
 import { useEditor, useEditorStore } from '../context.ts';
+import { DrillToggle } from '../data-pane/DrillToggle.tsx';
 import { useDragSource } from '../dnd/hooks.ts';
 import { pillText, pillTitle } from '../labels.ts';
 import { TableCalcDialog } from '../table-calc/TableCalcDialog.tsx';
@@ -71,6 +72,7 @@ export function ShelfPill({ pill, sheetId, dataSource, place }: ShelfPillProps) 
             <PillChip
                 ref={setRef}
                 text={text}
+                lead={<DrillToggle sheetId={sheetId} pillId={pill.id} title={title} />}
                 {...attributes}
                 {...handlers}
                 onKeyDown={onKeyDown}

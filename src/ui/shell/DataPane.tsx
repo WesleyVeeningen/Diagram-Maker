@@ -1,56 +1,78 @@
-// The data pane: a field search, and Dimensions and Measures to drag from.
+// The data pane: a field search, Dimensions (with hierarchies), Measures and Parameters.
 // It is also where a pill goes to be removed: drop it back here.
 import { useEffect, useRef, useState } from 'react';
 import type { DataSource, Field } from '../../spec/index.ts';
 import { useCalcEditor } from '../calc-editor/index.ts';
+import { DialogHost } from '../data-pane/DialogHost.tsx';
+import { useFieldActions } from '../data-pane/FieldActions.tsx';
+import { FieldTree, ParametersSection } from '../data-pane/FieldTree.tsx';
 import { useDragSource, useDropTarget } from '../dnd/hooks.ts';
 import { fieldIcon } from '../labels.ts';
 import { modKey } from '../shortcuts.ts';
 import { Icon } from './Icon.tsx';
 
-function FieldRow({ field, onEdit }: { field: Field; onEdit?: () => void }) {
+function FieldRow({
+    field,
+    dataSource,
+    onEdit,
+}: {
+    field: Field;
+    dataSource: DataSource;
+    onEdit?: () => void;
+}) {
     const { setNode, handlers, attributes, dragging } = useDragSource(
         { kind: 'field', fieldId: field.id },
         field.name,
     );
+    // Create bins, groups and sets; drop target for hierarchies (src/ui/data-pane, #25)
+    const actions = useFieldActions(field, dataSource);
     const classes = ['dm-field'];
     if (field.role === 'measure') classes.push('is-measure');
     if (dragging) classes.push('is-dragging');
+    const tag = field.source === 'column' ? undefined : field.source;
 
     return (
-        <div
-            ref={setNode}
-            {...attributes}
-            {...handlers}
-            className={classes.join(' ')}
-            aria-label={`${field.name}, ${field.role}`}
-            aria-keyshortcuts={onEdit ? 'F2' : undefined}
-            title={onEdit ? 'Double-click or press F2 to edit' : undefined}
-            data-testid={`field-${field.id}`}
-            onDoubleClick={onEdit}
-            onKeyDown={(event) => {
-                if (onEdit && event.key === 'F2') {
-                    event.preventDefault();
-                    onEdit();
-                    return;
-                }
-                handlers?.onKeyDown?.(event);
-            }}
-        >
-            <Icon name={fieldIcon(field)} size={14} />
-            <span className="dm-field-name">{field.name}</span>
-            {field.source === 'calc' ? <span className="dm-field-tag">calc</span> : null}
-        </div>
+        <>
+            <div
+                ref={setNode}
+                {...attributes}
+                {...handlers}
+                className={classes.join(' ')}
+                aria-label={`${field.name}, ${field.role}`}
+                aria-keyshortcuts={onEdit ? 'F2' : undefined}
+                title={onEdit ? 'Double-click or press F2 to edit' : undefined}
+                data-testid={`field-${field.id}`}
+                data-hierarchy-field={field.role === 'dimension' ? field.id : undefined}
+                onDoubleClick={onEdit}
+                onContextMenu={actions.onContextMenu}
+                onKeyDown={(event) => {
+                    if (onEdit && event.key === 'F2') {
+                        event.preventDefault();
+                        onEdit();
+                        return;
+                    }
+                    handlers?.onKeyDown?.(event);
+                }}
+            >
+                <Icon name={fieldIcon(field)} size={14} />
+                <span className="dm-field-name">{field.name}</span>
+                {tag ? <span className="dm-field-tag">{tag}</span> : null}
+                {actions.button}
+            </div>
+            {actions.popup}
+        </>
     );
 }
 
 function FieldGroup({
     title,
     fields,
+    dataSource,
     onEdit,
 }: {
     title: string;
     fields: Field[];
+    dataSource: DataSource;
     onEdit(fieldId: string): void;
 }) {
     const [open, setOpen] = useState(true);
@@ -67,15 +89,19 @@ function FieldGroup({
                 <Icon name="chev" />
                 {title} <span className="dm-count">{fields.length}</span>
             </button>
-            {open
-                ? fields.map((field) => (
-                      <FieldRow
-                          key={field.id}
-                          field={field}
-                          onEdit={field.source === 'calc' ? () => onEdit(field.id) : undefined}
-                      />
-                  ))
-                : null}
+            {open ? (
+                <FieldTree
+                    fields={fields}
+                    dataSource={dataSource}
+                    renderField={(field) => (
+                        <FieldRow
+                            field={field}
+                            dataSource={dataSource}
+                            onEdit={field.source === 'calc' ? () => onEdit(field.id) : undefined}
+                        />
+                    )}
+                />
+            ) : null}
         </div>
     );
 }
@@ -162,8 +188,19 @@ export function DataPane({ dataSource }: { dataSource: DataSource }) {
                 </button>
             </div>
             <div className="dm-fields">
-                <FieldGroup title="Dimensions" fields={dimensions} onEdit={calcEditor.edit} />
-                <FieldGroup title="Measures" fields={measures} onEdit={calcEditor.edit} />
+                <FieldGroup
+                    title="Dimensions"
+                    fields={dimensions}
+                    dataSource={dataSource}
+                    onEdit={calcEditor.edit}
+                />
+                <FieldGroup
+                    title="Measures"
+                    fields={measures}
+                    dataSource={dataSource}
+                    onEdit={calcEditor.edit}
+                />
+                <ParametersSection search={search} />
                 {shown.length === 0 ? (
                     <p className="dm-fields-empty">No field matches “{query}”</p>
                 ) : null}
@@ -172,6 +209,7 @@ export function DataPane({ dataSource }: { dataSource: DataSource }) {
                 Drop to remove from the view
             </div>
             {calcEditor.dialog}
+            <DialogHost dataSource={dataSource} />
         </aside>
     );
 }

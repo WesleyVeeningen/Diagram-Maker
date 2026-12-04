@@ -428,7 +428,7 @@ describe('compile: fields later issues compile', () => {
         defaultAggregation: 'sum',
     };
 
-    it('reports groups and sets (#25)', () => {
+    it('compiles groups to CASE and fixed sets to In / Out (#25)', () => {
         const dataSource = withFields(
             {
                 ...base,
@@ -437,7 +437,7 @@ describe('compile: fields later issues compile', () => {
                 dataType: 'string',
                 source: 'group',
                 of: 'region',
-                groups: [],
+                groups: [{ label: 'Coast', members: ['West', 'East'] }],
                 includeOther: false,
             },
             {
@@ -450,23 +450,22 @@ describe('compile: fields later issues compile', () => {
                 definition: { kind: 'fixed', members: ['West'] },
             },
         );
-        expect(
-            diagnosticsOf(
-                {
-                    rows: [
-                        { id: 'p1', field: 'group' },
-                        { id: 'p2', field: 'set' },
-                    ],
-                },
-                dataSource,
-            ),
-        ).toEqual([
-            'error rows.0: Group "Group" is not supported yet',
-            'error rows.1: Set "Set" is not supported yet',
+        const result = compileOk(
+            sheetWith({
+                rows: [
+                    { id: 'p1', field: 'group' },
+                    { id: 'p2', field: 'set' },
+                ],
+            }),
+            dataSource,
+        );
+        expect(result.plan.columns.map((column) => column.sql)).toEqual([
+            `CASE WHEN "region" IN ('West', 'East') THEN 'Coast' ELSE "region" END`,
+            `CASE WHEN COALESCE("region" IN ('West'), FALSE) THEN 'In' ELSE 'Out' END`,
         ]);
     });
 
-    it('compiles a bin of a bin, and reports bins sized by a parameter (#25)', () => {
+    it('compiles a bin of a bin, and reports a bin sized by a missing parameter (#25)', () => {
         const dataSource = withFields(
             { ...base, id: 'b1', name: 'B1', source: 'bin', of: 'sales', size: 100 },
             { ...base, id: 'b2', name: 'B2', source: 'bin', of: 'b1', size: 1000 },
@@ -487,7 +486,7 @@ describe('compile: fields later issues compile', () => {
                 dataSource,
             ),
         ).toEqual([
-            'error rows.0: Bin "B3" uses a parameter, not supported yet',
+            'error rows.0: Bin "B3": Parameter "n" doesn\'t exist',
             'error rows.1: Bin "Loop" points at a missing field',
         ]);
     });
