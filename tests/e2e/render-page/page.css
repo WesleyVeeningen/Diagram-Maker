@@ -1,0 +1,131 @@
+/* Test page chrome. Tokens only: the charts themselves draw from ChartTheme. */
+
+body {
+    margin: 0;
+    background: var(--surface-app);
+    color: var(--ink-1);
+    font: 400 var(--text-md) / var(--leading-ui) var(--font-sans);
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 760px), 1fr));
+    gap: 16px;
+    padding: 16px;
+}
+
+body[data-mode='single'] main {
+    display: inline-block;
+    padding: 0;
+}
+
+.toolbar {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.toolbar h1 {
+    margin: 0;
+    font-size: var(--text-xl);
+    font-weight: 600;
+}
+
+.toolbar a {
+    color: var(--ink-2);
+}
+
+.card {
+    background: var(--surface-canvas);
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-panel);
+    padding: 12px 12px 8px;
+}
+
+body[data-mode='single'] .card {
+    border: 0;
+    border-radius: 0;
+}
+
+.card header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 4px 8px;
+}
+
+.card h2 {
+    margin: 0;
+    font-size: var(--text-md);
+    font-weight: 600;
+}
+
+.status {
+    margin: 0;
+    color: var(--ink-3);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.card-body {
+    display: flex;
+    gap: 12px;
+}
+
+.plot {
+    flex: none;
+    outline: none;
+}
+
+.plot:focus-visible {
+    box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.legend {
+    min-width: 120px;
+    font-size: var(--text-sm);
+}
+
+.legend h3 {
+    margin: 4px 0 6px;
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.legend ul {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 4px;
+    margin: 0 -4px;
+    border-radius: var(--radius-control);
+    cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .legend li:hover {
+        background: var(--surface-hover);
+    }
+}
+
+.swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex: none;
+}
+
+.swatch[data-symbol] {
+    border-radius: 50%;
+}
