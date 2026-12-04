@@ -11,4 +11,7 @@ export {
     type ExportData,
     type Manifest,
     type Unpacked,
+    type UnpackLimits,
+    type UnpackOptions,
+    UNPACK_LIMITS,
 } from './pack.ts';
