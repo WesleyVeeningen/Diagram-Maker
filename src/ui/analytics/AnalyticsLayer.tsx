@@ -169,6 +169,7 @@ export function AnalyticsLayer({
                     sheet={sheet}
                     dataSource={dataSource}
                     item={editItem}
+                    input={input}
                     onClose={close}
                 />
             ) : null}

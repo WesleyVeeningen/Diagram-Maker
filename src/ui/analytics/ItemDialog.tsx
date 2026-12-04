@@ -18,7 +18,17 @@ import {
 } from '../../spec/index.ts';
 import { useEditor, useEditorStore } from '../context.ts';
 import { Icon } from '../shell/Icon.tsx';
-import { itemLabel, scopeLabels, trendLabels, type TrendType } from './catalog.ts';
+import { models as modelsApi } from '../../render/analytics/index.ts';
+import type { RenderInput } from '../../render/index.ts';
+import { dropContext, itemLabel, trendLabels, type TrendType } from './catalog.ts';
+import { Check, Field, ScopeField } from './fields.tsx';
+import {
+    BoxPlotFields,
+    ClusterFields,
+    DescribeClusters,
+    DescribeForecast,
+    ForecastFields,
+} from './ModelFields.tsx';
 import { pillCaptions, subtotalsCommand, updateItemCommand } from './commands.ts';
 import '../calc-editor/calc-editor.css';
 import './analytics.css';
@@ -139,42 +149,6 @@ function Modal({
             </div>
         </div>,
         document.body,
-    );
-}
-
-function Field({ label, children }: { label: string; children: ReactNode }) {
-    return (
-        <label className="dm-an-field">
-            <span className="dm-an-label">{label}</span>
-            {children}
-        </label>
-    );
-}
-
-function ScopeField({
-    scope,
-    onChange,
-}: {
-    scope: 'table' | 'pane' | 'cell';
-    onChange(scope: 'table' | 'pane' | 'cell'): void;
-}) {
-    return (
-        <fieldset className="dm-an-section">
-            <legend className="dm-an-label">Scope</legend>
-            <div className="dm-segmented" role="radiogroup" aria-label="Scope">
-                {(['table', 'pane', 'cell'] as const).map((option) => (
-                    <button
-                        key={option}
-                        type="button"
-                        role="radio"
-                        aria-checked={scope === option}
-                        onClick={() => onChange(option)}
-                    >
-                        {scopeLabels[option]}
-                    </button>
-                ))}
-            </div>
-        </fieldset>
     );
 }
 
@@ -425,32 +399,18 @@ function DistributionField({
     );
 }
 
-function Check({
-    checked,
-    label,
-    onChange,
-}: {
-    checked: boolean;
-    label: string;
-    onChange(checked: boolean): void;
-}) {
-    return (
-        <label className="dm-an-check">
-            <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-            {label}
-        </label>
-    );
-}
-
 export function ItemDialog({
     sheet,
     dataSource,
     item,
+    input,
     onClose,
 }: {
     sheet: Sheet;
     dataSource: DataSource;
     item: AnalyticsItem;
+    // The view on screen: what a forecast or clustering found on it, and its measures
+    input?: RenderInput;
     onClose(): void;
 }) {
     const store = useEditorStore();
@@ -473,6 +433,10 @@ export function ItemDialog({
     function apply() {
         if (invalid) {
             setError('Enter numbers separated by commas');
+            return;
+        }
+        if (draft.kind === 'cluster' && draft.variables.length === 0) {
+            setError('Pick at least one variable');
             return;
         }
         const parsed = analyticsItemSchema.safeParse(draft);
@@ -636,6 +600,26 @@ export function ItemDialog({
                 ) : null}
             </>
         );
+    } else if (draft.kind === 'forecast') {
+        body = (
+            <>
+                <ForecastFields item={draft} onChange={update} />
+                <DescribeForecast models={modelsApi.modelsOf(input?.rows)} />
+            </>
+        );
+    } else if (draft.kind === 'cluster') {
+        body = (
+            <>
+                <ClusterFields
+                    item={draft}
+                    measures={dropContext(sheet, input).measures}
+                    onChange={update}
+                />
+                <DescribeClusters models={modelsApi.modelsOf(input?.rows)} />
+            </>
+        );
+    } else if (draft.kind === 'boxPlot') {
+        body = <BoxPlotFields item={draft} onChange={update} />;
     }
 
     return (

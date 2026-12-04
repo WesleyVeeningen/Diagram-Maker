@@ -19,6 +19,7 @@ import type { RenderInput } from '../compiled.ts';
 import { formatValue } from '../format.ts';
 import { flattenHeaders } from '../headers.ts';
 import type { Axis, Row, TooltipRow } from '../types.ts';
+import { boxGroup, noModels, type BoxGroup, type ModelsResult } from './forecast/index.ts';
 import { fitTrend, type TrendFit } from './regression.ts';
 import {
     max,
@@ -96,6 +97,8 @@ export interface AnalyticsResult {
     groups: AnalyticsGroup[];
     // Items that can't be drawn on this view, and why
     warnings: string[];
+    // Forecasts, clusters and box plots (#34, src/render/analytics/forecast)
+    models?: ModelsResult;
 }
 
 export interface AnalyticsInput {
@@ -319,8 +322,32 @@ export function computeAnalytics(options: AnalyticsInput): AnalyticsResult {
         return layout.axes.find((axis) => axis.id === `x:${pillId}` || axis.id === `y:${pillId}`);
     }
 
+    const boxes: BoxGroup[] = [];
     for (const item of sheet.analytics) {
-        if (item.kind === 'boxPlot' || item.kind === 'forecast' || item.kind === 'cluster') {
+        // Forecasts and clusters change the marks: forecast/ runs them before and after this
+        if (item.kind === 'forecast' || item.kind === 'cluster') continue;
+
+        if (item.kind === 'boxPlot') {
+            const axis = findAxis(item.axisPillId);
+            if (!axis || typeof axis.domain[0] !== 'number') {
+                warnings.push('A box plot’s axis is no longer in the view');
+                continue;
+            }
+            for (const group of scopeGroups(axis, item.scope)) {
+                const value = (mark: number) => {
+                    const v = rows[mark][axis.field];
+                    return typeof v === 'number' && Number.isFinite(v) ? v : null;
+                };
+                const box = boxGroup(
+                    item,
+                    axis,
+                    group,
+                    value,
+                    (v) => fmt(axis.field, v),
+                    caption(axis.field),
+                );
+                if (box) boxes.push(box);
+            }
             continue;
         }
 
@@ -554,7 +581,9 @@ export function computeAnalytics(options: AnalyticsInput): AnalyticsResult {
         if (!drawn) warnings.push('A trend line needs a continuous axis across and down');
     }
 
-    return { groups, warnings };
+    return boxes.length > 0
+        ? { groups, warnings, models: { ...noModels(), boxes } }
+        : { groups, warnings };
 }
 
 // Grow numeric axes so every reference line and band is on screen, the way the axis grows

@@ -1,6 +1,8 @@
 // render/analytics (#29): totals, reference lines, bands, distributions and trend lines.
+// forecast/ (#34): forecasts, clusters and box plots.
 //
-//   assemble → fromPaneGrid → prepareView: totals placed, analytics computed, axes widened
+//   assemble → fromPaneGrid → prepareView: totals placed, clusters on Color, analytics
+//   computed, forecast estimates added, axes widened
 //   buildScene → analyticsOverlay(result): fills under the marks, lines over them
 import type { PaneGrid, PaneLayout as CompiledLayout, QueryPlan } from '../../compiler/index.ts';
 import type { Parameter, Sheet } from '../../spec/index.ts';
@@ -8,6 +10,13 @@ import type { RenderInput } from '../compiled.ts';
 import type { ChartTheme, Row, Scene } from '../types.ts';
 import { computeAnalytics, widenForAnalytics, type AnalyticsResult } from './compute.ts';
 import { drawAnalytics } from './draw.ts';
+import {
+    FORECAST_COLUMN,
+    noModels,
+    rememberModels,
+    withClusters,
+    withForecast,
+} from './forecast/index.ts';
 import { withTotals } from './totals.ts';
 
 export {
@@ -25,6 +34,7 @@ export {
     type TrendGroup,
 } from './compute.ts';
 export { drawAnalytics, hitAnnotation } from './draw.ts';
+export * as models from './forecast/index.ts';
 export { fitTrend, type TrendFit, type TrendModel, type TrendModelType } from './regression.ts';
 export * as stats from './stats.ts';
 export {
@@ -52,24 +62,46 @@ export interface PreparedView {
     analytics: AnalyticsResult;
 }
 
-// Totals into the grid, then the analytics items over the marks and totals, then axes
-// grown to show every reference value
+// Totals into the grid, clusters on Color, then the analytics items over the marks and
+// totals, then the forecast past them, then axes grown to show every reference value.
+// Reference lines and trend lines see the actual marks, not the estimates.
 export function prepareView(options: PrepareInput): PreparedView {
-    const input = withTotals({
+    const { sheet, compiled } = options;
+    const totalled = withTotals({
         input: options.input,
-        compiled: options.compiled,
+        compiled,
         grid: options.grid,
-        totals: options.sheet.totals,
+        totals: sheet.totals,
         totalRows: options.totalRows,
     });
-    const analytics = computeAnalytics({
-        sheet: options.sheet,
-        input,
-        compiled: options.compiled,
+    const clustered = withClusters({ sheet, input: totalled, compiled });
+    const computed = computeAnalytics({
+        sheet,
+        input: clustered.input,
+        compiled,
         totalRows: options.totalRows,
         parameters: options.parameters,
         parameterValue: options.parameterValue,
     });
+    const forecast = withForecast({ sheet, input: clustered.input, compiled });
+    const input = forecast.input;
+    const modelled = sheet.analytics.some(
+        (item) => item.kind === 'forecast' || item.kind === 'cluster' || item.kind === 'boxPlot',
+    );
+    const analytics: AnalyticsResult = modelled
+        ? {
+              ...computed,
+              warnings: [...clustered.warnings, ...computed.warnings, ...forecast.warnings],
+              models: {
+                  ...(computed.models ?? noModels()),
+                  forecasts: forecast.groups,
+                  forecastOnColor: input.encoding.color?.field === FORECAST_COLUMN,
+                  clusters: clustered.summary,
+                  warnings: [...clustered.warnings, ...forecast.warnings],
+              },
+          }
+        : computed;
+    if (analytics.models) rememberModels(input.rows, analytics.models);
     return { input: { ...input, layout: widenForAnalytics(input.layout, analytics) }, analytics };
 }
 
