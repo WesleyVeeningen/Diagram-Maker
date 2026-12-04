@@ -56,6 +56,37 @@ describe('createSharedQuery', () => {
         expect(signal?.aborted).toBe(true);
     });
 
+    it('starts a fresh query when the same SQL is asked for right after a cancel', async () => {
+        // DuckDB rejects a cancelled query some time after the abort. A zone that asks
+        // again in that gap must not join the cancelled run.
+        const runs: { signal: AbortSignal; done: ReturnType<typeof deferred<{ v: number }[]>> }[] =
+            [];
+        const shared = createSharedQuery((_sql, signal) => {
+            const done = deferred<{ v: number }[]>();
+            runs.push({ signal, done });
+            return done.promise;
+        });
+
+        const first = new AbortController();
+        const a = shared.query('q', first.signal);
+        first.abort();
+        await expect(a).rejects.toMatchObject({ name: 'AbortError' });
+
+        const b = shared.query('q', new AbortController().signal);
+        expect(runs).toHaveLength(2);
+        expect(runs[1]!.signal.aborted).toBe(false);
+
+        // The cancelled run settling late must not drop the new one from the list
+        runs[0]!.done.resolve([{ v: 0 }]);
+        await Promise.resolve();
+        const c = shared.query('q', new AbortController().signal);
+        expect(runs).toHaveLength(2);
+
+        runs[1]!.done.resolve([{ v: 4 }]);
+        expect(await b).toEqual([{ v: 4 }]);
+        expect(await c).toEqual([{ v: 4 }]);
+    });
+
     it('passes errors on and does not cache them', async () => {
         let calls = 0;
         const shared = createSharedQuery(async () => {

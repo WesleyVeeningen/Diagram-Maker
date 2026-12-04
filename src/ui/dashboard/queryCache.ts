@@ -37,17 +37,22 @@ export function createSharedQuery(run: RunQuery, size = 64): SharedQuery {
         const controller = new AbortController();
         runs++;
         const promise = run(sql, controller.signal).then((rows) => {
-            remember(sql, rows);
+            if (!controller.signal.aborted) remember(sql, rows);
             return rows;
         });
         const entry: Running = { promise, controller, waiting: 0 };
         // Gone from the list once it settles, whatever the outcome
         promise.then(
-            () => running.delete(sql),
-            () => running.delete(sql),
+            () => forget(sql, entry),
+            () => forget(sql, entry),
         );
         running.set(sql, entry);
         return entry;
+    }
+
+    // Only this run: a cancelled run settling late must not drop the run that replaced it
+    function forget(sql: string, entry: Running) {
+        if (running.get(sql) === entry) running.delete(sql);
     }
 
     return {
@@ -79,8 +84,12 @@ export function createSharedQuery(run: RunQuery, size = 64): SharedQuery {
                 function onAbort() {
                     if (settled) return;
                     leave();
-                    // The last zone waiting for it: stop DuckDB too
-                    if (entry.waiting === 0) entry.controller.abort();
+                    // The last zone waiting for it: stop DuckDB too, and let the next ask for
+                    // this SQL start a fresh run instead of joining the cancelled one
+                    if (entry.waiting === 0) {
+                        entry.controller.abort();
+                        forget(sql, entry);
+                    }
                     reject(abortError());
                 }
                 signal.addEventListener('abort', onAbort);
