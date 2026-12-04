@@ -23,6 +23,7 @@ import {
     type ShelfTarget,
     type Workbook,
 } from '../../spec/index.ts';
+import { autoMarkType } from '../../showme/index.ts';
 import type { Command } from '../store/editorStore.ts';
 import { sheetSource } from '../lookups.ts';
 import { encodingLabels, pillText, pillTitle, previewPill } from '../labels.ts';
@@ -37,7 +38,8 @@ export type ShelfName = 'columns' | 'rows' | 'pages';
 export type DropTarget =
     | { kind: 'shelf'; shelf: ShelfName }
     | { kind: 'filters' }
-    | { kind: 'encoding'; encoding: EncodingName }
+    // Without a layerId it is the first Marks card
+    | { kind: 'encoding'; encoding: EncodingName; layerId?: Id }
     // Dragging a pill back to the data pane (or off its shelf) takes it out of the view
     | { kind: 'remove' };
 
@@ -55,6 +57,11 @@ export function targetId(target: DropTarget): string {
     if (target.kind === 'shelf') return `shelf:${target.shelf}`;
     if (target.kind === 'encoding') return `encoding:${target.encoding}`;
     return target.kind;
+}
+
+// An encoding target on one Marks card. Other targets don't belong to a card.
+export function onLayer(target: DropTarget, layerId: Id): DropTarget {
+    return target.kind === 'encoding' ? { ...target, layerId } : target;
 }
 
 export function targetLabel(target: DropTarget): string {
@@ -118,9 +125,14 @@ export function canDrop(
     }
     if (target.kind === 'filters') return resolved.field ? 'yes' : 'no';
 
-    const layer = sheet.layers[0];
+    const layer = sheet.layers.find((l) => l.id === target.layerId) ?? sheet.layers[0];
     const { encoding } = target;
-    if (!encodingsFor(layer.markType).includes(encoding)) return 'no';
+    // Automatic shows the encodings of the mark it resolves to (Path for a line, say)
+    const markType =
+        layer.markType === 'auto'
+            ? autoMarkType(sheet, sheetSource(workbook, sheet).fields, layer.id)
+            : layer.markType;
+    if (!encodingsFor(markType).includes(encoding)) return 'no';
     if (encoding === 'shape' && resolved.kind === 'continuous') return 'no';
     if (encoding === 'label' || encoding === 'detail' || encoding === 'tooltip') return 'yes';
     const current = layer.encodings[encoding];
@@ -149,7 +161,9 @@ function keepAllFilter(pill: Pill, resolved: ResolvedPill): NewFilter {
 
 function shelfTarget(target: DropTarget, index: number | undefined): ShelfTarget {
     if (target.kind === 'shelf') return { shelf: target.shelf, index };
-    if (target.kind === 'encoding') return { shelf: 'marks', encoding: target.encoding };
+    if (target.kind === 'encoding') {
+        return { shelf: 'marks', encoding: target.encoding, layerId: target.layerId };
+    }
     throw new Error(`Target "${target.kind}" is not a shelf`);
 }
 
@@ -232,7 +246,8 @@ export function dropCommand(
     if (
         target.kind === 'encoding' &&
         location.shelf === 'marks' &&
-        location.encoding === target.encoding
+        location.encoding === target.encoding &&
+        location.layerId === (target.layerId ?? sheet.layers[0].id)
     ) {
         // Dropped back on its own encoding: nothing changes, so no undo step
         return { settleId: `pill:${item.pillId}`, command: { label: 'Move', apply: (wb) => wb } };

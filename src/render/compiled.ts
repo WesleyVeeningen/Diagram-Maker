@@ -108,7 +108,7 @@ export function fromPaneGrid(
     const encoding: RenderEncoding = {
         markType: layer ? MARK[layer.markType] : 'text',
         ...(enc?.color ? { color: { field: ref(enc.color)!, type: enc.color.kind } } : {}),
-        ...(enc?.size ? { size: { field: ref(enc.size)! } } : {}),
+        ...(enc?.size ? { size: { field: ref(enc.size)!, type: enc.size.kind } } : {}),
         ...(enc?.shape ? { shape: { field: ref(enc.shape)! } } : {}),
         ...(enc?.path ? { path: ref(enc.path)! } : {}),
         label: refs(enc?.label),

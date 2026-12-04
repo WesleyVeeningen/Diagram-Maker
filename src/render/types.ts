@@ -99,8 +99,11 @@ export interface ColorEncoding {
 export interface RenderEncoding {
     markType: RenderMarkType;
     color?: ColorEncoding;
-    /** Continuous field mapped to mark area (circle, square, shape). */
-    size?: { field: Id };
+    /**
+     * Field mapped to mark area (circle, square, shape). Continuous by default; a
+     * discrete field gets ordered sizes, one step per member.
+     */
+    size?: { field: Id; type?: 'discrete' | 'continuous'; domain?: Scalar[] };
     /** Discrete field mapped to a glyph (shape marks). */
     shape?: { field: Id; domain?: Scalar[] };
     /** Text shown on the mark. For text marks this is the mark. */
@@ -328,12 +331,16 @@ export interface LegendEntry {
     color: string;
     value: Scalar;
     symbol?: SymbolName;
+    /** Size legends only: the mark area in px² for this value. */
+    size?: number;
 }
 
 export interface SceneLegend {
     title: string;
-    kind: 'categorical' | 'sequential' | 'diverging';
+    kind: 'categorical' | 'sequential' | 'diverging' | 'size';
     entries: LegendEntry[];
+    /** Sequential and diverging only: the ramp from the first entry to the last, evenly spaced. */
+    stops?: string[];
 }
 
 export interface Scene {
