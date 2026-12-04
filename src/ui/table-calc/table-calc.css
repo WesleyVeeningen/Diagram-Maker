@@ -1,0 +1,131 @@
+/* The Δ on a pill that runs a table calc */
+.dm-pill-tc {
+    flex: none;
+    margin-left: var(--space-1);
+    font-size: var(--text-xs);
+    line-height: 1;
+}
+
+/* The table calculation dialog. The modal frame (.dm-dialog, head, foot) comes from the
+   calc editor; this file styles the body. Semantic tokens only (src/ui/theme/tokens.css). */
+
+.dm-tc {
+    width: min(440px, 100%);
+}
+.dm-tc-of {
+    color: var(--ink-2);
+    font-weight: var(--weight-regular);
+}
+
+.dm-tc-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    min-height: 0;
+    overflow: auto;
+    padding: var(--space-2) var(--space-6) var(--space-5);
+}
+.dm-tc-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.dm-tc-label {
+    padding: 0;
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+}
+.dm-tc-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+}
+.dm-tc-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+}
+
+/* Selects and number inputs: the same box as the marks card select */
+.dm-tc select,
+.dm-tc input[type='number'] {
+    height: 28px;
+    padding: 0 var(--space-4);
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background: var(--surface-canvas);
+    color: var(--ink-1);
+    font: inherit;
+    font-size: var(--text-sm);
+}
+.dm-tc select:focus-visible,
+.dm-tc input:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+}
+.dm-tc select:disabled {
+    color: var(--ink-3);
+    cursor: default;
+}
+
+/* Radio and checkbox lists */
+.dm-tc-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2) var(--space-4);
+}
+.dm-tc-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 24px;
+    font-size: var(--text-sm);
+    cursor: pointer;
+}
+.dm-tc-option input {
+    margin: 0;
+    accent-color: var(--accent);
+}
+.dm-tc-option:has(input:disabled) {
+    color: var(--ink-3);
+    cursor: default;
+}
+
+/* Specific dimensions: the checklist, then "at the level" and "restarting every" */
+.dm-tc-specific {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-control);
+    background: var(--surface-canvas);
+}
+.dm-tc-dims {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.dm-tc-dim {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dm-tc-note {
+    margin: 0;
+    color: var(--ink-3);
+    font-size: var(--text-xs);
+}
+.dm-tc-spacer {
+    flex: 1;
+}

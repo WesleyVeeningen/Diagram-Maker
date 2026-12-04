@@ -189,7 +189,7 @@ test('changing the aggregation in the pill menu requeries the bars', async ({ pa
     expect([...counts.values()].reduce((a, b) => a + b, 0)).toBe(50);
 
     await pill.click();
-    await page.getByRole('menuitemradio', { name: 'Average' }).click();
+    await page.getByRole('menuitemradio', { name: 'Average', exact: true }).click();
     await expect(pill).toHaveText('AVG(Sales)');
     await expect
         .poll(async () => (await barsByRegion(page)).get('East'))

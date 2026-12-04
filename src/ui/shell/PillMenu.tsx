@@ -1,5 +1,5 @@
-// The menu on a pill: Discrete / Continuous, Dimension / Measure, aggregation and Remove.
-// Opens under the pill. Arrow keys move, Enter or Space picks, Escape closes.
+// The menu on a pill: Discrete / Continuous, Dimension / Measure, aggregation, the quick
+// table calcs and Remove. Opens under the pill. Arrow keys move, Enter or Space picks, Escape closes.
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -7,12 +7,20 @@ import {
     resolvePill,
     type Aggregation,
     type DataSource,
+    type Parameter,
     type Pill,
+    type Sheet,
 } from '../../spec/index.ts';
 import { aggregationCommand, kindCommand, removePillCommand, roleCommand } from '../commands.ts';
-import { useEditorStore } from '../context.ts';
+import { useEditor, useEditorStore } from '../context.ts';
 import { aggregationLabels } from '../labels.ts';
 import type { Command } from '../store/editorStore.ts';
+import {
+    isTableCalcField,
+    quickCalcs,
+    quickTableCalc,
+    tableCalcCommand,
+} from '../table-calc/options.ts';
 import { Icon } from './Icon.tsx';
 
 const numberAggregations: Aggregation[] = [
@@ -34,7 +42,8 @@ interface MenuItem {
     checked?: boolean;
     disabled?: boolean;
     danger?: boolean;
-    command: Command;
+    // A store command, or the table calc dialog to open
+    command: Command | 'editTableCalc';
 }
 
 interface MenuGroup {
@@ -43,11 +52,13 @@ interface MenuGroup {
 }
 
 function menuGroups(
-    sheetId: string,
+    sheet: Sheet,
     pill: Pill,
     title: string,
     dataSource: DataSource,
+    parameters: Parameter[],
 ): MenuGroup[] {
+    const sheetId = sheet.id;
     const resolved = resolvePill(pill, dataSource);
     if (!resolved?.field) {
         return [
@@ -115,6 +126,38 @@ function menuGroups(
             command: aggregationCommand(sheetId, pill.id, title, aggregation),
         })),
     });
+
+    // Table calcs run on measures, and on calculated fields that are table calcs already
+    const field = dataSource.fields.find((f) => f.id === pill.field);
+    const formula = isTableCalcField(field, dataSource, parameters);
+    if (isMeasure || formula) {
+        const current = pill.tableCalc?.quick?.type;
+        const items: MenuItem[] = quickCalcs.map((calc) => ({
+            key: `tc-${calc.type}`,
+            label: calc.label,
+            checked: current === calc.type,
+            command: tableCalcCommand(
+                sheetId,
+                pill.id,
+                title,
+                quickTableCalc(pill, calc.quick, sheet, dataSource),
+                `${calc.label} on ${title}`,
+            ),
+        }));
+        items.push({
+            key: 'tc-edit',
+            label: 'Edit table calculation…',
+            command: 'editTableCalc',
+        });
+        if (pill.tableCalc) {
+            items.push({
+                key: 'tc-clear',
+                label: 'Clear table calculation',
+                command: tableCalcCommand(sheetId, pill.id, title, undefined),
+            });
+        }
+        groups.push({ label: 'Quick table calculation', items });
+    }
     groups.push({
         items: [
             {
@@ -130,28 +173,32 @@ function menuGroups(
 
 interface PillMenuProps {
     anchor: HTMLElement;
-    sheetId: string;
+    sheet: Sheet;
     pill: Pill;
     title: string;
     dataSource: DataSource;
     // Opened with the keyboard: no animation
     instant: boolean;
     onClose(restoreFocus: boolean): void;
+    // "Edit table calculation…": the pill opens the dialog once the menu is gone
+    onEditTableCalc(): void;
 }
 
 export function PillMenu({
     anchor,
-    sheetId,
+    sheet,
     pill,
     title,
     dataSource,
     instant,
     onClose,
+    onEditTableCalc,
 }: PillMenuProps) {
     const store = useEditorStore();
+    const parameters = useEditor((s) => s.workbook.parameters);
     const menuRef = useRef<HTMLDivElement>(null);
     const [position, setPosition] = useState<{ left: number; top: number }>();
-    const groups = menuGroups(sheetId, pill, title, dataSource);
+    const groups = menuGroups(sheet, pill, title, dataSource, parameters);
 
     // Sit under the pill, or above it when there is no room below
     useLayoutEffect(() => {
@@ -191,6 +238,10 @@ export function PillMenu({
 
     function choose(item: MenuItem) {
         if (item.disabled) return;
+        if (item.command === 'editTableCalc') {
+            onEditTableCalc();
+            return;
+        }
         const removing = item.key === 'remove';
         store.getState().dispatch(item.command);
         onClose(!removing);

@@ -31,6 +31,11 @@ export function PillChip({ text, ghost, keyboard, className, ref, ...rest }: Pil
                     text.name
                 )}
             </span>
+            {text.tableCalc ? (
+                <span className="dm-pill-tc" title="Table calculation">
+                    Δ
+                </span>
+            ) : null}
         </div>
     );
 }

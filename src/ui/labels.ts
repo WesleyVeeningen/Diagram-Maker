@@ -54,6 +54,8 @@ export interface PillText {
     kind: Kind;
     // The field behind it, for the type icon
     field?: Field;
+    // A quick or edited table calc runs on it: the pill shows a Δ
+    tableCalc?: boolean;
 }
 
 export function pillText(pill: Pill, dataSource: DataSource): PillText {
@@ -70,6 +72,7 @@ export function pillText(pill: Pill, dataSource: DataSource): PillText {
             name: field.name,
             kind: resolved.kind,
             field,
+            tableCalc: pill.tableCalc ? true : undefined,
         };
     }
     const prefix = pill.date ? dateLabel(pill.date) : undefined;
