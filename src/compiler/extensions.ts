@@ -10,7 +10,8 @@ import {
     type Sheet,
 } from '../spec/index.ts';
 import type { TableCalcPlanner, TableCalcStage } from '../calc/table-calcs/plan.ts';
-import { compileCalc, type Report } from './columns.ts';
+import { setCteName, setCteSql, setCtesReadBy } from '../calc/params/index.ts';
+import { compileCalc, setEnv, type Path, type Report } from './columns.ts';
 import {
     addSorts,
     placeDataSourceFilters,
@@ -20,7 +21,7 @@ import {
     type SortRequest,
 } from './filters/index.ts';
 import { quoteId } from './sql.ts';
-import type { QueryStages } from './stages.ts';
+import { relationBefore, type Cte, type QueryStages } from './stages.ts';
 import type { CompileOptions, PostStep, QueryColumn } from './types.ts';
 
 export interface StageContext {
@@ -59,7 +60,7 @@ export function addFixedStage(context: StageContext) {
 }
 
 // Row-level calcs (#22) and joined FIXED results (#24) → rows
-// Every row-level calc a query column reads, directly or through a bin, becomes a column of
+// Every row-level calc a query column reads, directly or through a bin, group or set, becomes a column of
 // the rows stage named by its id. Errors were reported when the column was made.
 export function addRowCalcs({ dataSource, parameters, stages, columns }: StageContext) {
     const added = new Set<string>();
@@ -67,7 +68,8 @@ export function addRowCalcs({ dataSource, parameters, stages, columns }: StageCo
         let field: Field | undefined = column.field
             ? findField(dataSource, column.field)
             : undefined;
-        while (field?.source === 'bin' && !added.has(field.id)) {
+        // Bins, groups and sets of a calc read its column too
+        while (field && 'of' in field && !added.has(field.id)) {
             added.add(field.id);
             field = findField(dataSource, field.of);
         }
@@ -115,6 +117,64 @@ export function addTableCalcFilters(context: StageContext) {
     placeTableCalcFilters(context);
 }
 
+// Step 4: computed sets (#25). A condition or Top N set is a CTE over ctx with the members
+// that pass; the set's TRUE/FALSE test reads it with EXISTS (src/calc/params/sets.ts). Runs
+// last, so it sees every stage that reads a set: columns, calcs, filters and other sets.
+export function addSetCtes({ dataSource, parameters, stages, report }: StageContext) {
+    const readers = [
+        ...stages.marks.select,
+        ...stages.marks.having,
+        ...stages.rowColumns,
+        ...stages.rowJoins,
+        ...stages.dimensionFilters,
+        ...stages.fixed.map((cte) => cte.sql),
+        ...stages.viewLod.map((cte) => cte.sql),
+        ...stages.viewLodColumns,
+        ...stages.final.ctes.map((cte) => cte.sql),
+        ...stages.final.columns,
+        ...stages.final.joins,
+    ];
+    const early = [...stages.dataSourceFilters, ...stages.contextFilters];
+    for (const id of new Set(early.flatMap(setCtesReadBy))) {
+        const name = findField(dataSource, id)?.name ?? id;
+        report(
+            'error',
+            ['filters'],
+            `Set "${name}" is computed after context filters, so it can't be one`,
+        );
+    }
+
+    const env = setEnv(dataSource, parameters, [], true);
+    const relation = relationBefore(stages, 'fixed');
+    const ctes: Cte[] = [];
+    const done = new Set<string>();
+    // Depth first, so a set's CTE comes after the sets its condition reads
+    function visit(id: string, path: string[]) {
+        if (done.has(id)) return;
+        const set = env.findSet(id);
+        if (!set) {
+            report('error', [], `Set "${id}" doesn't exist`);
+            return;
+        }
+        if (path.includes(id)) {
+            report('error', [], `Set "${set.name}" depends on itself`);
+            return;
+        }
+        const body = setCteSql(set, relation, env);
+        if (!body.ok) {
+            report('error', [], body.error);
+            done.add(id);
+            return;
+        }
+        for (const inner of setCtesReadBy(body.value)) visit(inner, [...path, id]);
+        done.add(id);
+        ctes.push({ name: quoteId(setCteName(id)), sql: body.value });
+    }
+    for (const id of new Set(readers.flatMap(setCtesReadBy))) visit(id, []);
+    // Before the other step 4 CTEs, which may filter on a set
+    stages.fixed.unshift(...ctes);
+}
+
 // The stages in chain order. compile() runs every one of them.
 export const stageExtensions = [
     addDataSourceFilters,
@@ -126,4 +186,5 @@ export const stageExtensions = [
     addTableCalcs,
     addTotals,
     addTableCalcFilters,
+    addSetCtes,
 ];

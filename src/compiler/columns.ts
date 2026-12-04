@@ -18,7 +18,17 @@ import {
     type ResolvedPill,
 } from '../spec/index.ts';
 import { quickCaption } from '../calc/table-calcs/quick.ts';
-import { calcFieldToSql, type SqlResult, type SqlScope } from '../calc/sql/index.ts';
+import {
+    binSize,
+    binSql,
+    groupSql,
+    IN_LABEL,
+    OUT_LABEL,
+    setMembershipSql,
+    type Resolved,
+    type SetEnv,
+} from '../calc/params/index.ts';
+import { calcFieldToSql, formulaToSql, type SqlResult, type SqlScope } from '../calc/sql/index.ts';
 import {
     aggregateSql,
     aggregateType,
@@ -33,8 +43,8 @@ import type { QueryColumn } from './types.ts';
 export type Path = (string | number)[];
 export type Report = (severity: Diagnostic['severity'], path: Path, message: string) => void;
 
-// The SQL expression for one row's value of a field. Groups and sets come from later
-// issues and are reported as not supported yet, so the view never shows wrong data.
+// The SQL expression for one row's value of a field: a column, a row-level calc, or a bin,
+// group or set (src/calc/params, #25)
 export function fieldSql(
     field: Field,
     dataSource: DataSource,
@@ -49,22 +59,15 @@ export function fieldSql(
         case 'column':
             return quoteId(field.id);
 
-        // Equal-width buckets: FLOOR(x / size) * size
+        // Equal-width buckets: FLOOR(x / size) * size, the size typed or from a parameter (#25)
         case 'bin': {
-            if (typeof field.size !== 'number') {
-                // TODO(#25): bin sizes from parameters
-                report('error', path, `Bin "${field.name}" uses a parameter, not supported yet`);
+            const size = binSize(field, parameters);
+            if (!size.ok) {
+                report('error', path, size.error);
                 return undefined;
             }
-            const of = findField(dataSource, field.of);
-            if (!of || seen.includes(field.id)) {
-                report('error', path, `Bin "${field.name}" points at a missing field`);
-                return undefined;
-            }
-            const inner = fieldSql(of, dataSource, path, report, [...seen, field.id], parameters);
-            if (inner === undefined) return undefined;
-            const size = literal(field.size);
-            return `FLOOR(${inner} / ${size}) * ${size}`;
+            const inner = innerSql(field, 'Bin');
+            return inner === undefined ? undefined : binSql(inner, size.value);
         }
 
         // Row-level calcs are columns of the `rows` stage, by id (addRowCalcs). Aggregate
@@ -82,14 +85,144 @@ export function fieldSql(
             return quoteId(field.id);
         }
 
-        // TODO(#25): groups compile to CASE, sets to IN (...) or a step 4 CTE
-        case 'group':
-            report('error', path, `Group "${field.name}" is not supported yet`);
-            return undefined;
-        case 'set':
-            report('error', path, `Set "${field.name}" is not supported yet`);
-            return undefined;
+        // Groups compile to CASE (#25)
+        case 'group': {
+            const inner = innerSql(field, 'Group');
+            const of = findField(dataSource, field.of);
+            return inner === undefined || !of ? undefined : groupSql(inner, field, of.dataType);
+        }
+
+        // Sets are a TRUE/FALSE test: IN (...) for a fixed set, EXISTS over the set's own
+        // step 4 CTE for a computed one (addSetCtes) (#25)
+        case 'set': {
+            const test = setMembershipSql(field, setEnv(dataSource, parameters, seen));
+            if (!test.ok) {
+                report('error', path, test.error);
+                return undefined;
+            }
+            return test.value;
+        }
     }
+
+    // The SQL of the field a bin or group is made from
+    function innerSql(derived: Field & { of: string }, what: string): string | undefined {
+        const of = findField(dataSource, derived.of);
+        if (!of || seen.includes(derived.id)) {
+            report('error', path, `${what} "${derived.name}" points at a missing field`);
+            return undefined;
+        }
+        return fieldSql(of, dataSource, path, report, [...seen, derived.id], parameters);
+    }
+}
+
+// What sets read: the dimension they are on, aggregates and condition formulas per member.
+// The dimension is read like any field. Aggregates and formulas only run inside a set's CTE
+// over ctx, where row-level calcs aren't columns yet, so calcs are inlined there.
+// `inline` is for the CTE: calcs are compiled in place instead of read from the rows stage.
+export function setEnv(
+    dataSource: DataSource,
+    parameters: Parameter[],
+    seen: string[] = [],
+    inline = false,
+) {
+    const errors = (messages: string[], fallback: string) => messages[0] ?? fallback;
+    const rowSql = (field: Field): Resolved<string> => {
+        if (field.source === 'calc') {
+            const calc = compileCalc(field, dataSource, parameters);
+            if (!calc.ok) return { ok: false, error: `"${field.name}" has errors` };
+            if (calc.level === 'aggregate') {
+                return { ok: false, error: `"${field.name}" aggregates itself` };
+            }
+            return { ok: true, value: calc.sql };
+        }
+        const messages: string[] = [];
+        const sql = fieldSql(
+            field,
+            dataSource,
+            [],
+            (_, __, m) => messages.push(m),
+            seen,
+            parameters,
+        );
+        return sql === undefined
+            ? { ok: false, error: errors(messages, `Can't read "${field.name}"`) }
+            : { ok: true, value: sql };
+    };
+    const env: SetEnv = {
+        parameters,
+        findSet(id) {
+            const field = findField(dataSource, id);
+            return field?.source === 'set' ? field : undefined;
+        },
+        dimension(id) {
+            const field = findField(dataSource, id);
+            if (!field) return { ok: false, error: `field "${id}" doesn't exist` };
+            if (seen.includes(field.id)) return { ok: false, error: 'it reads itself' };
+            if (inline && field.source === 'calc') {
+                const row = rowSql(field);
+                return row.ok
+                    ? { ok: true, value: { sql: row.value, dataType: field.dataType } }
+                    : row;
+            }
+            const messages: string[] = [];
+            const sql = fieldSql(
+                field,
+                dataSource,
+                [],
+                (_, __, m) => messages.push(m),
+                [...seen],
+                parameters,
+            );
+            if (sql === undefined) {
+                return { ok: false, error: errors(messages, `Can't read "${field.name}"`) };
+            }
+            return { ok: true, value: { sql, dataType: field.dataType } };
+        },
+        aggregate(id, aggregation) {
+            const field = findField(dataSource, id);
+            if (!field) return { ok: false, error: `field "${id}" doesn't exist` };
+            if (aggregation === 'agg') {
+                if (field.source !== 'calc')
+                    return { ok: false, error: `can't AGG "${field.name}"` };
+                const calc = compileCalc(field, dataSource, parameters);
+                if (!calc.ok || calc.level !== 'aggregate') {
+                    return { ok: false, error: `"${field.name}" doesn't aggregate` };
+                }
+                return { ok: true, value: calc.sql };
+            }
+            if (!aggregationFits(aggregation, field.dataType)) {
+                return { ok: false, error: `can't use ${aggregation} on "${field.name}"` };
+            }
+            const row = field.source === 'calc' ? rowSql(field) : env.dimension(id);
+            if (!row.ok) return row;
+            const sql = typeof row.value === 'string' ? row.value : row.value.sql;
+            return { ok: true, value: aggregateSql(aggregation, sql, field.dataType) };
+        },
+        formula(formula) {
+            const result = formulaToSql(formula, {
+                fields: dataSource.fields,
+                parameters,
+                weekStart: dataSource.weekStart,
+                dataSourceName: dataSource.name,
+                readField: (inner) => {
+                    const row = rowSql(inner);
+                    return row.ok ? { sql: row.value } : { error: row.error };
+                },
+            });
+            if (!result.ok) return { ok: false, error: result.diagnostics[0].message };
+            if (result.level !== 'aggregate' && result.level !== 'constant') {
+                return {
+                    ok: false,
+                    error: 'the condition must aggregate, like SUM([Sales]) > 100',
+                };
+            }
+            if (result.dataType !== 'boolean') {
+                return { ok: false, error: 'the condition must be true or false' };
+            }
+            return { ok: true, value: result.sql };
+        },
+    };
+    return env;
 }
 
 // What a calc can read (src/calc/sql, #22). Other fields it reads go through fieldSql, so
@@ -115,7 +248,14 @@ export function calcScope(dataSource: DataSource, parameters: Parameter[]): SqlS
                 };
             }
             const errors: string[] = [];
-            const sql = fieldSql(inner, dataSource, [], (_, __, message) => errors.push(message));
+            const sql = fieldSql(
+                inner,
+                dataSource,
+                [],
+                (_, __, message) => errors.push(message),
+                [],
+                parameters,
+            );
             return sql === undefined
                 ? { error: errors[0] ?? `Can't read [${inner.name}].` }
                 : { sql };
@@ -272,6 +412,12 @@ export function createColumnSet(
             const value = withDate(base, resolved.pill.date, field.dataType, dataSource.weekStart);
             sql = value.sql;
             dataType = value.dataType;
+            // A set as a dimension draws In and Out headers (#25). In calcs and filters it
+            // stays TRUE/FALSE.
+            if (field.source === 'set' && request.role === 'dimension' && !aggregation) {
+                sql = `CASE WHEN ${sql} THEN ${literal(IN_LABEL)} ELSE ${literal(OUT_LABEL)} END`;
+                dataType = 'string';
+            }
         }
 
         if (aggregation && aggregation !== 'agg') {
