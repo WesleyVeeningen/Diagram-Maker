@@ -1,18 +1,22 @@
 // The editor: top bar, data pane, Pages / Filters / Marks cards, shelves, the sheet,
-// sheet tabs and status bar, laid out on the grid from docs/design.md.
+// sheet tabs and status bar, laid out on the grid from docs/design.md. Before any data is
+// open, the landing (src/ui/canvas) takes the work area.
 import '../theme/tokens.css';
 import '../theme/base.css';
 import '../editor.css';
+import '../canvas/canvas.css';
 import { useEffect, useState } from 'react';
+import { createWorkbook } from '../../spec/index.ts';
+import { ConnectPane, FileDropOverlay, Landing } from '../canvas/Landing.tsx';
+import { SheetView } from '../canvas/SheetView.tsx';
+import { createDataSession, DataSessionContext, type DataSession } from '../canvas/session.ts';
 import { EditorContext, useEditor, useEditorStore } from '../context.ts';
 import { DragLayer } from '../dnd/DragLayer.tsx';
 import { activeSheet, sheetSource } from '../lookups.ts';
-import { mockWorkbook } from '../mockWorkbook.ts';
 import { bindShortcuts } from '../shortcuts.ts';
 import { createEditorStore, type EditorStore } from '../store/editorStore.ts';
 import { DataPane } from './DataPane.tsx';
 import { MarksCard } from './MarksCard.tsx';
-import { SheetCanvas } from './SheetCanvas.tsx';
 import { SheetTabs } from './SheetTabs.tsx';
 import { FiltersCard, PagesCard, ShelfRow } from './Shelves.tsx';
 import { SpecPanel } from './SpecPanel.tsx';
@@ -34,7 +38,7 @@ function Editor() {
         <DragLayer>
             <div className={specOpen ? 'dm-app has-spec' : 'dm-app'}>
                 <TopBar specOpen={specOpen} onToggleSpec={() => setSpecOpen((open) => !open)} />
-                {dataSource ? <DataPane dataSource={dataSource} /> : <aside className="dm-data" />}
+                {dataSource ? <DataPane dataSource={dataSource} /> : <ConnectPane />}
                 {sheet && dataSource ? (
                     <>
                         <div className="dm-cards" aria-label="Pages, filters and marks">
@@ -45,26 +49,44 @@ function Editor() {
                         <main className="dm-work">
                             <ShelfRow sheet={sheet} dataSource={dataSource} shelf="columns" />
                             <ShelfRow sheet={sheet} dataSource={dataSource} shelf="rows" />
-                            <SheetCanvas sheet={sheet} dataSource={dataSource} />
+                            <SheetView sheet={sheet} dataSource={dataSource} />
                         </main>
                     </>
-                ) : (
+                ) : dataSource ? (
                     <main className="dm-work" />
+                ) : (
+                    <Landing />
                 )}
                 {specOpen ? <SpecPanel onClose={() => setSpecOpen(false)} /> : null}
                 <SheetTabs />
                 <StatusBar sheet={sheet} dataSource={dataSource} />
+                <FileDropOverlay />
             </div>
         </DragLayer>
     );
 }
 
-export function EditorShell({ store }: { store?: EditorStore }) {
-    // One store per mounted editor, made once
-    const [editorStore] = useState(() => store ?? createEditorStore(mockWorkbook()));
+// Without a session there is no DuckDB: the editor still works, opening a file fails
+function noEngine(): Promise<never> {
+    return Promise.reject(new Error('No data engine in this editor'));
+}
+
+interface EditorShellProps {
+    store?: EditorStore;
+    // Where files are opened and views are queried. App passes the DuckDB one.
+    session?: DataSession;
+}
+
+export function EditorShell({ store, session }: EditorShellProps) {
+    // One store and one data session per mounted editor, made once. It opens empty: the
+    // landing asks for a file.
+    const [editorStore] = useState(() => store ?? createEditorStore(createWorkbook()));
+    const [dataSession] = useState(() => session ?? createDataSession(noEngine));
     return (
         <EditorContext.Provider value={editorStore}>
-            <Editor />
+            <DataSessionContext.Provider value={dataSession}>
+                <Editor />
+            </DataSessionContext.Provider>
         </EditorContext.Provider>
     );
 }

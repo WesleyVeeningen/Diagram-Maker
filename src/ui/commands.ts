@@ -1,6 +1,8 @@
 // Commands for the pill menu, the top bar and the sheet tabs. Each one wraps a spec helper.
 import {
+    addDataSource,
     addSheet,
+    createWorkbook,
     removeField,
     setAggregation,
     setMarkType,
@@ -8,6 +10,7 @@ import {
     swapRowsColumns,
     toggleDiscreteContinuous,
     type Aggregation,
+    type DataSource,
     type Id,
     type MarkType,
     type Role,
@@ -61,5 +64,20 @@ export function addSheetCommand(dataSourceId: Id): Command {
         label: 'Add sheet',
         apply: (wb) => addSheet(wb, { dataSourceId }),
         select: (wb) => wb.order[wb.order.length - 1],
+    };
+}
+
+// Opening a file starts a new workbook on it with one empty sheet. It is an undo step, so an
+// accidental drop never loses the workbook that was open: undo brings it back.
+export function openDataSourceCommand(dataSource: DataSource, fileName: string): Command {
+    return {
+        label: `Open ${fileName}`,
+        apply: () =>
+            addSheet(addDataSource(createWorkbook(), dataSource), {
+                dataSourceId: dataSource.id,
+                id: 'sheet1',
+                name: 'Sheet 1',
+            }),
+        select: (wb) => wb.order[0],
     };
 }

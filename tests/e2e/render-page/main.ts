@@ -20,7 +20,7 @@ import {
     type Scene,
 } from '../../../src/render/index.ts';
 import { perfCase, renderCases, type RenderCase } from '../../../src/render/fixtures.ts';
-import { chartTheme } from './theme.ts';
+import { chartTheme } from '../../../src/ui/canvas/theme.ts';
 
 const params = new URLSearchParams(location.search);
 const mode = params.get('theme') === 'dark' ? 'dark' : 'light';
@@ -98,6 +98,8 @@ function keysWhere(scene: Scene, c: RenderCase, field: string, value: unknown): 
 }
 
 async function main() {
+    // chartTheme reads the rule and shadow tokens of the theme on <html>
+    document.documentElement.dataset.theme = mode;
     await document.fonts.ready;
     const theme = chartTheme(mode);
     document.body.dataset.mode = only ? 'single' : 'gallery';

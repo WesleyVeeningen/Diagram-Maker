@@ -461,8 +461,9 @@ describe('vizql.md worked examples', () => {
             },
             rows: { algebra: 'SUM(Sales)', headers: [], axes: ['SUM(Sales) → m0 @l1'] },
             pages: ['YEAR(Order Date) → d1'],
-            // A discrete date part against a measure is a bar (vizql.md Ex 9)
-            layers: ['l1: bar (auto) stacked'],
+            // A date part against a measure is a line, discrete or not (Show Me's rule;
+            // vizql.md Ex 9 left this unverified)
+            layers: ['l1: line (auto)'],
         });
 
         const rows = table(
