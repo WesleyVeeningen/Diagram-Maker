@@ -529,24 +529,35 @@ describe('compile: stages owned by later issues', () => {
         );
     });
 
-    it('reports table calcs (#23) on shelves and on the Marks card', () => {
+    it('reads table calcs (#23) from their own columns, filled in after the query', () => {
         const runningSum = {
             quick: { type: 'runningTotal' as const, aggregation: 'sum' as const },
             compute: { using: 'tableAcross' as const },
         };
-        const errors = diagnosticsOf({
-            rows: [{ id: 'p1', field: 'sales', aggregation: 'sum', tableCalc: runningSum }],
-            layers: [
-                card({
-                    label: [
-                        { id: 'p2', field: 'profit', aggregation: 'sum', tableCalc: runningSum },
-                    ],
-                }),
-            ],
+        const result = compileOk(
+            sheetWith({
+                rows: [{ id: 'p1', field: 'sales', aggregation: 'sum', tableCalc: runningSum }],
+                layers: [card({ label: [{ id: 'p2', field: 'sales', aggregation: 'sum' }] })],
+            }),
+            ordersDataSource,
+        );
+        // Both pills share SUM(Sales) in the query; the table calc has a column of its own
+        expect(result.plan.columns.map((column) => column.name)).toEqual(['m0']);
+        expect(result.paneLayout.rows.axes[0].pills[0]).toMatchObject({
+            column: '$tc_p1',
+            caption: 'Running Sum of SUM(Sales)',
         });
-        expect(errors).toEqual([
-            'error rows.0: Table calculations are not supported yet',
-            'error layers.0.encodings.label.0: Table calculations are not supported yet',
+        expect(result.paneLayout.layers[0].encodings.label[0].column).toBe('m0');
+        expect(result.plan.post).toEqual([
+            {
+                kind: 'tableCalc',
+                calc: {
+                    column: '$tc_p1',
+                    expr: { op: 'call', fn: 'RUNNING_SUM', args: [{ op: 'column', column: 'm0' }] },
+                    partitionBy: [],
+                    orderBy: [],
+                },
+            },
         ]);
     });
 

@@ -1,14 +1,15 @@
 // assemble(): the rows the marks query returned, laid out as a pane grid (vizql.md §4,
 // "From expression to pane grid"). Pure, like compile().
 //
-// 1. Run the post steps: the Measure Values unpivot, then the table calc filters (step 9),
-//    which drop the marks they hide.
+// 1. Run the post steps: table calcs (step 8), the Measure Values unpivot, then the table
+//    calc filters (step 9), which drop the marks they hide.
 // 2. Split the marks by page and keep the page being shown.
 // 3. Evaluate the Rows and Columns headers: distinct tuples (nest) or every combination
 //    (cross, Show Empty), sorted per level.
 // 4. One row of panes per row tuple and axis slot, same for columns. Each mark lands in the
 //    pane of its tuples.
 // 5. One axis per continuous pill, with a range shared by the whole view.
+import { evaluateTableCalc } from '../calc/table-calcs/evaluate.ts';
 import type { Diagnostic, Scalar } from '../spec/index.ts';
 import { maskMarks } from './filters/mask.ts';
 import {
@@ -122,6 +123,10 @@ export function runPostSteps(post: PostStep[], rows: Row[]): Row[] {
     let marks = rows;
     for (const step of post) {
         switch (step.kind) {
+            // Step 8: partition, order and compute on the marks (src/calc/table-calcs)
+            case 'tableCalc':
+                marks = evaluateTableCalc(marks, step.calc);
+                break;
             // One row per measure: Measure Names says which, Measure Values holds the value
             case 'unpivotMeasureValues':
                 marks = marks.flatMap((row) =>

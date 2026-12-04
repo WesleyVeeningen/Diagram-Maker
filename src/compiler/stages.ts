@@ -39,6 +39,9 @@ export interface QueryStages {
         groupBy: boolean;
         having: string[];
     };
+    // Step 8: CTEs over the marks, LEFT JOINed into the final SELECT. TOTAL() of a table
+    // calc (#23) re-aggregates the rows of the surviving marks per partition here.
+    final: { ctes: Cte[]; columns: string[]; joins: string[] };
     orderBy: string[];
 }
 
@@ -57,6 +60,7 @@ export function emptyStages(source: string): QueryStages {
         viewLodColumns: [],
         viewLodJoins: [],
         marks: { select: [], groupBy: true, having: [] },
+        final: { ctes: [], columns: [], joins: [] },
         orderBy: [],
     };
 }
@@ -152,8 +156,15 @@ export function renderSql(stages: QueryStages): string {
         ctes.push({ name: 'marks', sql: marksSql });
     }
 
+    ctes.push(...stages.final.ctes);
+
     const withClause = ctes.map((cte) => `${cte.name} AS (\n${indent(cte.sql)}\n)`).join(',\n');
-    let sql = `WITH\n${withClause}\nSELECT * FROM marks`;
+    const final = stages.final;
+    const select =
+        final.columns.length > 0 || final.joins.length > 0
+            ? `SELECT ${['marks.*', ...final.columns].join(', ')}\nFROM marks${final.joins.map((join) => `\n${join}`).join('')}`
+            : 'SELECT * FROM marks';
+    let sql = `WITH\n${withClause}\n${select}`;
     if (stages.orderBy.length > 0) sql += `\nORDER BY ${stages.orderBy.join(', ')}`;
     return sql;
 }

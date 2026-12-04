@@ -13,6 +13,7 @@ import type {
     Parameter,
     Scalar,
 } from '../spec/index.ts';
+import type { ResolvedTableCalc } from '../calc/table-calcs/types.ts';
 import type { MarkTest } from './filters/mask.ts';
 
 // ---------------------------------------------------------------------------------------
@@ -62,8 +63,11 @@ export interface MeasureValuesMember {
 }
 
 // Steps that run in JS on the query result, in this order (architecture.md §6 steps 8-9).
-// Table calcs (#23) and totals add their own kinds here, before the table calc filters.
+// Table calcs (#23) run first, so each measure's calc sees its own column. Totals add their
+// own kinds here, before the table calc filters.
 export type PostStep =
+    // Step 8: a table calc writes its column on every mark (src/calc/table-calcs)
+    | { kind: 'tableCalc'; calc: ResolvedTableCalc }
     | { kind: 'unpivotMeasureValues'; measures: MeasureValuesMember[] }
     // Step 9: hide the marks whose value in `column` fails the test. Never recomputes step 8.
     | { kind: 'tableCalcFilter'; filter: Id; column: string; keep: MarkTest };

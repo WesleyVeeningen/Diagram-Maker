@@ -127,7 +127,7 @@ test('pill menu changes aggregation and discrete / continuous', async ({ page })
     const pill = columns.getByTestId('pill');
 
     await pill.click();
-    await page.getByRole('menuitemradio', { name: 'Average' }).click();
+    await page.getByRole('menuitemradio', { name: 'Average', exact: true }).click();
     await expect(pill).toHaveText('AVG(Sales)');
 
     await pill.click();

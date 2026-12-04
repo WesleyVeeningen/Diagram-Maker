@@ -170,7 +170,6 @@ describe('calculated fields in compile()', () => {
                 columns: [{ id: 'p2', field: 'running', aggregation: 'agg' }],
             }),
         ).toEqual([
-            'error columns.0: "Running": Table calculations like RUNNING_SUM aren\'t supported yet.',
             'error rows.0: "Region Sales": Level of detail expressions aren\'t supported yet.',
         ]);
     });

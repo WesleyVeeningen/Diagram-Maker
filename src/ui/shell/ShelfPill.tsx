@@ -3,9 +3,10 @@
 import { useCallback, useRef, useState, type KeyboardEvent } from 'react';
 import type { DataSource, Pill } from '../../spec/index.ts';
 import { removePillCommand } from '../commands.ts';
-import { useEditorStore } from '../context.ts';
+import { useEditor, useEditorStore } from '../context.ts';
 import { useDragSource } from '../dnd/hooks.ts';
 import { pillText, pillTitle } from '../labels.ts';
+import { TableCalcDialog } from '../table-calc/TableCalcDialog.tsx';
 import { PillChip } from './PillChip.tsx';
 import { PillMenu } from './PillMenu.tsx';
 
@@ -27,6 +28,8 @@ export function ShelfPill({ pill, sheetId, dataSource, place }: ShelfPillProps) 
     );
     const nodeRef = useRef<HTMLDivElement | null>(null);
     const [menu, setMenu] = useState<{ instant: boolean; anchor: HTMLElement }>();
+    const [editingTableCalc, setEditingTableCalc] = useState(false);
+    const sheet = useEditor((s) => s.workbook.sheets.find((item) => item.id === sheetId));
 
     const setRef = useCallback(
         (node: HTMLDivElement | null) => {
@@ -39,6 +42,14 @@ export function ShelfPill({ pill, sheetId, dataSource, place }: ShelfPillProps) 
     const closeMenu = useCallback((restoreFocus: boolean) => {
         setMenu(undefined);
         if (restoreFocus) nodeRef.current?.focus();
+    }, []);
+
+    // The menu closes first and gives focus to the pill, so the dialog hands focus back
+    // to the pill when it closes
+    const editTableCalc = useCallback(() => {
+        setMenu(undefined);
+        nodeRef.current?.focus();
+        setEditingTableCalc(true);
     }, []);
 
     function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -79,15 +90,25 @@ export function ShelfPill({ pill, sheetId, dataSource, place }: ShelfPillProps) 
                 data-pill-id={pill.id}
                 data-testid="pill"
             />
-            {menu ? (
+            {menu && sheet ? (
                 <PillMenu
                     anchor={menu.anchor}
-                    sheetId={sheetId}
+                    sheet={sheet}
                     pill={pill}
                     title={title}
                     dataSource={dataSource}
                     instant={menu.instant}
                     onClose={closeMenu}
+                    onEditTableCalc={editTableCalc}
+                />
+            ) : null}
+            {editingTableCalc && sheet ? (
+                <TableCalcDialog
+                    sheet={sheet}
+                    pill={pill}
+                    title={title}
+                    dataSource={dataSource}
+                    onClose={() => setEditingTableCalc(false)}
                 />
             ) : null}
         </>

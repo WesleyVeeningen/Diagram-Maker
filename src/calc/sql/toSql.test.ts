@@ -70,12 +70,12 @@ describe('toSql', () => {
         expect(errorsOf('SUM(')).toHaveLength(1);
     });
 
-    it('says table calcs and LODs are not supported yet', () => {
+    it('leaves table calcs to src/calc/table-calcs and says LODs are not supported yet', () => {
         expect(errorsOf('RUNNING_SUM(SUM([Sales]))')).toEqual([
-            "Table calculations like RUNNING_SUM aren't supported yet. @ RUNNING_SUM",
+            'RUNNING_SUM is a table calculation: it runs on the marks, not in SQL. @ RUNNING_SUM',
         ]);
         expect(errorsOf('SUM([Sales]) / TOTAL(SUM([Sales]))')).toEqual([
-            "Table calculations like TOTAL aren't supported yet. @ TOTAL",
+            'TOTAL is a table calculation: it runs on the marks, not in SQL. @ TOTAL',
         ]);
         expect(errorsOf('{FIXED [Region] : SUM([Sales])}')).toEqual([
             "Level of detail expressions aren't supported yet. @ {FIXED [Region] : SUM([Sales])}",

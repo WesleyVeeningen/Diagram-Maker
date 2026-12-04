@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ordersDataSource, ordersSheet } from '../spec/examples/orders.ts';
 import type { CalcField, DataSource, Pill, Scalar, Sheet } from '../spec/index.ts';
-import { assemble, compareValues } from './assemble.ts';
+import { assemble, compareValues, runPostSteps } from './assemble.ts';
 import { openOrders, ordersCsvPath, plainRows } from './duckdbTesting.ts';
 import type { QueryEngine } from '../data/engine.ts';
 import { loadDataSource } from '../data/load.ts';
@@ -45,6 +45,8 @@ function readExpected(name: string): ExpectedFile {
 interface ExpectedKey {
     // The pill whose column holds this value
     pill: string;
+    // A table calc pill reads a column the post steps add, not a query column
+    column?: string;
     // Our value in the fixture's format, like 2023 → "2023"
     format?: (value: Scalar) => Scalar;
     // Money (the default) is rounded to 2 decimals, averages and ratios to 4
@@ -294,11 +296,32 @@ const expectedCases: ExpectedCase[] = [
         },
         keys: { product: { pill: 'p1' }, sum_sales: { pill: 'p2' } },
     },
+    {
+        file: 'running-total-sales-by-month',
+        // A quick table calc, run on the marks after the query: down the months
+        sheet: {
+            rows: [dim('p1', 'order_date', { date: { mode: 'trunc', level: 'month' } })],
+            layers: label([
+                sum('p2', 'sales'),
+                {
+                    ...sum('p3', 'sales'),
+                    tableCalc: {
+                        quick: { type: 'runningTotal', aggregation: 'sum' },
+                        compute: { using: 'tableDown' },
+                    },
+                },
+            ]),
+        },
+        keys: {
+            month: { pill: 'p1', format: (value) => String(value).slice(0, 7) },
+            sum_sales: { pill: 'p2' },
+            running_sum_sales: { pill: 'p3', column: '$tc_p3' },
+        },
+    },
 ];
 
 // Expected answers that need features later issues build
 const laterCases: { file: string; issue: string; needs: string }[] = [
-    { file: 'running-total-sales-by-month', issue: '#23', needs: 'a running total table calc' },
     { file: 'fixed-lod-sales-per-customer', issue: '#24', needs: 'a FIXED LOD' },
     { file: 'fixed-lod-customer-cohort-by-year', issue: '#24', needs: 'a FIXED LOD' },
 ];
@@ -310,9 +333,10 @@ function checkExpected(testCase: ExpectedCase, compiled: CompiledSheet, rows: Ro
 
     expected.forEach((expectedRow, index) => {
         for (const [key, spec] of Object.entries(testCase.keys)) {
-            const column = compiled.plan.columns.find((c) => c.pills.includes(spec.pill));
+            const column =
+                spec.column ?? compiled.plan.columns.find((c) => c.pills.includes(spec.pill))?.name;
             if (!column) throw new Error(`No column for ${spec.pill}`);
-            const raw = rows[index][column.name];
+            const raw = rows[index][column];
             const actual = spec.format ? spec.format(raw) : raw;
             const wanted = expectedRow[key];
             const where = `${testCase.file} row ${index} ${key}`;
@@ -345,7 +369,8 @@ describe('compiled SQL against fixtures/expected', () => {
         it(testCase.file, () => {
             const sheet = ordersSheet('sheet1', testCase.file, testCase.sheet);
             const compiled = compileOk(sheet, withCalcs(ordersDataSource, testCase.calcs));
-            checkExpected(testCase, compiled, db.run(compiled.sql ?? ''));
+            const rows = runPostSteps(compiled.plan.post, db.run(compiled.sql ?? ''));
+            checkExpected(testCase, compiled, rows);
         });
     }
 
@@ -373,7 +398,8 @@ describe('compiled SQL on the view src/data builds', () => {
             const sheet = ordersSheet('sheet1', testCase.file, testCase.sheet);
             const compiled = compileOk(sheet, withCalcs(loaded, testCase.calcs));
             const result = await engine.run(compiled.sql ?? '');
-            checkExpected(testCase, compiled, plainRows(result.arrow));
+            const rows = runPostSteps(compiled.plan.post, plainRows(result.arrow));
+            checkExpected(testCase, compiled, rows);
         });
     }
 });

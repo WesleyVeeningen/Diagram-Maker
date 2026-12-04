@@ -9,7 +9,8 @@ import {
     type Parameter,
     type Sheet,
 } from '../spec/index.ts';
-import { compileCalc, type Path, type Report } from './columns.ts';
+import type { TableCalcPlanner, TableCalcStage } from '../calc/table-calcs/plan.ts';
+import { compileCalc, type Report } from './columns.ts';
 import {
     addSorts,
     placeDataSourceFilters,
@@ -33,6 +34,9 @@ export interface StageContext {
     // Header levels sorted by a field (compiler/filters/sorting.ts)
     sorts: SortRequest[];
     report: Report;
+    // The laid out sheet and the table calc pills found while laying it out (#23)
+    layout: TableCalcStage['layout'];
+    tableCalcs: TableCalcPlanner;
 }
 
 // Step 2: data source filters → dsf (#21)
@@ -84,28 +88,11 @@ export function addViewLod(context: StageContext) {
 // Sort by field (#21): CTEs over dimf, looked up into the marks
 export { addSorts };
 
-// Step 8: table calcs (#23) → post steps on the marks
-export function addTableCalcs({ sheet, report }: StageContext) {
-    const shelves = ['columns', 'rows', 'pages', 'measureValues'] as const;
-    for (const shelf of shelves) {
-        sheet[shelf].forEach((pill, index) => {
-            if (pill.tableCalc) reportTableCalc(report, [shelf, index]);
-        });
-    }
-    sheet.layers.forEach((layer, layerIndex) => {
-        for (const [encoding, value] of Object.entries(layer.encodings)) {
-            const pills = Array.isArray(value) ? value : value ? [value] : [];
-            pills.forEach((pill, index) => {
-                if (pill.tableCalc) {
-                    reportTableCalc(report, ['layers', layerIndex, 'encodings', encoding, index]);
-                }
-            });
-        }
-    });
-}
-
-function reportTableCalc(report: Report, path: Path) {
-    report('error', path, 'Table calculations are not supported yet');
+// Step 8: table calcs (#23) → post steps on the marks, plus TOTAL() joins after marks.
+// compile() routed every table calc pill to the planner; now the layout is known, it works
+// out the addressing of each one (src/calc/table-calcs).
+export function addTableCalcs({ stages, columns, post, layout, tableCalcs }: StageContext) {
+    tableCalcs.plan({ stages, columns, post, layout });
 }
 
 // Step 8: grand totals and subtotals, from a separate totals query (architecture.md §7.5).
