@@ -2,6 +2,8 @@
 // the async one in a Web Worker for the browser (browserEngine.ts) and the blocking one
 // for Node tests (nodeEngine.ts). Both go through makeEngine() below, so they behave the same.
 import * as arrow from 'apache-arrow';
+import { EXTENSIONS } from './extensions.ts';
+import { quoteString } from './sql.ts';
 
 export interface QueryResult {
     columns: { name: string; sqlType: string }[];
@@ -76,11 +78,19 @@ export function sqlTypeOfArrow(type: arrow.DataType): string {
     return String(type);
 }
 
-export async function makeEngine(backend: EngineBackend): Promise<QueryEngine> {
-    // Load the Parquet and JSON readers while we still may (best effort: they come from
-    // DuckDB's extension site), then lock DuckDB down to our folder
+// extensionRepository: where DuckDB gets the Parquet and JSON extensions, our own copies
+// (extensions.ts), never DuckDB's site
+export async function makeEngine(
+    backend: EngineBackend,
+    extensionRepository: string,
+): Promise<QueryEngine> {
+    // Load the Parquet and JSON readers while we still may, then lock DuckDB down to our
+    // folder. A reader that fails to load only breaks its own file type, so CSV keeps working.
     await backend.query(`SET allowed_directories = ['${FILE_FOLDER}']`);
-    for (const extension of ['parquet', 'json']) {
+    for (const setting of ['custom_extension_repository', 'autoinstall_extension_repository']) {
+        await backend.query(`SET ${setting} = ${quoteString(extensionRepository)}`);
+    }
+    for (const extension of EXTENSIONS) {
         try {
             await backend.query(`LOAD ${extension}`);
         } catch (error) {

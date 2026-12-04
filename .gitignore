@@ -29,3 +29,6 @@ test-results
 playwright-report
 blob-report
 playwright/.cache
+
+# DuckDB extensions, downloaded by scripts/fetch-duckdb-extensions.mjs (#51)
+public/duckdb-extensions/
