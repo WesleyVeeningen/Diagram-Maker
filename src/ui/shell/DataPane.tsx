@@ -8,6 +8,7 @@ import { useEditor } from '../context.ts';
 import { DialogHost } from '../data-pane/DialogHost.tsx';
 import { useFieldActions } from '../data-pane/FieldActions.tsx';
 import { FieldTree, ParametersSection } from '../data-pane/FieldTree.tsx';
+import { ServerSourceBar } from '../data-pane/ServerSourceBar.tsx';
 import { useDragSource, useDropTarget } from '../dnd/hooks.ts';
 import { fieldIcon } from '../labels.ts';
 import { activeSheet } from '../lookups.ts';
@@ -153,6 +154,9 @@ export function DataPane({ dataSource }: { dataSource: DataSource }) {
             data-testid="data-pane"
         >
             <div className="dm-data-head">
+                {dataSource.connection.kind === 'server' ? (
+                    <ServerSourceBar dataSource={dataSource} />
+                ) : null}
                 <div className="dm-segmented" role="tablist" aria-label="Pane">
                     {(['data', 'analytics'] as const).map((key) => (
                         <button

@@ -1,7 +1,8 @@
 // Before any data is open: the landing in the work area, the Connect list in the data pane,
 // and the overlay that shows a file can be dropped anywhere.
-import { useEffect, useId } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { ACCEPTED_FILES } from '../../data/index.ts';
+import { ConnectServerDialog } from '../data-pane/ConnectServerDialog.tsx';
 import { Icon } from '../shell/Icon.tsx';
 import { useOpenFile, useWindowFileDrop } from './files.ts';
 import { useDataSession, useDataSessionState } from './session.ts';
@@ -93,12 +94,31 @@ export function Landing() {
 
 // The data pane before anything is connected
 export function ConnectPane() {
+    const session = useDataSession();
+    const [connecting, setConnecting] = useState(false);
+    // The dialog sits outside the pane, so the pane's button and text styles stay out of it
     return (
-        <aside className="dm-data dm-connect" aria-label="Connect" data-testid="data-pane">
-            <h2 className="dm-caps">Connect</h2>
-            <p>To a file</p>
-            <OpenFileButton label="Text, Parquet or JSON file" testId="connect-file-input" />
-        </aside>
+        <>
+            <aside className="dm-data dm-connect" aria-label="Connect" data-testid="data-pane">
+                <h2 className="dm-caps">Connect</h2>
+                <p>To a file</p>
+                <OpenFileButton label="Text, Parquet or JSON file" testId="connect-file-input" />
+                {session.server ? (
+                    <>
+                        <p>To a server</p>
+                        <button
+                            type="button"
+                            className="dm-btn"
+                            onClick={() => setConnecting(true)}
+                            data-testid="connect-postgres"
+                        >
+                            PostgreSQL
+                        </button>
+                    </>
+                ) : null}
+            </aside>
+            {connecting ? <ConnectServerDialog onClose={() => setConnecting(false)} /> : null}
+        </>
     );
 }
 

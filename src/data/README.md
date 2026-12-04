@@ -13,6 +13,8 @@ Loads CSV, Parquet and JSON files into DuckDB-WASM and turns their columns into 
 | `fields.ts`        | Data pane edits on a `DataSource`: rename, hide, change type, change role                      |
 | `files.ts`         | File picker and drag and drop helpers                                                          |
 | `sql.ts`           | Quoting and the `ds_<id>` / `dsv_<id>` names                                                   |
+| `serverClient.ts`  | HTTP client for the database server in `server/` (#32): connect, browse, extract, live query   |
+| `serverSource.ts`  | `loadServerTable()` (a database table as a data source) and `withServerSources()` (live mode)  |
 
 ## How it fits together
 
@@ -32,6 +34,14 @@ const result = await engine.run('SELECT "region", SUM("sales") FROM "dsv_orders"
 - **Extensions** ([#51](https://github.com/WesleyVeeningen/Diagram-Maker/issues/51)): DuckDB's Parquet and JSON readers are separate `.wasm` files. We serve them ourselves, so the app works offline and never fetches code from extensions.duckdb.org. `pnpm install` runs `scripts/fetch-duckdb-extensions.mjs`, which downloads them once into `public/duckdb-extensions/` (git-ignored) and checks each against the SHA-256 in `extensions.ts`. Vite copies them into the build, and the engine points `custom_extension_repository` at them. The Node engine reads the same files from `public/`. An extension only loads in the DuckDB it was built for: after bumping `@duckdb/duckdb-wasm`, update `extensions.ts` (`extensions.test.ts` fails until the version and hashes match) and run `pnpm extensions`.
 - **Cancellation** (Q6): `run(sql, { signal })` in the browser stops the query in DuckDB between execution steps (checked: a big join aborted after 200 ms rejects within ~10 ms and the engine keeps working). The Node build is blocking, so there the signal is only checked before and after.
 - `run()` without a signal shares one promise for the same SQL in flight (architecture §8).
+
+## Database tables (#32)
+
+`server/README.md` has the server, its security rules and the live subset. On this side:
+
+- **Extract**: the server streams the table as Arrow IPC, `engine.insertArrow()` turns it into table `ds_<id>`, and `dataSourceFromTable()` infers the fields and builds the view, the same path a loaded file takes.
+- **Live**: `loadServerTable()` reads 100 rows to learn the columns (types come from the database, text is not re-guessed), then drops them again. `withServerSources(engine)` wraps the DuckDB engine: a query that reads a bound live source's `"dsv_<id>"` goes to the server and comes back as a `QueryResult` with an Arrow table, so the canvas pipeline doesn't change. When the server answers `unsupported`, the wrapper loads a full extract once, runs the query in DuckDB and reports why through its notice callback. `refused` and other errors are errors.
+- The workbook keeps only `{ kind: 'server', server: 'host:port', database, table: 'schema.table', mode }`. The server address, its token and the password are never in the spec.
 
 ## Inference rules
 

@@ -98,6 +98,9 @@ export async function createNodeEngine(): Promise<QueryEngine> {
             async copyFileToBuffer(filePath) {
                 return db.copyFileToBuffer(filePath);
             },
+            async insertArrow(table, ipc) {
+                connection.insertArrowFromIPCStream(ipc, { name: table, create: true });
+            },
             async close() {
                 connection.close();
                 db.reset();

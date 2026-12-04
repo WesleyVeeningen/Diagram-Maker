@@ -77,6 +77,18 @@ export async function createEngine(opts: EngineOptions = {}): Promise<QueryEngin
                 await db.dropFile(path);
             },
             copyFileToBuffer: (path) => db.copyFileToBuffer(path),
+            async insertArrow(table, ipc) {
+                const connection = await db.connect();
+                try {
+                    // Transferred to the worker like a file buffer: send a copy
+                    await connection.insertArrowFromIPCStream(ipc.slice(), {
+                        name: table,
+                        create: true,
+                    });
+                } finally {
+                    await connection.close();
+                }
+            },
             async close() {
                 await db.terminate();
             },

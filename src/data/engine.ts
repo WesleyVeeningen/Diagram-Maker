@@ -27,6 +27,8 @@ export interface QueryEngine {
     dropFile(name: string): Promise<void>;
     // Reads a file DuckDB wrote (for example with COPY ... TO) back out
     copyFileToBuffer(name: string): Promise<Uint8Array>;
+    // Creates table `table` from an Arrow IPC stream, like a file (a server extract, #32)
+    insertArrow(table: string, ipc: Uint8Array): Promise<void>;
     close(): Promise<void>;
 }
 
@@ -36,6 +38,7 @@ export interface EngineBackend {
     registerFile(path: string, data: Uint8Array | File): Promise<void>;
     dropFile(path: string): Promise<void>;
     copyFileToBuffer(path: string): Promise<Uint8Array>;
+    insertArrow(table: string, ipc: Uint8Array): Promise<void>;
     close(): Promise<void>;
 }
 
@@ -137,6 +140,7 @@ export async function makeEngine(
         },
         dropFile: (name) => backend.dropFile(filePath(name)),
         copyFileToBuffer: (name) => backend.copyFileToBuffer(filePath(name)),
+        insertArrow: (table, ipc) => backend.insertArrow(table, ipc),
         close: () => backend.close(),
     };
 }
