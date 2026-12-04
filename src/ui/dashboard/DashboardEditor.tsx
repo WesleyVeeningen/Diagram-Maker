@@ -8,10 +8,12 @@ import type { Dashboard, Id } from '../../spec/index.ts';
 import { useDataSession } from '../canvas/session.ts';
 import { useEditor } from '../context.ts';
 import { Icon } from '../shell/Icon.tsx';
+import { ActionMenu } from './ActionMenu.tsx';
 import { DashboardCanvas } from './DashboardCanvas.tsx';
 import { DashboardPane } from './DashboardPane.tsx';
 import { useDashboardDrag } from './dragState.ts';
 import { createSharedQuery } from './queryCache.ts';
+import { useDashboardActions } from './useDashboardActions.ts';
 
 // The chip under the pointer while a sheet, object or tiled tile is dragged
 function DragGhost() {
@@ -43,6 +45,8 @@ export function DashboardEditor({ dashboard }: { dashboard: Dashboard }) {
     const [selectedId, setSelectedId] = useState<Id>();
     const [floatingByDefault, setFloatingByDefault] = useState(false);
     const [layout, setLayout] = useState<SolvedLayout | null>(null);
+    // Clicks and hovers on the marks run the dashboard's actions (#28)
+    const actions = useDashboardActions(dashboard.id);
 
     // One cache for every zone. A reloaded or changed data source makes a new array, and
     // with it a fresh cache, so old rows never show.
@@ -80,6 +84,13 @@ export function DashboardEditor({ dashboard }: { dashboard: Dashboard }) {
                 />
             </main>
             <DragGhost />
+            {actions.menu ? (
+                <ActionMenu
+                    menu={actions.menu}
+                    runner={actions.runner}
+                    onClose={actions.closeMenu}
+                />
+            ) : null}
         </>
     );
 }

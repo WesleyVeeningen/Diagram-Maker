@@ -71,6 +71,38 @@ describe('createViewPipeline', () => {
         expect(pipeline.state.view?.grid.marks).toHaveLength(2);
     });
 
+    it('keys marks by every dimension, also one on a continuous axis', async () => {
+        const { calls, pipeline } = setup();
+        let wb = mockWorkbook();
+        wb = addFieldToShelf(
+            wb,
+            'sheet1',
+            'order_date',
+            { shelf: 'columns' },
+            { date: { mode: 'trunc', level: 'month' }, kind: 'continuous' },
+        );
+        wb = addFieldToShelf(wb, 'sheet1', 'sales', { shelf: 'rows' });
+        const { sheet, dataSource } = sheetOf(wb);
+        pipeline.update(sheet, dataSource);
+        vi.runAllTimers();
+        calls[0].resolve([
+            { d0: '2023-01-01', m0: 1 },
+            { d0: '2023-02-01', m0: 2 },
+        ]);
+        await vi.waitFor(() => expect(pipeline.state.phase).toBe('ready'));
+        // Without the date in the key, both points would have the key []
+        expect(pipeline.state.view?.input.encoding.key).toEqual(['d0']);
+    });
+
+    it('leaves complete keys to the renderer', async () => {
+        const { calls, pipeline, bars } = setup();
+        pipeline.update(bars.sheet, bars.dataSource);
+        vi.runAllTimers();
+        calls[0].resolve(regionRows);
+        await vi.waitFor(() => expect(pipeline.state.phase).toBe('ready'));
+        expect(pipeline.state.view?.input.encoding.key).toBeUndefined();
+    });
+
     it('cancels the older query and never shows its answer', async () => {
         const { calls, pipeline, regionOnly, bars } = setup();
         pipeline.update(regionOnly.sheet, regionOnly.dataSource);

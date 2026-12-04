@@ -15,6 +15,7 @@ import { chartTheme, currentThemeMode, watchThemeMode } from '../ui/canvas/theme
 import { useEditor } from '../ui/context.ts';
 import { emitZoneMarkEvent } from '../ui/dashboard/events.ts';
 import { dashboardHook } from '../ui/dashboard/testHook.ts';
+import { useActionHighlight, zoneMarks } from '../ui/dashboard/zoneActions.ts';
 import { today } from '../ui/filters/model.ts';
 
 function message(state: ViewState): string | undefined {
@@ -89,7 +90,15 @@ export function ViewerChart({
         ) => {
             const { dashboardId: dashboard, zoneId: zone, sheetId } = ids.current;
             if (dashboard)
-                emitZoneMarkEvent({ kind, dashboardId: dashboard, zoneId: zone, sheetId, keys });
+                emitZoneMarkEvent({
+                    kind,
+                    dashboardId: dashboard,
+                    zoneId: zone,
+                    sheetId,
+                    keys,
+                    // The marks as field values, for dashboard actions (#28)
+                    ...zoneMarks(pipelineRef.current?.state.view, chartRef.current, keys),
+                });
         };
         const chart = createChart(host, {
             theme: chartTheme(currentThemeMode()),
@@ -127,6 +136,9 @@ export function ViewerChart({
     }, [view, size]);
 
     useEffect(() => () => drawnRef.current?.(null), []);
+
+    // Highlights from dashboard actions aimed at this sheet (#28)
+    useActionHighlight(sheet.id, chartRef, dashboardId ? view : undefined, size);
 
     // e2e tests read what each chart drew, the same hook the dashboard editor fills
     useEffect(() => {

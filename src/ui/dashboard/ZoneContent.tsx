@@ -2,20 +2,30 @@
 // (src/ui/canvas: compile → DuckDB → assemble → renderer), with the dashboard's shared
 // query cache, so each distinct query runs once for the whole dashboard.
 import { useEffect, useRef, useState } from 'react';
-import { createChart, type Chart, type Size } from '../../render/index.ts';
-import type { DashboardItem, DataSource, Id, Sheet, Workbook } from '../../spec/index.ts';
+import { createChart, type Chart, type MarkKey, type Size } from '../../render/index.ts';
+import type {
+    DashboardItem,
+    DataSource,
+    Id,
+    Parameter,
+    Sheet,
+    Workbook,
+} from '../../spec/index.ts';
 import { createViewPipeline, type ViewPipeline, type ViewState } from '../canvas/pipeline.ts';
 import { chartTheme, currentThemeMode, watchThemeMode } from '../canvas/theme.ts';
+import { today } from '../filters/model.ts';
 import { Icon } from '../shell/Icon.tsx';
 import { emitZoneMarkEvent } from './events.ts';
 import type { SharedQuery } from './queryCache.ts';
 import { dashboardHook } from './testHook.ts';
+import { useActionHighlight, useSelectionSync, zoneMarks } from './zoneActions.ts';
 
 interface SheetZoneProps {
     dashboardId: Id;
     zoneId: Id;
     sheet: Sheet;
     dataSource: DataSource;
+    parameters: Parameter[];
     showTitle: boolean;
     shared: SharedQuery;
 }
@@ -32,6 +42,7 @@ export function SheetZone({
     zoneId,
     sheet,
     dataSource,
+    parameters,
     showTitle,
     shared,
 }: SheetZoneProps) {
@@ -59,9 +70,15 @@ export function SheetZone({
         };
     }, [shared]);
 
+    // Parameters too, so a change parameter action re-queries the sheets that read it
     useEffect(() => {
-        pipelineRef.current?.update(sheet, dataSource);
-    }, [sheet, dataSource, shared]);
+        pipelineRef.current?.update(sheet, dataSource, parameters, today());
+    }, [sheet, dataSource, parameters, shared]);
+
+    // The picked marks as field values, for the dashboard actions
+    const pointer = useRef<{ x: number; y: number } | undefined>(undefined);
+    const described = (keys: MarkKey[]) =>
+        zoneMarks(pipelineRef.current?.state.view, chartRef.current, keys);
 
     // The chart: made once, follows the theme, reports its marks, measures its box
     useEffect(() => {
@@ -69,10 +86,22 @@ export function SheetZone({
         const chart = createChart(host, {
             theme: chartTheme(currentThemeMode()),
             onSelectionChange: (keys) =>
-                emitZoneMarkEvent({ kind: 'select', ...ids.current, keys }),
-            onHover: (mark) =>
-                emitZoneMarkEvent({ kind: 'hover', ...ids.current, keys: mark ? [mark.key] : [] }),
+                emitZoneMarkEvent({
+                    kind: 'select',
+                    ...ids.current,
+                    keys,
+                    ...described(keys),
+                    point: pointer.current,
+                }),
+            onHover: (mark) => {
+                const keys = mark ? [mark.key] : [];
+                emitZoneMarkEvent({ kind: 'hover', ...ids.current, keys, ...described(keys) });
+            },
         });
+        const onPointerDown = (event: PointerEvent) => {
+            pointer.current = { x: event.clientX, y: event.clientY };
+        };
+        host.addEventListener('pointerdown', onPointerDown);
         chartRef.current = chart;
         const stopTheme = watchThemeMode((mode) => chart.setTheme(chartTheme(mode)));
         const observer = new ResizeObserver(([entry]) => {
@@ -84,6 +113,7 @@ export function SheetZone({
         });
         observer.observe(host);
         return () => {
+            host.removeEventListener('pointerdown', onPointerDown);
             observer.disconnect();
             stopTheme();
             chart.destroy();
@@ -98,6 +128,9 @@ export function SheetZone({
         chart.render(view.input.layout, view.input.rows, view.input.encoding, size);
     }, [view, size]);
 
+    const highlighted = useActionHighlight(sheet.id, chartRef, view, size);
+    useSelectionSync(sheet.id, chartRef, view);
+
     useEffect(() => {
         const hook = dashboardHook();
         if (!hook) return;
@@ -106,11 +139,13 @@ export function SheetZone({
             state: () =>
                 pipelineRef.current?.state ?? { phase: 'empty', diagnostics: [], revision: 0 },
             scene: () => chartRef.current?.scene ?? null,
+            selection: () => chartRef.current?.selection ?? [],
+            highlight: () => highlighted.current,
         });
         return () => {
             hook.zones.delete(zoneId);
         };
-    }, [zoneId, sheet.id]);
+    }, [zoneId, sheet.id, highlighted]);
 
     const drawn = view !== undefined && state.phase !== 'empty';
     const message = zoneMessage(state);
@@ -181,6 +216,7 @@ export function ZoneContent({ dashboardId, zoneId, item, workbook, shared }: Zon
                     zoneId={zoneId}
                     sheet={sheet}
                     dataSource={dataSource}
+                    parameters={workbook.parameters}
                     showTitle={item.showTitle}
                     shared={shared}
                 />
