@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { before, drag, endOf, openOrders } from './editor-helpers.ts';
 
 interface SheetSpec {
     columns: { id: string; field: string; aggregation?: string; kind?: string }[];
@@ -16,35 +17,9 @@ async function fieldsOn(page: Page, shelf: 'rows' | 'columns'): Promise<string[]
     return (await sheetSpec(page))[shelf].map((pill) => pill.field);
 }
 
-// Drag with real pointer events, the way a person does: press, move in small steps, release
-async function drag(page: Page, from: Locator, to: { x: number; y: number }) {
-    const box = (await from.boundingBox())!;
-    await page.mouse.move(box.x + 12, box.y + box.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(box.x + 24, box.y + box.height / 2, { steps: 4 });
-    await page.mouse.move(to.x, to.y, { steps: 12 });
-    await page.mouse.up();
-    // Wait for the ghost to settle, like a person would before the next action
-    await expect(page.locator('[data-ghost]')).toHaveCount(0);
-    // dnd-kit swallows clicks until a 50ms timer after the drop has run; a busy page can run
-    // it late, so wait for a timer of our own that expires after it
-    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 60)));
-}
-
-// A point on the right end of a shelf, past its last pill
-async function endOf(target: Locator) {
-    const box = (await target.boundingBox())!;
-    return { x: box.x + box.width - 24, y: box.y + box.height / 2 };
-}
-
-// A point just left of a pill, so the drop lands in front of it
-async function before(pill: Locator) {
-    const box = (await pill.boundingBox())!;
-    return { x: box.x + 2, y: box.y + box.height / 2 };
-}
-
 test.beforeEach(async ({ page }) => {
     await page.goto('/');
+    await openOrders(page);
     await page.getByTestId('toggle-spec').click();
 });
 

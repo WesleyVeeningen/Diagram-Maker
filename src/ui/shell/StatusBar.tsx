@@ -27,8 +27,7 @@ export function StatusBar({ sheet, dataSource }: { sheet?: Sheet; dataSource?: D
                     {dataSource.name} ·{' '}
                     {dataSource.connection.kind === 'file'
                         ? dataSource.connection.fileName
-                        : 'server'}{' '}
-                    · sample fields, no data loaded
+                        : 'server'}
                 </span>
             ) : null}
         </footer>

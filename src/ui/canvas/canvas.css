@@ -1,0 +1,291 @@
+/* The sheet's chart, its loading and problem states, and the landing before any data.
+   Semantic tokens only (tokens.css). */
+
+/* ---------- the view ---------- */
+.dm-view {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    margin-top: var(--space-5);
+}
+.dm-view-chart {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-control);
+    transition: opacity var(--dur-fast) var(--ease-out);
+}
+.dm-view-chart:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+.dm-view-chart[data-drawn='false'] {
+    visibility: hidden;
+}
+
+/* Loading. A fast query never shows anything: the bar and the dimming only fade in once
+   a query has run for 300ms. Leaving the loading phase drops the delay, so they go at once. */
+.dm-view-progress {
+    position: absolute;
+    z-index: 2;
+    inset: calc(-1 * var(--space-3)) 0 auto;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 1px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease-out);
+}
+.dm-view-progress::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: var(--accent-strong);
+    transform: translateX(-100%);
+}
+.dm-view[data-phase='loading'] .dm-view-progress {
+    opacity: 1;
+    transition-delay: 300ms;
+}
+.dm-view[data-phase='loading'] .dm-view-progress::before {
+    animation: dm-view-progress 900ms linear infinite;
+}
+.dm-view[data-phase='loading'] .dm-view-chart {
+    opacity: 0.55;
+    transition-delay: 300ms;
+}
+@keyframes dm-view-progress {
+    to {
+        transform: translateX(250%);
+    }
+}
+
+/* A problem over the last good view dims it, so the banner reads as the current state */
+.dm-view[data-phase='invalid'] .dm-view-chart,
+.dm-view[data-phase='failed'] .dm-view-chart {
+    opacity: 0.35;
+}
+
+/* Problems and warnings */
+.dm-view-callout,
+.dm-view-problem {
+    z-index: 1;
+    max-width: 520px;
+    padding: var(--space-4) var(--space-5);
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-pop);
+    font-size: var(--text-sm);
+    line-height: var(--leading-ui);
+    color: var(--ink-2);
+    transition: opacity var(--dur-base) var(--ease-out);
+}
+@starting-style {
+    .dm-view-callout,
+    .dm-view-problem {
+        opacity: 0;
+    }
+}
+.dm-view-callout {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+.dm-view-callout.is-warning {
+    box-shadow: none;
+    background: var(--surface-panel);
+}
+.dm-view-problem {
+    align-self: center;
+    margin: auto;
+    box-shadow: none;
+}
+.dm-view-callout-title {
+    margin: 0 0 var(--space-2);
+    font-weight: var(--weight-semibold);
+    color: var(--status-critical);
+}
+.dm-view-issues {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.dm-view-issues li {
+    color: var(--ink-1);
+}
+.dm-view-issues li[data-severity='warning'],
+.dm-view-issues li[data-severity='info'] {
+    color: var(--status-warning);
+}
+.dm-view-error {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-1);
+    overflow-wrap: anywhere;
+}
+.dm-view-note {
+    margin: var(--space-3) 0 0;
+    color: var(--ink-3);
+}
+
+/* ---------- the primary button (the one accent fill) ---------- */
+.dm-btn.is-primary {
+    height: 32px;
+    padding: 0 var(--space-6);
+    background: var(--accent);
+    color: var(--accent-on);
+    transition: transform var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+    .dm-btn.is-primary:hover:not([aria-disabled='true']) {
+        background: color-mix(in srgb, var(--accent), var(--ink-1) 8%);
+    }
+}
+.dm-file-button:focus-within {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+.dm-file-button[aria-disabled='true'] {
+    opacity: 0.4;
+    cursor: default;
+}
+.dm-btn.is-primary:active:not([aria-disabled='true']) {
+    transform: scale(0.97);
+}
+
+/* ---------- landing ---------- */
+.dm-landing {
+    grid-row: work;
+    grid-column: cards-start / work-end;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 0;
+    padding: var(--space-8);
+    background: var(--surface-panel);
+}
+.dm-landing-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    width: min(440px, 100%);
+    padding: var(--space-9) var(--space-8) var(--space-7);
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-window);
+    background: var(--surface-canvas);
+    text-align: center;
+}
+.dm-landing-glyph {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: var(--space-2);
+    border-radius: var(--radius-panel);
+    background: var(--accent-wash);
+    color: var(--accent-ink);
+}
+.dm-landing-card h2 {
+    margin: 0;
+    font-size: var(--text-xxl);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
+    color: var(--ink-1);
+}
+.dm-landing-card > p {
+    margin: 0 0 var(--space-4);
+    max-width: 34ch;
+    font-size: var(--text-md);
+    line-height: var(--leading-prose);
+    color: var(--ink-2);
+}
+.dm-landing-status,
+.dm-landing-error {
+    min-height: calc(var(--text-sm) * var(--leading-ui));
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-ui);
+    color: var(--ink-3);
+}
+.dm-landing-error {
+    color: var(--status-critical);
+}
+
+/* The data pane before anything is connected */
+.dm-connect {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-6) var(--space-5);
+}
+.dm-connect h2 {
+    margin: 0;
+}
+.dm-connect p {
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-xs);
+    color: var(--ink-3);
+}
+.dm-connect .dm-btn {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* ---------- a file dragged over the window ---------- */
+.dm-file-drop {
+    position: fixed;
+    z-index: 50;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--surface-app) 72%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease-out);
+}
+.dm-file-drop-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-6) var(--space-7);
+    border: 2px dashed var(--accent-strong);
+    border-radius: var(--radius-window);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-pop);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-medium);
+    color: var(--accent-ink);
+    transform: scale(0.97);
+    transition: transform var(--dur-base) var(--ease-out);
+}
+.dm-file-drop[data-over='true'] {
+    opacity: 1;
+}
+.dm-file-drop[data-over='true'] .dm-file-drop-card {
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* Keep the fades, drop the movement: a pulsing bar instead of a sliding one */
+    .dm-view[data-phase='loading'] .dm-view-progress::before {
+        width: 100%;
+        transform: none;
+        animation: dm-view-pulse 1.2s ease infinite alternate;
+    }
+    .dm-file-drop-card,
+    .dm-file-drop[data-over='true'] .dm-file-drop-card {
+        transform: none;
+    }
+}
+@keyframes dm-view-pulse {
+    from {
+        opacity: 0.35;
+    }
+}

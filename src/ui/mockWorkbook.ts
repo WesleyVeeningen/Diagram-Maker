@@ -1,5 +1,5 @@
-// The workbook the editor opens with until file loading (#12) lands: the orders fixture's
-// fields (fixtures/orders.csv) and one empty sheet. No data is read yet.
+// A workbook for unit tests: the orders fixture's fields (fixtures/orders.csv) and one empty
+// sheet, without reading any data. The editor itself opens empty and loads real files.
 import {
     addDataSource,
     addSheet,

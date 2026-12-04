@@ -22,6 +22,7 @@ export function TopBar({ specOpen, onToggleSpec }: TopBarProps) {
     const undoLabel = useEditor((s) => s.history.past[s.history.past.length - 1]?.label);
     const redoLabel = useEditor((s) => s.history.future[0]?.label);
     const activeId = useEditor((s) => s.activeId);
+    const hasSheet = useEditor((s) => s.workbook.sheets.some((sheet) => sheet.id === s.activeId));
     const dataSource = useEditor((s) => s.workbook.dataSources[0]);
     const [theme, setTheme] = useState(currentTheme);
 
@@ -68,6 +69,7 @@ export function TopBar({ specOpen, onToggleSpec }: TopBarProps) {
                     type="button"
                     className="dm-btn is-icon"
                     onClick={() => store.getState().dispatch(swapCommand(activeId))}
+                    disabled={!hasSheet}
                     aria-label="Swap Rows and Columns"
                     title="Swap Rows and Columns"
                 >

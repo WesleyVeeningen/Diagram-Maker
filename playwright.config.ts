@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const port = 4173;
+// E2E_PORT lets parallel checkouts each run their own preview server
+const port = Number(process.env.E2E_PORT ?? 4173);
 
 export default defineConfig({
     testDir: './tests/e2e',
