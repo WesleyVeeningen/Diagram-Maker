@@ -5,11 +5,13 @@ import {
     createWorkbook,
     removeField,
     setAggregation,
+    setDateOption,
     setPillRole,
     swapRowsColumns,
     toggleDiscreteContinuous,
     type Aggregation,
     type DataSource,
+    type DateOption,
     type Id,
     type Role,
 } from '../spec/index.ts';
@@ -39,6 +41,20 @@ export function kindCommand(sheetId: Id, pillId: Id, title: string, discrete: bo
     return {
         label: `Make ${title} ${discrete ? 'discrete' : 'continuous'}`,
         apply: (wb) => toggleDiscreteContinuous(wb, sheetId, pillId),
+    };
+}
+
+// A date level from the pill menu: a part like MONTH (discrete) or a truncation (continuous)
+export function dateCommand(
+    sheetId: Id,
+    pillId: Id,
+    title: string,
+    date: DateOption,
+    label: string,
+): Command {
+    return {
+        label: `Change ${title} to ${label}`,
+        apply: (wb) => setDateOption(wb, sheetId, pillId, date),
     };
 }
 

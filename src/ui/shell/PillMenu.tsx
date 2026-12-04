@@ -4,14 +4,22 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from
 import { createPortal } from 'react-dom';
 import {
     canBeContinuous,
+    isDateType,
     resolvePill,
     type Aggregation,
     type DataSource,
+    type DateTrunc,
     type Parameter,
     type Pill,
     type Sheet,
 } from '../../spec/index.ts';
-import { aggregationCommand, kindCommand, removePillCommand, roleCommand } from '../commands.ts';
+import {
+    aggregationCommand,
+    dateCommand,
+    kindCommand,
+    removePillCommand,
+    roleCommand,
+} from '../commands.ts';
 import { useEditor, useEditorStore } from '../context.ts';
 import { aggregationLabels } from '../labels.ts';
 import type { Command } from '../store/editorStore.ts';
@@ -35,6 +43,12 @@ const numberAggregations: Aggregation[] = [
     'var',
 ];
 const otherAggregations: Aggregation[] = ['count', 'countd', 'min', 'max', 'attr'];
+const dateLevels: { level: DateTrunc; label: string }[] = [
+    { level: 'year', label: 'Year' },
+    { level: 'quarter', label: 'Quarter' },
+    { level: 'month', label: 'Month' },
+    { level: 'day', label: 'Day' },
+];
 
 interface MenuItem {
     key: string;
@@ -114,6 +128,31 @@ function menuGroups(
             ],
         },
     ];
+
+    // A date dimension picks its level: a part (May, discrete) or a value (May 2024, continuous)
+    if (!isMeasure && isDateType(resolved.dataType)) {
+        const date = pill.date;
+        for (const mode of ['part', 'trunc'] as const) {
+            groups.push({
+                label: mode === 'part' ? 'Date part' : 'Date value',
+                items: dateLevels.map(({ level, label }) => ({
+                    key: `date-${mode}-${level}`,
+                    label,
+                    checked:
+                        mode === 'part'
+                            ? date?.mode === 'part' && date.part === level
+                            : date?.mode === 'trunc' && date.level === level,
+                    command: dateCommand(
+                        sheetId,
+                        pill.id,
+                        title,
+                        mode === 'part' ? { mode, part: level } : { mode, level },
+                        `${mode === 'part' ? '' : 'continuous '}${label}`,
+                    ),
+                })),
+            });
+        }
+    }
 
     // A dimension can be aggregated too, which turns it into a measure
     const aggregations = numeric ? numberAggregations : otherAggregations;
