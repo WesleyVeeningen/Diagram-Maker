@@ -413,6 +413,19 @@ function maskColumn(
     return { name, dataType };
 }
 
+// The column a table calc filter tests. A quick table calc on the filter's field, or a
+// calculated field that is a table calc, is computed by src/calc/table-calcs (#23) from the
+// field's aggregate. Anything else is the aggregate itself.
+function tableCalcColumn(filter: Filter, context: StageContext, path: Path, index: number) {
+    const env = envOf(context);
+    const field = findField(context.dataSource, filter.field);
+    const { tableCalcs } = context;
+    if (tableCalcs.isTableCalcField(field)) return tableCalcs.filterColumn(filter, path, context);
+    const base = maskColumn(filter, context, env, path, index);
+    if (!base || !filter.tableCalc) return base;
+    return tableCalcs.filterColumn(filter, path, context, base);
+}
+
 // Step 9: one post step per table calc filter, after the table calcs and totals
 export function placeTableCalcFilters(context: StageContext) {
     const { sheet, post, report } = context;
@@ -421,13 +434,8 @@ export function placeTableCalcFilters(context: StageContext) {
     sheet.filters.forEach((filter, index) => {
         if (filter.stage !== 'tableCalc') return;
         const path = ['filters', index];
-        if (filter.tableCalc) {
-            // TODO(#23): filter on the table calc's value once table calcs are computed
-            report('error', path, 'Filters on a quick table calc need table calcs (#23)');
-            return;
-        }
         guarded(report, path, () => {
-            const column = maskColumn(filter, context, env, path, index);
+            const column = tableCalcColumn(filter, context, path, index);
             if (!column) return;
             const keep = markTest(filter.condition, column.dataType, env, path);
             if (keep)

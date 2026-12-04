@@ -356,23 +356,22 @@ describe('filters that can not be placed', () => {
         ]);
     });
 
-    it('a filter on a quick table calc waits for #23', () => {
-        expect(
-            diagnosticsWith([
-                filter(
-                    'sales',
-                    'tableCalc',
-                    { kind: 'range', min: 0, includeNull: false },
-                    {
-                        aggregation: 'sum',
-                        tableCalc: {
-                            quick: { type: 'percentOfTotal' },
-                            compute: { using: 'tableDown' },
-                        },
-                    },
-                ),
-            ]),
-        ).toEqual(['error filters.0: Filters on a quick table calc need table calcs (#23)']);
+    it('a filter on a quick table calc tests the calc (#23), after it ran', () => {
+        const percent = filter(
+            'sales',
+            'tableCalc',
+            { kind: 'range', min: 0, includeNull: false },
+            {
+                aggregation: 'sum',
+                tableCalc: { quick: { type: 'percentOfTotal' }, compute: { using: 'tableDown' } },
+            },
+        );
+        const result = compileOk(
+            ordersSheet('sheet1', 'Test', { ...view, filters: [percent] }),
+            ordersDataSource,
+        );
+        expect(result.plan.post.map((step) => step.kind)).toEqual(['tableCalc', 'tableCalcFilter']);
+        expect(result.plan.post[1]).toMatchObject({ column: '$tc_filter:f1' });
     });
 
     it('a formula that does not parse, or is not true or false', () => {

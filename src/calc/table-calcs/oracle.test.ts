@@ -569,3 +569,88 @@ describe('table calc formulas on orders', () => {
         );
     });
 });
+
+// ---------------------------------------------------------------------------------------
+// §3.6: table calc filters hide marks, they never change what step 8 computed
+// ---------------------------------------------------------------------------------------
+
+describe('calculations.md §3.6 on orders: table calcs and filters', () => {
+    const share: Pill = {
+        id: 'tc',
+        field: 'sales',
+        aggregation: 'sum',
+        tableCalc: { quick: { type: 'percentOfTotal' }, compute: { using: 'tableDown' } },
+    };
+    const byRegion = (marks: Row[], column: string) =>
+        Object.fromEntries(marks.map((mark) => [mark[column], mark.$tc_tc]));
+    const unfiltered = () => {
+        const { marks, column } = runSheet({ rows: [region], layers: textLayer([share]) });
+        return byRegion(marks, column('region'));
+    };
+
+    it('a dimension filter runs first: the total is what is left', () => {
+        const { marks, column } = runSheet({
+            rows: [region],
+            layers: textLayer([share]),
+            filters: [
+                {
+                    id: 'f1',
+                    field: 'region',
+                    stage: 'dimension',
+                    condition: { kind: 'list', values: ['East'], exclude: false },
+                },
+            ],
+        });
+        expect(byRegion(marks, column('region'))).toEqual({ East: 1 });
+    });
+
+    it('a filter on LOOKUP(MIN([Region]), 0) hides East and keeps every share', () => {
+        const lookup = calcField('region_lookup', 'Region Lookup', 'LOOKUP(MIN([Region]), 0)');
+        const { marks, column } = runSheet(
+            {
+                rows: [region],
+                layers: textLayer([share]),
+                filters: [
+                    {
+                        id: 'f1',
+                        field: 'region_lookup',
+                        stage: 'tableCalc',
+                        tableCalc: { compute: { using: 'tableDown' } },
+                        condition: { kind: 'list', values: ['East'], exclude: true },
+                    },
+                ],
+            },
+            withCalcs([{ ...lookup, dataType: 'string' }]),
+        );
+        const { East, ...others } = unfiltered();
+        expect(East).toBeGreaterThan(0);
+        expect(byRegion(marks, column('region'))).toEqual(others);
+    });
+
+    it('a filter on a quick running total hides marks, the running total stays', () => {
+        const runningSales: Pill = {
+            id: 'tc',
+            field: 'sales',
+            aggregation: 'sum',
+            tableCalc: { quick: runningSum, compute: { using: 'tableDown' } },
+        };
+        const sheet = (filters: Sheet['filters']) =>
+            runSheet({ rows: [region], layers: textLayer([runningSales]), filters });
+        const all = sheet([]);
+        const filtered = sheet([
+            {
+                id: 'f1',
+                field: 'sales',
+                aggregation: 'sum',
+                stage: 'tableCalc',
+                tableCalc: { quick: runningSum, compute: { using: 'tableDown' } },
+                condition: { kind: 'range', min: 5000, includeNull: false },
+            },
+        ]);
+        const region0 = all.column('region');
+        const kept = all.marks.filter((mark) => (mark.$tc_tc as number) >= 5000);
+        expect(kept.length).toBeGreaterThan(0);
+        expect(kept.length).toBeLessThan(all.marks.length);
+        expect(byRegion(filtered.marks, region0)).toEqual(byRegion(kept, region0));
+    });
+});

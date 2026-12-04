@@ -1,6 +1,6 @@
 // Quick table calcs (the pill menu) as table calc expressions, following the formulas in
 // calculations.md §3.2. `input` is the pill's own value, like SUM(Sales) per mark.
-import type { QuickTableCalc } from '../../spec/index.ts';
+import type { DataType, QuickTableCalc } from '../../spec/index.ts';
 import type { TcExpr } from './types.ts';
 
 const call = (fn: string, ...args: TcExpr[]): TcExpr => ({ op: 'call', fn, args });
@@ -143,5 +143,23 @@ export function quickCaption(quick: QuickTableCalc, caption: string): string {
             const names = { sum: 'Sum', avg: 'Avg', min: 'Min', max: 'Max' };
             return `Moving ${names[quick.aggregation]} of ${caption}`;
         }
+    }
+}
+
+// The type of a quick table calc's values, from the type of its input
+export function quickDataType(quick: QuickTableCalc, input: DataType): DataType {
+    switch (quick.type) {
+        case 'rank':
+            return 'integer';
+        case 'percentile':
+        case 'percentOfTotal':
+        case 'percentDifference':
+            return 'float';
+        case 'movingCalc':
+            return quick.aggregation === 'avg' ? 'float' : input;
+        case 'runningTotal':
+            return quick.aggregation === 'avg' ? 'float' : input;
+        case 'difference':
+            return input;
     }
 }

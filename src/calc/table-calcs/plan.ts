@@ -23,16 +23,20 @@ import type {
 import {
     findField,
     type Addressing,
+    resolvePill,
     type Aggregation,
     type CalcField,
     type DataSource,
+    type DataType,
     type Field,
+    type Filter,
     type Parameter,
+    type Pill,
     type ResolvedPill,
 } from '../../spec/index.ts';
 import { defaultAddressing, resolveAddressing, type ViewDimension } from './addressing.ts';
 import { scalarFunctions } from './functions.ts';
-import { quickExpression } from './quick.ts';
+import { quickDataType, quickExpression } from './quick.ts';
 import type { OrderKey, ResolvedTableCalc, TcExpr } from './types.ts';
 
 export interface TableCalcEnv {
@@ -64,6 +68,16 @@ export interface TableCalcPlanner {
     pillColumn(resolved: ResolvedPill, path: Path, plain: () => string | undefined): string;
     // Step 8: plan every table calc the pills asked for
     plan(stage: TableCalcStage): void;
+    // Step 9: the column a table calc filter tests (#21), planned right away. `base` is the
+    // filter field's aggregate, the input of a quick table calc. Undefined after an error.
+    filterColumn(
+        filter: Filter,
+        path: Path,
+        stage: TableCalcStage,
+        base?: { name: string; dataType: DataType },
+    ): { name: string; dataType: DataType } | undefined;
+    // True when the field is a calculated field that uses table calc functions
+    isTableCalcField(field: Field | undefined): boolean;
 }
 
 // A table calc pill, waiting for the layout
@@ -107,6 +121,13 @@ export function createTableCalcPlanner(env: TableCalcEnv): TableCalcPlanner {
         return field?.source === 'calc' && checkedCalc(field)?.level === 'tableCalc';
     }
 
+    // One builder for the pills and the filters, so they share inputs and TOTAL joins
+    let builder: PlanBuilder | undefined;
+    function builderFor(stage: TableCalcStage) {
+        builder ??= new PlanBuilder(env, stage, checkedCalc, isTableCalcField);
+        return builder;
+    }
+
     return {
         handles(resolved) {
             return resolved.pill.tableCalc !== undefined || isTableCalcField(resolved.field);
@@ -134,13 +155,58 @@ export function createTableCalcPlanner(env: TableCalcEnv): TableCalcPlanner {
 
         plan(stage) {
             if (pending.length === 0) return;
-            const builder = new PlanBuilder(env, stage, checkedCalc, isTableCalcField);
+            const builder = builderFor(stage);
             for (const item of pending) builder.addPill(item);
             // Before the Measure Values unpivot: each measure's calc runs on its own column
             stage.post.unshift(
                 ...builder.steps.map((calc) => ({ kind: 'tableCalc' as const, calc })),
             );
         },
+
+        filterColumn(filter, path, stage, base) {
+            const field = findField(dataSource, filter.field);
+            // The filter as a pill, so it plans like one
+            const pill: Pill = {
+                id: `filter:${filter.id}`,
+                field: filter.field,
+                role: 'measure',
+                ...(filter.aggregation ? { aggregation: filter.aggregation } : {}),
+                ...(filter.date ? { date: filter.date } : {}),
+                ...(filter.tableCalc ? { tableCalc: filter.tableCalc } : {}),
+            };
+            const resolved = resolvePill(pill, dataSource);
+            if (!resolved || (!base && !isTableCalcField(field))) return undefined;
+
+            const builder = builderFor(stage);
+            const before = builder.steps.length;
+            const column = `${BASE_PREFIX}${pill.id}`;
+            const ok = builder.addPill({ resolved, path, column, base: base?.name });
+            if (!ok) return undefined;
+
+            // With the other table calcs, before the unpivot and every table calc filter
+            const steps = builder.steps.slice(before);
+            const at = stage.post.findLastIndex((step) => step.kind === 'tableCalc') + 1;
+            stage.post.splice(
+                at,
+                0,
+                ...steps.map((calc) => ({ kind: 'tableCalc' as const, calc })),
+            );
+
+            let dataType: DataType = 'float';
+            if (isTableCalcField(field)) {
+                const type = checkedCalc(field)?.dataType;
+                if (type && type !== 'null' && type !== 'unknown') dataType = type;
+            }
+            const quick = filter.tableCalc?.quick;
+            if (quick)
+                dataType = quickDataType(
+                    quick,
+                    dataType === 'float' && base ? base.dataType : dataType,
+                );
+            return { name: column, dataType };
+        },
+
+        isTableCalcField,
     };
 }
 
@@ -179,7 +245,8 @@ class PlanBuilder {
         this.dimensions = viewDimensions(stage);
     }
 
-    addPill({ resolved, path, column, base }: PendingPill) {
+    // False when the pill's table calc couldn't be planned (the error is reported)
+    addPill({ resolved, path, column, base }: PendingPill): boolean {
         const tableCalc = resolved.pill.tableCalc;
         const compute = tableCalc?.compute ?? defaultAddressing(this.dimensions);
         const nested = tableCalc?.nested ?? {};
@@ -189,26 +256,26 @@ class PlanBuilder {
 
         try {
             const partitioning = this.partitioning(compute, computePath);
-            if (!partitioning) return;
+            if (!partitioning) return false;
 
             // A calculated field that is itself a table calc
             if (this.isTableCalcField(resolved.field)) {
                 const field = resolved.field;
                 if (!quick) {
                     this.planField(field, compute, nested, partitioning, column);
-                    return;
+                    return true;
                 }
                 const ownCompute = nested[field.id] ?? compute;
                 const own = this.partitioning(ownCompute, computePath);
-                if (!own) return;
+                if (!own) return false;
                 const input = this.planField(field, ownCompute, nested, own);
                 const expr = quickExpression(quick, { op: 'column', column: input });
                 this.steps.push({ column, expr, ...partitioning });
-                return;
+                return true;
             }
 
             // A quick table calc on a plain measure
-            if (!quick || !base) return;
+            if (!quick || !base) return false;
             const input: TcExpr = { op: 'column', column: base };
             const baseColumn = this.stage.columns.find((c) => c.name === base);
             const total =
@@ -217,9 +284,11 @@ class PlanBuilder {
                     : undefined;
             const expr = quickExpression(quick, input, total);
             this.steps.push({ column, expr, ...partitioning });
+            return true;
         } catch (error) {
             if (!(error instanceof PlanError)) throw error;
             this.env.report('error', path, error.message);
+            return false;
         }
     }
 
@@ -567,9 +636,15 @@ export function viewDimensions(stage: Pick<TableCalcStage, 'columns' | 'layout'>
     return [...dimensions.values()];
 }
 
-// A header's values in the order the view shows them
+// A header's values in the order the view shows them: fixed members or a manual sort
+// first, then a sort by field (its value per mark, compiler/filters), then the values
 function levelOrder(level: HeaderLevel): OrderKey[] {
-    const key: OrderKey = { column: level.column, direction: level.direction };
-    if (level.members) key.members = level.members;
-    return [key];
+    const listed = level.members ?? level.order;
+    if (listed) return [{ column: level.column, direction: 'asc', members: listed }];
+    const value: OrderKey = { column: level.column, direction: level.direction };
+    if (!level.sortColumn) return [value];
+    return [
+        { column: level.sortColumn, direction: level.direction },
+        { ...value, direction: 'asc' },
+    ];
 }

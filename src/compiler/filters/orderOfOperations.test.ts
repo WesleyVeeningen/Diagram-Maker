@@ -4,9 +4,9 @@
 // both in DuckDB on fixtures/orders.csv, and checks that the answers differ the way Tableau's
 // do.
 //
-// Step 8 (table calcs #23, totals #29) and step 10 (reference lines #29) aren't built yet.
-// Where an example needs one, the test computes it the way that step will: from the marks
-// the query hands to step 8, or from the marks still visible after step 9.
+// Step 8 totals (#29) and step 10 (reference lines #29) aren't built yet. Where an example
+// needs one, the test computes it the way that step will: from the marks the query hands to
+// step 8, or from the marks still visible after step 9.
 import { ordersDataSource, ordersSheet } from '../../spec/examples/orders.ts';
 import type { DataSource, Filter, Pill, Sheet } from '../../spec/index.ts';
 import { assemble, runPostSteps } from '../assemble.ts';
@@ -155,6 +155,24 @@ describe('§2.3 percent of total: dimension filter vs table calc filter', () => 
         // (3,862 + 865.70) / 15,997.75
         expect(visible.reduce((a, b) => a + b, 0)).toBeCloseTo(0.2955, 4);
     });
+
+    it('with a real percent of total (#23) the visible shares still add up to about 30%', () => {
+        const share = {
+            ...sum('p2', 'sales'),
+            tableCalc: {
+                quick: { type: 'percentOfTotal' as const },
+                compute: { using: 'tableDown' as const },
+            },
+        };
+        const { grid } = run({
+            rows: view.rows,
+            columns: [share],
+            filters: [listFilter('f1', 'category', 'tableCalc', ['Technology'], true)],
+        });
+        const visible = grid.marks.map((mark) => Number(mark.$tc_p2));
+        expect(visible).toHaveLength(2);
+        expect(visible.reduce((a, b) => a + b, 0)).toBeCloseTo(0.2955, 4);
+    });
 });
 
 describe('§2.4 running total and a date filter', () => {
@@ -220,6 +238,33 @@ describe('§2.4 running total and a date filter', () => {
         );
         expect(runningSums(rows).get(first.d0)).toBeCloseTo(throughJuly, 6);
         expect(throughJuly).toBeGreaterThan(Number(first.m0));
+    });
+
+    it('with a real running total (#23) the first visible month holds every month before it', () => {
+        const running = {
+            ...sum('p2', 'sales'),
+            tableCalc: {
+                quick: { type: 'runningTotal' as const, aggregation: 'sum' as const },
+                compute: { using: 'tableAcross' as const },
+            },
+        };
+        const filters: Filter[] = [
+            {
+                id: 'f1',
+                field: 'order_date',
+                date: { mode: 'trunc', level: 'month' },
+                stage: 'tableCalc',
+                condition: last6Months,
+            },
+        ];
+        const { rows, grid } = run({ ...view, rows: [running], filters }, options);
+        const throughJuly = total(
+            rows.filter((row) => String(row.d0) <= '2024-07-01'),
+            'm0',
+        );
+        expect(grid.marks[0].d0).toBe('2024-07-01');
+        expect(Number(grid.marks[0].$tc_p2)).toBeCloseTo(throughJuly, 6);
+        expect(Number(grid.marks.at(-1)?.$tc_p2)).toBeCloseTo(total(rows, 'm0'), 6);
     });
 });
 
