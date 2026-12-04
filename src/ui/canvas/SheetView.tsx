@@ -2,11 +2,12 @@
 // from the query result. Spec changes go through the pipeline (compile → DuckDB →
 // assemble); the theme, a resize, hover and selection only redraw.
 import { useEffect, useRef, useState } from 'react';
-import { createChart, toSVG, type Chart, type Size } from '../../render/index.ts';
+import { createChart, toSVG, type Chart, type Scene, type Size } from '../../render/index.ts';
 import type { DataSource, Diagnostic, Sheet } from '../../spec/index.ts';
 import { useEditor } from '../context.ts';
 import { today } from '../filters/model.ts';
-import { createViewPipeline, type ViewPipeline, type ViewState } from './pipeline.ts';
+import { Legend } from '../marks/index.ts';
+import { createViewPipeline, type View, type ViewPipeline, type ViewState } from './pipeline.ts';
 import { useDataSession } from './session.ts';
 import type {} from './testHook.ts';
 import { chartTheme, currentThemeMode, watchThemeMode } from './theme.ts';
@@ -83,6 +84,8 @@ export function SheetView({ sheet, dataSource }: { sheet: Sheet; dataSource: Dat
     });
     const [size, setSize] = useState<Size | null>(null);
     const parameters = useEditor((s) => s.workbook.parameters);
+    // The scene on screen and what it was drawn from, for the legends beside the sheet
+    const [drawing, setDrawing] = useState<{ scene: Scene; input: View['input'] } | null>(null);
 
     // One pipeline for the life of the editor's sheet area
     useEffect(() => {
@@ -131,7 +134,8 @@ export function SheetView({ sheet, dataSource }: { sheet: Sheet; dataSource: Dat
     useEffect(() => {
         const chart = chartRef.current;
         if (!chart || !view || !size || size.width === 0 || size.height === 0) return;
-        chart.render(view.input.layout, view.input.rows, view.input.encoding, size);
+        const scene = chart.render(view.input.layout, view.input.rows, view.input.encoding, size);
+        setDrawing({ scene, input: view.input });
     }, [view, size]);
 
     // A different sheet starts with nothing selected
@@ -184,6 +188,14 @@ export function SheetView({ sheet, dataSource }: { sheet: Sheet; dataSource: Dat
                     <ViewMessage state={state} />
                 </div>
             </article>
+            {drawn && drawing ? (
+                <Legend
+                    scene={drawing.scene}
+                    rows={drawing.input.rows}
+                    encoding={drawing.input.encoding}
+                    onHighlight={(keys) => chartRef.current?.setHighlight(keys)}
+                />
+            ) : null}
         </div>
     );
 }

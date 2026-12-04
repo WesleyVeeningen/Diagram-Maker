@@ -1,4 +1,10 @@
-import { addFieldToShelf, addFilter, setMarkType, type Workbook } from '../../spec/index.ts';
+import {
+    addFieldToShelf,
+    addFilter,
+    addMeasureLayer,
+    setMarkType,
+    type Workbook,
+} from '../../spec/index.ts';
 import { expectValid, sheetOf } from '../../spec/testing.ts';
 import { mockWorkbook } from '../mockWorkbook.ts';
 import { canDrop, dropCommand, homeOf, type DragItem, type DropTarget } from './rules.ts';
@@ -146,6 +152,54 @@ describe('dropCommand', () => {
 
         const removed = drop(filtered, { kind: 'filter', filterId: 'f1' }, { kind: 'remove' });
         expect(sheetOf(removed).filters).toEqual([]);
+    });
+});
+
+describe('encodings on a Marks card of their own', () => {
+    // Region on Rows, Sales and Profit on Columns, Profit with its own card l9
+    function twoCards(): Workbook {
+        let wb = mockWorkbook();
+        wb = addFieldToShelf(wb, 'sheet1', 'region', { shelf: 'rows' }, { id: 'p1' });
+        wb = addFieldToShelf(wb, 'sheet1', 'sales', { shelf: 'columns' }, { id: 'p2' });
+        wb = addFieldToShelf(wb, 'sheet1', 'profit', { shelf: 'columns' }, { id: 'p3' });
+        return addMeasureLayer(wb, 'sheet1', 'p3', { id: 'l9' });
+    }
+
+    it('drops a field on the card named by layerId', () => {
+        const wb = drop(twoCards(), field('segment'), {
+            kind: 'encoding',
+            encoding: 'color',
+            layerId: 'l9',
+        });
+        const [all, own] = sheetOf(wb).layers;
+        expect(all.encodings.color).toBeUndefined();
+        expect(own.encodings.color?.field).toBe('segment');
+    });
+
+    it('checks the encodings of that card and of the mark Automatic picks', () => {
+        let wb = setMarkType(twoCards(), 'sheet1', 'shape', 'l9');
+        const shape = (layerId?: string): DropTarget => ({
+            kind: 'encoding',
+            encoding: 'shape',
+            layerId,
+        });
+        expect(canDrop(field('segment'), shape('l9'), sheetOf(wb), wb)).toBe('yes');
+        expect(canDrop(field('segment'), shape(), sheetOf(wb), wb)).toBe('no');
+
+        // Automatic resolves to a line for a continuous date: Path is offered
+        wb = addFieldToShelf(mockWorkbook(), 'sheet1', 'sales', { shelf: 'rows' });
+        wb = addFieldToShelf(
+            wb,
+            'sheet1',
+            'order_date',
+            { shelf: 'columns' },
+            {
+                kind: 'continuous',
+                date: { mode: 'trunc', level: 'month' },
+            },
+        );
+        const path: DropTarget = { kind: 'encoding', encoding: 'path' };
+        expect(canDrop(field('region'), path, sheetOf(wb), wb)).toBe('yes');
     });
 });
 

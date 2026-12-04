@@ -200,6 +200,76 @@ describe('buildScene', () => {
         ]);
     });
 
+    it('labels each stacked segment inside it when the label fits', () => {
+        const rows: Row[] = [
+            { k: 'A', s: 'x', v: 40 },
+            { k: 'A', s: 'y', v: 60 },
+            { k: 'B', s: 'x', v: 30 },
+            { k: 'B', s: 'y', v: 1 },
+        ];
+        const enc: RenderEncoding = {
+            markType: 'bar',
+            color: { field: 's', type: 'discrete' },
+            label: ['v'],
+            stack: true,
+        };
+        const layout = assemble(rows, {
+            rows: ['k'],
+            cols: [],
+            x: { field: 'v', stack: true },
+        });
+        const scene = buildScene(layout, rows, enc, { theme: testTheme, size });
+        // Axis ticks hang from their baseline; segment labels sit centred on it
+        const labels = scene.over.filter(
+            (n): n is TextShape =>
+                n.type === 'text' && n.align === 'center' && n.baseline === 'middle',
+        );
+        // The 1-wide sliver of B·y is too thin for its label; the others are inside
+        for (const value of ['40', '60', '30']) {
+            const label = labels.find((t) => t.text === value)!;
+            const mark = scene.marks.find((m) => String(rows[m.row].v) === value)!;
+            const box = mark.shape as RectShape;
+            expect(label.x).toBeGreaterThan(box.x);
+            expect(label.x).toBeLessThan(box.x + box.width);
+            expect(label.align).toBe('center');
+        }
+        expect(labels.some((t) => t.text === '1')).toBe(false);
+    });
+
+    it('gives a discrete Size field ordered sizes and a size legend', () => {
+        const rows: Row[] = ['b', 'a', 'c'].map((k, i) => ({ k, v: i + 1 }));
+        const enc: RenderEncoding = { markType: 'circle', size: { field: 'k', type: 'discrete' } };
+        const layout = assemble(rows, { rows: [], cols: [], x: { field: 'v' }, y: { field: 'v' } });
+        const scene = buildScene(layout, rows, enc, { theme: testTheme, size });
+        const radius = (k: string) => {
+            const mark = scene.marks.find((m) => rows[m.row].k === k)!;
+            return mark.shape?.type === 'circle' ? mark.shape.r : NaN;
+        };
+        expect(radius('a')).toBeLessThan(radius('b'));
+        expect(radius('b')).toBeLessThan(radius('c'));
+        const legend = scene.legends.find((l) => l.kind === 'size')!;
+        expect(legend.entries.map((e) => e.label)).toEqual(['a', 'b', 'c']);
+        expect(legend.entries[0].size).toBeLessThan(legend.entries[2].size!);
+    });
+
+    it('shows the smallest, middle and largest value of a continuous Size field', () => {
+        const rows: Row[] = [10, 20, 50].map((v, i) => ({ k: `k${i}`, v }));
+        const enc: RenderEncoding = { markType: 'square', size: { field: 'v' } };
+        const layout = assemble(rows, { rows: [], cols: [], x: { field: 'v' }, y: { field: 'v' } });
+        const scene = buildScene(layout, rows, enc, { theme: testTheme, size });
+        const legend = scene.legends.find((l) => l.kind === 'size')!;
+        expect(legend.entries.map((e) => e.value)).toEqual([10, 30, 50]);
+        expect(legend.entries.every((e) => e.symbol === 'square')).toBe(true);
+        // Bars don't scale with Size, so they get no size legend
+        const bars = buildScene(
+            layout,
+            rows,
+            { ...enc, markType: 'bar' },
+            { theme: testTheme, size },
+        );
+        expect(bars.legends.some((l) => l.kind === 'size')).toBe(false);
+    });
+
     it('builds 10k marks', () => {
         const c = perfCase();
         const scene = build(c);

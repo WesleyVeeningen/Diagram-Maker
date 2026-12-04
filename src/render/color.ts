@@ -90,6 +90,7 @@ export function colorScale(
         legend = {
             title,
             kind: 'diverging',
+            stops,
             entries: [-m, 0, m].map((v) => ({
                 label: formatValue(v, info?.format),
                 color: scale(v),
@@ -105,6 +106,7 @@ export function colorScale(
         legend = {
             title,
             kind: 'sequential',
+            stops: ramp,
             entries: [lo, hi].map((v) => ({
                 label: formatValue(v, info?.format),
                 color: scale(v),
@@ -147,14 +149,26 @@ export function shapeScale(
     };
 }
 
-/** Mark area in px², area-proportional, so a value twice as big looks twice as big. */
+/**
+ * Mark area in px². Continuous: area-proportional, so a value twice as big looks twice as
+ * big. Discrete: ordered sizes, one step per member from the smallest to the largest.
+ */
 export function sizeScale(
-    enc: { field: string } | undefined,
+    enc: { field: string; type?: 'discrete' | 'continuous'; domain?: Scalar[] } | undefined,
     rows: readonly Row[],
     range: [number, number],
     fallback: number,
 ): (row: Row) => number {
     if (!enc) return () => fallback;
+    if (enc.type === 'discrete') {
+        const domain = discreteDomain(rows, enc.field, enc.domain);
+        const step = domain.length > 1 ? (range[1] - range[0]) / (domain.length - 1) : 0;
+        const byValue = new Map(domain.map((v, i) => [v, range[0] + step * i]));
+        // One member alone sits in the middle of the range, not at its smallest
+        const single = (range[0] + range[1]) / 2;
+        return (row) =>
+            domain.length === 1 ? single : (byValue.get(row[enc.field] ?? null) ?? fallback);
+    }
     let hi = 0;
     for (const r of rows) {
         const v = r[enc.field];

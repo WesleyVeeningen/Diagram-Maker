@@ -18,7 +18,7 @@ ViewState ─► SheetView ─► createChart().render(...)        theme / resiz
 | `pipeline.ts`   | `createViewPipeline`: revisions, latest wins, abort, debounce, result cache. No React, no DOM   |
 | `rows.ts`       | Arrow result → the plain rows `assemble()` reads (ISO dates, numbers instead of bigint/decimal) |
 | `theme.ts`      | `chartTheme(mode)` from the design tokens, and watching the theme toggle                        |
-| `SheetView.tsx` | The sheet: chart, loading bar, empty state, compile problems                                    |
+| `SheetView.tsx` | The sheet: chart, legends (src/ui/marks), loading bar, empty state, compile problems            |
 | `Landing.tsx`   | Before any data: landing, the data pane's Connect list, the window-wide file drop overlay       |
 | `files.ts`      | `useOpenFile()` and `useWindowFileDrop()`                                                       |
 | `testHook.ts`   | `window.__dmView` for the e2e tests (only while `navigator.webdriver`)                          |

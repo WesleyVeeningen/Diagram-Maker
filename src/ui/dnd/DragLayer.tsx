@@ -21,6 +21,7 @@ import { findField, findPill, type Sheet, type Workbook } from '../../spec/index
 import { useEditorStore } from '../context.ts';
 import { pillText, previewPill, type PillText } from '../labels.ts';
 import { activeSheet, sheetSource } from '../lookups.ts';
+import { activeLayerId } from '../marks/cardState.ts';
 import { PillChip } from '../shell/PillChip.tsx';
 import { useDragUi } from './dragState.ts';
 import {
@@ -36,6 +37,7 @@ import {
     canDrop,
     dropCommand,
     homeOf,
+    onLayer,
     targetId,
     targetLabel,
     type DragItem,
@@ -234,8 +236,11 @@ export function DragLayer({ children }: { children: ReactNode }) {
         if (text) setGhost({ text, offset });
 
         const verdicts: Record<string, ReturnType<typeof canDrop>> = {};
+        // Encodings belong to the Marks card on screen
+        const layerId = activeLayerId(sheet);
         for (const target of allTargets) {
-            verdicts[targetId(target)] = canDrop(dragged.item, target, sheet, workbook);
+            const onCard = onLayer(target, layerId);
+            verdicts[targetId(target)] = canDrop(dragged.item, onCard, sheet, workbook);
         }
         // A keyboard drag of a pill starts on its own shelf; a pointer drag starts nowhere
         const over = viaKeyboard.current ? homeOf(dragged.item, sheet) : undefined;
@@ -299,7 +304,8 @@ export function DragLayer({ children }: { children: ReactNode }) {
 
         // Letting go of a pill outside every target takes it off, like dragging it away.
         // Keyboard drops never remove: Space over nothing is a no-op.
-        let target = over ? parseTarget(over.targetId) : undefined;
+        const parsed = over ? parseTarget(over.targetId) : undefined;
+        let target = parsed && onLayer(parsed, activeLayerId(sheet));
         if (!target && !viaKeyboard.current && dragged.item.kind !== 'field') {
             target = { kind: 'remove' };
         }

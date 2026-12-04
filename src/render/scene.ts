@@ -13,28 +13,33 @@
 // Heights are fixed first (header bands, x axis), which fixes the pane height and so the
 // y ticks, which fix the y axis width, which fixes the pane width and the x ticks.
 
+import { extent } from 'd3-array';
 import { area as d3Area, line as d3Line } from 'd3-shape';
 import type { Scalar } from '../spec/index.ts';
 import { axisScale, type AxisScale } from './axes.ts';
-import { colorScale, shapeScale, sizeScale } from './color.ts';
+import { colorScale, discreteDomain, shapeScale, sizeScale } from './color.ts';
 import { approxMeasure, cssFont, fitText, formatValue } from './format.ts';
 import { flattenHeaders, type HeaderGrid } from './headers.ts';
 import type {
     Axis,
     BuildOptions,
+    ChartTheme,
     FontSpec,
     MeasureText,
     Pane,
     PaneLayout,
     Rect,
     RenderEncoding,
+    RenderMarkType,
     Row,
     Scene,
     SceneHeader,
+    SceneLegend,
     SceneMark,
     SceneNode,
     SceneSeries,
     Shape,
+    SymbolName,
     TextShape,
 } from './types.ts';
 
@@ -51,6 +56,13 @@ const BAR_FILL = 0.62;
 const GAP = 2;
 const RADIUS = 4;
 const DIM = 0.22;
+/** Mark area in px² for circles, squares and shapes without a Size field. */
+const DEFAULT_SIZE = 64;
+
+/** Smallest and largest mark area in px² that Size maps to. */
+function sizeRange(markType: RenderMarkType): [number, number] {
+    return markType === 'circle' ? [16, 900] : [24, 900];
+}
 
 interface Ctx {
     layout: PaneLayout;
@@ -425,7 +437,7 @@ export function buildScene(
                 );
         }
 
-    const legends = [];
+    const legends: SceneLegend[] = [];
     if (color.legend) legends.push(color.legend);
     const sameField = encoding.shape && encoding.shape.field === encoding.color?.field;
     if (encoding.shape && sameField && color.legend) {
@@ -446,6 +458,10 @@ export function buildScene(
             })),
         });
     }
+
+    // Size: only marks drawn as glyphs scale with it (not bars, lines, areas or text).
+    const sized = markType === 'circle' || markType === 'square' || markType === 'shape';
+    if (encoding.size && sized) legends.push(sizeLegend(ctx, encoding.size, markType));
 
     // Clip a pane only when something pokes out of it: clipping costs a save/restore.
     const panes = layout.panes.map((p, index) => ({
@@ -484,6 +500,36 @@ export function buildScene(
             dimOpacity: DIM,
             fonts: { sans: theme.font, mono: theme.monoFont },
         },
+    };
+}
+
+/** A few sizes for the legend: each member (discrete), or the smallest to the largest value. */
+function sizeLegend(
+    ctx: Ctx,
+    enc: NonNullable<RenderEncoding['size']>,
+    markType: RenderMarkType,
+): SceneLegend {
+    const theme = ctx.opts.theme;
+    const sizeOf = sizeScale(enc, ctx.rows, sizeRange(markType), DEFAULT_SIZE);
+    const symbol: SymbolName = markType === 'square' ? 'square' : 'circle';
+    let values: Scalar[];
+    if (enc.type === 'discrete') {
+        values = discreteDomain(ctx.rows, enc.field, enc.domain);
+    } else {
+        const numbers = ctx.rows.map((r) => r[enc.field]).filter((v) => typeof v === 'number');
+        const [lo = 0, hi = 0] = extent(numbers);
+        values = lo === hi ? [hi] : [lo, (lo + hi) / 2, hi];
+    }
+    return {
+        title: ctx.label(enc.field),
+        kind: 'size',
+        entries: values.map((value) => ({
+            label: ctx.fmt(enc.field, value),
+            color: theme.ink3,
+            value,
+            symbol,
+            size: sizeOf({ [enc.field]: value }),
+        })),
     };
 }
 
@@ -704,9 +750,23 @@ function buildBars(mc: MarkCtx) {
                 : { ...box, width: Math.max(box.width, 1) };
             mc.push(s.m);
 
-            // Value at the tip, for unstacked bars only (segments use legend + tooltip).
-            const label = !stack || segs.length === 1 ? labelText(mc, ctx.rows[s.m.row]) : '';
-            if (label) {
+            // A stacked segment shows its label inside, when the text fits
+            const segmented = stack && segs.length > 1;
+            const label = labelText(mc, ctx.rows[s.m.row]);
+            if (label && segmented) {
+                const font = mc.labelFont;
+                const width = ctx.measure(label, font);
+                const fits = vertical
+                    ? width + 6 <= thick && font.size + 4 <= len
+                    : width + 8 <= len && font.size + 4 <= thick;
+                if (fits) {
+                    const cx = box.x + box.width / 2;
+                    const cy = box.y + box.height / 2;
+                    const ink = inkOn(s.m.color, ctx.opts.theme);
+                    mc.over.push(textAt(label, cx, cy, font, ink, 'center', 'middle'));
+                }
+            } else if (label) {
+                // Value at the tip of an unstacked bar
                 const tip = positive ? Math.max(start, end) : Math.min(start, end);
                 mc.over.push(
                     vertical
@@ -732,6 +792,26 @@ function buildBars(mc: MarkCtx) {
             }
         }
     });
+}
+
+/** Whichever of the theme's surface and ink reads best on a mark's fill. */
+function inkOn(fill: string, theme: ChartTheme): string {
+    const light = luminance(fill) > 0.4;
+    const surfaceIsDark = luminance(theme.surface) < luminance(theme.ink);
+    const dark = surfaceIsDark ? theme.surface : theme.ink;
+    const bright = surfaceIsDark ? theme.ink : theme.surface;
+    return light ? dark : bright;
+}
+
+/** Relative luminance of a #rrggbb colour, 0 (black) to 1 (white). Other formats count as mid. */
+function luminance(color: string): number {
+    const hex = /^#([0-9a-f]{6})$/i.exec(color)?.[1];
+    if (!hex) return 0.5;
+    const channel = (at: number) => {
+        const c = parseInt(hex.slice(at, at + 2), 16) / 255;
+        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4);
 }
 
 function textAt(
@@ -918,12 +998,7 @@ function buildPoints(mc: MarkCtx) {
     const { ctx } = mc;
     const theme = ctx.opts.theme;
     const markType = ctx.enc.markType;
-    const sizeOf = sizeScale(
-        ctx.enc.size,
-        ctx.rows,
-        markType === 'circle' ? [16, 900] : [24, 900],
-        64,
-    );
+    const sizeOf = sizeScale(ctx.enc.size, ctx.rows, sizeRange(markType), DEFAULT_SIZE);
     const shapes = shapeScale(ctx.enc.shape, ctx.rows);
 
     ctx.layout.panes.forEach((p, paneIndex) => {

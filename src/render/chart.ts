@@ -57,7 +57,10 @@ export function createChart(container: HTMLElement, options: ChartOptions): Char
     const measureText = canvasMeasure();
     const canvas = document.createElement('canvas');
     canvas.style.display = 'block';
-    container.style.position ||= 'relative';
+    // The tooltip is placed inside the container. Only give it a position when it has
+    // none: an inline style would override a stylesheet's absolute (a host that fills
+    // its box), and the chart would shrink to the canvas's default 300×150.
+    if (getComputedStyle(container).position === 'static') container.style.position = 'relative';
     if (!container.hasAttribute('tabindex')) container.tabIndex = 0;
     container.append(canvas);
     const renderer = createCanvasRenderer(canvas, {

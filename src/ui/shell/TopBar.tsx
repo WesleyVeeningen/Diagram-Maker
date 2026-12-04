@@ -1,8 +1,10 @@
-// The top bar: the name, undo and redo, swap Rows and Columns, theme and the spec panel.
+// The top bar: the name, undo and redo, swap Rows and Columns, Show Me, theme and the spec
+// panel.
 import { useState } from 'react';
 import { swapCommand } from '../commands.ts';
 import { useEditor, useEditorStore } from '../context.ts';
 import { WorkbookFiles } from '../dashboard/WorkbookFiles.tsx';
+import { ShowMeButton } from '../marks/index.ts';
 import { modKey } from '../shortcuts.ts';
 import { Icon } from './Icon.tsx';
 import { LogoMark } from './LogoMark.tsx';
@@ -76,6 +78,8 @@ export function TopBar({ specOpen, onToggleSpec }: TopBarProps) {
                 >
                     <Icon name="swap" />
                 </button>
+                <span className="dm-sep" aria-hidden="true" />
+                <ShowMeButton />
             </div>
             <div className="dm-spacer" />
             <WorkbookFiles />

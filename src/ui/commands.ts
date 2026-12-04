@@ -5,14 +5,12 @@ import {
     createWorkbook,
     removeField,
     setAggregation,
-    setMarkType,
     setPillRole,
     swapRowsColumns,
     toggleDiscreteContinuous,
     type Aggregation,
     type DataSource,
     type Id,
-    type MarkType,
     type Role,
 } from '../spec/index.ts';
 import { aggregationLabels } from './labels.ts';
@@ -50,13 +48,6 @@ export function removePillCommand(sheetId: Id, pillId: Id, title: string): Comma
 
 export function swapCommand(sheetId: Id): Command {
     return { label: 'Swap Rows and Columns', apply: (wb) => swapRowsColumns(wb, sheetId) };
-}
-
-export function markTypeCommand(sheetId: Id, markType: MarkType, name: string): Command {
-    return {
-        label: `Change mark type to ${name}`,
-        apply: (wb) => setMarkType(wb, sheetId, markType),
-    };
 }
 
 export function addSheetCommand(dataSourceId: Id): Command {
