@@ -120,7 +120,7 @@
     overflow: auto;
   }
   .card { border: var(--hairline) solid var(--rule); border-radius: var(--radius-panel); background: var(--surface-canvas); }
-  .card h3 {
+  .card h2 {
     margin: 0; padding: var(--space-3) var(--space-4);
     font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--ink-2);
     text-transform: uppercase; letter-spacing: var(--tracking-caps);
@@ -138,7 +138,7 @@
 
   /* drop target: the one place vermilion shows up in a resting shell */
   .card.drop { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
-  .card.drop h3 { color: var(--accent-ink); background: var(--accent-wash); border-bottom-color: color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 5px 5px 0 0; }
+  .card.drop h2 { color: var(--accent-ink); background: var(--accent-wash); border-bottom-color: color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 5px 5px 0 0; }
   .insert { height: 2px; background: var(--accent); border-radius: 1px; margin: 1px 0; position: relative; }
   .insert::before { content: ""; position: absolute; left: -3px; top: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
@@ -357,11 +357,11 @@
 
   <section class="cards" aria-label="Pages, filters and marks">
     <div class="card">
-      <h3>Pages</h3>
+      <h2>Pages</h2>
       <div class="body"><div class="well">Drop a field to page through</div></div>
     </div>
     <div class="card drop">
-      <h3>Filters</h3>
+      <h2>Filters</h2>
       <div class="body">
         <span class="pill d"><svg class="i"><use href="#i-date"/></svg>YEAR(Order Date)</span>
         <span class="pill d"><svg class="i"><use href="#i-geo"/></svg>Region</span>
@@ -369,7 +369,7 @@
       </div>
     </div>
     <div class="card">
-      <h3>Marks</h3>
+      <h2>Marks</h2>
       <div class="body">
         <div class="marktype"><svg class="i"><use href="#i-bar"/></svg>Bar<svg class="i chev"><use href="#i-chev"/></svg></div>
         <div class="encodings">
@@ -410,7 +410,7 @@
 
     <aside class="legend">
       <div class="card">
-        <h3>Segment</h3>
+        <h2>Segment</h2>
         <div class="body">
           <div class="lg"><i style="background:var(--series-1)"></i>Consumer<span>50.6%</span></div>
           <div class="lg"><i style="background:var(--series-2)"></i>Corporate<span>30.7%</span></div>
