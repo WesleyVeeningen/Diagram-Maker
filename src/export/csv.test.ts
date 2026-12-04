@@ -10,7 +10,7 @@ import { loadDataSource } from '../data/load.ts';
 import { createNodeEngine } from '../data/nodeEngine.ts';
 import { ordersSheet } from '../spec/examples/orders.ts';
 import type { DataSource } from '../spec/index.ts';
-import { csvText, toCSV } from './csv.ts';
+import { csvText, escapeFormula, toCSV } from './csv.ts';
 import { parseCsv } from './testing.ts';
 
 describe('csvText on plain rows', () => {
@@ -89,6 +89,66 @@ describe('csvText on plain rows', () => {
     });
 });
 
+describe('formula injection (OWASP CSV Injection)', () => {
+    // Payloads from the OWASP page and the usual bypasses
+    const payloads = [
+        '=1+1',
+        '=HYPERLINK("http://evil.example","Click")',
+        "+cmd|' /C calc'!A0",
+        "-2+3+cmd|' /C calc'!A0",
+        "@SUM(1+9)*cmd|' /C calc'!A0",
+        '\t=1+1',
+        '\r=1+1',
+        '\n=1+1',
+        '＝1+1',
+        '＠SUM(1)',
+    ];
+
+    it('puts an apostrophe in front of text a spreadsheet would run', () => {
+        for (const payload of payloads) expect(escapeFormula(payload)).toBe(`'${payload}`);
+    });
+
+    it('leaves ordinary text alone, and text that is just a number', () => {
+        for (const text of [
+            'East',
+            'a=b',
+            'Monitor 27" 4K',
+            '',
+            ' =1',
+            '-5',
+            '+0.25',
+            '-1e-3',
+            '.5',
+        ])
+            expect(escapeFormula(text)).toBe(text);
+    });
+
+    it('toCSV escapes text cells and captions, never numbers', async () => {
+        const rows = [
+            { name: '=1+1', profit: -5, note: '-2+3' },
+            { name: '@SUM(A1)', profit: -0.25, note: 'fine' },
+        ];
+        const text = await toCSV(rows, {
+            columns: ['name', 'profit', { name: 'note', caption: '=Note' }],
+        }).text();
+        expect(text).toBe("name,profit,'=Note\r\n'=1+1,-5,'-2+3\r\n'@SUM(A1),-0.25,fine\r\n");
+        // The values themselves are kept after the apostrophe
+        expect(parseCsv(text)[1]).toEqual(["'=1+1", '-5', "'-2+3"]);
+    });
+
+    it('quotes an escaped cell that needs it', () => {
+        expect(csvText([{ a: '=1,2' }, { a: '\r=1' }], { escapeFormulas: true })).toBe(
+            'a\r\n"\'=1,2"\r\n"\'\r=1"\r\n',
+        );
+    });
+
+    it('is off in csvText and can be turned off in toCSV', async () => {
+        const rows = [{ a: '=1+1' }];
+        expect(csvText(rows)).toBe('a\r\n=1+1\r\n');
+        expect(await toCSV(rows, { escapeFormulas: false }).text()).toBe('a\r\n=1+1\r\n');
+    });
+});
+
 describe('csvText on Arrow results', () => {
     let engine: QueryEngine;
     beforeAll(async () => {
@@ -142,6 +202,19 @@ describe('csvText on Arrow results', () => {
         expect(csvText(twice)).toBe(
             'city,n\r\nKraków,1.5\r\nZürich,2\r\nKraków,1.5\r\nZürich,2\r\n',
         );
+    });
+
+    it('escapes text from DuckDB, but negative numbers, decimals and dates stay numbers', async () => {
+        const result = await engine.run(`SELECT
+            '=cmd|''/C calc''!A0' AS payload,
+            '-5' AS text_number,
+            -5 AS int_neg,
+            -0.05::DECIMAL(10, 3) AS dec_neg,
+            -1.5::DOUBLE AS dbl_neg,
+            DATE '2024-02-29' AS d`);
+        const text = await toCSV(result).text();
+        const [, row] = parseCsv(text);
+        expect(row).toEqual(["'=cmd|'/C calc'!A0", '-5', '-5', '-0.050', '-1.5', '2024-02-29']);
     });
 
     it('throws on a column the result does not have', () => {

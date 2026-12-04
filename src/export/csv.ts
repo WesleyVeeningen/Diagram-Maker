@@ -1,6 +1,8 @@
 // CSV export: a query result as RFC 4180 text. Every value is written exactly as the
 // query returned it: numbers at full precision, dates and times as ISO 8601, null as an
 // empty field (an empty string is a quoted "" so the two stay apart), unicode as UTF-8.
+// Files for download also guard against formula injection (OWASP "CSV Injection"): a text
+// cell that a spreadsheet would read as a formula gets a leading apostrophe.
 import * as arrow from 'apache-arrow';
 import type { QueryResult } from '../data/engine.ts';
 import type { Scalar } from '../spec/index.ts';
@@ -21,6 +23,14 @@ export interface CsvOptions {
     columns?: readonly CsvColumn[];
     /** Start with a UTF-8 byte order mark, so Excel reads the file as UTF-8. Off by default. */
     bom?: boolean;
+    /**
+     * Neutralise text that a spreadsheet would run as a formula (it starts with = + - @, a
+     * tab or a line break) by putting an apostrophe in front, as OWASP recommends. Only text
+     * values and header captions are touched: numbers, dates and decimals never are, so a
+     * real -5 stays a number. On by default in toCSV (a file for people to open), off in
+     * csvText (the exact values, for code).
+     */
+    escapeFormulas?: boolean;
 }
 
 const BOM = '﻿';
@@ -34,25 +44,26 @@ export function csvText(source: CsvSource, options: CsvOptions = {}): string {
     const columns = (options.columns ?? defaultColumns(source, table)).map((column) =>
         typeof column === 'string' ? { name: column, caption: column } : column,
     );
+    const text = options.escapeFormulas ? escapeFormula : (value: string) => value;
 
     // One array of formatted values per column
     const cells: string[][] = columns.map((column) =>
         table
-            ? arrowColumn(table, column.name)
-            : rowColumn(source as readonly CsvRow[], column.name),
+            ? arrowColumn(table, column.name, text)
+            : rowColumn(source as readonly CsvRow[], column.name, text),
     );
 
     const rowCount = table ? table.numRows : (source as readonly CsvRow[]).length;
-    const lines = [columns.map((column) => quote(column.caption ?? column.name)).join(',')];
+    const lines = [columns.map((column) => quote(text(column.caption ?? column.name))).join(',')];
     for (let row = 0; row < rowCount; row++) {
         lines.push(cells.map((column) => column[row]).join(','));
     }
     return lines.join(NEWLINE) + NEWLINE;
 }
 
-/** The CSV as a file, `text/csv` in UTF-8. */
+/** The CSV as a file, `text/csv` in UTF-8, with formulas escaped unless asked not to. */
 export function toCSV(source: CsvSource, options: CsvOptions = {}): Blob {
-    const text = csvText(source, options);
+    const text = csvText(source, { ...options, escapeFormulas: options.escapeFormulas ?? true });
     return new Blob([options.bom ? BOM + text : text], { type: 'text/csv;charset=utf-8' });
 }
 
@@ -76,7 +87,10 @@ function defaultColumns(source: CsvSource, table: arrow.Table | null): string[] 
     return [...names];
 }
 
-function arrowColumn(table: arrow.Table, name: string): string[] {
+// What to do with a text value before it is quoted: escape it, or keep it as is
+type TextCell = (value: string) => string;
+
+function arrowColumn(table: arrow.Table, name: string, text: TextCell): string[] {
     const vector = table.getChild(name);
     if (!vector) throw new Error(`The result has no column "${name}"`);
     const out: string[] = [];
@@ -84,16 +98,17 @@ function arrowColumn(table: arrow.Table, name: string): string[] {
     let row = 0;
     for (const data of vector.data) {
         for (let i = 0; i < data.length; i++, row++) {
-            out.push(vector.isValid(row) ? quote(arrowValue(vector, row, data, i)) : '');
+            out.push(vector.isValid(row) ? quote(arrowValue(vector, row, data, i, text)) : '');
         }
     }
     return out;
 }
 
-function rowColumn(rows: readonly CsvRow[], name: string): string[] {
+function rowColumn(rows: readonly CsvRow[], name: string, text: TextCell): string[] {
     return rows.map((row) => {
         const value = row[name];
-        return value === null || value === undefined ? '' : quote(plainValue(value));
+        if (value === null || value === undefined) return '';
+        return quote(typeof value === 'string' ? text(value) : plainValue(value));
     });
 }
 
@@ -105,8 +120,28 @@ function quote(text: string): string {
     return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
+/**
+ * Formula injection (OWASP): Excel, Sheets and LibreOffice run a cell that starts with one of
+ * these as a formula, including the full-width forms some locales accept. A tab or line
+ * break in front is stripped first, so it can hide one.
+ */
+const FORMULA_START = /^[=+\-@\t\r\n＝＋－＠]/;
+// Text that is just a number ("-5", "+0.25", "1e-3") is no formula, so it is left alone
+const PLAIN_NUMBER = /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
+
+/** A text value a spreadsheet would run, made inert with a leading apostrophe. */
+export function escapeFormula(value: string): string {
+    return FORMULA_START.test(value) && !PLAIN_NUMBER.test(value) ? `'${value}` : value;
+}
+
 /** Value `row` of `vector`, which is value `i` of its chunk `data`. */
-function arrowValue(vector: arrow.Vector, row: number, data: arrow.Data, i: number): string {
+function arrowValue(
+    vector: arrow.Vector,
+    row: number,
+    data: arrow.Data,
+    i: number,
+    text: TextCell,
+): string {
     const type = data.type;
     if (arrow.DataType.isTimestamp(type)) {
         // The getter rounds to milliseconds; the raw value keeps micro- and nanoseconds
@@ -124,7 +159,8 @@ function arrowValue(vector: arrow.Vector, row: number, data: arrow.Data, i: numb
         // Arrow gives the unscaled integer; put the point back
         return withScale(String(vector.get(row)), type.scale);
     }
-    return plainValue(vector.get(row));
+    const value: unknown = vector.get(row);
+    return typeof value === 'string' ? text(value) : plainValue(value);
 }
 
 function plainValue(value: unknown): string {
