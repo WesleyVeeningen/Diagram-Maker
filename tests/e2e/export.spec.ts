@@ -195,11 +195,13 @@ test.describe('PDF', () => {
     });
 });
 
-test('download saves the file under a safe name', async ({ page }) => {
+test('download saves the file under a safe name, with formulas made inert', async ({ page }) => {
     await open(page);
     const rows = [
         { city: 'Łódź', product: 'Monitor 27" 4K', sales: 329 },
         { city: null, product: 'Desk Lamp, Brass', sales: 0.1 },
+        // Formula injection (#60): the text gets an apostrophe, the negative number doesn't
+        { city: '=HYPERLINK("http://evil.example")', product: '-', sales: -12.5 },
     ];
     const [file] = await Promise.all([
         page.waitForEvent('download'),
@@ -211,6 +213,7 @@ test('download saves the file under a safe name', async ({ page }) => {
     const bytes = await readFile((await file.path())!);
     expect(bytes.subarray(0, 3)).toEqual(Buffer.from([0xef, 0xbb, 0xbf]));
     expect(bytes.subarray(3).toString('utf8')).toBe(
-        'city,product,sales\r\nŁódź,"Monitor 27"" 4K",329\r\n,"Desk Lamp, Brass",0.1\r\n',
+        'city,product,sales\r\nŁódź,"Monitor 27"" 4K",329\r\n,"Desk Lamp, Brass",0.1\r\n' +
+            '"\'=HYPERLINK(""http://evil.example"")",\'-,-12.5\r\n',
     );
 });
