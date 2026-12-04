@@ -23,6 +23,7 @@ import {
 } from './filters/index.ts';
 import { quoteId } from './sql.ts';
 import { relationBefore, type Cte, type QueryStages } from './stages.ts';
+import { planTotals } from './totals.ts';
 import type { CompileOptions, PostStep, QueryColumn } from './types.ts';
 
 export interface StageContext {
@@ -117,19 +118,11 @@ export function addTableCalcs({ stages, columns, post, layout, tableCalcs }: Sta
     tableCalcs.plan({ stages, columns, post, layout });
 }
 
-// Step 8: grand totals and subtotals, from a separate totals query (architecture.md §7.5).
-// Leaving them out doesn't change any mark, so it's a warning.
-export function addTotals({ sheet, report }: StageContext) {
-    const { totals } = sheet;
-    if (totals.rowGrandTotals || totals.columnGrandTotals) {
-        report('warning', ['totals'], 'Grand totals are not drawn yet');
-    }
-    const shelves = ['columns', 'rows'] as const;
-    for (const shelf of shelves) {
-        sheet[shelf].forEach((pill, index) => {
-            if (pill.subtotals) report('warning', [shelf, index], 'Subtotals are not drawn yet');
-        });
-    }
+// Step 8: grand totals, subtotals and analytics totals, from a separate totals query
+// (architecture.md §7.5, compiler/totals.ts). src/render/analytics places them (#29).
+export function addTotals(context: StageContext) {
+    const step = planTotals(context);
+    if (step) context.post.push(step);
 }
 
 // Step 9: table calc filters (#21) → post steps that hide marks, after the table calcs

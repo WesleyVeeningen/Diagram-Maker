@@ -8,6 +8,9 @@
 // - Rows are remembered per data source and SQL. Undo, redo and swapping Rows and Columns
 //   (same SQL, other layout) draw again without asking DuckDB.
 // - A sheet that doesn't compile keeps its last good view; the diagnostics come with it.
+// - Totals (#29) are a second query next to the marks. src/render/analytics places them
+//   and computes the reference lines and trend lines before anything is drawn.
+import { analyticsConstant } from '../../calc/params/index.ts';
 import {
     assemble,
     compile,
@@ -17,8 +20,27 @@ import {
 } from '../../compiler/index.ts';
 import { isAbortError } from '../../data/index.ts';
 import { fromPaneGrid, type RenderInput } from '../../render/index.ts';
+import {
+    defaultParameterValue,
+    prepareView,
+    totalsStep,
+    type AnalyticsResult,
+} from '../../render/analytics/index.ts';
 import type { CompileResult } from '../../compiler/index.ts';
 import type { DataSource, Diagnostic, Parameter, Sheet } from '../../spec/index.ts';
+
+// Where a reference line on a parameter goes: its number (#25's analyticsConstant), or for
+// a date parameter on a time axis, its date as epoch ms
+function parameterLine(parameter: Parameter, parameters: Parameter[]): number | null {
+    const resolved = analyticsConstant(
+        { source: 'parameter', parameter: parameter.id },
+        parameters,
+    );
+    if (resolved?.ok) return resolved.value;
+    return parameter.dataType === 'date' || parameter.dataType === 'datetime'
+        ? defaultParameterValue(parameter)
+        : null;
+}
 
 export interface View {
     sheetId: string;
@@ -27,6 +49,8 @@ export interface View {
     // The query's columns: which field (and date cut) each row value belongs to, so a
     // selected mark can be read back as field values (dashboard actions, #28)
     columns: QueryColumn[];
+    // Reference lines, bands and trend lines to draw over the marks (#29)
+    analytics: AnalyticsResult;
 }
 
 export interface ViewState {
@@ -123,26 +147,45 @@ export function createViewPipeline(options: PipelineOptions): ViewPipeline {
                 set({ phase: 'empty', diagnostics }, revision);
                 return;
             }
+            const totalsSql = totalsStep(compiled.plan)?.sql ?? null;
 
-            // 3. Assemble and adapt for the renderer
-            const show = (rows: Row[]) => {
+            // 3. Assemble, place totals, compute analytics, adapt for the renderer
+            const show = (rows: Row[], totalRows: Row[] | null, totalsError?: string) => {
                 const grid = assemble(compiled, rows);
+                const prepared = prepareView({
+                    sheet,
+                    input: withFullKeys(fromPaneGrid(grid, compiled.paneLayout), compiled),
+                    compiled,
+                    grid,
+                    totalRows,
+                    parameters,
+                    parameterValue: (parameter) => parameterLine(parameter, parameters),
+                });
                 const view = {
                     sheetId: sheet.id,
                     grid,
-                    input: withFullKeys(fromPaneGrid(grid, compiled.paneLayout), compiled),
                     columns: compiled.plan.columns,
+                    ...prepared,
                 };
-                set(
-                    { phase: 'ready', view, diagnostics: [...diagnostics, ...grid.warnings] },
-                    revision,
-                );
+                const warnings: Diagnostic[] = [...grid.warnings];
+                if (totalsError) {
+                    warnings.push({
+                        severity: 'warning',
+                        message: `Totals failed: ${totalsError}`,
+                        path: ['totals'],
+                    });
+                }
+                for (const message of prepared.analytics.warnings) {
+                    warnings.push({ severity: 'warning', message, path: ['analytics'] });
+                }
+                set({ phase: 'ready', view, diagnostics: [...diagnostics, ...warnings] }, revision);
             };
 
             // 2. Query, unless this SQL already ran on this data
             const rows = cached(dataSource, sql);
-            if (rows) {
-                show(rows);
+            const totalRows = totalsSql === null ? null : cached(dataSource, totalsSql);
+            if (rows && (totalsSql === null || totalRows)) {
+                show(rows, totalRows ?? null);
                 return;
             }
             set({ phase: 'loading', view: last, diagnostics }, revision);
@@ -150,9 +193,30 @@ export function createViewPipeline(options: PipelineOptions): ViewPipeline {
                 const controller = new AbortController();
                 running = controller;
                 try {
-                    const result = await options.query(sql, controller.signal);
+                    // A failed totals query loses the totals, not the view
+                    const totals =
+                        totalsSql === null
+                            ? null
+                            : options.query(totalsSql, controller.signal).then(
+                                  (result) => {
+                                      remember(dataSource, totalsSql, result);
+                                      return result;
+                                  },
+                                  (error: unknown) => {
+                                      if (isAbortError(error)) throw error;
+                                      console.error('Totals query failed:', error);
+                                      return error instanceof Error
+                                          ? error
+                                          : new Error(String(error));
+                                  },
+                              );
+                    // Awaited below; until then an abort mustn't surface as unhandled
+                    totals?.catch(() => undefined);
+                    const result = rows ?? (await options.query(sql, controller.signal));
                     remember(dataSource, sql, result);
-                    show(result);
+                    const totalResult = await totals;
+                    if (totalResult instanceof Error) show(result, null, totalResult.message);
+                    else show(result, totalResult);
                 } catch (error) {
                     // A newer revision took over: nothing to report
                     if (isAbortError(error) || revision !== state.revision) return;

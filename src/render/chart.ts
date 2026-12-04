@@ -1,6 +1,7 @@
 // An interactive chart in a DOM element: canvas, tooltip, hover, select and highlight.
 // The UI (src/ui/canvas, #19) owns where selection lives; this only reports changes.
 
+import { hitAnnotation } from './analytics/draw.ts';
 import { createCanvasRenderer, type Renderer } from './renderer.ts';
 import { buildScene } from './scene.ts';
 import type {
@@ -11,20 +12,33 @@ import type {
     RenderEncoding,
     Row,
     Scene,
+    SceneAnnotation,
     SceneMark,
     Size,
+    TooltipRow,
 } from './types.ts';
+
+/** Adds to a built scene, like the analytics overlays (src/render/analytics). */
+export type SceneOverlay = (scene: Scene, theme: ChartTheme) => Scene;
 
 export interface ChartOptions {
     theme: ChartTheme;
     /** Called after a click or Escape changes the selection. */
     onSelectionChange?: (keys: MarkKey[]) => void;
     onHover?: (mark: SceneMark | null) => void;
+    /** Right-click on an analytics overlay. Point is in client coordinates. */
+    onAnnotationMenu?: (annotation: SceneAnnotation, point: { x: number; y: number }) => void;
     dpr?: number;
 }
 
 export interface Chart {
-    render(layout: PaneLayout, rows: readonly Row[], encoding: RenderEncoding, size: Size): Scene;
+    render(
+        layout: PaneLayout,
+        rows: readonly Row[],
+        encoding: RenderEncoding,
+        size: Size,
+        overlay?: SceneOverlay,
+    ): Scene;
     setSelection(keys: MarkKey[]): void;
     setHighlight(keys: MarkKey[]): void;
     setTheme(theme: ChartTheme): void;
@@ -75,6 +89,7 @@ export function createChart(container: HTMLElement, options: ChartOptions): Char
         rows: readonly Row[];
         encoding: RenderEncoding;
         size: Size;
+        overlay?: SceneOverlay;
     } | null = null;
     let hovered: SceneMark | null = null;
 
@@ -99,7 +114,11 @@ export function createChart(container: HTMLElement, options: ChartOptions): Char
             renderer.setState({ hover: mark?.key ?? null });
             options.onHover?.(mark);
         }
+        // Off the marks, a reference line, band or trend line can answer
+        const scene = renderer.scene;
+        const annotation = !mark && scene ? hitAnnotation(scene, x, y) : null;
         if (mark) tip.show(mark, x, y);
+        else if (annotation) tip.show(annotation, x, y);
         else tip.hide();
     };
     const onLeave = () => {
@@ -141,6 +160,16 @@ export function createChart(container: HTMLElement, options: ChartOptions): Char
             setSelection([...keys.values()], true);
         } else if (selection.length) setSelection([], true);
     };
+    const onContextMenu = (e: MouseEvent) => {
+        const scene = renderer.scene;
+        if (!scene || !options.onAnnotationMenu) return;
+        const { x, y } = point(e);
+        const annotation = hitAnnotation(scene, x, y);
+        if (!annotation) return;
+        e.preventDefault();
+        tip.hide();
+        options.onAnnotationMenu(annotation, { x: e.clientX, y: e.clientY });
+    };
     const onKey = (e: KeyboardEvent) => {
         // Keyboard actions never animate.
         if (e.key === 'Escape' && selection.length) {
@@ -152,22 +181,24 @@ export function createChart(container: HTMLElement, options: ChartOptions): Char
     canvas.addEventListener('pointermove', onMove);
     canvas.addEventListener('pointerleave', onLeave);
     canvas.addEventListener('click', onClick);
+    canvas.addEventListener('contextmenu', onContextMenu);
     container.addEventListener('keydown', onKey);
 
     const rebuild = () => {
         if (!last) return null;
-        const scene = buildScene(last.layout, last.rows, last.encoding, {
+        const built = buildScene(last.layout, last.rows, last.encoding, {
             theme,
             size: last.size,
             measureText,
         });
+        const scene = last.overlay ? last.overlay(built, theme) : built;
         renderer.draw(scene);
         return scene;
     };
 
     return {
-        render(layout, rows, encoding, size) {
-            last = { layout, rows, encoding, size };
+        render(layout, rows, encoding, size, overlay) {
+            last = { layout, rows, encoding, size, overlay };
             hovered = null;
             tip.hide();
             return rebuild()!;
@@ -190,6 +221,7 @@ export function createChart(container: HTMLElement, options: ChartOptions): Char
             canvas.removeEventListener('pointermove', onMove);
             canvas.removeEventListener('pointerleave', onLeave);
             canvas.removeEventListener('click', onClick);
+            canvas.removeEventListener('contextmenu', onContextMenu);
             container.removeEventListener('keydown', onKey);
             renderer.destroy();
             canvas.remove();
@@ -272,7 +304,11 @@ function createTooltip(container: HTMLElement, theme: () => ChartTheme) {
     style();
 
     return {
-        show(mark: SceneMark, x: number, y: number) {
+        show(
+            mark: { color: string; tooltip: { title: string; rows: TooltipRow[] } },
+            x: number,
+            y: number,
+        ) {
             const t = theme();
             swatch.style.background = mark.color;
             titleText.textContent = mark.tooltip.title;

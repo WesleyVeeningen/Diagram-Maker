@@ -69,6 +69,20 @@ export type PostStep =
     // Step 8: a table calc writes its column on every mark (src/calc/table-calcs)
     | { kind: 'tableCalc'; calc: ResolvedTableCalc }
     | { kind: 'unpivotMeasureValues'; measures: MeasureValuesMember[] }
+    // Step 8: grand totals, subtotals and analytics totals (#29, compiler/totals.ts). `sql`
+    // re-aggregates the rows of the surviving marks for each grouping set; null when the
+    // totals come from the marks alone (Total using Sum, Average, ...). assemble() skips
+    // this step: src/render/analytics places the total rows in the grid.
+    | {
+          kind: 'totals';
+          sql: string | null;
+          // The view's dimension columns, in the order of the GROUPING() bits
+          dims: string[];
+          // Total lines per shelf, as the number of header levels each one keeps: 0 is
+          // the grand total, k a subtotal under level k - 1
+          rowLevels: number[];
+          colLevels: number[];
+      }
     // Step 9: hide the marks whose value in `column` fails the test. Never recomputes step 8.
     | { kind: 'tableCalcFilter'; filter: Id; column: string; keep: MarkTest };
 

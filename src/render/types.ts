@@ -307,11 +307,29 @@ export interface SceneSeries {
     marks: number[];
 }
 
+/**
+ * Where values sit along one axis of a pane, so overlays (src/render/analytics) can place
+ * reference lines and trend lines the way the marks were placed.
+ */
+export interface PaneScale {
+    axis: AxisId;
+    /** The column the axis reads. */
+    field: string;
+    /** Values are ISO dates, and `domain` counts ms since the epoch. */
+    time: boolean;
+    /** The axis domain after rounding to ticks. */
+    domain: [number, number];
+    /** px where domain[0] and domain[1] sit. */
+    range: [number, number];
+}
+
 export interface ScenePane {
     index: number;
     rect: Rect;
     /** Some mark pokes out of the pane, so the backends clip to it. */
     clip: boolean;
+    x?: PaneScale;
+    y?: PaneScale;
 }
 
 export type HeaderKey = { axis: 'row' | 'col'; path: Scalar[] };
@@ -343,6 +361,22 @@ export interface SceneLegend {
     stops?: string[];
 }
 
+/** A reference line, band or trend line drawn with the marks (src/render/analytics, #29). */
+export interface SceneAnnotation {
+    /** The analytics item it draws. */
+    item: Id;
+    kind: 'referenceLine' | 'referenceBand' | 'distributionBand' | 'trendLine';
+    pane: number;
+    /** Where the pointer finds it: a polyline as x, y pairs (lines), or a rectangle (bands). */
+    hit: { type: 'polyline'; points: number[] } | { type: 'rect'; rect: Rect };
+    color: string;
+    tooltip: { title: string; rows: TooltipRow[] };
+    /** What it shows in axis units: a line's value, a band's edges, a distribution's cuts. */
+    values: number[];
+    /** Trend lines: the fit. */
+    stats?: { rSquared: number; pValue: number; coefficients: number[]; n: number };
+}
+
 export interface Scene {
     width: number;
     height: number;
@@ -358,6 +392,8 @@ export interface Scene {
     headers: SceneHeader[];
     axes: SceneAxis[];
     legends: SceneLegend[];
+    /** Analytics overlays that answer hover, in drawing order. */
+    annotations?: SceneAnnotation[];
     /** Hover outline and dimming colours, so the backends need no theme. */
     style: {
         hover: string;

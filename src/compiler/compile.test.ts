@@ -560,7 +560,7 @@ describe('compile: stages owned by later issues', () => {
         ]);
     });
 
-    it('warns, but still compiles, for totals that are not drawn yet', () => {
+    it('plans no totals where there is nothing to total over', () => {
         const result = compile(
             sheetWith({
                 rows: [
@@ -587,11 +587,11 @@ describe('compile: stages owned by later issues', () => {
             }),
             ordersDataSource,
         );
+        // Row grand totals need column headers, and a subtotal on the innermost level would
+        // repeat every mark (#29)
         expect(result.ok).toBe(true);
-        expect(result.diagnostics.map((d) => `${d.path.join('.')}: ${d.message}`)).toEqual([
-            'totals: Grand totals are not drawn yet',
-            'rows.0: Subtotals are not drawn yet',
-        ]);
+        expect(result.diagnostics).toEqual([]);
+        if (result.ok) expect(result.plan.post.some((step) => step.kind === 'totals')).toBe(false);
     });
 
     it('sorts headers alphabetically descending, nulls still last', () => {

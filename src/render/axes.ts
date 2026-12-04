@@ -18,6 +18,8 @@ export interface AxisScale {
     norm(v: Scalar): number;
     /** Where zero sits, clamped into the domain. The baseline for bars and areas. */
     zero: number;
+    /** The domain after rounding to ticks. Time axes count ms since the epoch. */
+    domain: [number, number];
     ticks: Tick[];
 }
 
@@ -52,7 +54,15 @@ export function axisScale(
         let ticks = make(count);
         while (axis.orientation === 'x' && count > 2 && overlaps(ticks, length, measure, tickFont))
             ticks = make(--count);
-        return { axis, title, time, norm: (v) => s(parseTime(v)), zero: 0, ticks };
+        return {
+            axis,
+            title,
+            time,
+            norm: (v) => s(parseTime(v)),
+            zero: 0,
+            domain: [lo, hi],
+            ticks,
+        };
     }
 
     let [lo, hi] = axis.domain as [number, number];
@@ -82,6 +92,7 @@ export function axisScale(
         time,
         norm: (v) => (typeof v === 'number' ? s(v) : NaN),
         zero: a > 0 ? 0 : b < 0 ? 1 : s(0),
+        domain: [a, b],
         ticks,
     };
 }

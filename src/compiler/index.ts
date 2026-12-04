@@ -21,3 +21,4 @@ export {
     relativeDateRange,
     type MarkTest,
 } from './filters/index.ts';
+export { GROUPING_COLUMN, groupingMask, type TotalsStep } from './totals.ts';

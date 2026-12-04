@@ -1,0 +1,314 @@
+/* The Analytics pane, its drop zones over the view and its dialogs. Semantic tokens only
+   (src/ui/theme/tokens.css). The modal frame (.dm-dialog, head, foot) comes from the calc
+   editor and the menu from editor.css.
+
+   Motion: the drop zones appear a few times a session, so they fade and scale in from 0.97
+   (--dur-fast, strong ease-out); with reduced motion they only fade. A target answers the
+   pointer with a colour change only. The ghost follows the pointer through transform with
+   no transition, so it never lags behind. */
+
+/* ---------- the pane ---------- */
+.dm-an {
+    display: flex;
+    flex-direction: column;
+}
+.dm-an-item .dm-icon {
+    color: var(--ink-3);
+}
+@media (hover: hover) and (pointer: fine) {
+    .dm-an-item:hover {
+        background: var(--surface-hover);
+    }
+}
+.dm-an-item:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+}
+.dm-an-heading {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--space-2);
+    cursor: default;
+}
+.dm-an-empty {
+    margin: var(--space-2) var(--space-4);
+    color: var(--ink-3);
+    font-size: var(--text-sm);
+}
+.dm-an-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.dm-an-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 36px;
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+    border-radius: var(--radius-control);
+}
+@media (hover: hover) and (pointer: fine) {
+    .dm-an-row:hover {
+        background: var(--surface-hover);
+    }
+}
+.dm-an-row-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+.dm-an-row-label,
+.dm-an-row-detail {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.dm-an-row-label {
+    color: var(--ink-1);
+    font-size: var(--text-sm);
+}
+.dm-an-row-detail {
+    color: var(--ink-3);
+    font-size: var(--text-xs);
+}
+
+/* ---------- the ghost under the pointer ---------- */
+.dm-an-ghost {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    height: var(--pill-h);
+    padding: 0 var(--space-4);
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface-raised);
+    color: var(--ink-1);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+    box-shadow: var(--shadow-drag);
+    pointer-events: none;
+    will-change: transform;
+}
+.dm-an-ghost.is-over {
+    border-color: var(--accent);
+}
+
+/* ---------- drop zones over the view ---------- */
+.dm-an-zones {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: var(--space-7) var(--space-6);
+    background: color-mix(in srgb, var(--surface-canvas), transparent 30%);
+    pointer-events: none;
+    animation: dm-an-fade var(--dur-fast) var(--ease-out-strong);
+}
+.dm-an-card {
+    width: min(420px, 100%);
+    padding: var(--space-5) var(--space-6) var(--space-6);
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-panel);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-pop);
+    pointer-events: auto;
+    animation: dm-an-in var(--dur-fast) var(--ease-out-strong);
+}
+@keyframes dm-an-fade {
+    from {
+        opacity: 0;
+    }
+}
+@keyframes dm-an-in {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .dm-an-card {
+        animation-name: dm-an-fade;
+    }
+}
+.dm-an-card-title {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    margin: 0 0 var(--space-4);
+    color: var(--ink-1);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+}
+.dm-an-card-hint {
+    margin-left: auto;
+    color: var(--ink-3);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-regular);
+}
+.dm-an-card-empty {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+}
+.dm-an-grid {
+    display: grid;
+    grid-template-columns: minmax(0, auto) repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--space-3);
+}
+.dm-an-stack {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: var(--space-3);
+}
+.dm-an-axis {
+    max-width: 140px;
+    overflow: hidden;
+    padding-right: var(--space-2);
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.dm-an-target {
+    height: 44px;
+    padding: 0 var(--space-4);
+    border: var(--hairline) dashed var(--rule-strong);
+    border-radius: var(--radius-control);
+    background: var(--surface-canvas);
+    color: var(--ink-2);
+    font: inherit;
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition:
+        background-color var(--dur-fast) ease,
+        border-color var(--dur-fast) ease,
+        color var(--dur-fast) ease;
+}
+.dm-an-target[data-over],
+.dm-an-target:focus-visible {
+    border-style: solid;
+    border-color: var(--accent-strong);
+    background: var(--accent-wash);
+    color: var(--accent-ink);
+    outline: none;
+}
+@media (hover: hover) and (pointer: fine) {
+    .dm-an-zones[data-mode='keyboard'] .dm-an-target:not([aria-disabled='true']):hover {
+        border-color: var(--accent-strong);
+        color: var(--ink-1);
+    }
+}
+.dm-an-target[aria-disabled='true'] {
+    border-color: var(--rule);
+    background: transparent;
+    color: var(--ink-3);
+    cursor: not-allowed;
+}
+
+/* ---------- dialogs ---------- */
+.dm-an-dialog {
+    width: min(460px, 100%);
+}
+.dm-an-of {
+    color: var(--ink-2);
+    font-weight: var(--weight-regular);
+}
+.dm-an-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    min-height: 0;
+    overflow: auto;
+    padding: var(--space-2) var(--space-6) var(--space-5);
+}
+.dm-an-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.dm-an-section .dm-segmented {
+    align-self: flex-start;
+}
+.dm-an-label {
+    padding: 0;
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+}
+.dm-an-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+}
+.dm-an-row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: var(--space-3);
+}
+.dm-an-dialog select,
+.dm-an-dialog input[type='number'],
+.dm-an-dialog input[type='text'] {
+    height: 28px;
+    min-width: 0;
+    padding: 0 var(--space-4);
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background: var(--surface-canvas);
+    color: var(--ink-1);
+    font: inherit;
+    font-size: var(--text-sm);
+}
+.dm-an-dialog select:focus-visible,
+.dm-an-dialog input:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+}
+.dm-an-dialog select:disabled {
+    color: var(--ink-3);
+    cursor: default;
+}
+.dm-an-check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 24px;
+    font-size: var(--text-sm);
+    cursor: pointer;
+}
+.dm-an-check input {
+    margin: 0;
+    accent-color: var(--accent);
+}
+.dm-an-note {
+    margin: 0;
+    color: var(--ink-3);
+    font-size: var(--text-xs);
+}
+.dm-an-error {
+    flex: 1;
+    margin: 0;
+    color: var(--status-critical);
+    font-size: var(--text-xs);
+}
+.dm-an-spacer {
+    flex: 1;
+}

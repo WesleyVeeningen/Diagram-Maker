@@ -2,8 +2,10 @@
 // from the query result. Spec changes go through the pipeline (compile → DuckDB →
 // assemble); the theme, a resize, hover and selection only redraw.
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { analyticsOverlay } from '../../render/analytics/index.ts';
 import { createChart, toSVG, type Chart, type Scene, type Size } from '../../render/index.ts';
 import type { DataSource, Diagnostic, Sheet } from '../../spec/index.ts';
+import { AnalyticsLayer, useAnalyticsUi } from '../analytics/index.ts';
 import { useEditor } from '../context.ts';
 import { HeaderDrill } from '../data-pane/HeaderDrill.tsx';
 import { ParameterControls } from '../data-pane/ParameterControls.tsx';
@@ -110,7 +112,14 @@ export function SheetView({ sheet, dataSource }: { sheet: Sheet; dataSource: Dat
     // The chart: made once, follows the theme, measures its box
     useEffect(() => {
         const host = hostRef.current!;
-        const chart = createChart(host, { theme: chartTheme(currentThemeMode()) });
+        const chart = createChart(host, {
+            theme: chartTheme(currentThemeMode()),
+            // Right-click on a reference line or trend line: its Edit / Remove menu
+            onAnnotationMenu: (annotation, at) =>
+                useAnalyticsUi.setState({
+                    menu: { itemId: annotation.item, x: at.x, y: at.y },
+                }),
+        });
         chartRef.current = chart;
         const stopTheme = watchThemeMode((mode) => chart.setTheme(chartTheme(mode)));
         const observer = new ResizeObserver(([entry]) => {
@@ -136,7 +145,13 @@ export function SheetView({ sheet, dataSource }: { sheet: Sheet; dataSource: Dat
     useEffect(() => {
         const chart = chartRef.current;
         if (!chart || !view || !size || size.width === 0 || size.height === 0) return;
-        const scene = chart.render(view.input.layout, view.input.rows, view.input.encoding, size);
+        const scene = chart.render(
+            view.input.layout,
+            view.input.rows,
+            view.input.encoding,
+            size,
+            analyticsOverlay(view.analytics),
+        );
         setDrawing({ scene, input: view.input });
     }, [view, size]);
 
@@ -199,6 +214,11 @@ export function SheetView({ sheet, dataSource }: { sheet: Sheet; dataSource: Dat
                             scene={sceneOf}
                         />
                     ) : null}
+                    <AnalyticsLayer
+                        sheet={sheet}
+                        dataSource={dataSource}
+                        input={drawn ? view?.input : undefined}
+                    />
                 </div>
             </article>
             {drawn && drawing ? (
