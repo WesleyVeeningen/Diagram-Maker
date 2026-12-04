@@ -17,7 +17,6 @@ if (result.ok && result.sql) {
 | `compile.ts`    | `compile(sheet, dataSource)`: shelves → algebra, columns, Marks cards, pane layout, SQL           |
 | `columns.ts`    | A pill → a query column (`d0`, `m0`, ...): field SQL, date parts, aggregation, captions           |
 | `algebra.ts`    | Table algebra from a shelf (nest, cross, concat, dual-axis layer) and printing it                 |
-| `markType.ts`   | The Automatic mark rule (vizql.md §3)                                                             |
 | `stages.ts`     | The CTE chain and `renderSql()`                                                                   |
 | `extensions.ts` | One function per stage that later issues own                                                      |
 | `sql.ts`        | `quoteId`, `literal`, date parts and truncations, aggregates                                      |
@@ -60,4 +59,4 @@ Until then those functions report what the sheet needs as an error diagnostic, s
 - **Show Empty** pads with the values present in the result. It doesn't run a separate domain query yet.
 - **Axis ranges** are shared by every pane and every page, so the axis doesn't jump while paging. Measure axes include zero; stacked marks use the stack totals.
 - **Marks cards that split marks differently** (Color only on the second card of a dual axis) need one query per level of detail and are reported for now.
-- **The Automatic mark rule** lives here and in Show Me (#17). #19 should make one call the other.
+- **The Automatic mark rule** lives in Show Me (`autoMarkType`, #17). `compile()` calls it, so a suggestion and the compiled view never disagree.

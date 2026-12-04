@@ -2,20 +2,19 @@
 // DuckDB (one marks query, built as the CTE chain in stages.ts) and how the answer will be
 // laid out (the pane layout). assemble() fills the layout with the rows that come back.
 import {
-    isDateType,
     isGeneratedField,
     MEASURE_NAMES,
     MEASURE_VALUES,
     sheetPills,
     type DataSource,
     type Diagnostic,
-    type GeoRole,
     type Id,
     type MarksLayer,
     type Pill,
     type ResolvedPill,
     type Sheet,
 } from '../spec/index.ts';
+import { autoMarkType } from '../showme/index.ts';
 import { formatAlgebra, shelfAlgebra } from './algebra.ts';
 import {
     createColumnSet,
@@ -25,7 +24,6 @@ import {
     type Report,
 } from './columns.ts';
 import { stageExtensions } from './extensions.ts';
-import { automaticMarkType, type InnerPill } from './markType.ts';
 import { quoteId } from './sql.ts';
 import { emptyStages, renderSql } from './stages.ts';
 import {
@@ -219,27 +217,6 @@ export function compile(
         );
     });
 
-    // The innermost pill of a shelf, as seen from one Marks card
-    function innerPill(shelf: ShelfLayout, layer: MarksLayer): InnerPill | undefined {
-        const shelfAxisPills = shelf.axes.flatMap((slot) => slot.pills);
-        const axisPill =
-            shelfAxisPills.find((candidate) => candidate.layer === layer.id) ?? shelfAxisPills[0];
-        const pillId = axisPill?.pill ?? shelf.headers.at(-1)?.pill;
-        if (!pillId) return undefined;
-
-        const resolved = resolvedPills.get(pillId);
-        const continuous = axisPill !== undefined;
-        return {
-            continuous,
-            continuousDate:
-                continuous &&
-                resolved?.role === 'dimension' &&
-                isDateType(resolved.dataType) &&
-                resolved.field !== undefined,
-            geoRole: resolved?.field?.geoRole,
-        };
-    }
-
     // Every discrete column a card adds to the level of detail
     const lodByLayer = new Map<Id, string[]>();
 
@@ -250,7 +227,6 @@ export function compile(
             return index === undefined ? path : [...path, index];
         };
         const lod: string[] = [];
-        const geoRoles: GeoRole[] = [];
 
         function encodingRef(pill: Pill, path: Path, onTooltip = false) {
             const resolved = resolveOrReport(pill, dataSource, path, report);
@@ -267,9 +243,6 @@ export function compile(
             const splitsMarks =
                 !onTooltip && (resolved.role === 'dimension' || pill.field === MEASURE_NAMES);
             if (splitsMarks) lod.push(column);
-            if (!onTooltip && resolved.kind === 'discrete' && resolved.field?.geoRole) {
-                geoRoles.push(resolved.field.geoRole);
-            }
             return ref;
         }
 
@@ -293,12 +266,11 @@ export function compile(
         lodByLayer.set(layer.id, lod);
 
         const automatic = layer.markType === 'auto';
+        // The Automatic rule lives in Show Me (#17), so the compiler and its suggestions
+        // always agree on what a card draws
         const markType: ResolvedMarkType =
             layer.markType === 'auto'
-                ? automaticMarkType(innerPill(columns, layer), innerPill(rows, layer), {
-                      geoRoles,
-                      continuousColor: layout.color?.kind === 'continuous',
-                  })
+                ? autoMarkType(sheet, dataSource.fields, layer.id)
                 : layer.markType;
 
         const stack = sheet.options.stack;

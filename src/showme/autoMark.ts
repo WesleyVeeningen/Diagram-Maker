@@ -1,5 +1,6 @@
 // The "Automatic" mark type: which mark a Marks card draws when its type is 'auto'.
-// See docs/recon/vizql.md §3 "How Automatic picks a mark".
+// See docs/recon/vizql.md §3 "How Automatic picks a mark". The compiler calls this too, so
+// it is the one copy of the rule.
 import {
     isDateType,
     resolvePill,
