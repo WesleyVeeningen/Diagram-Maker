@@ -55,6 +55,7 @@ Until then those functions report what the sheet needs as an error diagnostic, s
 
 ## Choices worth knowing
 
+- **Columns by field id.** The SQL reads `dsv_<data source id>`, which `src/data` builds with every column field under its id (cast to its type). `CompileOptions.source` picks another relation.
 - **Integer sums** are cast to `BIGINT`. DuckDB sums integers into a 128-bit `HUGEINT`, which Arrow hands over as a decimal.
 - **Show Empty** pads with the values present in the result. It doesn't run a separate domain query yet.
 - **Axis ranges** are shared by every pane and every page, so the axis doesn't jump while paging. Measure axes include zero; stacked marks use the stack totals.

@@ -2,13 +2,17 @@
 // The compiled SQL, run for real: DuckDB (blocking Node build) on fixtures/orders.csv.
 // 1. Every fixtures/expected answer the compiler can express today must match, money
 //    within 0.005. The ones that need later features are listed as todos with their issue.
+//    They also run on the view src/data (#12) builds, with the fields it infers.
 // 2. Every vizql.md example runs, and its pane grid matches what the raw rows say.
 import fs from 'node:fs';
 import path from 'node:path';
 import { ordersDataSource, ordersSheet } from '../spec/examples/orders.ts';
-import type { Pill, Scalar, Sheet } from '../spec/index.ts';
+import type { DataSource, Pill, Scalar, Sheet } from '../spec/index.ts';
 import { assemble, compareValues } from './assemble.ts';
-import { openOrders } from './duckdbTesting.ts';
+import { openOrders, ordersCsvPath, plainRows } from './duckdbTesting.ts';
+import type { QueryEngine } from '../data/engine.ts';
+import { loadDataSource } from '../data/load.ts';
+import { createNodeEngine } from '../data/nodeEngine.ts';
 import { datePartSql, dateTruncSql } from './sql.ts';
 import { compileOk, exampleSheet } from './testing.ts';
 import type { Row } from './types.ts';
@@ -191,6 +195,33 @@ const laterCases: { file: string; issue: string; needs: string }[] = [
     { file: 'fixed-lod-customer-cohort-by-year', issue: '#24', needs: 'a FIXED LOD' },
 ];
 
+// Same rows as the expected file, in the same order (the fixtures sort the way the view does)
+function checkExpected(testCase: ExpectedCase, compiled: CompiledSheet, rows: Row[]) {
+    const expected = readExpected(testCase.file).result;
+    expect(rows).toHaveLength(expected.length);
+
+    expected.forEach((expectedRow, index) => {
+        for (const [key, spec] of Object.entries(testCase.keys)) {
+            const column = compiled.plan.columns.find((c) => c.pills.includes(spec.pill));
+            if (!column) throw new Error(`No column for ${spec.pill}`);
+            const raw = rows[index][column.name];
+            const actual = spec.format ? spec.format(raw) : raw;
+            const wanted = expectedRow[key];
+            const where = `${testCase.file} row ${index} ${key}`;
+
+            if (typeof wanted === 'number' && typeof actual === 'number') {
+                expect(Math.abs(actual - wanted), where).toBeLessThanOrEqual(
+                    spec.tolerance ?? 0.005,
+                );
+            } else {
+                expect(actual, where).toEqual(wanted);
+            }
+        }
+    });
+}
+
+type CompiledSheet = ReturnType<typeof compileOk>;
+
 describe('compiled SQL against fixtures/expected', () => {
     it('covers every expected file, now or as a todo', () => {
         const files = fs
@@ -206,34 +237,36 @@ describe('compiled SQL against fixtures/expected', () => {
         it(testCase.file, () => {
             const sheet = ordersSheet('sheet1', testCase.file, testCase.sheet);
             const compiled = compileOk(sheet, ordersDataSource);
-            const rows = db.run(compiled.sql ?? '');
-            const expected = readExpected(testCase.file).result;
-
-            // Same rows, in the same order (the fixtures sort the way the view does)
-            expect(rows).toHaveLength(expected.length);
-            expected.forEach((expectedRow, index) => {
-                for (const [key, spec] of Object.entries(testCase.keys)) {
-                    const column = compiled.plan.columns.find((c) => c.pills.includes(spec.pill));
-                    if (!column) throw new Error(`No column for ${spec.pill}`);
-                    const raw = rows[index][column.name];
-                    const actual = spec.format ? spec.format(raw) : raw;
-                    const wanted = expectedRow[key];
-                    const where = `${testCase.file} row ${index} ${key}`;
-
-                    if (typeof wanted === 'number' && typeof actual === 'number') {
-                        expect(Math.abs(actual - wanted), where).toBeLessThanOrEqual(
-                            spec.tolerance ?? 0.005,
-                        );
-                    } else {
-                        expect(actual, where).toEqual(wanted);
-                    }
-                }
-            });
+            checkExpected(testCase, compiled, db.run(compiled.sql ?? ''));
         });
     }
 
     for (const later of laterCases) {
         it.todo(`${later.file}: needs ${later.needs} (${later.issue})`);
+    }
+});
+
+// The same answers through src/data (#12): its loader builds the table and view and infers
+// the fields, its engine runs the SQL
+describe('compiled SQL on the view src/data builds', () => {
+    let engine: QueryEngine;
+    let loaded: DataSource;
+
+    beforeAll(async () => {
+        engine = await createNodeEngine();
+        const bytes = fs.readFileSync(ordersCsvPath);
+        loaded = await loadDataSource(engine, { name: 'orders.csv', bytes });
+    });
+
+    afterAll(() => engine?.close());
+
+    for (const testCase of expectedCases) {
+        it(testCase.file, async () => {
+            const sheet = ordersSheet('sheet1', testCase.file, testCase.sheet);
+            const compiled = compileOk(sheet, loaded);
+            const result = await engine.run(compiled.sql ?? '');
+            checkExpected(testCase, compiled, plainRows(result.arrow));
+        });
     }
 });
 

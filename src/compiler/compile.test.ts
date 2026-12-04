@@ -152,6 +152,17 @@ describe('compile: shelves', () => {
         ]);
     });
 
+    it('reads columns by field id, the way the data source view exposes them', () => {
+        const renamed: DataSource = {
+            ...ordersDataSource,
+            fields: ordersDataSource.fields.map((field) =>
+                field.id === 'region' ? { ...field, id: 'f_region' } : field,
+            ),
+        };
+        const result = compileOk(sheetWith({ rows: [{ id: 'p1', field: 'f_region' }] }), renamed);
+        expect(result.plan.columns[0].sql).toBe('"f_region"');
+    });
+
     it('reads another relation when asked, quoted', () => {
         const result = compileOk(
             sheetWith({ rows: [{ id: 'p1', field: 'region' }] }),

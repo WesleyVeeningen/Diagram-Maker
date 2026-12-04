@@ -1,6 +1,6 @@
 // DuckDB in Node for the compiler's integration tests: the blocking build, no worker
-// (like tests/unit/duckdb.test.ts). Loads fixtures/orders.csv as the view "dsv_orders",
-// typed the way the orders data source says. Only for tests in the node environment.
+// (like tests/unit/duckdb.test.ts). Loads fixtures/orders.csv as table "ds_orders" typed
+// the way the orders data source says, with the view "dsv_orders" over it. Only for tests in the node environment.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -40,24 +40,34 @@ export async function openOrders(dataSource: DataSource) {
     connection.query(
         `CREATE TABLE ds_orders AS SELECT * FROM read_csv('orders.csv', header = true, columns = {${columns}})`,
     );
-    connection.query('CREATE VIEW dsv_orders AS SELECT * FROM ds_orders');
+    // Like src/data's view: every column field by its id
+    const viewColumns = dataSource.fields
+        .filter((field) => field.source === 'column')
+        .map((field) => `"${field.column}" AS "${field.id}"`)
+        .join(', ');
+    connection.query(`CREATE VIEW dsv_orders AS SELECT ${viewColumns} FROM ds_orders`);
 
-    // Runs a query and gives plain rows: dates as ISO strings, 64-bit ints as numbers
-    function run(sql: string): Row[] {
-        const result = connection.query(sql);
-        const fields = result.schema.fields.map((field) => ({
-            name: field.name,
-            type: String(field.type),
-        }));
-        return result.toArray().map((record) => {
-            const raw = record.toJSON() as Record<string, unknown>;
-            const row: Row = {};
-            for (const field of fields) row[field.name] = toScalar(raw[field.name], field.type);
-            return row;
-        });
-    }
+    // Runs a query and gives plain rows
+    const run = (sql: string) => plainRows(connection.query(sql));
 
     return { run, close: () => connection.close() };
+}
+
+// An Arrow result as plain rows: dates as ISO strings, 64-bit ints as numbers
+export function plainRows(table: {
+    schema: { fields: { name: string; type: unknown }[] };
+    toArray(): { toJSON(): unknown }[];
+}): Row[] {
+    const fields = table.schema.fields.map((field) => ({
+        name: field.name,
+        type: String(field.type),
+    }));
+    return table.toArray().map((record) => {
+        const raw = record.toJSON() as Record<string, unknown>;
+        const row: Row = {};
+        for (const field of fields) row[field.name] = toScalar(raw[field.name], field.type);
+        return row;
+    });
 }
 
 function toScalar(value: unknown, type: string): Scalar {

@@ -39,8 +39,10 @@ export function fieldSql(
     seen: string[] = [],
 ): string | undefined {
     switch (field.source) {
+        // The data source view dsv_<id> (src/data) exposes every column field by its id,
+        // already cast to the field's data type
         case 'column':
-            return quoteId(field.column);
+            return quoteId(field.id);
 
         // Equal-width buckets: FLOOR(x / size) * size
         case 'bin': {
