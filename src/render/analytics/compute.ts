@@ -105,8 +105,8 @@ export interface AnalyticsInput {
     // Rows of the totals query: the Total of a measure for each scope
     totalRows: readonly Row[] | null;
     parameters: Parameter[];
-    // A parameter's value as a number for a reference line. The default reads its current
-    // value. TODO(#67): pass src/calc/params analyticsConstant once it lands.
+    // A parameter's value as a number for a reference line. render may not import calc, so
+    // the editor passes src/calc/params analyticsConstant here; the default reads the value.
     parameterValue?: (parameter: Parameter) => number | null;
 }
 

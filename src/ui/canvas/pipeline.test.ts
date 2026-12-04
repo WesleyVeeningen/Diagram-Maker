@@ -1,5 +1,10 @@
 import type { Row } from '../../compiler/index.ts';
-import { addFieldToShelf, type Workbook } from '../../spec/index.ts';
+import {
+    addAnalyticsItem,
+    addFieldToShelf,
+    type Parameter,
+    type Workbook,
+} from '../../spec/index.ts';
 import { mockWorkbook } from '../mockWorkbook.ts';
 import { createViewPipeline, type ViewState } from './pipeline.ts';
 
@@ -101,6 +106,37 @@ describe('createViewPipeline', () => {
         calls[0].resolve(regionRows);
         await vi.waitFor(() => expect(pipeline.state.phase).toBe('ready'));
         expect(pipeline.state.view?.input.encoding.key).toBeUndefined();
+    });
+
+    it('draws a reference line at a parameter, by its value now', async () => {
+        const { calls, pipeline, bars } = setup();
+        const target: Parameter = {
+            id: 'target',
+            name: 'Target',
+            dataType: 'float',
+            value: 25,
+            allowed: { kind: 'all' },
+        };
+        const sales = bars.sheet.columns[0];
+        const wb = addAnalyticsItem({ ...mockWorkbook(), sheets: [bars.sheet] }, bars.sheet.id, {
+            kind: 'referenceLine',
+            scope: 'table',
+            axisPillId: sales.id,
+            value: { source: 'parameter', parameter: 'target' },
+            label: { mode: 'value' },
+        });
+        pipeline.update(wb.sheets[0], bars.dataSource, [target]);
+        vi.runAllTimers();
+        calls[0].resolve(regionRows);
+        await vi.waitFor(() => expect(pipeline.state.phase).toBe('ready'));
+        const [group] = pipeline.state.view!.analytics.groups;
+        expect(group.type === 'reference' && group.lines.map((line) => line.value)).toEqual([25]);
+
+        // A parameter that holds no number draws nothing
+        pipeline.update(wb.sheets[0], bars.dataSource, [{ ...target, value: 'x' }]);
+        vi.runAllTimers();
+        await vi.waitFor(() => expect(pipeline.state.phase).toBe('ready'));
+        expect(pipeline.state.view!.analytics.groups).toEqual([]);
     });
 
     it('cancels the older query and never shows its answer', async () => {

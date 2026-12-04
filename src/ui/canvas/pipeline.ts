@@ -10,6 +10,7 @@
 // - A sheet that doesn't compile keeps its last good view; the diagnostics come with it.
 // - Totals (#29) are a second query next to the marks. src/render/analytics places them
 //   and computes the reference lines and trend lines before anything is drawn.
+import { analyticsConstant } from '../../calc/params/index.ts';
 import {
     assemble,
     compile,
@@ -19,9 +20,27 @@ import {
 } from '../../compiler/index.ts';
 import { isAbortError } from '../../data/index.ts';
 import { fromPaneGrid, type RenderInput } from '../../render/index.ts';
-import { prepareView, totalsStep, type AnalyticsResult } from '../../render/analytics/index.ts';
+import {
+    defaultParameterValue,
+    prepareView,
+    totalsStep,
+    type AnalyticsResult,
+} from '../../render/analytics/index.ts';
 import type { CompileResult } from '../../compiler/index.ts';
 import type { DataSource, Diagnostic, Parameter, Sheet } from '../../spec/index.ts';
+
+// Where a reference line on a parameter goes: its number (#25's analyticsConstant), or for
+// a date parameter on a time axis, its date as epoch ms
+function parameterLine(parameter: Parameter, parameters: Parameter[]): number | null {
+    const resolved = analyticsConstant(
+        { source: 'parameter', parameter: parameter.id },
+        parameters,
+    );
+    if (resolved?.ok) return resolved.value;
+    return parameter.dataType === 'date' || parameter.dataType === 'datetime'
+        ? defaultParameterValue(parameter)
+        : null;
+}
 
 export interface View {
     sheetId: string;
@@ -140,6 +159,7 @@ export function createViewPipeline(options: PipelineOptions): ViewPipeline {
                     grid,
                     totalRows,
                     parameters,
+                    parameterValue: (parameter) => parameterLine(parameter, parameters),
                 });
                 const view = {
                     sheetId: sheet.id,
