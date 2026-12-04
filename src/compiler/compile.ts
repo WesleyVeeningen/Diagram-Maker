@@ -58,7 +58,8 @@ export function compile(
     }
 
     const aggregate = sheet.options.aggregateMeasures;
-    const set = createColumnSet(dataSource, report);
+    const parameters = options.parameters ?? [];
+    const set = createColumnSet(dataSource, report, parameters);
     // Every pill we resolved, for the Automatic mark rule
     const resolvedPills = new Map<Id, ResolvedPill>();
 
@@ -306,7 +307,7 @@ export function compile(
 
     // The later stages: filters, LODs, calcs, table calcs, totals
     for (const extension of stageExtensions) {
-        extension({ sheet, dataSource, stages, columns: set.columns, post, report });
+        extension({ sheet, dataSource, parameters, stages, columns: set.columns, post, report });
     }
 
     if (diagnostics.some((diagnostic) => diagnostic.severity === 'error')) {

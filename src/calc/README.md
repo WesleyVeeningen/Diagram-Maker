@@ -1,7 +1,7 @@
 # src/calc: the calculation language
 
 Lexer, parser, type and level checker, and function catalog for calculated fields (#14).
-No SQL is generated here; that is #22.
+`sql/` turns a checked formula into one DuckDB SQL expression (#22).
 
 ```ts
 import { checkFormula, functionCatalog, completeFunction } from './calc';
@@ -39,3 +39,39 @@ anything. A row-like level (`row`, `viewLod`) next to an aggregate-like one (`ag
 `tableCalc`) in one operator, function, `IF` or `CASE` is an error, and the row-like part gets
 the underline. FIXED results are `row`; INCLUDE and EXCLUDE results are `viewLod`. A calculated
 field has the level of its own formula, checked recursively with cycle detection.
+
+## SQL (`sql/`, #22)
+
+```ts
+import { formulaToSql } from './calc/sql';
+
+formulaToSql('SUM([Profit]) / SUM([Sales])', { fields, parameters, weekStart: 'sunday' });
+// { ok: true, sql: '(SUM("profit") / NULLIF(SUM("sales"), 0))', level: 'aggregate', ... }
+```
+
+| File           | What it does                                                                     |
+| -------------- | -------------------------------------------------------------------------------- |
+| `toSql.ts`     | Operators, IF/CASE, fields, parameters; inlines calcs that read other calcs      |
+| `functions.ts` | SQL for every catalog function except table calcs                                |
+| `dates.ts`     | Date parts, truncation, DATEADD, boundary-counting DATEDIFF, DATEPARSE formats   |
+| `quote.ts`     | Identifier and literal quoting. Nothing the user typed is pasted into SQL as is. |
+
+The compiler reads calc pills through it (`compileCalc` in `src/compiler/columns.ts`): row-level
+calcs become columns of the `rows` stage named by field id (`addRowCalcs`), aggregate calcs are
+`AGG` measures compiled inline in `marks`. LOD expressions (#24) and table calc functions (#23)
+give a "not supported yet" error with the span of the expression.
+
+Semantics we spell out instead of trusting DuckDB (calculations.md §1.3, architecture.md §7.2):
+
+- `x / 0` and `x % 0` are NULL (`NULLIF`). `integer / integer` is a float; `DIV` truncates toward zero.
+- Integer `+ - *` widen to `BIGINT`, so two `INTEGER` columns can't overflow.
+- Functions that would fail on one bad value give NULL: `SQRT(-1)`, `LN(0)`, `ACOS(2)`, `CHAR` of a
+  surrogate, `MAKEDATE(2024, 2, 30)`, `POWER(-8, 1/3)` (NaN). Math functions check their input;
+  the rest use `try()`, which DuckDB refuses around aggregates, so aggregate-level calls go without.
+- `MIN(a, b)` and `MAX(a, b)` are NULL when either side is (DuckDB's `least` skips NULLs).
+- `DATEDIFF` counts boundaries. DuckDB's `date_diff('week')` doesn't, so weeks compare week starts.
+  Week parts use the data source's week start unless the call passes one.
+- Date parts, week starts, `DATEPARSE` formats, `PERCENTILE` and `REGEXP_EXTRACT_NTH` group
+  numbers must be literals, because they change the SQL. Literal regex patterns are checked
+  first (RE2 has no lookaround or backreferences).
+- `NOW()` and `TODAY()` are UTC and evaluated by DuckDB, so `compile()` stays pure.

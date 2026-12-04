@@ -44,16 +44,17 @@ Stages with nothing in them are left out, so a simple sheet is just `WITH marks 
 | 2 data source filters       | `dataSourceFilters`                                  | `addDataSourceFilters`      | #21      |
 | 3, 5, 7, 9 sheet filters    | `contextFilters`, `dimensionFilters`, marks.`having` | `addSheetFilters`           | #21      |
 | 4 FIXED, sets, Top N        | `fixed`                                              | `addFixedStage`             | #24, #25 |
-| row-level calcs             | `rowColumns`, `rowJoins`                             | `addRowCalcs`               | #22      |
+| row-level calcs             | `rowColumns`, `rowJoins`                             | `addRowCalcs` (done)        | #22      |
 | 6 INCLUDE / EXCLUDE         | `viewLod`, `viewLodColumns`, `viewLodJoins`          | `addViewLod`                | #24      |
 | 8 table calcs               | `post` steps                                         | `addTableCalcs`             | #23      |
 | 8 totals                    | a totals query, `post` steps                         | `addTotals`                 | #29      |
-| calc, group, set, bin field | `fieldSql()` in `columns.ts`                         |                             | #22, #25 |
+| calc, group, set, bin field | `fieldSql()`, `compileCalc()` in `columns.ts`        |                             | #22, #25 |
 
 Until then those functions report what the sheet needs as an error diagnostic, so a view never shows unfiltered or uncalculated numbers as if they were right. Totals and sorting by a field are warnings: leaving them out doesn't change any mark.
 
 ## Choices worth knowing
 
+- **Calculated fields** compile through `src/calc/sql`. A row-level calc is a column of the `rows` stage named by its field id, so pills, bins and (with #21) filters read it like any column. An aggregate calc is an `AGG` pill compiled inline in `marks`. Pass the workbook's parameters in `CompileOptions.parameters`; calcs read their current values as constants.
 - **Columns by field id.** The SQL reads `dsv_<data source id>`, which `src/data` builds with every column field under its id (cast to its type). `CompileOptions.source` picks another relation.
 - **Integer sums** are cast to `BIGINT`. DuckDB sums integers into a 128-bit `HUGEINT`, which Arrow hands over as a decimal.
 - **Show Empty** pads with the values present in the result. It doesn't run a separate domain query yet.

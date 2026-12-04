@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ordersDataSource, ordersSheet } from '../spec/examples/orders.ts';
-import type { DataSource, Pill, Scalar, Sheet } from '../spec/index.ts';
+import type { CalcField, DataSource, Pill, Scalar, Sheet } from '../spec/index.ts';
 import { assemble, compareValues } from './assemble.ts';
 import { openOrders, ordersCsvPath, plainRows } from './duckdbTesting.ts';
 import type { QueryEngine } from '../data/engine.ts';
@@ -55,7 +55,30 @@ interface ExpectedCase {
     file: string;
     sheet: Partial<Sheet>;
     keys: Record<string, ExpectedKey>;
+    // Calculated fields the sheet uses, added to the data source
+    calcs?: CalcField[];
 }
+
+function withCalcs(dataSource: DataSource, calcs: CalcField[] = []): DataSource {
+    return { ...dataSource, fields: [...dataSource.fields, ...calcs] };
+}
+
+const calc = (
+    id: string,
+    name: string,
+    formula: string,
+    dataType: CalcField['dataType'],
+    aggregate: boolean,
+): CalcField => ({
+    id,
+    name,
+    source: 'calc',
+    formula,
+    dataType,
+    role: 'measure',
+    kind: 'continuous',
+    defaultAggregation: aggregate ? 'agg' : 'sum',
+});
 
 const dim = (id: string, field: string, extra: Partial<Pill> = {}): Pill => ({
     id,
@@ -182,12 +205,52 @@ const expectedCases: ExpectedCase[] = [
             max_order_date: { pill: 'p10' },
         },
     },
+    {
+        file: 'profit-ratio-by-category',
+        // An aggregate calc: aggregate first, then divide
+        calcs: [
+            calc('profit_ratio', 'Profit Ratio', 'SUM([Profit]) / SUM([Sales])', 'float', true),
+        ],
+        sheet: {
+            rows: [dim('p1', 'category')],
+            layers: label([
+                sum('p2', 'sales'),
+                sum('p3', 'profit'),
+                { id: 'p4', field: 'profit_ratio', aggregation: 'agg' },
+            ]),
+        },
+        keys: {
+            category: { pill: 'p1' },
+            sum_sales: { pill: 'p2' },
+            sum_profit: { pill: 'p3' },
+            profit_ratio: { pill: 'p4', tolerance: fourDecimals },
+        },
+    },
+    {
+        file: 'avg-days-to-ship-by-region',
+        // A row-level calc in the rows stage, averaged by the pill
+        calcs: [
+            calc(
+                'days_to_ship',
+                'Days to Ship',
+                "DATEDIFF('day', [Order Date], [Ship Date])",
+                'integer',
+                false,
+            ),
+        ],
+        sheet: {
+            rows: [dim('p1', 'region')],
+            columns: [{ id: 'p2', field: 'days_to_ship', aggregation: 'avg' }],
+        },
+        keys: {
+            region: { pill: 'p1' },
+            avg_days_to_ship: { pill: 'p2', tolerance: fourDecimals },
+        },
+    },
 ];
 
 // Expected answers that need features later issues build
 const laterCases: { file: string; issue: string; needs: string }[] = [
-    { file: 'avg-days-to-ship-by-region', issue: '#22', needs: 'a DATEDIFF calc' },
-    { file: 'profit-ratio-by-category', issue: '#22', needs: 'an aggregate calc' },
     { file: 'negative-profit-lines', issue: '#21', needs: 'a row-level filter' },
     { file: 'top-5-products-by-sales', issue: '#21', needs: 'a Top N filter' },
     { file: 'running-total-sales-by-month', issue: '#23', needs: 'a running total table calc' },
@@ -236,7 +299,7 @@ describe('compiled SQL against fixtures/expected', () => {
     for (const testCase of expectedCases) {
         it(testCase.file, () => {
             const sheet = ordersSheet('sheet1', testCase.file, testCase.sheet);
-            const compiled = compileOk(sheet, ordersDataSource);
+            const compiled = compileOk(sheet, withCalcs(ordersDataSource, testCase.calcs));
             checkExpected(testCase, compiled, db.run(compiled.sql ?? ''));
         });
     }
@@ -263,7 +326,7 @@ describe('compiled SQL on the view src/data builds', () => {
     for (const testCase of expectedCases) {
         it(testCase.file, async () => {
             const sheet = ordersSheet('sheet1', testCase.file, testCase.sheet);
-            const compiled = compileOk(sheet, loaded);
+            const compiled = compileOk(sheet, withCalcs(loaded, testCase.calcs));
             const result = await engine.run(compiled.sql ?? '');
             checkExpected(testCase, compiled, plainRows(result.arrow));
         });
