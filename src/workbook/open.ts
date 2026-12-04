@@ -8,7 +8,6 @@ import {
     type Migration,
     type Workbook,
 } from '../spec/index.ts';
-import { joinStories, splitStories } from '../stories/file.ts';
 
 // What opening gives back. A file that can't be read at all fails with diagnostics. A file
 // that reads fine opens even when validate() finds problems (a sheet pointing at a removed
@@ -36,26 +35,16 @@ export function openWorkbook(text: string, options: OpenOptions = {}): Result<Wo
         return fail(`This file isn't a workbook: it isn't valid JSON (${errorMessage(error)})`);
     }
 
-    // Stories (#33) aren't in the spec yet: they come off before the schema sees the file and
-    // go back on after it (src/stories/file.ts)
-    const split = splitStories(raw);
-
     // Lift it to the current version and check it against the schema. A migration step that
     // trips over a malformed old file throws its own error, so catch everything here.
     let workbook: Workbook;
     try {
-        workbook = migrate(split.spec, options.migrations ?? migrations);
+        workbook = migrate(raw, options.migrations ?? migrations);
     } catch (error) {
         return fail(errorMessage(error));
     }
 
-    const diagnostics = validate(workbook);
-    const joined = joinStories(workbook, split);
-    return {
-        ok: true,
-        value: joined.workbook,
-        diagnostics: [...diagnostics, ...joined.diagnostics],
-    };
+    return { ok: true, value: workbook, diagnostics: validate(workbook) };
 }
 
 export function errorMessage(error: unknown): string {

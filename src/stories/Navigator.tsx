@@ -3,8 +3,8 @@
 // the arrow keys walk the points. In the editor, entries also drag to a new place, and
 // Alt + arrow moves the current point.
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import type { Story } from '../spec/index.ts';
 import { Icon } from '../ui/shell/Icon.tsx';
-import type { Story } from './schema.ts';
 
 interface NavigatorProps {
     story: Story;

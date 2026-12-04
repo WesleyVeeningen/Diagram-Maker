@@ -1,5 +1,5 @@
 import { examples, ordersDataSource } from '../examples/index.ts';
-import { blankWorkbook, deepFreeze, expectValid, sheetOf } from '../testing.ts';
+import { blankWorkbook, deepFreeze, expectValid, sheetOf, storyWorkbook } from '../testing.ts';
 import {
     addDataSource,
     addParameter,
@@ -44,6 +44,20 @@ describe('addSheet', () => {
             'Unknown data source',
         );
         expect(() => addSheet(blankWorkbook(), { dataSourceId: 'orders', id: 'sheet1' })).toThrow(
+            'already used',
+        );
+    });
+
+    it('counts story ids as taken: they share the tab order', () => {
+        const wb = storyWorkbook();
+        const story = { ...wb.stories![0], id: 'sheet4' };
+        const clashing = {
+            ...wb,
+            stories: [story],
+            order: wb.order.map((id) => (id === 'story1' ? 'sheet4' : id)),
+        };
+        expect(addSheet(clashing, { dataSourceId: 'orders' }).sheets.at(-1)!.id).toBe('sheet5');
+        expect(() => addSheet(wb, { dataSourceId: 'orders', id: 'story1' })).toThrow(
             'already used',
         );
     });

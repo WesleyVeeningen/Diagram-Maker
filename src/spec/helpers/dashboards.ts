@@ -14,7 +14,9 @@ export interface NewDashboard {
 
 // A dashboard with an empty vertical container as its tiled root, added to the tab order
 export function addDashboard(workbook: Workbook, options: NewDashboard = {}): Workbook {
-    const taken = [...workbook.sheets, ...workbook.dashboards].map((item) => item.id);
+    const taken = [...workbook.sheets, ...workbook.dashboards, ...(workbook.stories ?? [])].map(
+        (item) => item.id,
+    );
     const id = options.id ?? nextId('dashboard', taken);
     if (taken.includes(id)) throw new SpecError(`Id "${id}" is already used`);
 

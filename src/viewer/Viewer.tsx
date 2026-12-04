@@ -8,6 +8,7 @@ import { getStory, StoryIcon, StoryPlayer } from '../stories/index.ts';
 import { useEditor, useEditorStore } from '../ui/context.ts';
 import { Icon } from '../ui/shell/Icon.tsx';
 import { LogoMark } from '../ui/shell/LogoMark.tsx';
+import { Problems } from './Problems.tsx';
 import { SheetPage } from './SheetPage.tsx';
 import { ViewerDashboard } from './ViewerDashboard.tsx';
 
@@ -33,35 +34,6 @@ function ThemeButton() {
         >
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
         </button>
-    );
-}
-
-function Problems({ diagnostics }: { diagnostics: Diagnostic[] }) {
-    const [open, setOpen] = useState(false);
-    if (diagnostics.length === 0) return null;
-    const errors = diagnostics.filter((d) => d.severity === 'error').length;
-    return (
-        <div className="dm-viewer-problems">
-            <button
-                type="button"
-                className="dm-btn"
-                aria-expanded={open}
-                onClick={() => setOpen((o) => !o)}
-                data-testid="viewer-problems"
-            >
-                <span className="dm-viewer-dot" data-severity={errors > 0 ? 'error' : 'warning'} />
-                {diagnostics.length === 1 ? '1 problem' : `${diagnostics.length} problems`}
-            </button>
-            {open ? (
-                <ul className="dm-viewer-problem-list" role="status">
-                    {diagnostics.map((d, i) => (
-                        <li key={i} data-severity={d.severity}>
-                            {d.message}
-                        </li>
-                    ))}
-                </ul>
-            ) : null}
-        </div>
     );
 }
 
@@ -153,7 +125,7 @@ export function Viewer({
                     <span className="dm-tag">View only</span>
                 </div>
                 <div className="dm-spacer" />
-                <Problems diagnostics={diagnostics} />
+                <Problems diagnostics={diagnostics} testId="viewer-problems" />
                 <button
                     type="button"
                     className="dm-btn"

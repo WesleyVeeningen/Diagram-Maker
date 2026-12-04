@@ -2,12 +2,11 @@
 // canvas at the story's size.
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { canvasSize, type Size } from '../dashboard/index.ts';
-import type { Id } from '../spec/index.ts';
+import type { Id, Story } from '../spec/index.ts';
 import { PointCanvas } from './PointCanvas.tsx';
 import type { LivePoint } from './useLivePoint.ts';
 import type { StoryCursor } from './useStoryCursor.ts';
 import { Navigator } from './Navigator.tsx';
-import type { Story } from './schema.ts';
 
 // The box the point is drawn in: the story's size, or all the room there is
 function useFrameSize(story: Story) {

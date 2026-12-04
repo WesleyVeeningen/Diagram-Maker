@@ -1,6 +1,6 @@
 // Undoable commands for stories, one per user action. Each wraps a pure helper from
 // model.ts, so undo is the snapshot before it, like every other edit in the editor.
-import type { Id, Workbook } from '../spec/index.ts';
+import type { Id, PointState, Workbook } from '../spec/index.ts';
 import type { Command } from '../ui/store/editorStore.ts';
 import {
     addPoint,
@@ -18,7 +18,6 @@ import {
     type NewPoint,
     type StoryOptions,
 } from './model.ts';
-import type { PointState } from './schema.ts';
 
 export function addStoryCommand(): Command {
     return {

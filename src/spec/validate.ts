@@ -16,6 +16,7 @@ import {
     type PillLocation,
 } from './resolve.ts';
 import type { Pill, Sheet } from './sheet.ts';
+import type { PointState, Story } from './story.ts';
 import type { Addressing } from './tableCalc.ts';
 import type { Parameter, Workbook } from './workbook.ts';
 
@@ -45,6 +46,9 @@ export function validate(workbook: Workbook): Diagnostic[] {
     workbook.dashboards.forEach((dashboard, i) =>
         checkDashboard(workbook, dashboard, ['dashboards', i], report),
     );
+    (workbook.stories ?? []).forEach((story, i) =>
+        checkStory(workbook, story, ['stories', i], report),
+    );
     return diagnostics;
 }
 
@@ -70,9 +74,11 @@ function checkWorkbookIds(workbook: Workbook, report: Report) {
         'parameter',
         report,
     );
-    // Sheets and dashboards share the tab order, so they share one namespace
-    const tabs = [...workbook.sheets, ...workbook.dashboards].map((item) => item.id);
-    checkUnique(tabs, ['sheets'], 'sheet or dashboard', report);
+    // Sheets, dashboards and stories share the tab order, so they share one namespace
+    const tabs = [...workbook.sheets, ...workbook.dashboards, ...(workbook.stories ?? [])].map(
+        (item) => item.id,
+    );
+    checkUnique(tabs, ['sheets'], 'sheet, dashboard or story', report);
 
     checkUnique(workbook.order, ['order'], 'tab order', report);
     for (const id of workbook.order) {
@@ -356,6 +362,14 @@ function sameDimRef(ref: DimRef, pill: Pill): boolean {
     return ref.field === pill.field && JSON.stringify(ref.date) === JSON.stringify(pill.date);
 }
 
+// Dimensions in the view, for table calc addressing
+function viewDimensionsOf(sheet: Sheet, dataSource: DataSource): Pill[] {
+    return sheetPills(sheet)
+        .map((l) => resolvePill(l.pill, dataSource))
+        .filter((r) => r?.role === 'dimension')
+        .map((r) => r!.pill);
+}
+
 function checkSheet(workbook: Workbook, sheet: Sheet, path: Path, report: Report) {
     const located = sheetPills(sheet);
     checkUnique(
@@ -389,11 +403,7 @@ function checkSheet(workbook: Workbook, sheet: Sheet, path: Path, report: Report
         return;
     }
 
-    // Dimensions in the view, for table calc addressing
-    const viewDimensions = located
-        .map((l) => resolvePill(l.pill, dataSource))
-        .filter((r) => r?.role === 'dimension')
-        .map((r) => r!.pill);
+    const viewDimensions = viewDimensionsOf(sheet, dataSource);
     const axisPills = [...sheet.rows, ...sheet.columns];
 
     for (const { pill, location } of located) {
@@ -692,7 +702,7 @@ function checkDashboard(workbook: Workbook, dashboard: Dashboard, path: Path, re
             report(
                 'error',
                 [...at, 'item', 'target'],
-                `Unknown sheet or dashboard "${item.target}"`,
+                `Unknown sheet, dashboard or story "${item.target}"`,
             );
         }
     }
@@ -771,7 +781,11 @@ function checkDashboard(workbook: Workbook, dashboard: Dashboard, path: Path, re
             if (!isSet) report('error', [...at, 'setField'], `"${action.setField}" is not a set`);
         }
         if (action.kind === 'goToSheet' && !tabIds.includes(action.target)) {
-            report('error', [...at, 'target'], `Unknown sheet or dashboard "${action.target}"`);
+            report(
+                'error',
+                [...at, 'target'],
+                `Unknown sheet, dashboard or story "${action.target}"`,
+            );
         }
         if (action.kind === 'url' && action.target.mode === 'webPage') {
             const itemId = action.target.itemId;
@@ -781,4 +795,88 @@ function checkDashboard(workbook: Workbook, dashboard: Dashboard, path: Path, re
             }
         }
     });
+}
+
+// ---------- stories ----------
+
+function checkStory(workbook: Workbook, story: Story, path: Path, report: Report) {
+    checkUnique(
+        story.points.map((p) => p.id),
+        [...path, 'points'],
+        'story point',
+        report,
+    );
+    const stories = new Set((workbook.stories ?? []).map((s) => s.id));
+    const shows = new Set([...workbook.sheets, ...workbook.dashboards].map((item) => item.id));
+    story.points.forEach((point, i) => {
+        const at = [...path, 'points', i];
+        checkPointState(workbook, point.state, [...at, 'state'], report);
+        if (shows.has(point.target)) return;
+        if (stories.has(point.target)) {
+            report(
+                'error',
+                [...at, 'target'],
+                `A story point can't show a story ("${point.target}")`,
+            );
+        } else {
+            // Deleting a sheet keeps the points that showed it, so the author sees what's
+            // missing instead of losing the caption and state without a word
+            report(
+                'warning',
+                [...at, 'target'],
+                `Story point shows "${point.target}", which is gone`,
+            );
+        }
+    });
+}
+
+// A point's state is checked like the workbook parts it overrides, but its problems are
+// warnings: showing the point only skips what doesn't fit. Keys for sheets, parameters or
+// set fields that are gone are skipped when the point shows, so they aren't reported.
+function checkPointState(workbook: Workbook, state: PointState, path: Path, report: Report) {
+    const warn: Report = (_severity, at, message) => report('warning', at, message);
+
+    for (const [sheetId, patch] of Object.entries(state.filters)) {
+        const sheet = workbook.sheets.find((s) => s.id === sheetId);
+        const dataSource = workbook.dataSources.find((d) => d.id === sheet?.dataSourceId);
+        if (!sheet || !dataSource) continue;
+        const viewDimensions = viewDimensionsOf(sheet, dataSource);
+        patch.set.forEach((filter, i) =>
+            checkFilter(
+                workbook,
+                dataSource,
+                filter,
+                viewDimensions,
+                [...path, 'filters', sheetId, 'set', i],
+                warn,
+            ),
+        );
+    }
+
+    for (const [parameterId, value] of Object.entries(state.parameters)) {
+        const parameter = workbook.parameters.find((p) => p.id === parameterId);
+        if (parameter && !valueFitsType(value, parameter.dataType)) {
+            warn(
+                'error',
+                [...path, 'parameters', parameterId],
+                `Value doesn't match the parameter's type ${parameter.dataType}`,
+            );
+        }
+    }
+
+    for (const [dataSourceId, definitions] of Object.entries(state.sets)) {
+        const dataSource = workbook.dataSources.find((d) => d.id === dataSourceId);
+        if (!dataSource) continue;
+        for (const [fieldId, definition] of Object.entries(definitions)) {
+            const field = findField(dataSource, fieldId);
+            if (field?.source !== 'set') continue;
+            checkFieldDefinition(
+                workbook,
+                dataSource,
+                { ...field, definition },
+                [...path, 'sets', dataSourceId, fieldId],
+                warn,
+            );
+        }
+    }
 }

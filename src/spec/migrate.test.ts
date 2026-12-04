@@ -1,5 +1,6 @@
 import { examples } from './examples/index.ts';
 import { migrate, MigrationError, migrations, type Migration } from './migrate.ts';
+import { storyWorkbook } from './testing.ts';
 import { CURRENT_VERSION } from './workbook.ts';
 
 const exampleJson = () => JSON.parse(JSON.stringify(examples[0].workbook));
@@ -87,6 +88,59 @@ describe('migrate', () => {
                 up: (raw) => ({ ...(raw as object), version: 1 }),
             };
             expect(() => migrate(v0File(), [broken])).toThrow("doesn't match the spec");
+        });
+    });
+
+    // Filters and set definitions live in more than one place: on sheets and data sources,
+    // and in the state story points keep. A migration's `filter` and `setDefinition` hooks
+    // run on every copy, so a shape change can't skip the stories.
+    describe('filters and set definitions everywhere in the file', () => {
+        // Pretend v0 called a list filter `in` and hand-picked set members `pick`
+        const v0ToV1: Migration = {
+            from: 0,
+            to: 1,
+            up: (raw) => ({ ...(raw as object), version: 1 }),
+            filter(raw) {
+                const filter = raw as { condition: { kind: string } };
+                if (filter.condition.kind !== 'in') return filter;
+                return { ...filter, condition: { ...filter.condition, kind: 'list' } };
+            },
+            setDefinition(raw) {
+                const definition = raw as { kind: string; values?: unknown[] };
+                if (definition.kind !== 'pick') return definition;
+                return { kind: 'fixed', members: definition.values };
+            },
+        };
+
+        function v0File() {
+            const raw = JSON.parse(JSON.stringify(storyWorkbook()));
+            delete raw.version;
+            for (const sheet of raw.sheets) {
+                for (const filter of sheet.filters) {
+                    if (filter.condition.kind === 'list') filter.condition.kind = 'in';
+                }
+            }
+            const point = raw.stories[0].points[0];
+            point.state.filters.sheet1.set[0].condition.kind = 'in';
+            const sets = raw.stories[0].points[1].state.sets.orders;
+            sets.top_customers = { kind: 'pick', values: sets.top_customers.members };
+            return raw;
+        }
+
+        it('lifts sheet filters, point filters and point set members', () => {
+            const raw = v0File();
+            expect(() => migrate(raw, [{ ...v0ToV1, filter: undefined }])).toThrow(
+                /stories\.0\.points\.0\.state\.filters\.sheet1\.set\.0\.condition/,
+            );
+            expect(migrate(raw, [v0ToV1])).toEqual(storyWorkbook());
+        });
+
+        it('leaves a file without stories alone', () => {
+            const raw = v0File();
+            delete raw.stories;
+            const lifted = migrate(raw, [v0ToV1]);
+            expect('stories' in lifted).toBe(false);
+            expect(lifted.sheets).toEqual(storyWorkbook().sheets);
         });
     });
 });

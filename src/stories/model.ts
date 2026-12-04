@@ -2,16 +2,24 @@
 // story edit is one of these; each returns the very same workbook when nothing changed, so
 // the editor adds no undo step for it.
 //
-// Stories ride on the workbook object as `stories`, with their ids in `order` next to the
-// sheets and dashboards (the shape docs/architecture.md §3 plans for the spec). Spec helpers
-// spread the workbook, so they carry the stories along, and an undo snapshot holds them too.
-import { nextId, type Id, type Scalar, type Workbook } from '../spec/index.ts';
-import type { FilterPatch, NavigatorStyle, PointState, Story, StoryPoint } from './schema.ts';
-
-export type StoryWorkbook = Workbook & { stories?: Story[] };
+// Stories are the workbook's `stories` (src/spec/story.ts), with their ids in `order` next
+// to the sheets and dashboards. Spec helpers spread the workbook, so they carry the stories
+// along, and an undo snapshot holds them too.
+import {
+    type FilterPatch,
+    type Id,
+    type NavigatorStyle,
+    nextId,
+    removeDashboardItems,
+    type PointState,
+    type Scalar,
+    type Story,
+    type StoryPoint,
+    type Workbook,
+} from '../spec/index.ts';
 
 export function storiesOf(workbook: Workbook): Story[] {
-    return (workbook as StoryWorkbook).stories ?? [];
+    return workbook.stories ?? [];
 }
 
 export function getStory(workbook: Workbook, storyId: Id): Story | undefined {
@@ -25,7 +33,7 @@ export function isStory(workbook: Workbook, id: Id): boolean {
 // The workbook with these stories. No stories leaves no `stories` key, so a workbook that
 // never had one stays exactly the spec.
 export function withStories(workbook: Workbook, stories: Story[]): Workbook {
-    const next: StoryWorkbook = { ...workbook, stories };
+    const next: Workbook = { ...workbook, stories };
     if (stories.length === 0) delete next.stories;
     return next;
 }
@@ -113,17 +121,22 @@ export function renameStory(workbook: Workbook, storyId: Id, name: string): Work
     return updateStory(workbook, storyId, (s) => (s.name === name ? s : { ...s, name }));
 }
 
-// Removes the story, and the go-to actions that went to it, like removing a sheet does
+// Removes the story, and the go-to actions and navigation buttons that went to it, like
+// removing a sheet does
 export function removeStory(workbook: Workbook, storyId: Id): Workbook {
     if (!isStory(workbook, storyId)) throw new Error(`Unknown story "${storyId}"`);
     const goesHere = (action: Workbook['dashboards'][number]['actions'][number]) =>
         action.kind === 'goToSheet' && action.target === storyId;
+    const withoutButtons = removeDashboardItems(
+        workbook,
+        (item) => item.kind === 'navigation' && item.target === storyId,
+    );
     return {
         ...withStories(
-            workbook,
+            withoutButtons,
             storiesOf(workbook).filter((s) => s.id !== storyId),
         ),
-        dashboards: workbook.dashboards.map((dashboard) =>
+        dashboards: withoutButtons.dashboards.map((dashboard) =>
             dashboard.actions.some(goesHere)
                 ? { ...dashboard, actions: dashboard.actions.filter((a) => !goesHere(a)) }
                 : dashboard,

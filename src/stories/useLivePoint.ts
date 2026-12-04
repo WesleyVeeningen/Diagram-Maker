@@ -6,7 +6,7 @@
 import { useMemo, useState } from 'react';
 import { useStore } from 'zustand';
 import { dashboardSheets } from '../dashboard/actions/index.ts';
-import type { Id, Workbook } from '../spec/index.ts';
+import type { Id, PointState, StoryPoint, Workbook } from '../spec/index.ts';
 import { zoneActionState } from '../ui/dashboard/events.ts';
 import { createEditorStore, type EditorStore } from '../ui/store/editorStore.ts';
 import {
@@ -16,7 +16,6 @@ import {
     sameValue,
     type HighlightsLike,
 } from './model.ts';
-import type { PointState, StoryPoint } from './schema.ts';
 
 export interface LivePoint {
     // The scratch store the point is drawn from; undefined when the story has no points

@@ -1,7 +1,6 @@
 // Which story point is on screen
 import { useState } from 'react';
-import type { Id } from '../spec/index.ts';
-import type { Story, StoryPoint } from './schema.ts';
+import type { Id, Story, StoryPoint } from '../spec/index.ts';
 
 export interface StoryCursor {
     index: number;
