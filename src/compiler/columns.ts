@@ -11,10 +11,13 @@ import {
     type DataType,
     type DateOption,
     type Diagnostic,
+    type CalcField,
     type Field,
+    type Parameter,
     type Pill,
     type ResolvedPill,
 } from '../spec/index.ts';
+import { calcFieldToSql, type SqlResult } from '../calc/sql/index.ts';
 import {
     aggregateSql,
     aggregateType,
@@ -29,14 +32,15 @@ import type { QueryColumn } from './types.ts';
 export type Path = (string | number)[];
 export type Report = (severity: Diagnostic['severity'], path: Path, message: string) => void;
 
-// The SQL expression for one row's value of a field. Calcs, groups and sets come from
-// later issues and are reported as not supported yet, so the view never shows wrong data.
+// The SQL expression for one row's value of a field. Groups and sets come from later
+// issues and are reported as not supported yet, so the view never shows wrong data.
 export function fieldSql(
     field: Field,
     dataSource: DataSource,
     path: Path,
     report: Report,
     seen: string[] = [],
+    parameters: Parameter[] = [],
 ): string | undefined {
     switch (field.source) {
         // The data source view dsv_<id> (src/data) exposes every column field by its id,
@@ -56,16 +60,26 @@ export function fieldSql(
                 report('error', path, `Bin "${field.name}" points at a missing field`);
                 return undefined;
             }
-            const inner = fieldSql(of, dataSource, path, report, [...seen, field.id]);
+            const inner = fieldSql(of, dataSource, path, report, [...seen, field.id], parameters);
             if (inner === undefined) return undefined;
             const size = literal(field.size);
             return `FLOOR(${inner} / ${size}) * ${size}`;
         }
 
-        // TODO(#22, #24): row-level calcs and FIXED LODs go into the `rows` stage
-        case 'calc':
-            report('error', path, `Calculated field "${field.name}" is not supported yet`);
-            return undefined;
+        // Row-level calcs are columns of the `rows` stage, by id (addRowCalcs). Aggregate
+        // calcs only exist per mark, so they are read through createColumnSet's AGG.
+        case 'calc': {
+            const calc = compileCalc(field, dataSource, parameters);
+            if (!calc.ok) {
+                reportCalc(field, calc.diagnostics, path, report);
+                return undefined;
+            }
+            if (calc.level === 'aggregate') {
+                report('error', path, `"${field.name}" aggregates itself, so it can only be AGG`);
+                return undefined;
+            }
+            return quoteId(field.id);
+        }
 
         // TODO(#25): groups compile to CASE, sets to IN (...) or a step 4 CTE
         case 'group':
@@ -74,6 +88,52 @@ export function fieldSql(
         case 'set':
             report('error', path, `Set "${field.name}" is not supported yet`);
             return undefined;
+    }
+}
+
+// A calculated field as SQL (src/calc/sql, #22). Other fields it reads go through fieldSql,
+// so bins (and later groups and sets) work inside calcs too.
+export function compileCalc(
+    field: CalcField,
+    dataSource: DataSource,
+    parameters: Parameter[],
+): SqlResult {
+    return calcFieldToSql(field, {
+        fields: dataSource.fields,
+        parameters,
+        weekStart: dataSource.weekStart,
+        dataSourceName: dataSource.name,
+        readField(inner) {
+            // A bin of a calc reads the calc's column from the rows stage, which isn't there
+            // yet while the rows stage itself is being computed
+            let of: Field | undefined = inner;
+            const chain: string[] = [];
+            while (of?.source === 'bin' && !chain.includes(of.id)) {
+                chain.push(of.id);
+                of = findField(dataSource, of.of);
+            }
+            if (of?.source === 'calc') {
+                return {
+                    error: `[${inner.name}] is a bin of a calculation, not supported here yet.`,
+                };
+            }
+            const errors: string[] = [];
+            const sql = fieldSql(inner, dataSource, [], (_, __, message) => errors.push(message));
+            return sql === undefined
+                ? { error: errors[0] ?? `Can't read [${inner.name}].` }
+                : { sql };
+        },
+    });
+}
+
+function reportCalc(
+    field: CalcField,
+    diagnostics: { message: string }[],
+    path: Path,
+    report: Report,
+) {
+    for (const diagnostic of diagnostics) {
+        report('error', path, `"${field.name}": ${diagnostic.message}`);
     }
 }
 
@@ -151,7 +211,11 @@ export interface ColumnRequest {
 
 // The columns of one query. add() returns the existing column when another pill already
 // asked for the same field, date option and aggregation.
-export function createColumnSet(dataSource: DataSource, report: Report) {
+export function createColumnSet(
+    dataSource: DataSource,
+    report: Report,
+    parameters: Parameter[] = [],
+) {
     const columns: QueryColumn[] = [];
     const byKey = new Map<string, QueryColumn>();
     let dimensionCount = 0;
@@ -173,24 +237,41 @@ export function createColumnSet(dataSource: DataSource, report: Report) {
             return existing;
         }
 
-        const base = fieldSql(field, dataSource, path, report);
-        if (base === undefined) return undefined;
-        const value = withDate(base, resolved.pill.date, field.dataType, dataSource.weekStart);
-
-        let sql = value.sql;
-        let dataType = value.dataType;
-        if (aggregation) {
-            if (aggregation === 'agg') {
-                // TODO(#22): aggregate calcs are compiled inline here
-                report('error', path, `"${field.name}" can only be aggregated by its own calc`);
+        let sql: string;
+        let dataType: DataType;
+        if (aggregation === 'agg') {
+            // An aggregate calc is compiled inline, at the view's level of detail
+            const notOwnCalc = `"${field.name}" can only be aggregated by its own calc`;
+            if (field.source !== 'calc') {
+                report('error', path, notOwnCalc);
                 return undefined;
             }
-            if (!aggregationFits(aggregation, value.dataType)) {
+            const calc = compileCalc(field, dataSource, parameters);
+            if (!calc.ok) {
+                reportCalc(field, calc.diagnostics, path, report);
+                return undefined;
+            }
+            if (calc.level !== 'aggregate') {
+                report('error', path, notOwnCalc);
+                return undefined;
+            }
+            sql = calc.sql;
+            dataType = isDataType(calc.dataType) ? calc.dataType : field.dataType;
+        } else {
+            const base = fieldSql(field, dataSource, path, report, [], parameters);
+            if (base === undefined) return undefined;
+            const value = withDate(base, resolved.pill.date, field.dataType, dataSource.weekStart);
+            sql = value.sql;
+            dataType = value.dataType;
+        }
+
+        if (aggregation && aggregation !== 'agg') {
+            if (!aggregationFits(aggregation, dataType)) {
                 report('error', path, `Can't use ${aggregation} on "${field.name}"`);
                 return undefined;
             }
-            sql = aggregateSql(aggregation, value.sql, value.dataType);
-            dataType = aggregateType(aggregation, value.dataType);
+            sql = aggregateSql(aggregation, sql, dataType);
+            dataType = aggregateType(aggregation, dataType);
         }
 
         const name = request.role === 'dimension' ? `d${dimensionCount++}` : `m${measureCount++}`;
@@ -212,6 +293,11 @@ export function createColumnSet(dataSource: DataSource, report: Report) {
     }
 
     return { columns, add };
+}
+
+// The checker's 'null' and 'unknown' aren't column types
+function isDataType(type: string): type is DataType {
+    return type !== 'null' && type !== 'unknown';
 }
 
 // resolvePill, with an error when the pill's field is gone

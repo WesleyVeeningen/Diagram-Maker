@@ -10,6 +10,7 @@ import type {
     Id,
     Kind,
     MarkType,
+    Parameter,
     Scalar,
 } from '../spec/index.ts';
 
@@ -162,6 +163,8 @@ export interface PaneLayout {
 export interface CompileOptions {
     // DuckDB relation to read from. Defaults to the data source view "dsv_<id>" (#12).
     source?: string;
+    // The workbook's parameters, whose current values calcs read as constants (#22)
+    parameters?: Parameter[];
 }
 
 export type CompileResult =

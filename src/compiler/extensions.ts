@@ -2,14 +2,22 @@
 // chain order, after it has filled the marks stage. For now each one reports the sheet
 // features it would need, so a view that depends on them shows an error instead of
 // quietly wrong numbers. The issue that owns a stage replaces the body of its function.
-import type { DataSource, Sheet } from '../spec/index.ts';
-import type { Path, Report } from './columns.ts';
+import {
+    findField,
+    type DataSource,
+    type Field,
+    type Parameter,
+    type Sheet,
+} from '../spec/index.ts';
+import { compileCalc, type Path, type Report } from './columns.ts';
+import { quoteId } from './sql.ts';
 import type { QueryStages } from './stages.ts';
 import type { PostStep, QueryColumn } from './types.ts';
 
 export interface StageContext {
     sheet: Sheet;
     dataSource: DataSource;
+    parameters: Parameter[];
     stages: QueryStages;
     columns: QueryColumn[];
     post: PostStep[];
@@ -46,8 +54,25 @@ export function addFixedStage(context: StageContext) {
 }
 
 // Row-level calcs (#22) and joined FIXED results (#24) → rows
-export function addRowCalcs(context: StageContext) {
-    void context;
+// Every row-level calc a query column reads, directly or through a bin, becomes a column of
+// the rows stage named by its id. Errors were reported when the column was made.
+export function addRowCalcs({ dataSource, parameters, stages, columns }: StageContext) {
+    const added = new Set<string>();
+    for (const column of columns) {
+        let field: Field | undefined = column.field
+            ? findField(dataSource, column.field)
+            : undefined;
+        while (field?.source === 'bin' && !added.has(field.id)) {
+            added.add(field.id);
+            field = findField(dataSource, field.of);
+        }
+        if (field?.source !== 'calc' || added.has(field.id)) continue;
+        added.add(field.id);
+        const calc = compileCalc(field, dataSource, parameters);
+        if (calc.ok && calc.level !== 'aggregate') {
+            stages.rowColumns.push(`${calc.sql} AS ${quoteId(field.id)}`);
+        }
+    }
 }
 
 // Step 6: INCLUDE / EXCLUDE LODs (#24) → CTEs over dimf, joined into marks

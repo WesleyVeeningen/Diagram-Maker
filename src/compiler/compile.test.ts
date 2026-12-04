@@ -428,9 +428,8 @@ describe('compile: fields later issues compile', () => {
         defaultAggregation: 'sum',
     };
 
-    it('reports calcs (#22), groups and sets (#25)', () => {
+    it('reports groups and sets (#25)', () => {
         const dataSource = withFields(
-            { ...base, id: 'calc', name: 'Calc', source: 'calc', formula: '[Sales] * 2' },
             {
                 ...base,
                 id: 'group',
@@ -455,17 +454,15 @@ describe('compile: fields later issues compile', () => {
             diagnosticsOf(
                 {
                     rows: [
-                        { id: 'p1', field: 'calc' },
-                        { id: 'p2', field: 'group' },
-                        { id: 'p3', field: 'set' },
+                        { id: 'p1', field: 'group' },
+                        { id: 'p2', field: 'set' },
                     ],
                 },
                 dataSource,
             ),
         ).toEqual([
-            'error rows.0: Calculated field "Calc" is not supported yet',
-            'error rows.1: Group "Group" is not supported yet',
-            'error rows.2: Set "Set" is not supported yet',
+            'error rows.0: Group "Group" is not supported yet',
+            'error rows.1: Set "Set" is not supported yet',
         ]);
     });
 

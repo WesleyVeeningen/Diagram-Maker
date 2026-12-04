@@ -1,5 +1,5 @@
 // src/calc (#14): the calculation language. Lexer, parser, type and level checker, and the
-// function catalog for the editor. No SQL here; that is #22.
+// function catalog for the editor. The SQL for a checked formula is in ./sql (#22).
 export * from './ast.ts';
 export { tokenize, CalcSyntaxError, KEYWORDS, type Token, type TokenType } from './lexer.ts';
 export { parse, type ParseResult } from './parser.ts';
