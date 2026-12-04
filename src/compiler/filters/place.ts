@@ -130,6 +130,21 @@ export function extractFilterPredicates(
     };
 }
 
+// Step 2 on its own, for queries outside the marks query (filter card domains)
+export function dataSourcePredicates(
+    dataSource: DataSource,
+    options: CompileOptions = {},
+): { predicates: string[]; diagnostics: Diagnostic[] } {
+    const diagnostics: Diagnostic[] = [];
+    const report: Report = (severity, path, message) =>
+        diagnostics.push({ severity, message, path });
+    const env: FilterEnv = { dataSource, options, report };
+    return {
+        predicates: sourcePredicates(dataSource.dataSourceFilters, 'dataSourceFilters', env),
+        diagnostics,
+    };
+}
+
 function sourcePredicates(
     filters: SourceFilter[],
     key: 'extractFilters' | 'dataSourceFilters',

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createChart, toSVG, type Chart, type Size } from '../../render/index.ts';
 import type { DataSource, Diagnostic, Sheet } from '../../spec/index.ts';
 import { useEditor } from '../context.ts';
+import { today } from '../filters/model.ts';
 import { createViewPipeline, type ViewPipeline, type ViewState } from './pipeline.ts';
 import { useDataSession } from './session.ts';
 import type {} from './testHook.ts';
@@ -96,9 +97,9 @@ export function SheetView({ sheet, dataSource }: { sheet: Sheet; dataSource: Dat
         };
     }, [session]);
 
-    // A new spec: recompile and query
+    // A new spec: recompile and query. Relative date filters count from today.
     useEffect(() => {
-        pipelineRef.current?.update(sheet, dataSource, parameters);
+        pipelineRef.current?.update(sheet, dataSource, parameters, today());
     }, [sheet, dataSource, parameters, session]);
 
     // The chart: made once, follows the theme, measures its box

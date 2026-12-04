@@ -12,6 +12,7 @@ import { SheetView } from '../canvas/SheetView.tsx';
 import { createDataSession, DataSessionContext, type DataSession } from '../canvas/session.ts';
 import { EditorContext, useEditor, useEditorStore } from '../context.ts';
 import { DragLayer } from '../dnd/DragLayer.tsx';
+import { FilterDialogProvider, QuickFilters } from '../filters/index.ts';
 import { activeSheet, sheetSource } from '../lookups.ts';
 import { bindShortcuts } from '../shortcuts.ts';
 import { createEditorStore, type EditorStore } from '../store/editorStore.ts';
@@ -40,7 +41,7 @@ function Editor() {
                 <TopBar specOpen={specOpen} onToggleSpec={() => setSpecOpen((open) => !open)} />
                 {dataSource ? <DataPane dataSource={dataSource} /> : <ConnectPane />}
                 {sheet && dataSource ? (
-                    <>
+                    <FilterDialogProvider sheet={sheet} dataSource={dataSource}>
                         <div className="dm-cards" aria-label="Pages, filters and marks">
                             <PagesCard sheet={sheet} dataSource={dataSource} />
                             <FiltersCard sheet={sheet} dataSource={dataSource} />
@@ -49,9 +50,12 @@ function Editor() {
                         <main className="dm-work">
                             <ShelfRow sheet={sheet} dataSource={dataSource} shelf="columns" />
                             <ShelfRow sheet={sheet} dataSource={dataSource} shelf="rows" />
-                            <SheetView sheet={sheet} dataSource={dataSource} />
+                            <div className="dm-work-body">
+                                <SheetView sheet={sheet} dataSource={dataSource} />
+                                <QuickFilters sheet={sheet} dataSource={dataSource} />
+                            </div>
                         </main>
-                    </>
+                    </FilterDialogProvider>
                 ) : dataSource ? (
                     <main className="dm-work" />
                 ) : (
