@@ -12,29 +12,29 @@ All worked examples use these two tables. Every expected output below can be rec
 
 ### `Sales` (8 rows)
 
-| # | Region | Category  | Year | Sales |
-|---|--------|-----------|------|------:|
-| 1 | East   | Furniture | 2023 |   100 |
-| 2 | East   | Furniture | 2024 |   150 |
-| 3 | East   | Tech      | 2023 |   200 |
-| 4 | East   | Tech      | 2024 |   250 |
-| 5 | West   | Furniture | 2023 |    80 |
-| 6 | West   | Furniture | 2024 |   120 |
-| 7 | West   | Tech      | 2023 |   300 |
-| 8 | West   | Tech      | 2024 |   220 |
+| #   | Region | Category  | Year | Sales |
+| --- | ------ | --------- | ---- | ----: |
+| 1   | East   | Furniture | 2023 |   100 |
+| 2   | East   | Furniture | 2024 |   150 |
+| 3   | East   | Tech      | 2023 |   200 |
+| 4   | East   | Tech      | 2024 |   250 |
+| 5   | West   | Furniture | 2023 |    80 |
+| 6   | West   | Furniture | 2024 |   120 |
+| 7   | West   | Tech      | 2023 |   300 |
+| 8   | West   | Tech      | 2024 |   220 |
 
 Useful totals: East = 700, West = 720, grand total = 1420.
 
 ### `Orders` (6 rows, for customer and cohort examples)
 
 | Order | Customer | Region | Year | Sales |
-|------:|----------|--------|------|------:|
-| 1     | Ann      | East   | 2023 |   100 |
-| 2     | Ann      | East   | 2024 |    50 |
-| 3     | Bob      | East   | 2024 |   200 |
-| 4     | Cid      | West   | 2023 |   150 |
-| 5     | Cid      | West   | 2024 |   150 |
-| 6     | Dee      | West   | 2024 |    70 |
+| ----: | -------- | ------ | ---- | ----: |
+|     1 | Ann      | East   | 2023 |   100 |
+|     2 | Ann      | East   | 2024 |    50 |
+|     3 | Bob      | East   | 2024 |   200 |
+|     4 | Cid      | West   | 2023 |   150 |
+|     5 | Cid      | West   | 2024 |   150 |
+|     6 | Dee      | West   | 2024 |    70 |
 
 ---
 
@@ -42,18 +42,18 @@ Useful totals: East = 700, West = 720, grand total = 1420.
 
 ### 1.1 Lexical rules
 
-| Element | Form | Notes |
-|---|---|---|
-| Field reference | `[Sales]`, `[Order Date]` | Square brackets are required when the name has spaces or special characters. They are optional for simple names **[unverified]**. A `]` inside a name is escaped as `]]`. |
-| Qualified reference | `[Orders].[Sales]`, `[Parameters].[Top N]` | Data source qualification is used for blending and parameters. |
-| String literal | `'abc'` or `"abc"` | You escape the quote by doubling it: `'it''s'`. |
-| Number literal | `42`, `3.14`, `1e3` | Scientific notation **[unverified]**. |
-| Boolean literal | `TRUE`, `FALSE` | |
-| Null literal | `NULL` | |
-| Date literal | `#2024-01-31#`, `#2024-01-31 13:45:00#` | Wrapped in `#`. |
-| Comments | `// to end of line` and `/* block */` | Block comments **[unverified]**: `//` is the documented form. |
-| Keywords and functions | `IF`, `if`, `Sum`, `SUM` | Case-insensitive. |
-| Whitespace | anywhere between tokens | Newlines are not significant. |
+| Element                | Form                                       | Notes                                                                                                                                                                     |
+| ---------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Field reference        | `[Sales]`, `[Order Date]`                  | Square brackets are required when the name has spaces or special characters. They are optional for simple names **[unverified]**. A `]` inside a name is escaped as `]]`. |
+| Qualified reference    | `[Orders].[Sales]`, `[Parameters].[Top N]` | Data source qualification is used for blending and parameters.                                                                                                            |
+| String literal         | `'abc'` or `"abc"`                         | You escape the quote by doubling it: `'it''s'`.                                                                                                                           |
+| Number literal         | `42`, `3.14`, `1e3`                        | Scientific notation **[unverified]**.                                                                                                                                     |
+| Boolean literal        | `TRUE`, `FALSE`                            |                                                                                                                                                                           |
+| Null literal           | `NULL`                                     |                                                                                                                                                                           |
+| Date literal           | `#2024-01-31#`, `#2024-01-31 13:45:00#`    | Wrapped in `#`.                                                                                                                                                           |
+| Comments               | `// to end of line` and `/* block */`      | Block comments **[unverified]**: `//` is the documented form.                                                                                                             |
+| Keywords and functions | `IF`, `if`, `Sum`, `SUM`                   | Case-insensitive.                                                                                                                                                         |
+| Whitespace             | anywhere between tokens                    | Newlines are not significant.                                                                                                                                             |
 
 ### 1.2 Grammar sketch (EBNF)
 
@@ -160,13 +160,13 @@ Out of scope for now: spatial functions (`MAKEPOINT`, `BUFFER`, …), pass-throu
 
 The engine needs to infer a **level** for every sub-expression, alongside its data type:
 
-| Level | Produced by |
-|---|---|
-| `constant` | Literals, parameters, functions of only constants |
-| `row` | Field references, row functions of row inputs, **FIXED LOD results** |
-| `aggregate` | `SUM(...)`, `AVG(...)`, … over row or constant inputs |
+| Level        | Produced by                                                                                                                   |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `constant`   | Literals, parameters, functions of only constants                                                                             |
+| `row`        | Field references, row functions of row inputs, **FIXED LOD results**                                                          |
+| `aggregate`  | `SUM(...)`, `AVG(...)`, … over row or constant inputs                                                                         |
 | `table-calc` | Table calc functions over aggregate inputs. It behaves as `aggregate` for mixing purposes and is evaluated after aggregation. |
-| `view-lod` | INCLUDE and EXCLUDE results. They are row-shaped but depend on the view's dimensions, so you must aggregate them in the view. |
+| `view-lod`   | INCLUDE and EXCLUDE results. They are row-shaped but depend on the view's dimensions, so you must aggregate them in the view. |
 
 Combination rules:
 
@@ -190,13 +190,13 @@ Combination rules:
 
 Calc `Big Sale` = `[Sales] >= 200` (row-level boolean dimension), using `Sales`:
 
-| # | Sales | Big Sale |
-|---|------:|----------|
-| 3 | 200 | TRUE |
-| 4 | 250 | TRUE |
-| 7 | 300 | TRUE |
-| 8 | 220 | TRUE |
-| others | <200 | FALSE |
+| #      | Sales | Big Sale |
+| ------ | ----: | -------- |
+| 3      |   200 | TRUE     |
+| 4      |   250 | TRUE     |
+| 7      |   300 | TRUE     |
+| 8      |   220 | TRUE     |
+| others |  <200 | FALSE    |
 
 The view `Big Sale` × `SUM(Sales)` gives TRUE = 970 and FALSE = 450.
 
@@ -215,22 +215,22 @@ So the same aggregate calc gives different answers at different levels of detail
 
 A table calc runs **after** aggregation, over the result table of marks that the query returns (the "virtual table"). The two concepts that matter:
 
-- **Addressing**: the dimensions the calc *moves along*. They define the order of marks within one computation.
-- **Partitioning**: the dimensions that *split* the table. The calc restarts in each partition.
+- **Addressing**: the dimensions the calc _moves along_. They define the order of marks within one computation.
+- **Partitioning**: the dimensions that _split_ the table. The calc restarts in each partition.
 
 Every dimension in the view is in exactly one of these two sets. The UI offers shorthands:
 
-| "Compute using" | Addressing | Partitioning |
-|---|---|---|
-| Table (across) | all dims on Columns | all dims on Rows |
-| Table (down) | all dims on Rows | all dims on Columns |
-| Table (across then down) | Columns dims, then Rows dims | none |
-| Table (down then across) | Rows dims, then Columns dims | none |
-| Pane (down) | innermost Rows dim | outer Rows dims + all Columns dims |
-| Pane (across) | innermost Columns dim | outer Columns dims + all Rows dims |
-| Pane (down then across) / (across then down) | innermost dims of both | outer dims |
-| Cell | none | all dims, so each mark is its own partition |
-| Specific Dimensions | checked dims (in listed order) | unchecked dims |
+| "Compute using"                              | Addressing                     | Partitioning                                |
+| -------------------------------------------- | ------------------------------ | ------------------------------------------- |
+| Table (across)                               | all dims on Columns            | all dims on Rows                            |
+| Table (down)                                 | all dims on Rows               | all dims on Columns                         |
+| Table (across then down)                     | Columns dims, then Rows dims   | none                                        |
+| Table (down then across)                     | Rows dims, then Columns dims   | none                                        |
+| Pane (down)                                  | innermost Rows dim             | outer Rows dims + all Columns dims          |
+| Pane (across)                                | innermost Columns dim          | outer Columns dims + all Rows dims          |
+| Pane (down then across) / (across then down) | innermost dims of both         | outer dims                                  |
+| Cell                                         | none                           | all dims, so each mark is its own partition |
+| Specific Dimensions                          | checked dims (in listed order) | unchecked dims                              |
 
 With **Specific Dimensions** you also get:
 
@@ -248,17 +248,17 @@ Densification: table calcs see only the marks that exist. If a Region × Year co
 
 ### 3.2 Quick table calcs and their formulas
 
-| Quick calc | Equivalent formula |
-|---|---|
-| Running total | `RUNNING_SUM(SUM([Sales]))` |
-| Difference | `ZN(SUM([Sales])) - LOOKUP(ZN(SUM([Sales])), -1)` |
-| Percent difference | `(ZN(SUM([Sales])) - LOOKUP(ZN(SUM([Sales])), -1)) / ABS(LOOKUP(ZN(SUM([Sales])), -1))` |
-| Percent of total | `SUM([Sales]) / TOTAL(SUM([Sales]))` |
-| Rank | `RANK(SUM([Sales]))` (descending by default) |
-| Percentile | `RANK_PERCENTILE(SUM([Sales]))` |
-| Moving average | `WINDOW_AVG(SUM([Sales]), -2, 0)` (previous 2 + current) |
-| YTD total | `RUNNING_SUM(SUM([Sales]))` partitioned by year |
-| Year-over-year growth | percent difference addressed along a date's year level |
+| Quick calc            | Equivalent formula                                                                      |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| Running total         | `RUNNING_SUM(SUM([Sales]))`                                                             |
+| Difference            | `ZN(SUM([Sales])) - LOOKUP(ZN(SUM([Sales])), -1)`                                       |
+| Percent difference    | `(ZN(SUM([Sales])) - LOOKUP(ZN(SUM([Sales])), -1)) / ABS(LOOKUP(ZN(SUM([Sales])), -1))` |
+| Percent of total      | `SUM([Sales]) / TOTAL(SUM([Sales]))`                                                    |
+| Rank                  | `RANK(SUM([Sales]))` (descending by default)                                            |
+| Percentile            | `RANK_PERCENTILE(SUM([Sales]))`                                                         |
+| Moving average        | `WINDOW_AVG(SUM([Sales]), -2, 0)` (previous 2 + current)                                |
+| YTD total             | `RUNNING_SUM(SUM([Sales]))` partitioned by year                                         |
+| Year-over-year growth | percent difference addressed along a date's year level                                  |
 
 `TOTAL(expr)` versus `WINDOW_SUM(expr)`: `TOTAL` recomputes the aggregate over the **underlying rows** of the partition. `WINDOW_*` aggregates the **marks**. They agree for `SUM`, `MIN` and `MAX`. They differ for `AVG` and `COUNTD`, where TOTAL gives the true average while WINDOW_AVG gives an average of averages **[unverified: TOTAL is documented as using the underlying data; edge cases untested]**.
 
@@ -267,79 +267,79 @@ Densification: table calcs see only the marks that exist. If a Region × Year co
 The view has Region on Rows, Year on Columns, and `SUM(Sales)` as text. The base marks are:
 
 | Region | 2023 | 2024 |
-|---|---:|---:|
-| East | 300 | 400 |
-| West | 380 | 340 |
+| ------ | ---: | ---: |
+| East   |  300 |  400 |
+| West   |  380 |  340 |
 
 **Running total, Table (across)**: addresses Year and partitions by Region.
 
 | Region | 2023 | 2024 |
-|---|---:|---:|
-| East | 300 | 700 |
-| West | 380 | 720 |
+| ------ | ---: | ---: |
+| East   |  300 |  700 |
+| West   |  380 |  720 |
 
 **Running total, Table (down)**: addresses Region and partitions by Year.
 
 | Region | 2023 | 2024 |
-|---|---:|---:|
-| East | 300 | 400 |
-| West | 680 | 740 |
+| ------ | ---: | ---: |
+| East   |  300 |  400 |
+| West   |  680 |  740 |
 
 **Running total, Table (across then down)**: addresses Year then Region, with no partition. The order is East-2023, East-2024, West-2023, West-2024.
 
 | Region | 2023 | 2024 |
-|---|---:|---:|
-| East | 300 | 700 |
-| West | 1080 | 1420 |
+| ------ | ---: | ---: |
+| East   |  300 |  700 |
+| West   | 1080 | 1420 |
 
 **Percent of total, Table (across then down)**: a single partition with total 1420.
 
-| Region | 2023 | 2024 |
-|---|---:|---:|
-| East | 21.13% | 28.17% |
-| West | 26.76% | 23.94% |
+| Region |   2023 |   2024 |
+| ------ | -----: | -----: |
+| East   | 21.13% | 28.17% |
+| West   | 26.76% | 23.94% |
 
 **Percent of total, Table (across)**: the total is per Region (East 700, West 720).
 
-| Region | 2023 | 2024 |
-|---|---:|---:|
-| East | 42.86% | 57.14% |
-| West | 52.78% | 47.22% |
+| Region |   2023 |   2024 |
+| ------ | -----: | -----: |
+| East   | 42.86% | 57.14% |
+| West   | 52.78% | 47.22% |
 
 **Difference, Table (across)**: compares with the previous Year in the same Region.
 
 | Region | 2023 | 2024 |
-|---|---:|---:|
-| East | NULL | +100 |
-| West | NULL | −40 |
+| ------ | ---: | ---: |
+| East   | NULL | +100 |
+| West   | NULL |  −40 |
 
 **Percent difference, Table (across)**
 
-| Region | 2023 | 2024 |
-|---|---:|---:|
-| East | NULL | +33.33% |
-| West | NULL | −10.53% |
+| Region | 2023 |    2024 |
+| ------ | ---: | ------: |
+| East   | NULL | +33.33% |
+| West   | NULL | −10.53% |
 
 **Rank, Table (down)**: ranks Regions within each Year, descending.
 
 | Region | 2023 | 2024 |
-|---|---:|---:|
-| East | 2 | 1 |
-| West | 1 | 2 |
+| ------ | ---: | ---: |
+| East   |    2 |    1 |
+| West   |    1 |    2 |
 
 **Rank, Table (across then down)**: ranks over all 4 marks.
 
 | Region | 2023 | 2024 |
-|---|---:|---:|
-| East | 4 | 1 |
-| West | 2 | 3 |
+| ------ | ---: | ---: |
+| East   |    4 |    1 |
+| West   |    2 |    3 |
 
 **Moving average, previous 1 + current, Table (across)**: `WINDOW_AVG(SUM([Sales]), -1, 0)`
 
 | Region | 2023 | 2024 |
-|---|---:|---:|
-| East | 300 | 350 |
-| West | 380 | 360 |
+| ------ | ---: | ---: |
+| East   |  300 |  350 |
+| West   |  380 |  360 |
 
 The first mark has no previous value, so its window is just itself. A WINDOW function shrinks the window at the partition edge and does not return NULL there.
 
@@ -347,12 +347,12 @@ The first mark has no previous value, so its window is just itself. A WINDOW fun
 
 Values `50, 40, 40, 30`, descending:
 
-| Value | `RANK` (competition) | `RANK_MODIFIED` | `RANK_DENSE` | `RANK_UNIQUE` | `RANK_PERCENTILE` |
-|---:|---:|---:|---:|---:|---:|
-| 50 | 1 | 1 | 1 | 1 | 1.00 **[unverified]** |
-| 40 | 2 | 3 | 2 | 2 | 0.67 **[unverified]** |
-| 40 | 2 | 3 | 2 | 3 | 0.67 **[unverified]** |
-| 30 | 4 | 4 | 3 | 4 | 0.00 **[unverified]** |
+| Value | `RANK` (competition) | `RANK_MODIFIED` | `RANK_DENSE` | `RANK_UNIQUE` |     `RANK_PERCENTILE` |
+| ----: | -------------------: | --------------: | -----------: | ------------: | --------------------: |
+|    50 |                    1 |               1 |            1 |             1 | 1.00 **[unverified]** |
+|    40 |                    2 |               3 |            2 |             2 | 0.67 **[unverified]** |
+|    40 |                    2 |               3 |            2 |             3 | 0.67 **[unverified]** |
+|    30 |                    4 |               4 |            3 |             4 | 0.00 **[unverified]** |
 
 How `RANK_UNIQUE` breaks a tie (data order or something else) is **[unverified]**. `RANK_PERCENTILE` defaults to ascending, and its exact formula is **[unverified]**: the values above assume `(n − rank) / (n − 1)`. NULLs are left out of ranking and get a NULL rank **[unverified]**.
 
@@ -360,39 +360,39 @@ How `RANK_UNIQUE` breaks a tie (data order or something else) is **[unverified]*
 
 The view has Region and Category on Rows (in that order), Year on Columns, and `SUM(Sales)`. The base marks are:
 
-| Region | Category | 2023 | 2024 |
-|---|---|---:|---:|
-| East | Furniture | 100 | 150 |
-| East | Tech | 200 | 250 |
-| West | Furniture | 80 | 120 |
-| West | Tech | 300 | 220 |
+| Region | Category  | 2023 | 2024 |
+| ------ | --------- | ---: | ---: |
+| East   | Furniture |  100 |  150 |
+| East   | Tech      |  200 |  250 |
+| West   | Furniture |   80 |  120 |
+| West   | Tech      |  300 |  220 |
 
 **Running total, Pane (down)**: addresses Category and partitions by Region and Year.
 
-| Region | Category | 2023 | 2024 |
-|---|---|---:|---:|
-| East | Furniture | 100 | 150 |
-| East | Tech | 300 | 400 |
-| West | Furniture | 80 | 120 |
-| West | Tech | 380 | 340 |
+| Region | Category  | 2023 | 2024 |
+| ------ | --------- | ---: | ---: |
+| East   | Furniture |  100 |  150 |
+| East   | Tech      |  300 |  400 |
+| West   | Furniture |   80 |  120 |
+| West   | Tech      |  380 |  340 |
 
 **Running total, Table (down)**: addresses Region then Category and partitions by Year.
 
-| Region | Category | 2023 | 2024 |
-|---|---|---:|---:|
-| East | Furniture | 100 | 150 |
-| East | Tech | 300 | 400 |
-| West | Furniture | 380 | 520 |
-| West | Tech | 680 | 740 |
+| Region | Category  | 2023 | 2024 |
+| ------ | --------- | ---: | ---: |
+| East   | Furniture |  100 |  150 |
+| East   | Tech      |  300 |  400 |
+| West   | Furniture |  380 |  520 |
+| West   | Tech      |  680 |  740 |
 
-**Running total, Specific Dimensions = {Region}**: addresses Region and partitions by Category and Year. The calc steps East → West *within each Category*, even though the rows are displayed grouped by Region.
+**Running total, Specific Dimensions = {Region}**: addresses Region and partitions by Category and Year. The calc steps East → West _within each Category_, even though the rows are displayed grouped by Region.
 
-| Region | Category | 2023 | 2024 |
-|---|---|---:|---:|
-| East | Furniture | 100 | 150 |
-| East | Tech | 200 | 250 |
-| West | Furniture | 180 | 270 |
-| West | Tech | 500 | 470 |
+| Region | Category  | 2023 | 2024 |
+| ------ | --------- | ---: | ---: |
+| East   | Furniture |  100 |  150 |
+| East   | Tech      |  200 |  250 |
+| West   | Furniture |  180 |  270 |
+| West   | Tech      |  500 |  470 |
 
 **Running total, Specific Dimensions = {Region, Category} with "Restarting every Region"**: this gives the same result as Pane (down).
 
@@ -416,13 +416,13 @@ Table calcs run after every regular filter. So:
 { AGG(expr) }                        same as { FIXED : AGG(expr) }, over the whole table
 ```
 
-| | FIXED | INCLUDE | EXCLUDE |
-|---|---|---|---|
-| Depends on view dims | No | Yes | Yes |
-| Result field kind | **Dimension** when the aggregated field is a dimension (`{FIXED : MIN([Date])}`), otherwise a measure | Measure | Measure |
-| Level for calc mixing | `row` | `view-lod` | `view-lod` |
-| Sees dimension filters | **No** (only context, data source, extract) | Yes | Yes |
-| Typical use | cohorts, first purchase, % of a fixed total, customer-level facts | average of per-subgroup totals | % of a coarser total, difference from the average |
+|                        | FIXED                                                                                                 | INCLUDE                        | EXCLUDE                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------- |
+| Depends on view dims   | No                                                                                                    | Yes                            | Yes                                               |
+| Result field kind      | **Dimension** when the aggregated field is a dimension (`{FIXED : MIN([Date])}`), otherwise a measure | Measure                        | Measure                                           |
+| Level for calc mixing  | `row`                                                                                                 | `view-lod`                     | `view-lod`                                        |
+| Sees dimension filters | **No** (only context, data source, extract)                                                           | Yes                            | Yes                                               |
+| Typical use            | cohorts, first purchase, % of a fixed total, customer-level facts                                     | average of per-subgroup totals | % of a coarser total, difference from the average |
 
 Implementation model, matching Tableau's documented behavior as I understand it:
 
@@ -438,19 +438,19 @@ Region Total = { FIXED [Region] : SUM([Sales]) }    -- East 700, West 720 on eve
 Share        = SUM([Sales]) / MIN([Region Total])
 ```
 
-| Region | Category | SUM(Sales) | MIN(Region Total) | Share |
-|---|---|---:|---:|---:|
-| East | Furniture | 250 | 700 | 35.71% |
-| East | Tech | 450 | 700 | 64.29% |
-| West | Furniture | 200 | 720 | 27.78% |
-| West | Tech | 520 | 720 | 72.22% |
+| Region | Category  | SUM(Sales) | MIN(Region Total) |  Share |
+| ------ | --------- | ---------: | ----------------: | -----: |
+| East   | Furniture |        250 |               700 | 35.71% |
+| East   | Tech      |        450 |               700 | 64.29% |
+| West   | Furniture |        200 |               720 | 27.78% |
+| West   | Tech      |        520 |               720 | 72.22% |
 
 **Pitfall (expected behavior, not a bug):** `SUM([Region Total])` by Category adds the joined value once per row.
 
-| Category | SUM(Region Total) |
-|---|---:|
+| Category  |          SUM(Region Total) |
+| --------- | -------------------------: |
 | Furniture | 700+700+720+720 = **2840** |
-| Tech | 700+700+720+720 = **2840** |
+| Tech      | 700+700+720+720 = **2840** |
 
 **Cohort (first year)**, using `Orders`:
 
@@ -459,18 +459,18 @@ First Year = { FIXED [Customer] : MIN([Year]) }   -- a dimension
 ```
 
 | Customer | First Year |
-|---|---|
-| Ann | 2023 |
-| Bob | 2024 |
-| Cid | 2023 |
-| Dee | 2024 |
+| -------- | ---------- |
+| Ann      | 2023       |
+| Bob      | 2024       |
+| Cid      | 2023       |
+| Dee      | 2024       |
 
 The view has First Year on Rows, Year on Columns, and `SUM(Sales)`:
 
 | First Year | 2023 | 2024 |
-|---|---:|---:|
-| 2023 | 250 | 200 |
-| 2024 | — | 270 |
+| ---------- | ---: | ---: |
+| 2023       |  250 |  200 |
+| 2024       |    — |  270 |
 
 `COUNTD([Customer])` by First Year gives 2023 = 2 and 2024 = 2.
 
@@ -489,9 +489,9 @@ AVG({ INCLUDE [Category] : SUM([Sales]) })
 The inner level is Region × Category: East-Furn 250, East-Tech 450, West-Furn 200, West-Tech 520.
 
 | Region | AVG(INCLUDE Category) | AVG(Sales) (row-level, for contrast) |
-|---|---:|---:|
-| East | (250+450)/2 = 350 | 700/4 = 175 |
-| West | (200+520)/2 = 360 | 720/4 = 180 |
+| ------ | --------------------: | -----------------------------------: |
+| East   |     (250+450)/2 = 350 |                          700/4 = 175 |
+| West   |     (200+520)/2 = 360 |                          720/4 = 180 |
 
 The same calc on a view by Region × Category gives 250, 450, 200 and 520, because INCLUDE of a dim that is already in the view adds nothing.
 
@@ -503,11 +503,11 @@ Share of region     = SUM([Sales]) / SUM({ EXCLUDE [Year] : SUM([Sales]) })
 ```
 
 | Region | Year | SUM(Sales) | EXCLUDE Year | Share of region |
-|---|---|---:|---:|---:|
-| East | 2023 | 300 | 700 | 42.86% |
-| East | 2024 | 400 | 700 | 57.14% |
-| West | 2023 | 380 | 720 | 52.78% |
-| West | 2024 | 340 | 720 | 47.22% |
+| ------ | ---- | ---------: | -----------: | --------------: |
+| East   | 2023 |        300 |          700 |          42.86% |
+| East   | 2024 |        400 |          700 |          57.14% |
+| West   | 2023 |        380 |          720 |          52.78% |
+| West   | 2024 |        340 |          720 |          47.22% |
 
 This matches "Percent of total, Table (across)" from 3.3. The difference is that it is computed in the query, before table calcs, so it can be filtered on, used in other aggregates and used in LODs.
 
@@ -534,7 +534,7 @@ Confirmed by the docs:
 
 - FIXED ignores dimension filters and respects context, data source and extract filters.
 - INCLUDE and EXCLUDE come after dimension filters.
-- Top N and plain dimension filters run *at the same time* unless one of them is promoted to context.
+- Top N and plain dimension filters run _at the same time_ unless one of them is promoted to context.
 - Table calc filters run last and don't remove underlying rows.
 
 **[unverified]**:
@@ -545,12 +545,12 @@ Confirmed by the docs:
 
 **Worked example.** Add the filter `Category = Tech`, with the view by Region:
 
-| Calc | Category filter as dimension filter | Category filter as context filter |
-|---|---|---|
-| `SUM([Sales])` | East 450, West 520 | East 450, West 520 |
-| `MIN({FIXED [Region] : SUM([Sales])})` | **East 700, West 720** (filter ignored) | East 450, West 520 |
-| `SUM({EXCLUDE [Category] : SUM([Sales])})` | East 450, West 520 | East 450, West 520 |
-| `SUM([Sales]) / TOTAL(SUM([Sales]))`, Table (down) | East 46.39%, West 53.61% | same |
+| Calc                                               | Category filter as dimension filter     | Category filter as context filter |
+| -------------------------------------------------- | --------------------------------------- | --------------------------------- |
+| `SUM([Sales])`                                     | East 450, West 520                      | East 450, West 520                |
+| `MIN({FIXED [Region] : SUM([Sales])})`             | **East 700, West 720** (filter ignored) | East 450, West 520                |
+| `SUM({EXCLUDE [Category] : SUM([Sales])})`         | East 450, West 520                      | East 450, West 520                |
+| `SUM([Sales]) / TOTAL(SUM([Sales]))`, Table (down) | East 46.39%, West 53.61%                | same                              |
 
 (450 / 970 = 46.39% and 520 / 970 = 53.61%.)
 
@@ -565,13 +565,13 @@ Confirmed by the docs:
 
 A parameter is a **workbook-global, single-valued** variable that users control. It is not tied to a data source.
 
-| Property | Values |
-|---|---|
-| Data type | float, integer, string, boolean, date, datetime |
-| Allowable values | All; List (value plus display alias, can be filled from a field); Range (min, max, step) for numbers and dates |
-| Current value | One value. There is **no multi-select**. |
-| Value when the workbook opens | Fixed, or taken from a field's aggregate ("dynamic parameter", which refreshes on open) |
-| Display format | Number and date format |
+| Property                      | Values                                                                                                         |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Data type                     | float, integer, string, boolean, date, datetime                                                                |
+| Allowable values              | All; List (value plus display alias, can be filled from a field); Range (min, max, step) for numbers and dates |
+| Current value                 | One value. There is **no multi-select**.                                                                       |
+| Value when the workbook opens | Fixed, or taken from a field's aggregate ("dynamic parameter", which refreshes on open)                        |
+| Display format                | Number and date format                                                                                         |
 
 Where parameters can be used:
 
@@ -613,13 +613,13 @@ At Region × Category with Min Sale = 300, the Furniture rows are FALSE and the 
 
 A set is a named **subset of a dimension's members**. In the view it acts as a boolean dimension, `IN` or `OUT`.
 
-| Kind | Definition | Updates when data changes |
-|---|---|---|
-| Fixed (manual) | A hand-picked member list, made from the dialog or a mark selection | No |
-| Conditional | Members for which an aggregate condition holds, such as `SUM([Sales]) > 600` | Yes |
-| Top / Bottom N | The top N members by an aggregate. N can be a parameter. | Yes |
-| Combined | Union, intersection or difference of two sets on the **same** dimension | Follows its inputs |
-| Multi-dimension | A set over a combination of dims (Region × Category) | Fixed sets only **[unverified]** |
+| Kind            | Definition                                                                   | Updates when data changes        |
+| --------------- | ---------------------------------------------------------------------------- | -------------------------------- |
+| Fixed (manual)  | A hand-picked member list, made from the dialog or a mark selection          | No                               |
+| Conditional     | Members for which an aggregate condition holds, such as `SUM([Sales]) > 600` | Yes                              |
+| Top / Bottom N  | The top N members by an aggregate. N can be a parameter.                     | Yes                              |
+| Combined        | Union, intersection or difference of two sets on the **same** dimension      | Follows its inputs               |
+| Multi-dimension | A set over a combination of dims (Region × Category)                         | Fixed sets only **[unverified]** |
 
 Sets are evaluated after context filters, so they respect context and ignore dimension filters **[unverified: same caveat as 4.4]**.
 
@@ -633,9 +633,9 @@ Using a set:
 Worked example: conditional set `Big Regions` = Region where `SUM([Sales]) > 710`.
 
 | Region | SUM(Sales) | In Big Regions |
-|---|---:|---|
-| East | 700 | OUT |
-| West | 720 | IN |
+| ------ | ---------: | -------------- |
+| East   |        700 | OUT            |
+| West   |        720 | IN             |
 
 `IF [Big Regions] THEN "Big" ELSE "Small" END` applied to `Sales` rows: rows 5–8 are "Big" and rows 1–4 are "Small".
 
@@ -686,12 +686,12 @@ bin(x) = FLOOR(x / size) * size        -- each bin is labeled by its lower bound
 
 Worked example: `Sales (bin)` with size 100 on the 8 `Sales` rows.
 
-| Bin | Members | COUNT | SUM(Sales) |
-|---:|---|---:|---:|
-| 0 | 80 | 1 | 80 |
-| 100 | 100, 150, 120 | 3 | 370 |
-| 200 | 200, 250, 220 | 3 | 670 |
-| 300 | 300 | 1 | 300 |
+| Bin | Members       | COUNT | SUM(Sales) |
+| --: | ------------- | ----: | ---------: |
+|   0 | 80            |     1 |         80 |
+| 100 | 100, 150, 120 |     3 |        370 |
+| 200 | 200, 250, 220 |     3 |        670 |
+| 300 | 300           |     1 |        300 |
 
 Note that a bin of a row-level field bins **row** values, not aggregated marks. Binning an aggregate such as "customers by total sales" needs `{FIXED [Customer] : SUM([Sales])}` as the input to the bin. Using `Orders`, customer totals are Ann 150, Bob 200, Cid 300 and Dee 70. With size 100 that gives bins 0:{Dee}, 100:{Ann}, 200:{Bob} and 300:{Cid}. Whether a bin can be made directly on an LOD calc is **[unverified]**, though it is a common pattern in community posts.
 

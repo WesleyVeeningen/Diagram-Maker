@@ -20,22 +20,22 @@ shelves ──► table algebra (x, y, [z]) ──► pane grid (headers + axes)
 
 ## 2. Shelves
 
-| Shelf | Role | Algebra / SQL effect |
-|---|---|---|
-| **Columns** | Horizontal structure | Expression `x`. Discrete fields make column headers. A continuous field makes a horizontal axis. |
-| **Rows** | Vertical structure | Expression `y`. Discrete fields make row headers. A continuous field makes a vertical axis. |
-| **Filters** | Restrict data | A dimension filter becomes `WHERE` (row level). A filter on an aggregated measure becomes `HAVING`. |
-| **Pages** | One view per member | Adds the field to the `GROUP BY` and shows one member at a time (a play control animates through them). Polaris called this the third axis of partitioning. **[unverified]** whether Tableau sends one query for all pages or one query per page. |
-| **Marks card** | Per-mark encodings | Discrete fields on it join the LOD (`GROUP BY`) but **do not** add panes. Continuous fields are aggregated and mapped to a visual channel. |
+| Shelf          | Role                 | Algebra / SQL effect                                                                                                                                                                                                                              |
+| -------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Columns**    | Horizontal structure | Expression `x`. Discrete fields make column headers. A continuous field makes a horizontal axis.                                                                                                                                                  |
+| **Rows**       | Vertical structure   | Expression `y`. Discrete fields make row headers. A continuous field makes a vertical axis.                                                                                                                                                       |
+| **Filters**    | Restrict data        | A dimension filter becomes `WHERE` (row level). A filter on an aggregated measure becomes `HAVING`.                                                                                                                                               |
+| **Pages**      | One view per member  | Adds the field to the `GROUP BY` and shows one member at a time (a play control animates through them). Polaris called this the third axis of partitioning. **[unverified]** whether Tableau sends one query for all pages or one query per page. |
+| **Marks card** | Per-mark encodings   | Discrete fields on it join the LOD (`GROUP BY`) but **do not** add panes. Continuous fields are aggregated and mapped to a visual channel.                                                                                                        |
 
 ### Discrete/continuous is what matters, not dimension/measure
 
 The Polaris paper types fields as **ordinal (O)** or **quantitative (Q)**. In Tableau that maps to **discrete** (blue pill, makes headers) versus **continuous** (green pill, makes axes). This is a separate axis from **dimension/measure**, which decides aggregation:
 
-| | Discrete (O, headers) | Continuous (Q, axis) |
-|---|---|---|
-| **Dimension** (grouped by) | `Region`, `YEAR(Order Date)` | `DAY(Order Date)` as a continuous date, a raw numeric dimension |
-| **Measure** (aggregated) | `SUM(Sales)` converted to discrete, which gives headers per value | `SUM(Sales)` |
+|                            | Discrete (O, headers)                                             | Continuous (Q, axis)                                            |
+| -------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------- |
+| **Dimension** (grouped by) | `Region`, `YEAR(Order Date)`                                      | `DAY(Order Date)` as a continuous date, a raw numeric dimension |
+| **Measure** (aggregated)   | `SUM(Sales)` converted to discrete, which gives headers per value | `SUM(Sales)`                                                    |
 
 Rule for us: **the pane grid depends only on O versus Q. The `GROUP BY` depends on dimension versus measure.** Dates are special because the same field can be discrete (`YEAR`, date part) or continuous (`YEAR` truncated, date value).
 
@@ -43,16 +43,16 @@ Rule for us: **the pane grid depends only on O versus Q. The `GROUP BY` depends 
 
 ### Encodings (the drop targets on the card)
 
-| Encoding | Accepts | Discrete field does | Continuous field does | Notes |
-|---|---|---|---|---|
-| **Color** | any | Categorical palette, one color per member, adds to LOD | Sequential or diverging ramp | Present for all mark types. |
-| **Size** | any | Ordered sizes, adds to LOD | Size scale | Not meaningful for Text in the usual sense (it scales the font). **[unverified]** for Line (it sets the stroke width). |
-| **Label** (called **Text** when the mark is Text) | any | Shows the value, adds to LOD | Shows the aggregate | For the Text mark it *is* the mark. |
-| **Detail** | any | Adds to LOD only, with no visual channel | Aggregate, used for tooltips or LOD only **[unverified]** | Splits marks without encoding them. |
-| **Tooltip** | any | Shown on hover. **Does not** add to LOD **[unverified]** (for a dimension it aggregates with `ATTR()`). | Shown on hover | |
-| **Shape** | discrete only | One glyph per member, adds to LOD | n/a | Only shown when the mark type is Shape. |
-| **Path** | any | Sets the order in which points join | | Only shown for Line and Polygon. |
-| **Angle** | measure | | Sets the slice size | Only shown for Pie. |
+| Encoding                                          | Accepts       | Discrete field does                                                                                     | Continuous field does                                     | Notes                                                                                                                  |
+| ------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **Color**                                         | any           | Categorical palette, one color per member, adds to LOD                                                  | Sequential or diverging ramp                              | Present for all mark types.                                                                                            |
+| **Size**                                          | any           | Ordered sizes, adds to LOD                                                                              | Size scale                                                | Not meaningful for Text in the usual sense (it scales the font). **[unverified]** for Line (it sets the stroke width). |
+| **Label** (called **Text** when the mark is Text) | any           | Shows the value, adds to LOD                                                                            | Shows the aggregate                                       | For the Text mark it _is_ the mark.                                                                                    |
+| **Detail**                                        | any           | Adds to LOD only, with no visual channel                                                                | Aggregate, used for tooltips or LOD only **[unverified]** | Splits marks without encoding them.                                                                                    |
+| **Tooltip**                                       | any           | Shown on hover. **Does not** add to LOD **[unverified]** (for a dimension it aggregates with `ATTR()`). | Shown on hover                                            |                                                                                                                        |
+| **Shape**                                         | discrete only | One glyph per member, adds to LOD                                                                       | n/a                                                       | Only shown when the mark type is Shape.                                                                                |
+| **Path**                                          | any           | Sets the order in which points join                                                                     |                                                           | Only shown for Line and Polygon.                                                                                       |
+| **Angle**                                         | measure       |                                                                                                         | Sets the slice size                                       | Only shown for Pie.                                                                                                    |
 
 The visible encodings depend on the mark type: Shape only appears for Shape, Path only for Line and Polygon, Angle only for Pie.
 
@@ -64,14 +64,14 @@ The visible encodings depend on the mark type: Shape only appears for Shape, Pat
 
 Tableau's help says the automatic mark type depends on the **innermost** fields on Rows and Columns:
 
-| Innermost Rows × Columns | Automatic mark |
-|---|---|
-| measure × measure (Q × Q) | **Shape** (older help), shown as circles **[unverified]** whether it is still Shape or now Circle |
-| dimension × measure (O × Q) | **Bar** |
-| date × measure (continuous date × Q) | **Line** |
-| only dimensions (O × O), or nothing | **Text** **[unverified]**. The text shows `Abc` until a measure goes on Label. |
-| O × O plus a measure on Color | **Square** (heat map) **[unverified]** |
-| generated Latitude × Longitude | **Map** (filled if the geo role is a polygon such as country or state, otherwise circles) **[unverified]** |
+| Innermost Rows × Columns             | Automatic mark                                                                                             |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| measure × measure (Q × Q)            | **Shape** (older help), shown as circles **[unverified]** whether it is still Shape or now Circle          |
+| dimension × measure (O × Q)          | **Bar**                                                                                                    |
+| date × measure (continuous date × Q) | **Line**                                                                                                   |
+| only dimensions (O × O), or nothing  | **Text** **[unverified]**. The text shows `Abc` until a measure goes on Label.                             |
+| O × O plus a measure on Color        | **Square** (heat map) **[unverified]**                                                                     |
+| generated Latitude × Longitude       | **Map** (filled if the geo role is a polygon such as country or state, otherwise circles) **[unverified]** |
 
 Our proposed deterministic rule set (for #10):
 
@@ -87,7 +87,7 @@ else                                 -> text
 
 ## 4. Table algebra (Polaris)
 
-Source: Stolte, Tang and Hanrahan, *Polaris: A System for Query, Analysis and Visualization of Multidimensional Relational Databases* (IEEE TVCG 2002), plus the matching patents.
+Source: Stolte, Tang and Hanrahan, _Polaris: A System for Query, Analysis and Visualization of Multidimensional Relational Databases_ (IEEE TVCG 2002), plus the matching patents.
 
 ### Operands
 
@@ -96,18 +96,18 @@ Source: Stolte, Tang and Hanrahan, *Polaris: A System for Query, Analysis and Vi
 
 ### Operators (precedence from highest to lowest: dot, cross, nest, concatenation; parentheses override)
 
-| Operator | Symbol | Definition | Notes |
-|---|---|---|---|
-| **Concatenation** | `+` | Ordered union: tuples of the left operand, then tuples of the right operand | Associative, not commutative. Works on O and Q. |
-| **Cross** | `×` | Cartesian product: every left tuple joined with every right tuple | Associative, not commutative. `A × P` = each member of `A` with its own `P` axis. |
-| **Nest** | `/` | Like cross, but keeps **only combinations that appear in the data** | O operands only. `Quarter / Month` gives 3 months per quarter. `Quarter × Month` gives 12 months per quarter. |
-| **Dot** | `.` | Nest using a declared **hierarchy** rather than the fact data | Avoids missing members when the data has gaps (for example a month with no sales). |
+| Operator          | Symbol | Definition                                                                  | Notes                                                                                                         |
+| ----------------- | ------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Concatenation** | `+`    | Ordered union: tuples of the left operand, then tuples of the right operand | Associative, not commutative. Works on O and Q.                                                               |
+| **Cross**         | `×`    | Cartesian product: every left tuple joined with every right tuple           | Associative, not commutative. `A × P` = each member of `A` with its own `P` axis.                             |
+| **Nest**          | `/`    | Like cross, but keeps **only combinations that appear in the data**         | O operands only. `Quarter / Month` gives 3 months per quarter. `Quarter × Month` gives 12 months per quarter. |
+| **Dot**           | `.`    | Nest using a declared **hierarchy** rather than the fact data               | Avoids missing members when the data has gaps (for example a month with no sales).                            |
 
 ### From shelf to expression (how Tableau builds the algebra implicitly)
 
 Users don't type operators. Tableau infers them from shelf placement **[unverified as a formal rule; it matches observed behaviour]**:
 
-1. Discrete fields placed one after another on a shelf: **nest**. The headers show only combinations that exist, unless *Show Empty Rows/Columns* is on, which behaves like **cross**.
+1. Discrete fields placed one after another on a shelf: **nest**. The headers show only combinations that exist, unless _Show Empty Rows/Columns_ is on, which behaves like **cross**.
 2. A continuous field after discrete fields: **cross** (`Region × SUM(Sales)` means one axis per region).
 3. Two or more continuous fields on the same shelf: **concatenation** (`SUM(Sales) + SUM(Profit)`, one axis each, stacked).
 4. **Dual axis** on two concatenated measures: they become **layers** (the Polaris `z` / layer expression) sharing one pane, with independent or synchronised axes.
@@ -191,7 +191,7 @@ Technology Phones     ┃▇▇▇▇
 
 ### Ex 4. Cross against nest
 
-- **Shelves:** Columns `YEAR(Order Date)`, `Region` with *Show Empty Columns* on · Rows `SUM(Sales)`
+- **Shelves:** Columns `YEAR(Order Date)`, `Region` with _Show Empty Columns_ on · Rows `SUM(Sales)`
 - **Algebra:** `x = YEAR × Region`. Every year × every region, even with no sales (as with `/`, but padded).
 - **SQL:** same `GROUP BY yr, region`. Missing combinations are **padded client side** from the cross product of each field's domain (a separate `SELECT DISTINCT` per field, or a dot hierarchy) **[unverified how Tableau fills the gaps]**.
 - **Pane grid:** 1 × (years × regions), with empty panes where the data has none
@@ -290,7 +290,7 @@ Chairs      ▒   ▓   ▒   ▓
 
 ### Ex 11. Dual axis (layering, z)
 
-- **Shelves:** Columns `MONTH(Order Date)` (continuous) · Rows `SUM(Sales)`, `SUM(Profit)` → *Dual Axis*
+- **Shelves:** Columns `MONTH(Order Date)` (continuous) · Rows `SUM(Sales)`, `SUM(Profit)` → _Dual Axis_
 - **Algebra:** `x = Month`. The Polaris layer expression is `z = Sales + Profit`, two layers in **one** pane rather than two rows (compare Ex 5).
 - **SQL:** same single query as Ex 5
 - **Marks:** per layer. Each measure gets its own Marks card tab (for example Sales = Bar, Profit = Line).
@@ -321,49 +321,49 @@ Sales ┃ ▇ ▇▇ ▇ ▇▇╱‾╲ ┃ Profit
 
 ## 6. Show Me rules
 
-Show Me looks at the currently selected fields (counted as dimensions, measures, date fields and geographic fields) and enables each chart type whose minimum requirement is met. Among the enabled types it highlights one "best" choice. The approach comes from Mackinlay, Hanrahan and Stolte, *Show Me: Automatic Presentation for Visual Analysis* (InfoVis 2007), which extends APT-style rules to the VizQL algebra.
+Show Me looks at the currently selected fields (counted as dimensions, measures, date fields and geographic fields) and enables each chart type whose minimum requirement is met. Among the enabled types it highlights one "best" choice. The approach comes from Mackinlay, Hanrahan and Stolte, _Show Me: Automatic Presentation for Visual Analysis_ (InfoVis 2007), which extends APT-style rules to the VizQL algebra.
 
 Requirements are shown in the Show Me panel when you hover over a type. Rows marked **[unverified]** come from memory of those hover texts or from secondary sources.
 D = dimension, M = measure, Date = date field, Geo = geographic dimension.
 
-| # | Chart | Fields required | Resulting shelf layout | Status |
-|---|---|---|---|---|
-| 1 | Text table | 1+ D, 1+ M | D on Rows (and Columns), M on Label | [unverified] |
-| 2 | Heat map | 1+ D, 1–2 M | D on Rows/Columns, M1 on Color, M2 on Size, mark Square | confirmed (secondary) |
-| 3 | Highlight table | 1+ D, 1 M | D on Rows/Columns, M on Color and Label, mark Square | [unverified] |
-| 4 | Symbol map | 1+ Geo, 0+ D, 0–2 M | Lat/Long on Rows/Columns, M on Size/Color, mark Circle | [unverified] (sources differ) |
-| 5 | Filled map | 1 Geo, 0+ D, 0–1 M | Lat/Long, Geo on Detail, M on Color, mark Map | [unverified] |
-| 6 | Pie | 1+ D, 1–2 M | D on Color, M on Angle (M2 on Size) | confirmed (secondary) |
-| 7 | Horizontal bars | 0+ D, 1+ M | D on Rows, M on Columns | [unverified] |
-| 8 | Stacked bars | 1+ D, 1+ M | D1 on Rows, D2 on Color, M on Columns | [unverified] |
-| 9 | Side-by-side bars | 1+ D, 1+ M | D1 / D2 on Columns, D2 on Color, M on Rows | [unverified] |
-| 10 | Treemap | 1+ D, 1–2 M | D on Detail/Label, M1 on Size, M2 on Color, mark Square | [unverified] |
-| 11 | Circle view | 1+ D, 1+ M | D on Rows, M on Columns, mark Circle | [unverified] |
-| 12 | Side-by-side circles | 1+ D, 1+ M | D1 / D2 on Rows, M on Columns, mark Circle | [unverified] |
-| 13 | Lines (continuous) | 1 Date, 0+ D, 1+ M | Continuous date on Columns, M on Rows, D on Color | [unverified] |
-| 14 | Lines (discrete) | 1 Date, 0+ D, 1+ M | Discrete date parts on Columns, M on Rows | confirmed (secondary) |
-| 15 | Dual lines | 1 Date, 0+ D, 2 M | Date on Columns, M1 + M2 dual axis, Line | [unverified] |
-| 16 | Area (continuous) | 1 Date, 0+ D, 1+ M | as 13, mark Area | [unverified] |
-| 17 | Area (discrete) | 1 Date, 0+ D, 1+ M | as 14, mark Area | [unverified] |
-| 18 | Dual combination | 1 Date, 0+ D, 2 M | Date on Columns, M1 Bar + M2 Line, dual axis | [unverified] |
-| 19 | Scatter plot | 0+ D, 2–4 M | M1 on Columns, M2 on Rows, D on Detail, M3/M4 on Color/Size | confirmed (secondary) |
-| 20 | Histogram | 1 M | M becomes a bin dimension on Columns, `CNT(M)` on Rows | [unverified] |
-| 21 | Box-and-whisker | 0+ D, 1+ M | D on Columns/Detail, M on Rows, Circle + box reference band | [unverified] |
-| 22 | Gantt | 1 Date, 1+ D, 0–2 M | Date on Columns, D on Rows, M1 on Size (duration), mark Gantt Bar | [unverified] (sources say 0–2 or 2) |
-| 23 | Bullet graph | 0+ D, 2 M | D on Rows, M1 on Columns (bar), M2 as reference line | [unverified] |
-| 24 | Packed bubbles | 1+ D, 1–2 M | D on Detail/Label, M1 on Size, M2 on Color, mark Circle | [unverified] |
+| #   | Chart                | Fields required     | Resulting shelf layout                                            | Status                              |
+| --- | -------------------- | ------------------- | ----------------------------------------------------------------- | ----------------------------------- |
+| 1   | Text table           | 1+ D, 1+ M          | D on Rows (and Columns), M on Label                               | [unverified]                        |
+| 2   | Heat map             | 1+ D, 1–2 M         | D on Rows/Columns, M1 on Color, M2 on Size, mark Square           | confirmed (secondary)               |
+| 3   | Highlight table      | 1+ D, 1 M           | D on Rows/Columns, M on Color and Label, mark Square              | [unverified]                        |
+| 4   | Symbol map           | 1+ Geo, 0+ D, 0–2 M | Lat/Long on Rows/Columns, M on Size/Color, mark Circle            | [unverified] (sources differ)       |
+| 5   | Filled map           | 1 Geo, 0+ D, 0–1 M  | Lat/Long, Geo on Detail, M on Color, mark Map                     | [unverified]                        |
+| 6   | Pie                  | 1+ D, 1–2 M         | D on Color, M on Angle (M2 on Size)                               | confirmed (secondary)               |
+| 7   | Horizontal bars      | 0+ D, 1+ M          | D on Rows, M on Columns                                           | [unverified]                        |
+| 8   | Stacked bars         | 1+ D, 1+ M          | D1 on Rows, D2 on Color, M on Columns                             | [unverified]                        |
+| 9   | Side-by-side bars    | 1+ D, 1+ M          | D1 / D2 on Columns, D2 on Color, M on Rows                        | [unverified]                        |
+| 10  | Treemap              | 1+ D, 1–2 M         | D on Detail/Label, M1 on Size, M2 on Color, mark Square           | [unverified]                        |
+| 11  | Circle view          | 1+ D, 1+ M          | D on Rows, M on Columns, mark Circle                              | [unverified]                        |
+| 12  | Side-by-side circles | 1+ D, 1+ M          | D1 / D2 on Rows, M on Columns, mark Circle                        | [unverified]                        |
+| 13  | Lines (continuous)   | 1 Date, 0+ D, 1+ M  | Continuous date on Columns, M on Rows, D on Color                 | [unverified]                        |
+| 14  | Lines (discrete)     | 1 Date, 0+ D, 1+ M  | Discrete date parts on Columns, M on Rows                         | confirmed (secondary)               |
+| 15  | Dual lines           | 1 Date, 0+ D, 2 M   | Date on Columns, M1 + M2 dual axis, Line                          | [unverified]                        |
+| 16  | Area (continuous)    | 1 Date, 0+ D, 1+ M  | as 13, mark Area                                                  | [unverified]                        |
+| 17  | Area (discrete)      | 1 Date, 0+ D, 1+ M  | as 14, mark Area                                                  | [unverified]                        |
+| 18  | Dual combination     | 1 Date, 0+ D, 2 M   | Date on Columns, M1 Bar + M2 Line, dual axis                      | [unverified]                        |
+| 19  | Scatter plot         | 0+ D, 2–4 M         | M1 on Columns, M2 on Rows, D on Detail, M3/M4 on Color/Size       | confirmed (secondary)               |
+| 20  | Histogram            | 1 M                 | M becomes a bin dimension on Columns, `CNT(M)` on Rows            | [unverified]                        |
+| 21  | Box-and-whisker      | 0+ D, 1+ M          | D on Columns/Detail, M on Rows, Circle + box reference band       | [unverified]                        |
+| 22  | Gantt                | 1 Date, 1+ D, 0–2 M | Date on Columns, D on Rows, M1 on Size (duration), mark Gantt Bar | [unverified] (sources say 0–2 or 2) |
+| 23  | Bullet graph         | 0+ D, 2 M           | D on Rows, M1 on Columns (bar), M2 as reference line              | [unverified]                        |
+| 24  | Packed bubbles       | 1+ D, 1–2 M         | D on Detail/Label, M1 on Size, M2 on Color, mark Circle           | [unverified]                        |
 
 ### "Best" pick (orange border) heuristics **[unverified: our reading of Mackinlay 2007; Tableau doesn't publish the ranking]**
 
-| Selected fields | Highlighted suggestion |
-|---|---|
-| 1 D + 1 M | Horizontal bars |
-| 1 Date + 1 M (± D) | Lines (continuous) |
-| 0 D + 2 M | Scatter plot |
-| 1 Geo (± M) | Symbol map |
-| 2+ D + 1 M | Text table or side-by-side bars **[unverified]** |
-| 1 M only | Horizontal bars (a single bar) **[unverified]** |
-| D only | Text table |
+| Selected fields    | Highlighted suggestion                           |
+| ------------------ | ------------------------------------------------ |
+| 1 D + 1 M          | Horizontal bars                                  |
+| 1 Date + 1 M (± D) | Lines (continuous)                               |
+| 0 D + 2 M          | Scatter plot                                     |
+| 1 Geo (± M)        | Symbol map                                       |
+| 2+ D + 1 M         | Text table or side-by-side bars **[unverified]** |
+| 1 M only           | Horizontal bars (a single bar) **[unverified]**  |
+| D only             | Text table                                       |
 
 Proposed implementation for #17: Show Me is a **pure function** `(selectedFields) → [{chart, enabled, score}]`. Each chart has `requires: {dims:[min,max], measures:[min,max], dates:[min,max], geo:[min,max]}` and a `layout(fields) → shelfState` builder. The highest score among enabled charts is the default.
 
@@ -381,15 +381,15 @@ Proposals only. `src/spec` is owned elsewhere.
 ## Open questions / to verify
 
 1. The exact automatic-mark rules for Text, Square and Map in the current Tableau help (table in Section 3).
-2. Whether Tableau's implicit shelf operator is truly nest (data-driven) by default, and how *Show Empty Rows/Columns* fills gaps.
+2. Whether Tableau's implicit shelf operator is truly nest (data-driven) by default, and how _Show Empty Rows/Columns_ fills gaps.
 3. The full Show Me requirement strings. Capture all 24 hover texts from a real install.
 4. The precise filter order of operations (Top N against FIXED).
 
 ## Sources
 
-- C. Stolte, D. Tang, P. Hanrahan. *Polaris: A System for Query, Analysis and Visualization of Multidimensional Relational Databases.* IEEE TVCG 8(1), 2002.
-- J. Mackinlay, P. Hanrahan, C. Stolte. *Show Me: Automatic Presentation for Visual Analysis.* IEEE TVCG 13(6), 2007.
-- US patent 7,089,266 and family, *Computer systems and methods for the query and visualization of multidimensional databases* (operator definitions and precedence): https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7089266
-- Tableau help, *Use Show Me to Start a View*: https://help.tableau.com/current/pro/desktop/en-us/buildauto_showme.htm
-- Tableau help, *Change the Type of Mark in the View*: https://help.tableau.com/current/pro/desktop/en-us/viewparts_marks_marktypes.htm
-- Tableau help, *Choose the Right Chart Type for Your Data*: https://help.tableau.com/current/pro/desktop/en-us/what_chart_example.htm
+- C. Stolte, D. Tang, P. Hanrahan. _Polaris: A System for Query, Analysis and Visualization of Multidimensional Relational Databases._ IEEE TVCG 8(1), 2002.
+- J. Mackinlay, P. Hanrahan, C. Stolte. _Show Me: Automatic Presentation for Visual Analysis._ IEEE TVCG 13(6), 2007.
+- US patent 7,089,266 and family, _Computer systems and methods for the query and visualization of multidimensional databases_ (operator definitions and precedence): https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7089266
+- Tableau help, _Use Show Me to Start a View_: https://help.tableau.com/current/pro/desktop/en-us/buildauto_showme.htm
+- Tableau help, _Change the Type of Mark in the View_: https://help.tableau.com/current/pro/desktop/en-us/viewparts_marks_marktypes.htm
+- Tableau help, _Choose the Right Chart Type for Your Data_: https://help.tableau.com/current/pro/desktop/en-us/what_chart_example.htm

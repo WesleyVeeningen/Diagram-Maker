@@ -12,18 +12,18 @@ A dashboard is a canvas that holds several views (worksheets) plus extra objects
 
 ### 1.1 Objects you can place
 
-| Object | What it does |
-|---|---|
-| Sheet (worksheet) | A view. Its legends, filter cards and parameter controls come with it. |
-| Horizontal container | Lays out its children left to right. |
-| Vertical container | Lays out its children top to bottom. |
-| Text | Rich text. It can insert dynamic values such as the sheet name or parameter values **[unverified]**. |
-| Image | A local image or a URL, with fit, center and an optional link. |
-| Web page | An embedded URL (iframe). URL actions can target it. |
-| Blank | A spacer. |
-| Navigation button | Goes to another sheet, dashboard or story. |
-| Download button | Exports the dashboard as PDF, PowerPoint or image, or exports crosstab data **[unverified for crosstab]**. |
-| Extension | Third-party code in a sandbox. Out of scope for us. |
+| Object               | What it does                                                                                               |
+| -------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Sheet (worksheet)    | A view. Its legends, filter cards and parameter controls come with it.                                     |
+| Horizontal container | Lays out its children left to right.                                                                       |
+| Vertical container   | Lays out its children top to bottom.                                                                       |
+| Text                 | Rich text. It can insert dynamic values such as the sheet name or parameter values **[unverified]**.       |
+| Image                | A local image or a URL, with fit, center and an optional link.                                             |
+| Web page             | An embedded URL (iframe). URL actions can target it.                                                       |
+| Blank                | A spacer.                                                                                                  |
+| Navigation button    | Goes to another sheet, dashboard or story.                                                                 |
+| Download button      | Exports the dashboard as PDF, PowerPoint or image, or exports crosstab data **[unverified for crosstab]**. |
+| Extension            | Third-party code in a sandbox. Out of scope for us.                                                        |
 
 ### 1.2 Tiled vs. floating
 
@@ -34,12 +34,14 @@ A dashboard is a canvas that holds several views (worksheets) plus extra objects
 - The **Layout pane** shows the **item hierarchy** (the container tree), exact position and size for floating items, plus padding, border and background.
 
 **Rules**
+
 - Each tile has outer padding (space to its neighbours) and inner padding (space inside its border).
 - A container can **distribute contents evenly**, which makes its children equal size along its axis.
 - A tile can have a fixed width or height. The other tiles in the container then share what space is left.
 - Floating objects can be hidden and shown with a **show/hide button**. This works mainly on floating containers.
 
 **Edge cases**
+
 - A container that loses its last child is removed **[unverified]**.
 - If the dashboard is resized smaller, a floating object can end up partly or fully outside the canvas. It keeps its absolute position and is clipped.
 - Overlapping floating objects: the last one in z-order catches clicks.
@@ -49,15 +51,16 @@ A dashboard is a canvas that holds several views (worksheets) plus extra objects
 
 A dashboard has one of three size modes:
 
-| Mode | Behaviour |
-|---|---|
-| **Fixed** | Exact pixel size, picked from presets (desktop browser, laptop, letter page, and so on) or set by hand. Looks the same everywhere. Can be cached on the server. |
-| **Automatic** | Fills the window it is shown in. Tiled layout reflows. Floating objects keep their pixel positions, which can look wrong on other screens. |
-| **Range** | Has a minimum and maximum size. Below the minimum, scroll bars appear. Above the maximum, empty space is added around the dashboard. |
+| Mode          | Behaviour                                                                                                                                                       |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Fixed**     | Exact pixel size, picked from presets (desktop browser, laptop, letter page, and so on) or set by hand. Looks the same everywhere. Can be cached on the server. |
+| **Automatic** | Fills the window it is shown in. Tiled layout reflows. Floating objects keep their pixel positions, which can look wrong on other screens.                      |
+| **Range**     | Has a minimum and maximum size. Below the minimum, scroll bars appear. Above the maximum, empty space is added around the dashboard.                            |
 
 Each sheet inside a dashboard also has its own **Fit** setting: Standard, Fit width, Fit height or Entire view. That setting decides whether the chart scrolls or squeezes inside its tile.
 
 **Edge cases**
+
 - Automatic mode with floating objects is the most common source of "looks broken on my screen" complaints. **For us:** warn when floating objects are used with automatic size.
 - A sheet set to Standard fit in a small tile shows scroll bars inside the tile.
 
@@ -74,13 +77,14 @@ Each sheet inside a dashboard also has its own **Fit** setting: Standard, Fit wi
 - An item can only appear in a device layout if it is in the Default layout. Removing an item from Default removes it from all device layouts.
 - The Phone layout is **auto-generated** from Default by stacking items vertically. If you edit it, you lock it, and later changes to Default no longer carry over. If you leave it unlocked, it keeps following Default.
 - A device layout can keep the Default size or use **Fit all**, which resizes items to the device frame.
-- **Which layout is shown** depends on the *smallest* dimension of the frame the dashboard sits in, not on the device type:
+- **Which layout is shown** depends on the _smallest_ dimension of the frame the dashboard sits in, not on the device type:
   - 500 px or less: Phone
   - 501 to 800 px: Tablet
   - over 800 px: Desktop
 - An embed can force a layout with the `:device=phone|tablet|desktop` parameter.
 
 **Edge cases**
+
 - A small desktop browser window can get the Tablet layout. This is by design.
 - If a device layout is missing, the next larger one is used, ending at Default **[unverified]**.
 
@@ -99,11 +103,11 @@ Actions make views on a dashboard (or worksheet) respond to the user. Every acti
 
 ### 2.1 Run on
 
-| Trigger | Meaning |
-|---|---|
-| **Hover** | Runs when the pointer rests on a mark. Good for highlight. |
-| **Select** | Runs on click. Ctrl/Cmd-click or drag-select picks more than one mark. |
-| **Menu** | Shows the action as a link in the tooltip (left-click on Server/Cloud, right-click on Desktop). Good for URL and filter actions that should not fire on every click. |
+| Trigger    | Meaning                                                                                                                                                              |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Hover**  | Runs when the pointer rests on a mark. Good for highlight.                                                                                                           |
+| **Select** | Runs on click. Ctrl/Cmd-click or drag-select picks more than one mark.                                                                                               |
+| **Menu**   | Shows the action as a link in the tooltip (left-click on Server/Cloud, right-click on Desktop). Good for URL and filter actions that should not fire on every click. |
 
 A **Run on single select only** option exists for filter actions, so the action fires only when exactly one mark is selected **[unverified for which action types support it]**.
 
@@ -124,16 +128,17 @@ Within one type, actions run in **alphabetical order by name**. This matters bec
 
 - Selecting marks in the source sheet filters the target sheets to the values of those marks.
 - **Target filters:**
-  - *All fields*: filter on every dimension of the selected marks.
-  - *Selected fields*: you pick source field to target field pairs. This is needed when the two sheets use different data sources, or when you only want to filter on, for example, Region and not Region + Month.
+  - _All fields_: filter on every dimension of the selected marks.
+  - _Selected fields_: you pick source field to target field pairs. This is needed when the two sheets use different data sources, or when you only want to filter on, for example, Region and not Region + Month.
 - **Clearing the selection** gives one of three results:
-  - *Keep filtered values*: the target stays filtered.
-  - *Show all values*: the filter is removed.
-  - *Exclude all values*: the target shows nothing until something is selected. Used for master-detail layouts.
+  - _Keep filtered values_: the target stays filtered.
+  - _Show all values_: the filter is removed.
+  - _Exclude all values_: the target shows nothing until something is selected. Used for master-detail layouts.
 - The resulting filter shows up as a temporary **action filter** on the target sheet's Filters shelf. In our filter order it runs as a dimension filter **[unverified for exact position]**.
 - A source can target sheets on another dashboard. The user is then taken to that dashboard.
 
 **Edge cases**
+
 - A target sheet that uses a different data source and has no field mapping: the action does nothing, or filters on nothing **[unverified]**.
 - A source sheet can also be its own target. This filters the source view itself, which usually feels broken.
 - Selecting a mark on an aggregated measure-only view (no dimensions) gives no values to filter by.
@@ -141,11 +146,12 @@ Within one type, actions run in **alphabetical order by name**. This matters bec
 ### 2.4 Highlight actions
 
 - Selecting or hovering marks in the source makes the matching marks in the target stand out. All other marks are dimmed. Nothing is removed from the view.
-- **Target highlighting:** *All fields*, *Selected fields*, or *Dates and times* (matches on a date part such as month).
+- **Target highlighting:** _All fields_, _Selected fields_, or _Dates and times_ (matches on a date part such as month).
 - Clicking a **color legend** item highlights the marks of that value. This is a built-in highlight that needs no action.
 - The **highlighter** card is a search box that highlights matching values as you type.
 
 **Edge cases**
+
 - Highlighting on a field that is not in the target view does nothing for that target.
 - Highlighting many marks at once dims almost nothing, so the effect is hard to see.
 
@@ -157,6 +163,7 @@ Within one type, actions run in **alphabetical order by name**. This matters bec
 - Options: **URL encode data values**, and **Allow multiple values** with a delimiter (for example `,`) and an escape character for when the delimiter appears in a value.
 
 **Edge cases**
+
 - A placeholder for a field that is not in the view (and not on Detail) cannot be filled. Users then add the field to the Detail card so the value is available.
 - Values with `&`, `#` or spaces break the URL unless they are encoded.
 - `mailto:` URLs also work **[unverified]**.
@@ -171,12 +178,13 @@ Within one type, actions run in **alphabetical order by name**. This matters bec
 ### 2.7 Set actions
 
 - Clicking marks changes the members of a **set**.
-- **Running the action:** *Assign values to set* (replace), *Add values to set* or *Remove values from set*.
-- **Clearing the selection:** *Keep set values*, *Add all values to set* or *Remove all values from set*.
+- **Running the action:** _Assign values to set_ (replace), _Add values to set_ or _Remove values from set_.
+- **Clearing the selection:** _Keep set values_, _Add all values to set_ or _Remove all values from set_.
 - Typical use: drill down in place, or "show this category vs. all others" on another sheet.
 
 **Edge cases**
-- Add and Remove modes collect values over several clicks. The set then depends on click history, which is hard to understand. **For us:** v1 should support *Assign* only.
+
+- Add and Remove modes collect values over several clicks. The set then depends on click history, which is hard to understand. **For us:** v1 should support _Assign_ only.
 
 ### 2.8 Go to sheet
 
@@ -191,7 +199,8 @@ Within one type, actions run in **alphabetical order by name**. This matters bec
 A story is a sequence of **story points**. Each point shows one sheet or dashboard with a **caption**, and presents a step in a data narrative.
 
 **Rules**
-- A story point **references** a sheet; it does not copy it. It saves the *state* of the view on top: filter values, parameter values, selection and sort **[unverified for full list of state]**. Editing the sheet itself changes every story point that uses it.
+
+- A story point **references** a sheet; it does not copy it. It saves the _state_ of the view on top: filter values, parameter values, selection and sort **[unverified for full list of state]**. Editing the sheet itself changes every story point that uses it.
 - If you interact with a story point (filter or select something), the point shows that it has changed and offers **Update** (save the new state) and **Revert** (go back).
 - Navigator styles: caption boxes, numbers, dots, or arrows only.
 - A story has its own size, like a dashboard. The dashboard inside each point is fitted into it.
@@ -199,6 +208,7 @@ A story is a sequence of **story points**. Each point shows one sheet or dashboa
 - A story cannot contain another story.
 
 **Edge cases**
+
 - Deleting a sheet used by a story point breaks that point (the user is warned first) **[unverified]**.
 - A dashboard with a larger fixed size than the story is clipped or scrolls inside the story.
 
@@ -210,18 +220,19 @@ A story is a sequence of **story points**. Each point shows one sheet or dashboa
 
 ### 4.1 File formats
 
-| Format | Contents |
-|---|---|
-| **Workbook (`.twb`)** | XML with sheets, dashboards, stories, calculations and the connection details. No data. Opening it needs access to the original data. |
-| **Packaged workbook (`.twbx`)** | A zip that holds the `.twb` plus local data files, extracts and images. Can be opened anywhere. |
-| **Data source (`.tds` / `.tdsx`)** | Only the connection and field metadata (and data, for the packaged version). Reusable across workbooks. |
-| **Extract (`.hyper`)** | A data snapshot in a columnar file. |
-| **Bookmark (`.tbm`)** | A single sheet. |
+| Format                             | Contents                                                                                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Workbook (`.twb`)**              | XML with sheets, dashboards, stories, calculations and the connection details. No data. Opening it needs access to the original data. |
+| **Packaged workbook (`.twbx`)**    | A zip that holds the `.twb` plus local data files, extracts and images. Can be opened anywhere.                                       |
+| **Data source (`.tds` / `.tdsx`)** | Only the connection and field metadata (and data, for the packaged version). Reusable across workbooks.                               |
+| **Extract (`.hyper`)**             | A data snapshot in a columnar file.                                                                                                   |
+| **Bookmark (`.tbm`)**              | A single sheet.                                                                                                                       |
 
 - When downloading from Server/Cloud, a workbook with an extract comes back as `.twbx`; one with a live or published connection comes back as `.twb`.
 - Content in these files is plain text inside, so filter values and data can be read by anyone who opens them.
 
 **For us:**
+
 - `.dmw` (or similar): the versioned JSON spec, no data. This matches `.twb`.
 - `.dmwx`: a zip with the JSON spec plus Parquet copies of the loaded files. This matches `.twbx`.
 - Put a `specVersion` field in both, and write a migration step on load. We do not know yet whether Tableau migrates older files on open or keeps them as they are **[unverified]**; for us, migrating on load is simplest.
@@ -268,6 +279,7 @@ A story is a sequence of **story points**. Each point shows one sheet or dashboa
 - Viewers must sign in, unless the view is on Tableau Public or the site uses single sign-on or connected apps (JWT).
 
 **For us:** v1 sharing is a **read-only viewer link** (slice 7). Plan for:
+
 - a viewer route that loads a spec plus data and turns off editing,
 - URL parameters for filters (`?f.Region=East`) and device (`?device=phone`),
 - no accounts or permissions yet. Leave a `permissions` field out of the spec for now; add it when there is a server.
@@ -285,8 +297,9 @@ A story is a sequence of **story points**. Each point shows one sheet or dashboa
 - On the web, undo, redo and revert are toolbar buttons.
 
 **For us:** the epic's plan (a command pattern over spec changes) fits this exactly. Rules to settle in #10:
+
 - **Selection** and **hover** do not go in the undo history.
-- Filter, parameter and set changes made through actions *do* go in the history, because they change the view.
+- Filter, parameter and set changes made through actions _do_ go in the history, because they change the view.
 - A drag that ends where it started does not create a step.
 - Fast repeated edits (typing in a text box, dragging a size slider) are merged into one step.
 
@@ -294,28 +307,28 @@ A story is a sequence of **story points**. Each point shows one sheet or dashboa
 
 Windows keys first, Mac keys in brackets.
 
-| Action | Keys |
-|---|---|
-| New workbook | Ctrl+N (Cmd+N) |
-| Open | Ctrl+O (Cmd+O) |
-| Save | Ctrl+S (Cmd+S) |
-| New worksheet | Ctrl+M (Cmd+T) |
-| Connect to data | Ctrl+D (Cmd+D) |
-| Undo | Ctrl+Z (Cmd+Z) |
-| Redo | Ctrl+Y (Cmd+Shift+Z) |
-| Put selected field on a shelf | Alt+Shift+ a letter, e.g. C for Columns, R for Rows **[unverified for the letter map]** |
-| Swap Rows and Columns | Ctrl+W **[unverified; Mac key unknown]** |
-| Show Me on/off | Ctrl+1 (Cmd+1) **[unverified]** |
-| Presentation mode | F7 (Cmd+Opt+Enter) **[unverified]** |
-| Pause / resume auto updates | F10 **[unverified]** |
-| Run update once | F9 **[unverified]** |
-| Refresh data source | F5 (Cmd+R) **[unverified]** |
-| Play pages forward / backward | F4 / Shift+F4 |
-| Select all marks | Ctrl+A (Cmd+A) **[unverified]** |
-| Clear selection | Esc **[unverified]** |
-| Next / previous sheet | Ctrl+Tab / Ctrl+Shift+Tab **[unverified]** |
-| Copy field while dragging | Ctrl-drag (Option-drag) |
-| Drop field with a menu (choose aggregation, discrete or continuous) | Right-drag (Option-drag on Mac) **[unverified on Mac]** |
+| Action                                                              | Keys                                                                                    |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| New workbook                                                        | Ctrl+N (Cmd+N)                                                                          |
+| Open                                                                | Ctrl+O (Cmd+O)                                                                          |
+| Save                                                                | Ctrl+S (Cmd+S)                                                                          |
+| New worksheet                                                       | Ctrl+M (Cmd+T)                                                                          |
+| Connect to data                                                     | Ctrl+D (Cmd+D)                                                                          |
+| Undo                                                                | Ctrl+Z (Cmd+Z)                                                                          |
+| Redo                                                                | Ctrl+Y (Cmd+Shift+Z)                                                                    |
+| Put selected field on a shelf                                       | Alt+Shift+ a letter, e.g. C for Columns, R for Rows **[unverified for the letter map]** |
+| Swap Rows and Columns                                               | Ctrl+W **[unverified; Mac key unknown]**                                                |
+| Show Me on/off                                                      | Ctrl+1 (Cmd+1) **[unverified]**                                                         |
+| Presentation mode                                                   | F7 (Cmd+Opt+Enter) **[unverified]**                                                     |
+| Pause / resume auto updates                                         | F10 **[unverified]**                                                                    |
+| Run update once                                                     | F9 **[unverified]**                                                                     |
+| Refresh data source                                                 | F5 (Cmd+R) **[unverified]**                                                             |
+| Play pages forward / backward                                       | F4 / Shift+F4                                                                           |
+| Select all marks                                                    | Ctrl+A (Cmd+A) **[unverified]**                                                         |
+| Clear selection                                                     | Esc **[unverified]**                                                                    |
+| Next / previous sheet                                               | Ctrl+Tab / Ctrl+Shift+Tab **[unverified]**                                              |
+| Copy field while dragging                                           | Ctrl-drag (Option-drag)                                                                 |
+| Drop field with a menu (choose aggregation, discrete or continuous) | Right-drag (Option-drag on Mac) **[unverified on Mac]**                                 |
 
 On the web, Tableau supports keyboard-only use for accessibility: Tab and arrow keys move focus, a key opens the context menu, and drag-and-drop has a keyboard alternative.
 
@@ -350,6 +363,7 @@ On the web, Tableau supports keyboard-only use for accessibility: Tab and arrow 
 - Selection also triggers the Select-type actions in section 2.
 
 **Edge cases**
+
 - Selection is kept by **value**, not by mark position, so it survives a re-sort **[unverified]**.
 - If a filter removes a selected mark, it is dropped from the selection.
 
@@ -362,12 +376,12 @@ On the web, Tableau supports keyboard-only use for accessibility: Tab and arrow 
 
 ### 5.7 Export
 
-| From | Formats |
-|---|---|
-| Desktop, a worksheet | Image (PNG, JPEG, BMP, EMF), Data (CSV), Crosstab to Excel |
-| Desktop, a dashboard | Image; PDF via *Print to PDF* |
-| Desktop, whole workbook | PDF of all sheets or selected sheets; PowerPoint |
-| Web viewer | Image, Data, Crosstab, PDF, PowerPoint, Workbook |
+| From                    | Formats                                                    |
+| ----------------------- | ---------------------------------------------------------- |
+| Desktop, a worksheet    | Image (PNG, JPEG, BMP, EMF), Data (CSV), Crosstab to Excel |
+| Desktop, a dashboard    | Image; PDF via _Print to PDF_                              |
+| Desktop, whole workbook | PDF of all sheets or selected sheets; PowerPoint           |
+| Web viewer              | Image, Data, Crosstab, PDF, PowerPoint, Workbook           |
 
 - PDF options: scope (whole workbook, active sheet, selected sheets), paper size, orientation, and whether to show the current selection.
 - The image export can include or leave out the title, caption, legends and filter cards **[unverified]**.
@@ -381,21 +395,21 @@ On the web, Tableau supports keyboard-only use for accessibility: Tab and arrow 
 
 Use Cmd on Mac and Ctrl elsewhere.
 
-| Action | Keys |
-|---|---|
-| Undo / Redo | Mod+Z / Mod+Shift+Z, plus Ctrl+Y on Windows |
-| Save / Open | Mod+S / Mod+O |
-| New worksheet | Mod+M |
-| Duplicate sheet | Mod+D **[ours; Tableau uses Ctrl+D for connect]** |
-| Swap Rows and Columns | Mod+Shift+W **[ours; avoids clashing with close tab in the browser]** |
-| Show Me on/off | Mod+1 |
-| Clear selection, cancel drag, close menu | Esc |
-| Select all marks | Mod+A when the view has focus |
-| Delete selected pill or dashboard object | Delete / Backspace |
-| Next / previous sheet | Mod+Alt+→ / Mod+Alt+← **[ours; browsers take Ctrl+Tab]** |
-| Presentation mode | F7 |
-| Copy field while dragging | Alt-drag |
-| Toggle tiled/floating on drop | Shift while dragging onto a dashboard |
+| Action                                   | Keys                                                                  |
+| ---------------------------------------- | --------------------------------------------------------------------- |
+| Undo / Redo                              | Mod+Z / Mod+Shift+Z, plus Ctrl+Y on Windows                           |
+| Save / Open                              | Mod+S / Mod+O                                                         |
+| New worksheet                            | Mod+M                                                                 |
+| Duplicate sheet                          | Mod+D **[ours; Tableau uses Ctrl+D for connect]**                     |
+| Swap Rows and Columns                    | Mod+Shift+W **[ours; avoids clashing with close tab in the browser]** |
+| Show Me on/off                           | Mod+1                                                                 |
+| Clear selection, cancel drag, close menu | Esc                                                                   |
+| Select all marks                         | Mod+A when the view has focus                                         |
+| Delete selected pill or dashboard object | Delete / Backspace                                                    |
+| Next / previous sheet                    | Mod+Alt+→ / Mod+Alt+← **[ours; browsers take Ctrl+Tab]**              |
+| Presentation mode                        | F7                                                                    |
+| Copy field while dragging                | Alt-drag                                                              |
+| Toggle tiled/floating on drop            | Shift while dragging onto a dashboard                                 |
 
 Browsers reserve some keys (Ctrl+W, Ctrl+T, Ctrl+N, Ctrl+Tab), so we can't copy those from Tableau one to one.
 
