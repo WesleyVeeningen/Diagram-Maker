@@ -1,0 +1,349 @@
+/*
+ * Stories: the editor's work area and pane, the navigator, and the player in the viewer.
+ * Semantic tokens only (src/ui/theme/tokens.css).
+ *
+ * Motion: going to another point fades the new one in and slides it 12px from the side the
+ * story moved towards, 200ms ease-out, so the direction of travel reads without getting in
+ * the way of the data. Transform and opacity only. Reduced motion keeps the fade alone.
+ */
+.dm-story-work,
+.dm-story-work *,
+.dm-story-player,
+.dm-story-player * {
+    box-sizing: border-box;
+}
+
+/* ---------- work area ---------- */
+.dm-story-work {
+    grid-row: work;
+    grid-column: cards-start / work-end;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    background: var(--surface-panel);
+}
+.dm-story-player {
+    display: flex;
+    background: var(--surface-panel);
+}
+.dm-story-frame {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--space-6) var(--space-6) var(--space-5);
+}
+.dm-story-title {
+    margin: 0;
+    font-size: var(--text-xl);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
+    color: var(--ink-1);
+}
+
+/* ---------- navigator ---------- */
+.dm-story-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+}
+.dm-story-step {
+    flex: none;
+}
+.dm-story-chev.is-prev {
+    transform: rotate(90deg);
+}
+.dm-story-chev.is-next {
+    transform: rotate(-90deg);
+}
+.dm-story-list {
+    display: flex;
+    flex: 0 1 auto;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-1);
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+.dm-story-nav:not([data-style='captions']) {
+    justify-content: center;
+}
+.dm-story-entry {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: none;
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background: var(--surface-canvas);
+    color: var(--ink-2);
+    font: inherit;
+    font-size: var(--text-sm);
+    text-align: left;
+    cursor: pointer;
+    user-select: none;
+    transition:
+        background-color var(--dur-fast) ease,
+        border-color var(--dur-fast) ease,
+        color var(--dur-fast) ease,
+        opacity var(--dur-fast) ease;
+}
+/* Only the editor drags entries; the viewer keeps touch scrolling of a long navigator */
+.dm-story-entry[data-draggable='true'] {
+    touch-action: none;
+}
+.dm-story-entry:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+}
+.dm-story-entry[aria-selected='true'] {
+    border-color: var(--accent-strong);
+    background: var(--accent-wash);
+    color: var(--accent-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+    .dm-story-entry:hover:not([aria-selected='true']) {
+        border-color: var(--ink-3);
+        color: var(--ink-1);
+    }
+}
+
+/* Caption boxes */
+.dm-story-nav[data-style='captions'] .dm-story-entry {
+    width: 168px;
+    min-height: 48px;
+    padding: var(--space-4) var(--space-5);
+}
+.dm-story-caption {
+    display: -webkit-box;
+    overflow: hidden;
+    line-height: var(--leading-ui);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+/* Numbers */
+.dm-story-nav[data-style='numbers'] .dm-story-entry {
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--weight-semibold);
+}
+
+/* Dots: a 24px target around a small dot */
+.dm-story-nav[data-style='dots'] .dm-story-entry {
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-color: transparent;
+    border-radius: 50%;
+    background: transparent;
+}
+.dm-story-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rule-strong);
+    transition: background-color var(--dur-fast) ease;
+}
+.dm-story-nav[data-style='dots'] .dm-story-entry[aria-selected='true'] .dm-story-dot {
+    background: var(--accent-strong);
+}
+
+/* Arrows only: the current caption between previous and next */
+.dm-story-arrows-caption {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: 0;
+    margin: 0;
+    font-size: var(--text-md);
+    color: var(--ink-1);
+    text-align: center;
+}
+.dm-story-count {
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3);
+}
+
+/* The current point has changes that aren't kept yet */
+.dm-story-changed {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 8px;
+    height: 8px;
+    border: 2px solid var(--surface-panel);
+    border-radius: 50%;
+    background: var(--status-warning);
+}
+
+/* Dragging a point to a new place */
+.dm-story-list[data-dragging='true'] .dm-story-entry {
+    cursor: grabbing;
+}
+.dm-story-entry[data-lifted='true'] {
+    opacity: 0.45;
+}
+.dm-story-entry[data-drop]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--accent-strong);
+}
+.dm-story-entry[data-drop='before']::before {
+    left: calc(-1 * var(--space-3) / 2 - 2px);
+}
+.dm-story-entry[data-drop='after']::before {
+    right: calc(-1 * var(--space-3) / 2 - 2px);
+}
+
+/* ---------- point tools (editor) ---------- */
+.dm-story-tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+}
+.dm-story-caption-field {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    max-width: 420px;
+}
+.dm-story-caption-field input {
+    height: 28px;
+    padding: 0 var(--space-4);
+    font-variant-numeric: normal;
+}
+.dm-story-status {
+    color: var(--status-warning);
+}
+.dm-btn.is-accent {
+    background: var(--accent);
+    color: var(--accent-on);
+}
+.dm-btn.is-accent .dm-icon {
+    color: inherit;
+}
+@media (hover: hover) and (pointer: fine) {
+    .dm-btn.is-accent:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--accent) 86%, var(--ink-1));
+    }
+}
+
+/* ---------- the point on screen ---------- */
+.dm-story-stage {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+}
+.dm-story-canvas {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-panel);
+    background: var(--surface-panel);
+}
+/* A fixed size keeps its pixels: centred when there is room, scrolled when there isn't */
+.dm-story-stage[data-sized='true'] .dm-story-canvas {
+    flex: none;
+    margin: auto;
+}
+.dm-story-point {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    animation: dm-story-fade var(--dur-base) var(--ease-out) both;
+}
+.dm-story-point[data-direction='1'] {
+    animation-name: dm-story-from-next;
+}
+.dm-story-point[data-direction='-1'] {
+    animation-name: dm-story-from-previous;
+}
+.dm-story-point > .dm-viewer-work {
+    flex: 1;
+}
+.dm-story-empty {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-7);
+    text-align: center;
+}
+.dm-story-empty .dm-dash-note {
+    max-width: 320px;
+}
+.dm-story-empty-title {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    color: var(--ink-1);
+}
+
+@keyframes dm-story-fade {
+    from {
+        opacity: 0;
+    }
+}
+@keyframes dm-story-from-next {
+    from {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+}
+@keyframes dm-story-from-previous {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .dm-story-point,
+    .dm-story-point[data-direction='1'],
+    .dm-story-point[data-direction='-1'] {
+        animation-name: dm-story-fade;
+    }
+}
+
+/* ---------- pane (editor) ---------- */
+.dm-story-option span {
+    width: 64px;
+}
+.dm-story-add {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: var(--text-sm);
+    text-align: left;
+    cursor: pointer;
+}
+.dm-story-add-plus {
+    margin-left: auto;
+    color: var(--ink-3);
+}
