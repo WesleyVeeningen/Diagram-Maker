@@ -1,9 +1,17 @@
 // One tab of the tab bar, for a sheet or a dashboard: click to switch, double-click or F2
 // to rename, right-click (or the context menu key) for Rename and Delete.
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
-import type { Id } from '../../spec/index.ts';
+import {
+    useEffect,
+    useRef,
+    useState,
+    type KeyboardEvent,
+    type MouseEvent,
+    type ReactNode,
+} from 'react';
+import type { Id, Workbook } from '../../spec/index.ts';
 import { useEditor, useEditorStore } from '../context.ts';
 import { Icon } from '../shell/Icon.tsx';
+import type { Command } from '../store/editorStore.ts';
 import {
     addDashboardCommand,
     canRemoveTab,
@@ -88,20 +96,32 @@ function TabMenu({ at, canRemove, onRename, onRemove, onClose }: TabMenuProps) {
 interface WorkbookTabProps {
     id: Id;
     name: string;
-    kind: 'sheet' | 'dashboard';
+    kind: 'sheet' | 'dashboard' | 'story';
     active: boolean;
+    // Tabs other than sheets and dashboards (stories, src/stories) bring their own icon and
+    // their own rename and delete
+    icon?: ReactNode;
+    commands?: {
+        rename(name: string): Command;
+        remove(workbook: Workbook): Command;
+        canRemove: boolean;
+    };
 }
 
-export function WorkbookTab({ id, name, kind, active }: WorkbookTabProps) {
+export function WorkbookTab({ id, name, kind, active, icon, commands }: WorkbookTabProps) {
     const store = useEditorStore();
-    const canRemove = useEditor((s) => canRemoveTab(s.workbook, id));
+    const canRemoveSpec = useEditor((s) => canRemoveTab(s.workbook, id));
+    const canRemove = commands ? commands.canRemove : canRemoveSpec;
     const [editing, setEditing] = useState(false);
     const [menuAt, setMenuAt] = useState<{ x: number; y: number }>();
 
     function rename(value: string) {
         setEditing(false);
         const next = value.trim();
-        if (next && next !== name) store.getState().dispatch(renameTabCommand(id, next));
+        if (next && next !== name)
+            store
+                .getState()
+                .dispatch(commands ? commands.rename(next) : renameTabCommand(id, next));
         document.getElementById(`tab-${id}`)?.focus();
     }
 
@@ -158,7 +178,7 @@ export function WorkbookTab({ id, name, kind, active }: WorkbookTabProps) {
                 onContextMenu={openMenu}
                 onKeyDown={onKeyDown}
             >
-                <Icon name={kind === 'dashboard' ? 'dashboard' : 'sheet'} size={14} />
+                {icon ?? <Icon name={kind === 'dashboard' ? 'dashboard' : 'sheet'} size={14} />}
                 {name}
             </button>
             {menuAt ? (
@@ -173,7 +193,11 @@ export function WorkbookTab({ id, name, kind, active }: WorkbookTabProps) {
                     onRemove={() => {
                         setMenuAt(undefined);
                         const state = store.getState();
-                        state.dispatch(removeTabCommand(state.workbook, id));
+                        state.dispatch(
+                            commands
+                                ? commands.remove(state.workbook)
+                                : removeTabCommand(state.workbook, id),
+                        );
                     }}
                 />
             ) : null}

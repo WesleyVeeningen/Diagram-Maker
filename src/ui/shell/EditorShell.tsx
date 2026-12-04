@@ -8,6 +8,7 @@ import '../canvas/canvas.css';
 import '../marks/marks.css';
 import { useEffect, useState } from 'react';
 import { createWorkbook } from '../../spec/index.ts';
+import { getStory, StoryEditor } from '../../stories/index.ts';
 import { ConnectPane, FileDropOverlay, Landing } from '../canvas/Landing.tsx';
 import { SheetView } from '../canvas/SheetView.tsx';
 import { createDataSession, DataSessionContext, type DataSession } from '../canvas/session.ts';
@@ -37,19 +38,22 @@ function Editor() {
     const sheet = activeSheet(workbook, activeId);
     const dataSource = sheet ? sheetSource(workbook, sheet) : workbook.dataSources[0];
     const dashboard = workbook.dashboards.find((d) => d.id === activeId);
+    const story = getStory(workbook, activeId);
 
     return (
         <DragLayer>
             <div className={specOpen ? 'dm-app has-spec' : 'dm-app'}>
                 <TopBar specOpen={specOpen} onToggleSpec={() => setSpecOpen((open) => !open)} />
-                {dashboard ? (
+                {story ? (
+                    <StoryEditor key={story.id} story={story} />
+                ) : dashboard ? (
                     <DashboardEditor key={dashboard.id} dashboard={dashboard} />
                 ) : dataSource ? (
                     <DataPane dataSource={dataSource} />
                 ) : (
                     <ConnectPane />
                 )}
-                {dashboard ? null : sheet && dataSource ? (
+                {dashboard || story ? null : sheet && dataSource ? (
                     <FilterDialogProvider sheet={sheet} dataSource={dataSource}>
                         <div className="dm-cards" aria-label="Pages, filters and marks">
                             <PagesCard sheet={sheet} dataSource={dataSource} />

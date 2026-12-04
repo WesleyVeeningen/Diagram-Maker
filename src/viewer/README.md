@@ -10,7 +10,8 @@ The read-only viewer page and Share. Architecture: `docs/architecture.md` §12 Q
 | `session.ts`                  | The viewer's DuckDB engine and data session, and Share's Parquet export       |
 | `actions.ts`                  | The action hook: dashboard actions (#28) plug a runner in here                |
 | `ViewerApp.tsx`               | The page: loading, errors, then the viewer                                    |
-| `Viewer.tsx`                  | Top bar, tabs, a sheet with its filters and parameters                        |
+| `Viewer.tsx`                  | Top bar, tabs, and the sheet, dashboard or story (src/stories) on screen      |
+| `SheetPage.tsx`               | A sheet with its filters and parameters; story points use it too              |
 | `ViewerDashboard.tsx`         | A dashboard, read-only: tiles from `src/dashboard`'s layout engine            |
 | `ViewerChart.tsx`             | One chart: the editor's pipeline and renderer, plus mark events               |
 | `controls.tsx`                | Filter cards and parameter controls, reusing the editor's                     |

@@ -3,14 +3,12 @@
 // controls and dashboard actions. All of them change only this page's copy of the workbook;
 // Reset puts it back the way the file has it.
 import { useEffect, useState, type KeyboardEvent } from 'react';
-import type { Diagnostic, Id, Sheet, Workbook } from '../spec/index.ts';
+import type { Diagnostic, Id, Workbook } from '../spec/index.ts';
+import { getStory, StoryIcon, StoryPlayer } from '../stories/index.ts';
 import { useEditor, useEditorStore } from '../ui/context.ts';
 import { Icon } from '../ui/shell/Icon.tsx';
 import { LogoMark } from '../ui/shell/LogoMark.tsx';
-import { Legend } from '../ui/marks/index.ts';
-import { FilterCard, ParameterControl } from './controls.tsx';
-import { cardFilters } from './model.ts';
-import { ViewerChart, type Drawing } from './ViewerChart.tsx';
+import { SheetPage } from './SheetPage.tsx';
 import { ViewerDashboard } from './ViewerDashboard.tsx';
 
 function currentTheme(): 'light' | 'dark' {
@@ -67,63 +65,6 @@ function Problems({ diagnostics }: { diagnostics: Diagnostic[] }) {
     );
 }
 
-function SheetPage({ sheet, workbook }: { sheet: Sheet; workbook: Workbook }) {
-    const [drawing, setDrawing] = useState<Drawing | null>(null);
-    const dataSource = workbook.dataSources.find((d) => d.id === sheet.dataSourceId);
-    if (!dataSource) {
-        return (
-            <main className="dm-viewer-work">
-                <p className="dm-zone-message">This sheet’s data isn’t in the workbook</p>
-            </main>
-        );
-    }
-    const filters = cardFilters(sheet);
-    const legends = drawing !== null && drawing.scene.legends.length > 0;
-    const side = legends || filters.length > 0 || workbook.parameters.length > 0;
-    return (
-        <main className="dm-viewer-work dm-viewer-sheet" aria-label={sheet.name}>
-            <article className="dm-viewer-sheet-card">
-                <header className="dm-viewer-sheet-head">
-                    <h2>{sheet.name}</h2>
-                    <p>{dataSource.name}</p>
-                </header>
-                <ViewerChart
-                    sheet={sheet}
-                    dataSource={dataSource}
-                    zoneId={`sheet:${sheet.id}`}
-                    onDrawn={setDrawing}
-                />
-            </article>
-            {side ? (
-                <aside
-                    className="dm-quick dm-viewer-side"
-                    aria-label="Legends, filters and parameters"
-                >
-                    {drawing && legends ? (
-                        <Legend
-                            scene={drawing.scene}
-                            rows={drawing.input.rows}
-                            encoding={drawing.input.encoding}
-                            onHighlight={drawing.highlight}
-                        />
-                    ) : null}
-                    {filters.map((filter) => (
-                        <FilterCard
-                            key={filter.id}
-                            sheet={sheet}
-                            dataSource={dataSource}
-                            filter={filter}
-                        />
-                    ))}
-                    {workbook.parameters.map((parameter) => (
-                        <ParameterControl key={parameter.id} parameter={parameter} />
-                    ))}
-                </aside>
-            ) : null}
-        </main>
-    );
-}
-
 function Tabs() {
     const store = useEditorStore();
     const workbook = useEditor((s) => s.workbook);
@@ -146,7 +87,11 @@ function Tabs() {
             <div role="tablist" aria-label="Sheets" className="dm-tablist" onKeyDown={onKeyDown}>
                 {order.map((id) => {
                     const dashboard = workbook.dashboards.find((d) => d.id === id);
-                    const name = dashboard?.name ?? workbook.sheets.find((s) => s.id === id)?.name;
+                    const story = getStory(workbook, id);
+                    const name =
+                        story?.name ??
+                        dashboard?.name ??
+                        workbook.sheets.find((s) => s.id === id)?.name;
                     if (name === undefined) return null;
                     const active = id === activeId;
                     return (
@@ -160,7 +105,11 @@ function Tabs() {
                             tabIndex={active ? 0 : -1}
                             onClick={() => store.getState().setActive(id)}
                         >
-                            <Icon name={dashboard ? 'dashboard' : 'sheet'} size={14} />
+                            {story ? (
+                                <StoryIcon size={14} />
+                            ) : (
+                                <Icon name={dashboard ? 'dashboard' : 'sheet'} size={14} />
+                            )}
                             {name}
                         </button>
                     );
@@ -192,6 +141,7 @@ export function Viewer({
     const navigate = (id: Id) => store.getState().setActive(id);
     const dashboard = workbook.dashboards.find((d) => d.id === activeId);
     const sheet = workbook.sheets.find((s) => s.id === activeId);
+    const story = getStory(workbook, activeId);
 
     return (
         <div className="dm-viewer" data-testid="viewer">
@@ -219,7 +169,9 @@ export function Viewer({
                 </button>
                 <ThemeButton />
             </header>
-            {dashboard ? (
+            {story ? (
+                <StoryPlayer key={story.id} story={story} base={original} />
+            ) : dashboard ? (
                 <ViewerDashboard
                     key={dashboard.id}
                     dashboard={dashboard}

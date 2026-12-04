@@ -1,6 +1,7 @@
-// Tabs under the view, one per sheet and dashboard in tab order. Switching tabs is not an
+// Tabs under the view, one per sheet, dashboard and story (src/stories) in tab order. Switching tabs is not an
 // undo step; adding, renaming and deleting are (src/ui/dashboard/WorkbookTab.tsx).
 import type { KeyboardEvent } from 'react';
+import { getStory, NewStoryButton, StoryIcon, storyTabCommands } from '../../stories/index.ts';
 import { addSheetCommand } from '../commands.ts';
 import { useEditor, useEditorStore } from '../context.ts';
 import { NewDashboardButton, WorkbookTab } from '../dashboard/WorkbookTab.tsx';
@@ -30,6 +31,20 @@ export function SheetTabs() {
         <nav className="dm-tabs" aria-label="Sheets">
             <div role="tablist" aria-label="Sheets" className="dm-tablist" onKeyDown={onKeyDown}>
                 {order.map((id) => {
+                    const story = getStory(workbook, id);
+                    if (story) {
+                        return (
+                            <WorkbookTab
+                                key={id}
+                                id={id}
+                                name={story.name}
+                                kind="story"
+                                active={id === activeId}
+                                icon={<StoryIcon size={14} />}
+                                commands={storyTabCommands(id)}
+                            />
+                        );
+                    }
                     const dashboard = workbook.dashboards.find((d) => d.id === id);
                     const name = dashboard?.name ?? workbook.sheets.find((s) => s.id === id)?.name;
                     if (name === undefined) return null;
@@ -56,6 +71,7 @@ export function SheetTabs() {
                         <Icon name="plus" />
                     </button>
                     <NewDashboardButton />
+                    <NewStoryButton />
                 </>
             ) : null}
         </nav>
