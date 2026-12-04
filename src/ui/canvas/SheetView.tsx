@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createChart, toSVG, type Chart, type Size } from '../../render/index.ts';
 import type { DataSource, Diagnostic, Sheet } from '../../spec/index.ts';
+import { useEditor } from '../context.ts';
 import { createViewPipeline, type ViewPipeline, type ViewState } from './pipeline.ts';
 import { useDataSession } from './session.ts';
 import type {} from './testHook.ts';
@@ -80,6 +81,7 @@ export function SheetView({ sheet, dataSource }: { sheet: Sheet; dataSource: Dat
         revision: 0,
     });
     const [size, setSize] = useState<Size | null>(null);
+    const parameters = useEditor((s) => s.workbook.parameters);
 
     // One pipeline for the life of the editor's sheet area
     useEffect(() => {
@@ -96,8 +98,8 @@ export function SheetView({ sheet, dataSource }: { sheet: Sheet; dataSource: Dat
 
     // A new spec: recompile and query
     useEffect(() => {
-        pipelineRef.current?.update(sheet, dataSource);
-    }, [sheet, dataSource, session]);
+        pipelineRef.current?.update(sheet, dataSource, parameters);
+    }, [sheet, dataSource, parameters, session]);
 
     // The chart: made once, follows the theme, measures its box
     useEffect(() => {

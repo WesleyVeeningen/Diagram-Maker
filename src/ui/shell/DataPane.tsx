@@ -2,12 +2,13 @@
 // It is also where a pill goes to be removed: drop it back here.
 import { useEffect, useRef, useState } from 'react';
 import type { DataSource, Field } from '../../spec/index.ts';
+import { useCalcEditor } from '../calc-editor/index.ts';
 import { useDragSource, useDropTarget } from '../dnd/hooks.ts';
 import { fieldIcon } from '../labels.ts';
 import { modKey } from '../shortcuts.ts';
 import { Icon } from './Icon.tsx';
 
-function FieldRow({ field }: { field: Field }) {
+function FieldRow({ field, onEdit }: { field: Field; onEdit?: () => void }) {
     const { setNode, handlers, attributes, dragging } = useDragSource(
         { kind: 'field', fieldId: field.id },
         field.name,
@@ -23,7 +24,18 @@ function FieldRow({ field }: { field: Field }) {
             {...handlers}
             className={classes.join(' ')}
             aria-label={`${field.name}, ${field.role}`}
+            aria-keyshortcuts={onEdit ? 'F2' : undefined}
+            title={onEdit ? 'Double-click or press F2 to edit' : undefined}
             data-testid={`field-${field.id}`}
+            onDoubleClick={onEdit}
+            onKeyDown={(event) => {
+                if (onEdit && event.key === 'F2') {
+                    event.preventDefault();
+                    onEdit();
+                    return;
+                }
+                handlers?.onKeyDown?.(event);
+            }}
         >
             <Icon name={fieldIcon(field)} size={14} />
             <span className="dm-field-name">{field.name}</span>
@@ -32,7 +44,15 @@ function FieldRow({ field }: { field: Field }) {
     );
 }
 
-function FieldGroup({ title, fields }: { title: string; fields: Field[] }) {
+function FieldGroup({
+    title,
+    fields,
+    onEdit,
+}: {
+    title: string;
+    fields: Field[];
+    onEdit(fieldId: string): void;
+}) {
     const [open, setOpen] = useState(true);
     const id = `fields-${title.toLowerCase()}`;
     return (
@@ -47,7 +67,15 @@ function FieldGroup({ title, fields }: { title: string; fields: Field[] }) {
                 <Icon name="chev" />
                 {title} <span className="dm-count">{fields.length}</span>
             </button>
-            {open ? fields.map((field) => <FieldRow key={field.id} field={field} />) : null}
+            {open
+                ? fields.map((field) => (
+                      <FieldRow
+                          key={field.id}
+                          field={field}
+                          onEdit={field.source === 'calc' ? () => onEdit(field.id) : undefined}
+                      />
+                  ))
+                : null}
         </div>
     );
 }
@@ -55,6 +83,7 @@ function FieldGroup({ title, fields }: { title: string; fields: Field[] }) {
 export function DataPane({ dataSource }: { dataSource: DataSource }) {
     const [query, setQuery] = useState('');
     const searchRef = useRef<HTMLInputElement>(null);
+    const calcEditor = useCalcEditor(dataSource);
     const { setNode: setDropNode, attributes: dropAttributes } = useDropTarget(
         { kind: 'remove' },
         20,
@@ -122,10 +151,19 @@ export function DataPane({ dataSource }: { dataSource: DataSource }) {
                     />
                     <kbd>{modKey}F</kbd>
                 </label>
+                <button
+                    type="button"
+                    className="dm-btn dm-create-calc"
+                    onClick={calcEditor.create}
+                    data-testid="create-calc"
+                >
+                    <Icon name="calc" size={14} />
+                    Create calculated field
+                </button>
             </div>
             <div className="dm-fields">
-                <FieldGroup title="Dimensions" fields={dimensions} />
-                <FieldGroup title="Measures" fields={measures} />
+                <FieldGroup title="Dimensions" fields={dimensions} onEdit={calcEditor.edit} />
+                <FieldGroup title="Measures" fields={measures} onEdit={calcEditor.edit} />
                 {shown.length === 0 ? (
                     <p className="dm-fields-empty">No field matches “{query}”</p>
                 ) : null}
@@ -133,6 +171,7 @@ export function DataPane({ dataSource }: { dataSource: DataSource }) {
             <div className="dm-remove-hint" aria-hidden="true">
                 Drop to remove from the view
             </div>
+            {calcEditor.dialog}
         </aside>
     );
 }
