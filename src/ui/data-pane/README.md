@@ -17,6 +17,8 @@ a store `Command` (`commands.ts`), so undo and redo work. The engine is `src/cal
 | `HeaderDrill.tsx`                                | The same on a row or column header in the view, on hover                    |
 | `Dialog.tsx`, `DialogHost.tsx`, `dialogState.ts` | A native `<dialog>`, and which one is open                                  |
 | `members.ts`                                     | Reads a field's members and range through the compiler and the data session |
+| `ConnectServerDialog.tsx`                        | Connect to Postgres (#32): server and login, then schema, table and mode    |
+| `ServerSourceBar.tsx`                            | A database source's table and mode, Refresh extract, live-mode notices      |
 
 Styles live in `data-pane.css` and use the semantic tokens only. Dialogs scale in from 0.97
 with `--ease-out`; menus opened with the keyboard don't animate.

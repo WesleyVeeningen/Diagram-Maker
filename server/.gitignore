@@ -1,0 +1,2 @@
+# Local settings for the server (DM_PG_PASSWORD and friends) never go in the repo
+.env*

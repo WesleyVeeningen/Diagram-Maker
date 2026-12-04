@@ -1,0 +1,21 @@
+{
+    // The server runs on Node 24+ with type stripping (no build step), so only erasable
+    // TypeScript is allowed: no enums, namespaces or parameter properties.
+    "compilerOptions": {
+        "target": "es2023",
+        "lib": ["ES2023", "DOM"],
+        "types": ["node"],
+        "skipLibCheck": true,
+        "module": "nodenext",
+        "allowImportingTsExtensions": true,
+        "verbatimModuleSyntax": true,
+        "moduleDetection": "force",
+        "noEmit": true,
+        "strict": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "erasableSyntaxOnly": true,
+        "noFallthroughCasesInSwitch": true
+    },
+    "include": ["src", "test", "vitest.config.ts"]
+}

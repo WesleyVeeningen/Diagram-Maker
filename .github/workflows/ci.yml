@@ -45,3 +45,45 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
+
+  # The database server in server/ (#32) against a real Postgres: its tests, then the
+  # end-to-end test that connects through the app. The other jobs skip both.
+  server:
+    name: Server and Postgres e2e
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          # A throwaway container that only lives for this job, not a real secret
+          POSTGRES_PASSWORD: ci-only-throwaway
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      DM_TEST_PG_HOST: 127.0.0.1
+      DM_TEST_PG_PORT: 5432
+      DM_TEST_PG_USER: postgres
+      DM_TEST_PG_PASSWORD: ci-only-throwaway
+      DM_TEST_PG_DATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:server
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e:postgres
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-postgres
+          path: playwright-report
+          retention-days: 7

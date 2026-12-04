@@ -9,6 +9,8 @@ interface DialogProps {
     submitLabel: string;
     // Why submitting isn't possible yet, shown next to the buttons
     problem?: string;
+    // What went wrong last time, in the same place. Unlike a problem, it doesn't block a retry.
+    error?: string;
     onSubmit(): void;
     onClose(): void;
     children: ReactNode;
@@ -20,6 +22,7 @@ export function Dialog({
     title,
     submitLabel,
     problem,
+    error,
     onSubmit,
     onClose,
     children,
@@ -83,7 +86,7 @@ export function Dialog({
                 <div className="dm-pane-dialog-body">{children}</div>
                 <footer className="dm-pane-dialog-foot">
                     <p className="dm-pane-dialog-problem" role="status">
-                        {problem ?? ''}
+                        {problem ?? error ?? ''}
                     </p>
                     <button type="button" className="dm-btn" onClick={onClose}>
                         Cancel

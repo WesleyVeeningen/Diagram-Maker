@@ -172,12 +172,7 @@ export async function loadDataSource(
         await engine.dropFile(`ds_${id}.${extensionOf(file.name)}`);
     }
 
-    // Columns and a sample -> fields
-    const columns = await describeTable(engine, id);
-    const sample = await sampleTextColumns(engine, id, columns);
-    const inferred = inferFields(columns, sample);
-
-    const dataSource: DataSource = {
+    return dataSourceFromTable(engine, {
         id,
         name: existing?.name ?? prettyName(idFromFileName(file.name)),
         connection: {
@@ -186,6 +181,39 @@ export async function loadDataSource(
             format,
             embedded: existing?.connection.kind === 'file' && existing.connection.embedded,
         },
+        existing,
+    });
+}
+
+export interface TableSourceOptions {
+    id: Id;
+    name: string;
+    connection: DataSource['connection'];
+    // On a reload: keep the user's edits on columns that are still there
+    existing?: DataSource;
+    // Guess the type of text columns from a sample (default). Off for a live database
+    // source, where the database's own types are what every query sees.
+    inferText?: boolean;
+}
+
+/**
+ * Table `ds_<id>` is loaded (from a file, or from a server extract): infer its fields and
+ * build view `dsv_<id>` over it.
+ */
+export async function dataSourceFromTable(
+    engine: QueryEngine,
+    opts: TableSourceOptions,
+): Promise<DataSource> {
+    const { id, existing } = opts;
+    // Columns and a sample -> fields
+    const columns = await describeTable(engine, id);
+    const sample = opts.inferText === false ? [] : await sampleTextColumns(engine, id, columns);
+    const inferred = inferFields(columns, sample);
+
+    const dataSource: DataSource = {
+        id,
+        name: opts.name,
+        connection: opts.connection,
         extractFilters: existing?.extractFilters ?? [],
         dataSourceFilters: existing?.dataSourceFilters ?? [],
         transforms: [],

@@ -11,6 +11,7 @@ export {
 export { createEngine, type EngineOptions } from './browserEngine.ts';
 export {
     buildViewSql,
+    dataSourceFromTable,
     dropDataSource,
     exportParquet,
     formatOfFile,
@@ -20,7 +21,34 @@ export {
     type DataFile,
     type FileFormat,
     type LoadOptions,
+    type TableSourceOptions,
 } from './load.ts';
+export {
+    createServerClient,
+    normalizeServerUrl,
+    ServerError,
+    type LiveSourceRef,
+    type PostgresLogin,
+    type ServerClient,
+    type ServerConnection,
+    type ServerEndpoint,
+    type ServerErrorCode,
+    type ServerTable,
+    type SslMode,
+} from './serverClient.ts';
+export {
+    LIVE_SAMPLE_ROWS,
+    liveSourceRef,
+    loadServerTable,
+    parseTableRef,
+    tableRef,
+    withServerSources,
+    type LiveBinding,
+    type LiveNotice,
+    type ServerAwareEngine,
+    type ServerMode,
+    type ServerTableRequest,
+} from './serverSource.ts';
 export {
     classifyText,
     guessGeoRole,
