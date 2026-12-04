@@ -40,18 +40,19 @@ source → dsf → ctx → step 4 CTEs → rows → dimf → step 6 CTEs → mar
 
 Stages with nothing in them are left out, so a simple sheet is just `WITH marks AS (...) SELECT * FROM marks`. Each issue fills its own stage in `QueryStages` (see `stages.ts`) by replacing the body of its function in `extensions.ts`, and never reorders the chain. `relationBefore(stages, stage)` gives the name a stage reads from.
 
-| Stage                       | `QueryStages` field                                  | Function in `extensions.ts` | Owner         |
-| --------------------------- | ---------------------------------------------------- | --------------------------- | ------------- |
-| 2 data source filters       | `dataSourceFilters`                                  | `addDataSourceFilters`      | #21           |
-| 3, 5, 7 sheet filters       | `contextFilters`, `dimensionFilters`, marks.`having` | `addSheetFilters`           | #21           |
-| 4 FIXED, sets, Top N        | `fixed`                                              | `addFixedStage`             | #24, #25, #21 |
-| sort by field               | `viewLod` (CTE only), marks.`select`                 | `addSorts`                  | #21           |
-| 9 table calc filters        | `post` steps                                         | `addTableCalcFilters`       | #21           |
-| row-level calcs             | `rowColumns`, `rowJoins`                             | `addRowCalcs` (done)        | #22           |
-| 6 INCLUDE / EXCLUDE         | `viewLod`, `viewLodColumns`, `viewLodJoins`          | `addViewLod`                | #24           |
-| 8 table calcs               | `post` steps                                         | `addTableCalcs`             | #23           |
-| 8 totals                    | a totals query, `post` steps                         | `addTotals`                 | #29           |
-| calc, group, set, bin field | `fieldSql()`, `compileCalc()` in `columns.ts`        |                             | #22, #25      |
+| Stage                       | `QueryStages` field                                       | Function in `extensions.ts` | Owner         |
+| --------------------------- | --------------------------------------------------------- | --------------------------- | ------------- |
+| 2 data source filters       | `dataSourceFilters`                                       | `addDataSourceFilters`      | #21           |
+| 3, 5, 7 sheet filters       | `contextFilters`, `dimensionFilters`, marks.`having`      | `addSheetFilters`           | #21           |
+| 4 FIXED, sets, Top N        | `fixed`                                                   | `addFixedStage`             | #24, #25, #21 |
+| sort by field               | `viewLod` (CTE only), marks.`select`                      | `addSorts`                  | #21           |
+| 9 table calc filters        | `post` steps                                              | `addTableCalcFilters`       | #21           |
+| 4 computed sets (runs last) | `fixed`: CTE `"$set_<id>"`, first in the stage            | `addSetCtes`                | #25           |
+| row-level calcs             | `rowColumns`, `rowJoins`                                  | `addRowCalcs` (done)        | #22           |
+| 6 INCLUDE / EXCLUDE         | `viewLod`, `viewLodColumns`, `viewLodJoins`               | `addViewLod`                | #24           |
+| 8 table calcs               | `post` steps                                              | `addTableCalcs`             | #23           |
+| 8 totals                    | a totals query, `post` steps                              | `addTotals`                 | #29           |
+| calc, group, set, bin field | `fieldSql()`, `compileCalc()`, `setEnv()` in `columns.ts` | (done)                      | #22, #25      |
 
 Until then those functions report what the sheet needs as an error diagnostic, so a view never shows unfiltered or uncalculated numbers as if they were right. Totals are a warning: leaving them out doesn't change any mark.
 
@@ -79,6 +80,7 @@ Every filter goes to the step of [docs/recon/filters-analytics.md §1](../../doc
 ## Choices worth knowing
 
 - **Calculated fields** compile through `src/calc/sql`. A row-level calc is a column of the `rows` stage named by its field id, so pills, bins and (with #21) filters read it like any column. An aggregate calc is an `AGG` pill compiled inline in `marks`. Pass the workbook's parameters in `CompileOptions.parameters`; calcs read their current values as constants.
+- **Bins, groups and sets** compile in `fieldSql()` with the builders in `src/calc/params` (#25). A bin is `FLOOR(x / size) * size`, its size a number or a parameter. A group is a `CASE` that maps members to labels. A set is a boolean: a fixed set is `x IN (...)`, a condition or Top N set is `EXISTS` on its `"$set_<id>"` CTE over `ctx`. `addSetCtes` runs after every other stage, scans their SQL for those CTE names and adds them first in `fixed`, in dependency order, so sets work in columns, calcs, filters, sorts and other sets. A set pill shows as In / Out. A set can't be read by a data source or context filter, which run before step 4.
 - **Columns by field id.** The SQL reads `dsv_<data source id>`, which `src/data` builds with every column field under its id (cast to its type). `CompileOptions.source` picks another relation.
 - **Integer sums** are cast to `BIGINT`. DuckDB sums integers into a 128-bit `HUGEINT`, which Arrow hands over as a decimal.
 - **Show Empty** pads with the values present in the result. It doesn't run a separate domain query yet.

@@ -4,7 +4,6 @@
 import {
     DndContext,
     DragOverlay,
-    KeyboardSensor,
     PointerSensor,
     useSensor,
     useSensors,
@@ -19,6 +18,7 @@ import {
 import { useRef, useState, type ReactNode } from 'react';
 import { findField, findPill, type Sheet, type Workbook } from '../../spec/index.ts';
 import { useEditorStore } from '../context.ts';
+import { JumpKeyboardSensor } from './keyboardSensor.ts';
 import { hierarchyDropAt, showHierarchyTarget } from '../data-pane/hierarchyDrop.ts';
 import { pillText, previewPill, type PillText } from '../labels.ts';
 import { activeSheet, sheetSource } from '../lookups.ts';
@@ -176,7 +176,7 @@ export function DragLayer({ children }: { children: ReactNode }) {
     const sensors = useSensors(
         // A few pixels of travel before a drag starts, so a click still opens the pill menu
         useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
-        useSensor(KeyboardSensor, {
+        useSensor(JumpKeyboardSensor, {
             // Space picks up and drops; Enter is left for opening the pill menu
             keyboardCodes: { start: ['Space'], cancel: ['Escape'], end: ['Space', 'Enter'] },
             coordinateGetter,

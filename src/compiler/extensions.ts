@@ -11,7 +11,7 @@ import {
 } from '../spec/index.ts';
 import type { TableCalcPlanner, TableCalcStage } from '../calc/table-calcs/plan.ts';
 import { setCteName, setCteSql, setCtesReadBy } from '../calc/params/index.ts';
-import { compileCalc, setEnv, type Path, type Report } from './columns.ts';
+import { compileCalc, setEnv, type Report } from './columns.ts';
 import {
     addSorts,
     placeDataSourceFilters,

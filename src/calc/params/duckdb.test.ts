@@ -290,7 +290,7 @@ describe('sets', () => {
             value: 3,
             allowed: { kind: 'range', min: 1, max: 12, step: 1 },
         };
-        const keepIn = { kind: 'list', values: [true], exclude: false } as const;
+        const keepIn = { kind: 'list' as const, values: [true], exclude: false };
         const customers = (workbook: Workbook) =>
             marks(workbook)
                 .rows.map((row) => String(row.d0))
