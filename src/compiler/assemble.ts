@@ -1,7 +1,8 @@
 // assemble(): the rows the marks query returned, laid out as a pane grid (vizql.md §4,
 // "From expression to pane grid"). Pure, like compile().
 //
-// 1. Run the post steps (the Measure Values unpivot for now).
+// 1. Run the post steps: the Measure Values unpivot, then the table calc filters (step 9),
+//    which drop the marks they hide.
 // 2. Split the marks by page and keep the page being shown.
 // 3. Evaluate the Rows and Columns headers: distinct tuples (nest) or every combination
 //    (cross, Show Empty), sorted per level.
@@ -9,6 +10,7 @@
 //    pane of its tuples.
 // 5. One axis per continuous pill, with a range shared by the whole view.
 import type { Diagnostic, Scalar } from '../spec/index.ts';
+import { maskMarks } from './filters/mask.ts';
 import {
     MEASURE_NAMES_COLUMN,
     MEASURE_VALUES_COLUMN,
@@ -130,6 +132,10 @@ export function runPostSteps(post: PostStep[], rows: Row[]): Row[] {
                     })),
                 );
                 break;
+            // Step 9: hide marks. Whatever step 8 computed stays as it was.
+            case 'tableCalcFilter':
+                marks = maskMarks(marks, step.column, step.keep);
+                break;
         }
     }
     return marks;
@@ -170,22 +176,53 @@ export function compareValues(a: Scalar, b: Scalar): number {
     );
 }
 
-// The order of one header level. Nulls stay last when sorting descending too.
-function levelComparator(level: HeaderLevel) {
-    const members = level.members;
-    if (members) {
-        // Fixed members keep their own order, anything unknown goes after them
-        const position = (value: Scalar) => {
-            const index = members.indexOf(value);
-            return index === -1 ? members.length : index;
-        };
-        return (a: Scalar, b: Scalar) => position(a) - position(b);
-    }
-    if (level.direction === 'asc') return compareValues;
+// Value order for one level, nulls last when sorting descending too
+function directionComparator(direction: 'asc' | 'desc') {
+    if (direction === 'asc') return compareValues;
     return (a: Scalar, b: Scalar) => {
         if (a === null || b === null) return compareValues(a, b);
         return compareValues(b, a);
     };
+}
+
+// The order of header level `index`, comparing whole tuples so a nested sort can look at
+// the outer headers. `nested` is false where tuples aren't known yet (crossed domains).
+function levelComparator(
+    levels: HeaderLevel[],
+    index: number,
+    marks: Row[],
+    nested: boolean,
+): (a: Scalar[], b: Scalar[]) => number {
+    const level = levels[index];
+    const byValue = directionComparator(level.direction);
+
+    // Fixed members (Measure Names) or a manual sort: listed members by position. Anything
+    // not listed goes after them, in value order.
+    const listed = level.members ?? level.order;
+    if (listed) {
+        const position = (value: Scalar) => {
+            const at = listed.indexOf(value);
+            return at === -1 ? listed.length : at;
+        };
+        return (a, b) =>
+            position(a[index]) - position(b[index]) || compareValues(a[index], b[index]);
+    }
+
+    // Sort by field: each member's value sits in the sort column of its marks
+    const sortColumn = level.sortColumn;
+    if (sortColumn) {
+        const keyLevels = nested && level.sortNested ? levels.slice(0, index + 1) : [level];
+        const keyOf = (tuple: Scalar[]) =>
+            tupleKey(nested && level.sortNested ? tuple.slice(0, index + 1) : [tuple[index]]);
+        const values = new Map<string, Scalar>();
+        for (const mark of marks) {
+            values.set(tupleKey(markTuple(mark, keyLevels)), mark[sortColumn] ?? null);
+        }
+        return (a, b) =>
+            byValue(values.get(keyOf(a)) ?? null, values.get(keyOf(b)) ?? null) ||
+            compareValues(a[index], b[index]);
+    }
+    return (a, b) => byValue(a[index], b[index]);
 }
 
 // ---------------------------------------------------------------------------------------
@@ -210,13 +247,19 @@ function indexTuples(tuples: Scalar[][]) {
 // tuple: a single row (or column) of panes.
 export function headerTuples(levels: HeaderLevel[], marks: Row[]): Scalar[][] {
     if (levels.length === 0) return [[]];
-    const comparators = levels.map(levelComparator);
 
     if (levels.some((level) => level.join === 'cross')) {
         const domains = levels.map((level, index) => {
             if (level.members) return level.members;
+            // Each value at its own index, so the level's comparator can read it
+            const compare = levelComparator(levels, index, marks, false);
             const values = distinct(marks.map((mark) => mark[level.column] ?? null));
-            return values.sort(comparators[index]);
+            const at = (value: Scalar) => {
+                const tuple: Scalar[] = new Array<Scalar>(index + 1).fill(null);
+                tuple[index] = value;
+                return tuple;
+            };
+            return values.sort((a, b) => compare(at(a), at(b)));
         });
         return domains.reduce<Scalar[][]>(
             (tuples, domain) => tuples.flatMap((tuple) => domain.map((v) => [...tuple, v])),
@@ -229,9 +272,10 @@ export function headerTuples(levels: HeaderLevel[], marks: Row[]): Scalar[][] {
         const tuple = markTuple(mark, levels);
         byKey.set(tupleKey(tuple), tuple);
     }
+    const comparators = levels.map((_, index) => levelComparator(levels, index, marks, true));
     return [...byKey.values()].sort((a, b) => {
-        for (let i = 0; i < levels.length; i++) {
-            const order = comparators[i](a[i], b[i]);
+        for (const compare of comparators) {
+            const order = compare(a, b);
             if (order !== 0) return order;
         }
         return 0;

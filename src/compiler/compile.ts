@@ -24,6 +24,7 @@ import {
     type Report,
 } from './columns.ts';
 import { stageExtensions } from './extensions.ts';
+import { planSort, sortTerms, type SortRequest } from './filters/index.ts';
 import { quoteId } from './sql.ts';
 import { emptyStages, renderSql } from './stages.ts';
 import {
@@ -111,16 +112,17 @@ export function compile(
         }
     }
 
-    // The header order of a discrete pill. #21 owns sorting by a field or by hand.
-    function sortDirection(pill: Pill, path: Path): 'asc' | 'desc' {
-        const sort = pill.sort;
-        if (!sort || sort.by === 'dataSource') return 'asc';
-        if (sort.by === 'alphabetic') return sort.direction;
-        report('warning', [...path, 'sort'], `Sorting by ${sort.by} is not applied yet`);
-        return 'asc';
-    }
+    // Header levels sorted by a field, built into the query by addSorts (compiler/filters)
+    const sorts: SortRequest[] = [];
 
-    function headerLevel(pill: Pill, resolved: ResolvedPill, path: Path, join: 'nest' | 'cross') {
+    // `outer` holds the levels before this one, for a nested sort
+    function headerLevel(
+        pill: Pill,
+        resolved: ResolvedPill,
+        path: Path,
+        join: 'nest' | 'cross',
+        outer: HeaderLevel[],
+    ) {
         const column = pillColumn(resolved, path);
         if (!column) return undefined;
         const level: HeaderLevel = {
@@ -128,10 +130,11 @@ export function compile(
             column,
             caption: pillCaption(resolved, aggregate),
             join,
-            direction: sortDirection(pill, path),
+            direction: 'asc',
         };
         // Measure Names shows the Measure Values pills, in shelf order
         if (pill.field === MEASURE_NAMES) level.members = members.map((member) => member.pill);
+        planSort(level, resolved, outer, dataSource, sorts, path, report);
         return level;
     }
 
@@ -156,7 +159,7 @@ export function compile(
                     return;
                 }
                 const join = headers.length > 0 && showEmpty ? 'cross' : 'nest';
-                const level = headerLevel(pill, resolved, path, join);
+                const level = headerLevel(pill, resolved, path, join, headers);
                 if (level) headers.push(level);
                 return;
             }
@@ -204,7 +207,7 @@ export function compile(
             report('error', path, 'Pages only takes discrete fields');
             return;
         }
-        const level = headerLevel(pill, resolved, path, 'nest');
+        const level = headerLevel(pill, resolved, path, 'nest', pages);
         if (level) pages.push(level);
     });
 
@@ -303,12 +306,21 @@ export function compile(
         (column) => `${column.sql} AS ${quoteId(column.name)}`,
     );
     stages.marks.groupBy = aggregate && lod.length > 0;
-    stages.orderBy = orderBy([...pages, ...rows.headers, ...columns.headers], lod);
+    stages.orderBy = sortTerms([...pages, ...rows.headers, ...columns.headers], lod, set.columns);
 
-    // The later stages: filters, LODs, calcs, table calcs, totals
-    for (const extension of stageExtensions) {
-        extension({ sheet, dataSource, parameters, stages, columns: set.columns, post, report });
-    }
+    // The later stages: filters, LODs, calcs, sorts, table calcs, totals
+    const context = {
+        sheet,
+        dataSource,
+        parameters,
+        options,
+        stages,
+        columns: set.columns,
+        post,
+        sorts,
+        report,
+    };
+    for (const extension of stageExtensions) extension(context);
 
     if (diagnostics.some((diagnostic) => diagnostic.severity === 'error')) {
         return { ok: false, diagnostics };
@@ -330,19 +342,4 @@ export function compile(
         plan: { algebra: { x, y }, lod, columns: [...dimensions, ...measures], post },
         diagnostics,
     };
-}
-
-// Headers in display order first (pages, rows, columns), then the other dimensions, so
-// marks come back in a stable order. Nulls sort last, like the fixtures (and Tableau).
-function orderBy(headers: HeaderLevel[], lod: string[]): string[] {
-    const seen = new Set<string>();
-    const terms: string[] = [];
-    const add = (column: string, direction: 'asc' | 'desc') => {
-        if (seen.has(column) || column.startsWith('$')) return;
-        seen.add(column);
-        terms.push(`${quoteId(column)} ${direction.toUpperCase()} NULLS LAST`);
-    };
-    headers.forEach((level) => add(level.column, level.direction));
-    lod.forEach((column) => add(column, 'asc'));
-    return terms;
 }

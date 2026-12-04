@@ -12,17 +12,18 @@ if (result.ok && result.sql) {
 
 ## Files
 
-| File            | What it does                                                                                      |
-| --------------- | ------------------------------------------------------------------------------------------------- |
-| `compile.ts`    | `compile(sheet, dataSource)`: shelves → algebra, columns, Marks cards, pane layout, SQL           |
-| `columns.ts`    | A pill → a query column (`d0`, `m0`, ...): field SQL, date parts, aggregation, captions           |
-| `algebra.ts`    | Table algebra from a shelf (nest, cross, concat, dual-axis layer) and printing it                 |
-| `stages.ts`     | The CTE chain and `renderSql()`                                                                   |
-| `extensions.ts` | One function per stage that later issues own                                                      |
-| `sql.ts`        | `quoteId`, `literal`, date parts and truncations, aggregates                                      |
-| `assemble.ts`   | `assemble(compiled, rows)`: post steps, pages, header tuples and trees, panes, axes               |
-| `types.ts`      | The public shapes                                                                                 |
-| `*.test.ts`     | Unit tests. `examples.test.ts` has every vizql.md example, `duckdb.test.ts` runs the SQL for real |
+| File            | What it does                                                                                                               |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `compile.ts`    | `compile(sheet, dataSource)`: shelves → algebra, columns, Marks cards, pane layout, SQL                                    |
+| `columns.ts`    | A pill → a query column (`d0`, `m0`, ...): field SQL, date parts, aggregation, captions                                    |
+| `algebra.ts`    | Table algebra from a shelf (nest, cross, concat, dual-axis layer) and printing it                                          |
+| `stages.ts`     | The CTE chain and `renderSql()`                                                                                            |
+| `extensions.ts` | One function per stage that later issues own                                                                               |
+| `filters/`      | Filter stages 2–9, sorting, the step 9 mask ([#21](https://github.com/WesleyVeeningen/Diagram-Maker/issues/21), see below) |
+| `sql.ts`        | `quoteId`, `literal`, date parts and truncations, aggregates                                                               |
+| `assemble.ts`   | `assemble(compiled, rows)`: post steps, pages, header tuples and trees, panes, axes                                        |
+| `types.ts`      | The public shapes                                                                                                          |
+| `*.test.ts`     | Unit tests. `examples.test.ts` has every vizql.md example, `duckdb.test.ts` runs the SQL for real                          |
 
 ## How a sheet compiles
 
@@ -39,18 +40,41 @@ source → dsf → ctx → step 4 CTEs → rows → dimf → step 6 CTEs → mar
 
 Stages with nothing in them are left out, so a simple sheet is just `WITH marks AS (...) SELECT * FROM marks`. Each issue fills its own stage in `QueryStages` (see `stages.ts`) by replacing the body of its function in `extensions.ts`, and never reorders the chain. `relationBefore(stages, stage)` gives the name a stage reads from.
 
-| Stage                       | `QueryStages` field                                  | Function in `extensions.ts` | Owner    |
-| --------------------------- | ---------------------------------------------------- | --------------------------- | -------- |
-| 2 data source filters       | `dataSourceFilters`                                  | `addDataSourceFilters`      | #21      |
-| 3, 5, 7, 9 sheet filters    | `contextFilters`, `dimensionFilters`, marks.`having` | `addSheetFilters`           | #21      |
-| 4 FIXED, sets, Top N        | `fixed`                                              | `addFixedStage`             | #24, #25 |
-| row-level calcs             | `rowColumns`, `rowJoins`                             | `addRowCalcs` (done)        | #22      |
-| 6 INCLUDE / EXCLUDE         | `viewLod`, `viewLodColumns`, `viewLodJoins`          | `addViewLod`                | #24      |
-| 8 table calcs               | `post` steps                                         | `addTableCalcs`             | #23      |
-| 8 totals                    | a totals query, `post` steps                         | `addTotals`                 | #29      |
-| calc, group, set, bin field | `fieldSql()`, `compileCalc()` in `columns.ts`        |                             | #22, #25 |
+| Stage                       | `QueryStages` field                                  | Function in `extensions.ts` | Owner         |
+| --------------------------- | ---------------------------------------------------- | --------------------------- | ------------- |
+| 2 data source filters       | `dataSourceFilters`                                  | `addDataSourceFilters`      | #21           |
+| 3, 5, 7 sheet filters       | `contextFilters`, `dimensionFilters`, marks.`having` | `addSheetFilters`           | #21           |
+| 4 FIXED, sets, Top N        | `fixed`                                              | `addFixedStage`             | #24, #25, #21 |
+| sort by field               | `viewLod` (CTE only), marks.`select`                 | `addSorts`                  | #21           |
+| 9 table calc filters        | `post` steps                                         | `addTableCalcFilters`       | #21           |
+| row-level calcs             | `rowColumns`, `rowJoins`                             | `addRowCalcs` (done)        | #22           |
+| 6 INCLUDE / EXCLUDE         | `viewLod`, `viewLodColumns`, `viewLodJoins`          | `addViewLod`                | #24           |
+| 8 table calcs               | `post` steps                                         | `addTableCalcs`             | #23           |
+| 8 totals                    | a totals query, `post` steps                         | `addTotals`                 | #29           |
+| calc, group, set, bin field | `fieldSql()`, `compileCalc()` in `columns.ts`        |                             | #22, #25      |
 
-Until then those functions report what the sheet needs as an error diagnostic, so a view never shows unfiltered or uncalculated numbers as if they were right. Totals and sorting by a field are warnings: leaving them out doesn't change any mark.
+Until then those functions report what the sheet needs as an error diagnostic, so a view never shows unfiltered or uncalculated numbers as if they were right. Totals are a warning: leaving them out doesn't change any mark.
+
+## Filters and sorting (`filters/`, #21)
+
+Every filter goes to the step of [docs/recon/filters-analytics.md §1](../../docs/recon/filters-analytics.md) its stage says (architecture.md §6):
+
+| Step | Filter                                                            | Becomes                                                                |
+| ---- | ----------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| 1    | extract filters                                                   | `extractFilterPredicates(dataSource)`: WHERE predicates for `src/data` |
+| 2    | data source filters                                               | `WHERE` in `dsf`                                                       |
+| 3    | `stage: 'context'`                                                | `WHERE` in `ctx`. A Top N in context is a subquery over `dsf`          |
+| 4    | dimension filter with Top N, a condition, or an aggregate formula | CTE `filter_<i>` over `ctx` with the members that pass                 |
+| 5    | `stage: 'dimension'` (and measures on "All values")               | `WHERE` in `dimf`; step 4 filters as `EXISTS` on their CTE (null-safe) |
+| 7    | `stage: 'measure'`                                                | `HAVING` on the marks                                                  |
+| 9    | `stage: 'tableCalc'`                                              | a `tableCalcFilter` post step: `assemble()` drops the marks it hides   |
+
+- **Conditions.** List (null is a member; an excluded list keeps nulls), range (inclusive, `includeNull`), special, wildcard (case-insensitive `ILIKE`, `%` `_` `\` matched as text), relative date, Top N (ties go to the member that sorts first), compare, formula, tuples (exact combinations, for filter actions). Parameters are read from `CompileOptions.parameters`.
+- **Relative dates** are turned into two fixed bounds in JS from `CompileOptions.now` (or the anchor). "Last N" and "next N" include the current unit, "to date" includes the anchor's day. Weeks start on the data source's `weekStart`.
+- **Formulas** compile through the calc compiler (`src/calc/sql`, with the same `calcScope()` as calculated fields). A row-level formula runs in WHERE, an aggregate one as a member filter or in HAVING.
+- **Table calc filters** on a plain field or aggregate work now. On a quick table calc they report "needs table calcs (#23)".
+- **Sorting.** Alphabetic and data source order sort by value; manual puts the listed members first. A field sort is a `sort_<i>` CTE over `dimf` (it sees context and dimension filters, not measure filters), looked up into each mark as `s<i>`; nested sorts key it on the outer headers too. `assemble()` orders headers by those values, and the SQL `ORDER BY` matches.
+- **Open for #24:** with a view-level LOD joined in, `renderSql` moves `marks.having` into an outer `WHERE`. Measure filter predicates are aggregate SQL (`SUM("sales") >= 1000`), so #24 needs to select those aggregates as columns before that move works.
 
 ## Choices worth knowing
 

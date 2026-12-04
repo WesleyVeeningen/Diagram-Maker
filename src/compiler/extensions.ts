@@ -1,6 +1,6 @@
 // Extension points: one function per stage that later issues own. compile() calls them in
-// chain order, after it has filled the marks stage. For now each one reports the sheet
-// features it would need, so a view that depends on them shows an error instead of
+// chain order, after it has filled the marks stage. A stage that isn't built yet reports the
+// sheet features it would need, so a view that depends on them shows an error instead of
 // quietly wrong numbers. The issue that owns a stage replaces the body of its function.
 import {
     findField,
@@ -10,47 +10,48 @@ import {
     type Sheet,
 } from '../spec/index.ts';
 import { compileCalc, type Path, type Report } from './columns.ts';
+import {
+    addSorts,
+    placeDataSourceFilters,
+    placeMemberFilters,
+    placeSheetFilters,
+    placeTableCalcFilters,
+    type SortRequest,
+} from './filters/index.ts';
 import { quoteId } from './sql.ts';
 import type { QueryStages } from './stages.ts';
-import type { PostStep, QueryColumn } from './types.ts';
+import type { CompileOptions, PostStep, QueryColumn } from './types.ts';
 
 export interface StageContext {
     sheet: Sheet;
     dataSource: DataSource;
     parameters: Parameter[];
+    options: CompileOptions;
     stages: QueryStages;
     columns: QueryColumn[];
     post: PostStep[];
+    // Header levels sorted by a field (compiler/filters/sorting.ts)
+    sorts: SortRequest[];
     report: Report;
 }
 
 // Step 2: data source filters → dsf (#21)
-export function addDataSourceFilters({ dataSource, report }: StageContext) {
-    dataSource.dataSourceFilters.forEach((_, index) => {
-        report(
-            'error',
-            ['dataSource', 'dataSourceFilters', index],
-            'Data source filters are not supported yet',
-        );
-    });
+export function addDataSourceFilters(context: StageContext) {
+    placeDataSourceFilters(context);
 }
 
 // Step 3: context filters → ctx (#21)
 // Step 5: dimension filters → dimf (#21)
 // Step 7: measure filters → HAVING on marks (#21)
-// Step 9: table calc filters → post step (#21)
-// One function for all sheet filters, because #21 places each filter by its stage.
-export function addSheetFilters({ sheet, report }: StageContext) {
-    sheet.filters.forEach((filter, index) => {
-        report('error', ['filters', index], `Filters are not supported yet (${filter.stage})`);
-    });
+// One function for these sheet filters, because #21 places each filter by its stage.
+export function addSheetFilters(context: StageContext) {
+    placeSheetFilters(context);
 }
 
-// Step 4: FIXED LODs (#24), computed sets (#25), Top N (#21) → CTEs over ctx.
-// Calc fields, sets and Top N are reported where their fields are read (columns.ts) and by
-// addSheetFilters, so there is nothing left to check here yet.
+// Step 4: FIXED LODs (#24), computed sets (#25), Top N and conditions (#21) → CTEs over ctx.
+// Calc fields and sets are reported where their fields are read (columns.ts).
 export function addFixedStage(context: StageContext) {
-    void context;
+    placeMemberFilters(context);
 }
 
 // Row-level calcs (#22) and joined FIXED results (#24) → rows
@@ -79,6 +80,9 @@ export function addRowCalcs({ dataSource, parameters, stages, columns }: StageCo
 export function addViewLod(context: StageContext) {
     void context;
 }
+
+// Sort by field (#21): CTEs over dimf, looked up into the marks
+export { addSorts };
 
 // Step 8: table calcs (#23) → post steps on the marks
 export function addTableCalcs({ sheet, report }: StageContext) {
@@ -119,6 +123,11 @@ export function addTotals({ sheet, report }: StageContext) {
     }
 }
 
+// Step 9: table calc filters (#21) → post steps that hide marks, after the table calcs
+export function addTableCalcFilters(context: StageContext) {
+    placeTableCalcFilters(context);
+}
+
 // The stages in chain order. compile() runs every one of them.
 export const stageExtensions = [
     addDataSourceFilters,
@@ -126,6 +135,8 @@ export const stageExtensions = [
     addFixedStage,
     addRowCalcs,
     addViewLod,
+    addSorts,
     addTableCalcs,
     addTotals,
+    addTableCalcFilters,
 ];

@@ -247,12 +247,57 @@ const expectedCases: ExpectedCase[] = [
             avg_days_to_ship: { pill: 'p2', tolerance: fourDecimals },
         },
     },
+    {
+        file: 'negative-profit-lines',
+        // Profit as a discrete dimension first, so the lines come back sorted by profit.
+        // A formula keeps it strictly below zero: null and 0 (ORD-1014) don't pass.
+        sheet: {
+            rows: [
+                dim('p1', 'profit', { role: 'dimension', kind: 'discrete' }),
+                dim('p2', 'order_id'),
+                dim('p3', 'product'),
+            ],
+            filters: [
+                {
+                    id: 'f1',
+                    field: 'profit',
+                    stage: 'dimension',
+                    condition: { kind: 'formula', formula: '[Profit] < 0' },
+                },
+            ],
+        },
+        keys: { profit: { pill: 'p1' }, order_id: { pill: 'p2' }, product: { pill: 'p3' } },
+    },
+    {
+        file: 'top-5-products-by-sales',
+        sheet: {
+            rows: [
+                dim('p1', 'product', {
+                    sort: { by: 'field', field: 'sales', aggregation: 'sum', direction: 'desc' },
+                }),
+            ],
+            columns: [sum('p2', 'sales')],
+            filters: [
+                {
+                    id: 'f1',
+                    field: 'product',
+                    stage: 'dimension',
+                    condition: {
+                        kind: 'topN',
+                        direction: 'top',
+                        n: 5,
+                        by: 'sales',
+                        aggregation: 'sum',
+                    },
+                },
+            ],
+        },
+        keys: { product: { pill: 'p1' }, sum_sales: { pill: 'p2' } },
+    },
 ];
 
 // Expected answers that need features later issues build
 const laterCases: { file: string; issue: string; needs: string }[] = [
-    { file: 'negative-profit-lines', issue: '#21', needs: 'a row-level filter' },
-    { file: 'top-5-products-by-sales', issue: '#21', needs: 'a Top N filter' },
     { file: 'running-total-sales-by-month', issue: '#23', needs: 'a running total table calc' },
     { file: 'fixed-lod-sales-per-customer', issue: '#24', needs: 'a FIXED LOD' },
     { file: 'fixed-lod-customer-cohort-by-year', issue: '#24', needs: 'a FIXED LOD' },
@@ -471,6 +516,22 @@ describe('vizql.md examples in DuckDB', () => {
             );
             const pageGrid = assemble(compiled, rows, { page });
             expect(pageGrid.cols.map((line) => line.tuple)).toEqual(months.map((m) => [m]));
+        });
+    });
+
+    it('Ex 9: only West, only months selling 1,000 or more, one page per year', () => {
+        const { grid, compiled, rows } = runExample('ex9');
+        const month = (row: Row) => Number(String(row.order_date).slice(5, 7));
+        const west = orders.filter((row) => row.region === 'West');
+        const totals = sumBy(west, (row) => `${year(row)}-${month(row)}`, 'sales');
+        const kept = [...totals].filter(([, total]) => total >= 1000).map(([key]) => key);
+
+        expect(rows.map((row) => `${row.d1}-${row.d0}`).sort()).toEqual(kept.sort());
+        const years = distinct(kept.map((key) => Number(key.split('-')[0])));
+        expect(grid.pages).toEqual(years.map((y) => [y]));
+        years.forEach((_, page) => {
+            const pageGrid = assemble(compiled, rows, { page });
+            pageGrid.marks.forEach((mark) => expect(mark.m0).toBeGreaterThanOrEqual(1000));
         });
     });
 

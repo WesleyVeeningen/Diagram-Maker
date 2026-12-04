@@ -17,7 +17,7 @@ import {
     type Pill,
     type ResolvedPill,
 } from '../spec/index.ts';
-import { calcFieldToSql, type SqlResult } from '../calc/sql/index.ts';
+import { calcFieldToSql, type SqlResult, type SqlScope } from '../calc/sql/index.ts';
 import {
     aggregateSql,
     aggregateType,
@@ -91,14 +91,10 @@ export function fieldSql(
     }
 }
 
-// A calculated field as SQL (src/calc/sql, #22). Other fields it reads go through fieldSql,
-// so bins (and later groups and sets) work inside calcs too.
-export function compileCalc(
-    field: CalcField,
-    dataSource: DataSource,
-    parameters: Parameter[],
-): SqlResult {
-    return calcFieldToSql(field, {
+// What a calc can read (src/calc/sql, #22). Other fields it reads go through fieldSql, so
+// bins (and later groups and sets) work inside calcs too.
+export function calcScope(dataSource: DataSource, parameters: Parameter[]): SqlScope {
+    return {
         fields: dataSource.fields,
         parameters,
         weekStart: dataSource.weekStart,
@@ -123,7 +119,16 @@ export function compileCalc(
                 ? { error: errors[0] ?? `Can't read [${inner.name}].` }
                 : { sql };
         },
-    });
+    };
+}
+
+// A calculated field as SQL
+export function compileCalc(
+    field: CalcField,
+    dataSource: DataSource,
+    parameters: Parameter[],
+): SqlResult {
+    return calcFieldToSql(field, calcScope(dataSource, parameters));
 }
 
 function reportCalc(
