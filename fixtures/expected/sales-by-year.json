@@ -1,0 +1,26 @@
+{
+  "name": "sales-by-year",
+  "description": "SUM(sales) and SUM(profit) per year of order_date. ORD-1024 ships in 2024 but counts for 2023.",
+  "query": {
+    "rows": [
+      "YEAR(order_date)"
+    ],
+    "measures": [
+      "SUM(sales)",
+      "SUM(profit)"
+    ],
+    "sort": "year ascending"
+  },
+  "result": [
+    {
+      "year": "2023",
+      "sum_sales": 9425.4,
+      "sum_profit": 894.6
+    },
+    {
+      "year": "2024",
+      "sum_sales": 6572.35,
+      "sum_profit": 745.88
+    }
+  ]
+}

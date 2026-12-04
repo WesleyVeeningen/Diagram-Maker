@@ -1,0 +1,36 @@
+{
+  "name": "top-5-products-by-sales",
+  "description": "Top 5 products by SUM(sales), descending. Product names include a comma and a double quote.",
+  "query": {
+    "rows": [
+      "product"
+    ],
+    "measures": [
+      "SUM(sales)"
+    ],
+    "filter": "top 5 by SUM(sales)",
+    "sort": "SUM(sales) descending"
+  },
+  "result": [
+    {
+      "product": "Nova Phone X",
+      "sum_sales": 5349.05
+    },
+    {
+      "product": "Laser Printer L200",
+      "sum_sales": 4625
+    },
+    {
+      "product": "Ergo Mesh Chair",
+      "sum_sales": 1361.5
+    },
+    {
+      "product": "Fold Desk 120",
+      "sum_sales": 972.8
+    },
+    {
+      "product": "Monitor 27\" 4K",
+      "sum_sales": 921.2
+    }
+  ]
+}

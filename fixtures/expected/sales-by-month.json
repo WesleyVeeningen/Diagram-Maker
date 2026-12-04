@@ -1,0 +1,111 @@
+{
+  "name": "sales-by-month",
+  "description": "SUM(sales) per month of order_date (continuous month, yyyy-mm). Every month in 2023-2024 has orders.",
+  "query": {
+    "rows": [
+      "MONTH(order_date)"
+    ],
+    "measures": [
+      "SUM(sales)"
+    ],
+    "sort": "month ascending"
+  },
+  "result": [
+    {
+      "month": "2023-01",
+      "sum_sales": 453.4
+    },
+    {
+      "month": "2023-02",
+      "sum_sales": 967
+    },
+    {
+      "month": "2023-03",
+      "sum_sales": 527.6
+    },
+    {
+      "month": "2023-04",
+      "sum_sales": 1358
+    },
+    {
+      "month": "2023-05",
+      "sum_sales": 263
+    },
+    {
+      "month": "2023-06",
+      "sum_sales": 1817.5
+    },
+    {
+      "month": "2023-07",
+      "sum_sales": 1270
+    },
+    {
+      "month": "2023-08",
+      "sum_sales": 338.8
+    },
+    {
+      "month": "2023-09",
+      "sum_sales": 90
+    },
+    {
+      "month": "2023-10",
+      "sum_sales": 1041.8
+    },
+    {
+      "month": "2023-11",
+      "sum_sales": 913.7
+    },
+    {
+      "month": "2023-12",
+      "sum_sales": 384.6
+    },
+    {
+      "month": "2024-01",
+      "sum_sales": 1322.5
+    },
+    {
+      "month": "2024-02",
+      "sum_sales": 1025.05
+    },
+    {
+      "month": "2024-03",
+      "sum_sales": 302.8
+    },
+    {
+      "month": "2024-04",
+      "sum_sales": 694.2
+    },
+    {
+      "month": "2024-05",
+      "sum_sales": 182.2
+    },
+    {
+      "month": "2024-06",
+      "sum_sales": 1013.3
+    },
+    {
+      "month": "2024-07",
+      "sum_sales": 927
+    },
+    {
+      "month": "2024-08",
+      "sum_sales": 155.6
+    },
+    {
+      "month": "2024-09",
+      "sum_sales": 11.7
+    },
+    {
+      "month": "2024-10",
+      "sum_sales": 177
+    },
+    {
+      "month": "2024-11",
+      "sum_sales": 415
+    },
+    {
+      "month": "2024-12",
+      "sum_sales": 346
+    }
+  ]
+}

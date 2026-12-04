@@ -1,0 +1,89 @@
+{
+  "name": "sales-profit-by-region-category",
+  "description": "SUM(sales) and SUM(profit) per region and category (two dimensions on rows).",
+  "query": {
+    "rows": [
+      "region",
+      "category"
+    ],
+    "measures": [
+      "SUM(sales)",
+      "SUM(profit)"
+    ],
+    "sort": "region, then category ascending"
+  },
+  "result": [
+    {
+      "region": "East",
+      "category": "Furniture",
+      "sum_sales": 955.5,
+      "sum_profit": 151.8
+    },
+    {
+      "region": "East",
+      "category": "Office Supplies",
+      "sum_sales": 141.3,
+      "sum_profit": 41.9
+    },
+    {
+      "region": "East",
+      "category": "Technology",
+      "sum_sales": 2976.2,
+      "sum_profit": 150.81
+    },
+    {
+      "region": "North",
+      "category": "Furniture",
+      "sum_sales": 441.5,
+      "sum_profit": 98.5
+    },
+    {
+      "region": "North",
+      "category": "Office Supplies",
+      "sum_sales": 183.3,
+      "sum_profit": 53.74
+    },
+    {
+      "region": "North",
+      "category": "Technology",
+      "sum_sales": 2208,
+      "sum_profit": 305.2
+    },
+    {
+      "region": "South",
+      "category": "Furniture",
+      "sum_sales": 929.8,
+      "sum_profit": -53.53
+    },
+    {
+      "region": "South",
+      "category": "Office Supplies",
+      "sum_sales": 189.2,
+      "sum_profit": 43.86
+    },
+    {
+      "region": "South",
+      "category": "Technology",
+      "sum_sales": 1532.6,
+      "sum_profit": 76.88
+    },
+    {
+      "region": "West",
+      "category": "Furniture",
+      "sum_sales": 1535.2,
+      "sum_profit": -33.95
+    },
+    {
+      "region": "West",
+      "category": "Office Supplies",
+      "sum_sales": 351.9,
+      "sum_profit": 60.74
+    },
+    {
+      "region": "West",
+      "category": "Technology",
+      "sum_sales": 4553.25,
+      "sum_profit": 744.53
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "name": "running-total-sales-by-month",
+  "description": "RUNNING_SUM(SUM(sales)) across months of order_date, table across, no restart at year boundaries.",
+  "query": {
+    "rows": [
+      "MONTH(order_date)"
+    ],
+    "measures": [
+      "SUM(sales)",
+      "RUNNING_SUM(SUM(sales))"
+    ],
+    "sort": "month ascending"
+  },
+  "result": [
+    {
+      "month": "2023-01",
+      "sum_sales": 453.4,
+      "running_sum_sales": 453.4
+    },
+    {
+      "month": "2023-02",
+      "sum_sales": 967,
+      "running_sum_sales": 1420.4
+    },
+    {
+      "month": "2023-03",
+      "sum_sales": 527.6,
+      "running_sum_sales": 1948
+    },
+    {
+      "month": "2023-04",
+      "sum_sales": 1358,
+      "running_sum_sales": 3306
+    },
+    {
+      "month": "2023-05",
+      "sum_sales": 263,
+      "running_sum_sales": 3569
+    },
+    {
+      "month": "2023-06",
+      "sum_sales": 1817.5,
+      "running_sum_sales": 5386.5
+    },
+    {
+      "month": "2023-07",
+      "sum_sales": 1270,
+      "running_sum_sales": 6656.5
+    },
+    {
+      "month": "2023-08",
+      "sum_sales": 338.8,
+      "running_sum_sales": 6995.3
+    },
+    {
+      "month": "2023-09",
+      "sum_sales": 90,
+      "running_sum_sales": 7085.3
+    },
+    {
+      "month": "2023-10",
+      "sum_sales": 1041.8,
+      "running_sum_sales": 8127.1
+    },
+    {
+      "month": "2023-11",
+      "sum_sales": 913.7,
+      "running_sum_sales": 9040.8
+    },
+    {
+      "month": "2023-12",
+      "sum_sales": 384.6,
+      "running_sum_sales": 9425.4
+    },
+    {
+      "month": "2024-01",
+      "sum_sales": 1322.5,
+      "running_sum_sales": 10747.9
+    },
+    {
+      "month": "2024-02",
+      "sum_sales": 1025.05,
+      "running_sum_sales": 11772.95
+    },
+    {
+      "month": "2024-03",
+      "sum_sales": 302.8,
+      "running_sum_sales": 12075.75
+    },
+    {
+      "month": "2024-04",
+      "sum_sales": 694.2,
+      "running_sum_sales": 12769.95
+    },
+    {
+      "month": "2024-05",
+      "sum_sales": 182.2,
+      "running_sum_sales": 12952.15
+    },
+    {
+      "month": "2024-06",
+      "sum_sales": 1013.3,
+      "running_sum_sales": 13965.45
+    },
+    {
+      "month": "2024-07",
+      "sum_sales": 927,
+      "running_sum_sales": 14892.45
+    },
+    {
+      "month": "2024-08",
+      "sum_sales": 155.6,
+      "running_sum_sales": 15048.05
+    },
+    {
+      "month": "2024-09",
+      "sum_sales": 11.7,
+      "running_sum_sales": 15059.75
+    },
+    {
+      "month": "2024-10",
+      "sum_sales": 177,
+      "running_sum_sales": 15236.75
+    },
+    {
+      "month": "2024-11",
+      "sum_sales": 415,
+      "running_sum_sales": 15651.75
+    },
+    {
+      "month": "2024-12",
+      "sum_sales": 346,
+      "running_sum_sales": 15997.75
+    }
+  ]
+}

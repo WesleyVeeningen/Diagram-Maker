@@ -1,0 +1,33 @@
+{
+  "name": "grand-totals",
+  "description": "Whole-table aggregates with no dimensions. Useful as a first smoke test and to check null counting.",
+  "query": {
+    "rows": [],
+    "measures": [
+      "COUNT rows",
+      "COUNTD(order_id)",
+      "COUNTD(customer_name)",
+      "SUM(sales)",
+      "SUM(quantity)",
+      "SUM(profit)",
+      "COUNT(profit)",
+      "AVG(discount)",
+      "MIN(order_date)",
+      "MAX(order_date)"
+    ]
+  },
+  "result": [
+    {
+      "count_rows": 50,
+      "countd_orders": 46,
+      "countd_customers": 12,
+      "sum_sales": 15997.75,
+      "sum_quantity": 186,
+      "sum_profit": 1640.48,
+      "count_profit": 48,
+      "avg_discount": 0.0448,
+      "min_order_date": "2023-01-05",
+      "max_order_date": "2024-12-30"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "name": "sales-by-city",
+  "description": "SUM(sales) per city. Unicode names must survive round trips; ORD-1043 has a null city.",
+  "query": {
+    "rows": [
+      "city"
+    ],
+    "measures": [
+      "SUM(sales)"
+    ],
+    "sort": "city ascending (code point), null last"
+  },
+  "result": [
+    {
+      "city": "Amsterdam",
+      "sum_sales": 1447.5
+    },
+    {
+      "city": "Catania",
+      "sum_sales": 1261.6
+    },
+    {
+      "city": "Kraków",
+      "sum_sales": 1801.9
+    },
+    {
+      "city": "Malmö",
+      "sum_sales": 1022
+    },
+    {
+      "city": "Rennes",
+      "sum_sales": 1048.75
+    },
+    {
+      "city": "Reykjavík",
+      "sum_sales": 168.8
+    },
+    {
+      "city": "San José",
+      "sum_sales": 2245.9
+    },
+    {
+      "city": "Sevilla",
+      "sum_sales": 1116
+    },
+    {
+      "city": "São Paulo",
+      "sum_sales": 274
+    },
+    {
+      "city": "Zürich",
+      "sum_sales": 3145.7
+    },
+    {
+      "city": "Łódź",
+      "sum_sales": 390.8
+    },
+    {
+      "city": "東京",
+      "sum_sales": 1880.3
+    },
+    {
+      "city": null,
+      "sum_sales": 194.5
+    }
+  ]
+}

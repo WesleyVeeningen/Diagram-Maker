@@ -1,0 +1,21 @@
+{
+  "name": "fixed-lod-customer-cohort-by-year",
+  "description": "Cohort analysis: YEAR({FIXED [customer_name] : MIN([order_date])}) as a dimension, COUNTD(customer_name) and SUM(sales) of all their orders (any year).",
+  "query": {
+    "rows": [
+      "YEAR({FIXED [customer_name] : MIN([order_date])})"
+    ],
+    "measures": [
+      "COUNTD(customer_name)",
+      "SUM(sales)"
+    ],
+    "sort": "cohort year ascending"
+  },
+  "result": [
+    {
+      "cohort_year": "2023",
+      "countd_customers": 12,
+      "sum_sales": 15997.75
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "avg-days-to-ship-by-region",
+  "description": "AVG(DATEDIFF('day', order_date, ship_date)) per region. ORD-1046 has no ship_date and is skipped. The leap-day order (2024-02-29 to 2024-03-04) is 4 days.",
+  "query": {
+    "rows": [
+      "region"
+    ],
+    "measures": [
+      "AVG(DATEDIFF('day', order_date, ship_date))"
+    ],
+    "sort": "region ascending"
+  },
+  "result": [
+    {
+      "region": "East",
+      "avg_days_to_ship": 3.75
+    },
+    {
+      "region": "North",
+      "avg_days_to_ship": 3.1818
+    },
+    {
+      "region": "South",
+      "avg_days_to_ship": 4.6364
+    },
+    {
+      "region": "West",
+      "avg_days_to_ship": 3.6
+    }
+  ]
+}
