@@ -23,6 +23,13 @@
                 "files": ["src/ui/theme/mock/shell.html"],
                 "createdAt": "2026-12-04T15:23:13.171Z",
                 "reason": "Claude: 22px field pills with 6/8px inset are the documented compact pill spec (docs/design.md)"
+            },
+            {
+                "rule": "overused-font",
+                "value": "inter",
+                "files": ["src/export/svg.test.ts"],
+                "createdAt": "2026-12-04T17:03:11.854Z",
+                "reason": "coordinator: test fixture, a placeholder family name passed to svgFileText to check @font-face embedding; not a UI font"
             }
         ]
     }
