@@ -13,6 +13,7 @@ import type {
     Parameter,
     Scalar,
 } from '../spec/index.ts';
+import type { MarkTest } from './filters/mask.ts';
 
 // ---------------------------------------------------------------------------------------
 // Table algebra (vizql.md §4)
@@ -61,9 +62,11 @@ export interface MeasureValuesMember {
 }
 
 // Steps that run in JS on the query result, in this order (architecture.md §6 steps 8-9).
-// #13 only produces the unpivot. Table calcs (#23), totals and table calc filters (#21)
-// add their own kinds here.
-export type PostStep = { kind: 'unpivotMeasureValues'; measures: MeasureValuesMember[] };
+// Table calcs (#23) and totals add their own kinds here, before the table calc filters.
+export type PostStep =
+    | { kind: 'unpivotMeasureValues'; measures: MeasureValuesMember[] }
+    // Step 9: hide the marks whose value in `column` fails the test. Never recomputes step 8.
+    | { kind: 'tableCalcFilter'; filter: Id; column: string; keep: MarkTest };
 
 export interface QueryPlan {
     // Columns and Rows as table algebra
@@ -88,6 +91,12 @@ export interface HeaderLevel {
     // the data, cross pads every combination (Show Empty Rows/Columns)
     join: 'nest' | 'cross';
     direction: 'asc' | 'desc';
+    // Manual sort: these members first, in this order, the rest after them ascending
+    order?: Scalar[];
+    // Sort by field: the result column with each member's sort value (compiler/filters).
+    // Nested sorts look the value up per outer header, so each pane sorts on its own.
+    sortColumn?: string;
+    sortNested?: boolean;
     // A fixed list of members in display order, instead of the values in the data.
     // Measure Names uses it: its members are the Measure Values pills.
     members?: Scalar[];
@@ -163,7 +172,11 @@ export interface PaneLayout {
 export interface CompileOptions {
     // DuckDB relation to read from. Defaults to the data source view "dsv_<id>" (#12).
     source?: string;
-    // The workbook's parameters, whose current values calcs read as constants (#22)
+    // Today, as an ISO date or datetime, for relative date filters. Passed in, so compile
+    // stays pure and tests don't depend on the clock.
+    now?: string;
+    // The workbook's parameters: calcs read their current values as constants (#22), and
+    // filters read them for Top N, range bounds and anchors (#21)
     parameters?: Parameter[];
 }
 

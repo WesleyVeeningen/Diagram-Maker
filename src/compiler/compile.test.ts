@@ -494,7 +494,7 @@ describe('compile: fields later issues compile', () => {
 });
 
 describe('compile: stages owned by later issues', () => {
-    it('reports sheet filters (#21) and data source filters (#21)', () => {
+    it('places data source filters in dsf and context filters in ctx (#21)', () => {
         const dataSource: DataSource = {
             ...ordersDataSource,
             dataSourceFilters: [
@@ -505,25 +505,28 @@ describe('compile: stages owned by later issues', () => {
                 },
             ],
         };
-        expect(
-            diagnosticsOf(
-                {
-                    rows: [{ id: 'p1', field: 'region' }],
-                    filters: [
-                        {
-                            id: 'f1',
-                            field: 'segment',
-                            stage: 'context',
-                            condition: { kind: 'list', values: ['Consumer'], exclude: false },
-                        },
-                    ],
-                },
-                dataSource,
+        const result = compileOk(
+            sheetWith({
+                rows: [{ id: 'p1', field: 'region' }],
+                filters: [
+                    {
+                        id: 'f1',
+                        field: 'segment',
+                        stage: 'context',
+                        condition: { kind: 'list', values: ['Consumer'], exclude: false },
+                    },
+                ],
+            }),
+            dataSource,
+        );
+        expect(normalizeSql(result.sql)).toBe(
+            normalizeSql(
+                'WITH dsf AS (SELECT * FROM "dsv_orders" WHERE ("region" IN (\'West\'))), ' +
+                    'ctx AS (SELECT * FROM dsf WHERE ("segment" IN (\'Consumer\'))), ' +
+                    'marks AS (SELECT "region" AS "d0" FROM ctx GROUP BY ALL) ' +
+                    'SELECT * FROM marks ORDER BY "d0" ASC NULLS LAST',
             ),
-        ).toEqual([
-            'error dataSource.dataSourceFilters.0: Data source filters are not supported yet',
-            'error filters.0: Filters are not supported yet (context)',
-        ]);
+        );
     });
 
     it('reports table calcs (#23) on shelves and on the Marks card', () => {
@@ -547,7 +550,7 @@ describe('compile: stages owned by later issues', () => {
         ]);
     });
 
-    it('warns, but still compiles, for totals and sorts that are not drawn yet', () => {
+    it('warns, but still compiles, for totals that are not drawn yet', () => {
         const result = compile(
             sheetWith({
                 rows: [
@@ -576,7 +579,6 @@ describe('compile: stages owned by later issues', () => {
         );
         expect(result.ok).toBe(true);
         expect(result.diagnostics.map((d) => `${d.path.join('.')}: ${d.message}`)).toEqual([
-            'rows.0.sort: Sorting by field is not applied yet',
             'totals: Grand totals are not drawn yet',
             'rows.0: Subtotals are not drawn yet',
         ]);

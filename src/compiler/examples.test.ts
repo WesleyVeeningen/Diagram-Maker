@@ -422,35 +422,16 @@ describe('vizql.md worked examples', () => {
         expect(assemble(unstacked, rows).axes[0].domain).toEqual([0, 120]);
     });
 
-    it('Ex 9: Pages split the marks; the filters wait for #21', () => {
+    it('Ex 9: a dimension filter in dimf, a measure filter in HAVING, Pages split the marks', () => {
         const { sheet, dataSource } = exampleSheet('ex9');
-
-        // The dimension and measure filter are #21's stages. Until then the sheet reports
-        // them instead of showing unfiltered numbers.
-        const withFilters = compile(sheet, dataSource);
-        expect(withFilters).toEqual({
-            ok: false,
-            diagnostics: [
-                {
-                    severity: 'error',
-                    message: 'Filters are not supported yet (dimension)',
-                    path: ['filters', 0],
-                },
-                {
-                    severity: 'error',
-                    message: 'Filters are not supported yet (measure)',
-                    path: ['filters', 1],
-                },
-            ],
-        });
-
-        const result = compileOk({ ...sheet, filters: [] }, dataSource);
+        const result = compileOk(sheet, dataSource);
         expect(normalizeSql(result.sql)).toBe(
-            marksQuery(
-                'SELECT month("order_date") AS "d0", year("order_date") AS "d1", ' +
-                    'SUM("sales") AS "m0" FROM "dsv_orders" GROUP BY ALL',
-                // Pages first, so each page's marks sit together
-                `${nullsLast('d1')}, ${nullsLast('d0')}`,
+            normalizeSql(
+                'WITH dimf AS (SELECT * FROM "dsv_orders" WHERE ("region" IN (\'West\'))), ' +
+                    'marks AS (SELECT month("order_date") AS "d0", year("order_date") AS "d1", ' +
+                    'SUM("sales") AS "m0" FROM dimf GROUP BY ALL HAVING (SUM("sales") >= 1000)) ' +
+                    // Pages first, so each page's marks sit together
+                    `SELECT * FROM marks ORDER BY ${nullsLast('d1')}, ${nullsLast('d0')}`,
             ),
         );
         expect(describeLayout(result.paneLayout)).toEqual({
@@ -686,10 +667,10 @@ function example6Card() {
 }
 
 describe('the examples as a whole', () => {
-    it('compile every example except Ex 9 (filters, #21) without diagnostics', () => {
+    it('compile every example without diagnostics', () => {
         for (const { id, workbook } of chartExamples) {
             const result = compile(workbook.sheets[0], workbook.dataSources[0]);
-            expect(result.ok, id).toBe(id !== 'ex9');
+            expect(result.ok, id).toBe(true);
             if (result.ok) expect(result.diagnostics, id).toEqual([]);
         }
     });
