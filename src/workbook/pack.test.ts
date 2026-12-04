@@ -233,3 +233,55 @@ describe('unpack: damaged but usable', () => {
         expect(result.ok && result.value.workbook).toEqual(packagedWorkbook());
     });
 });
+
+// Sets the unpacked size the central directory claims for one entry, like a zip bomb does
+function claimSize(bytes: Uint8Array, name: string, size: number): Uint8Array {
+    const out = bytes.slice();
+    const view = new DataView(out.buffer);
+    for (let i = 0; i + 46 <= out.length; i++) {
+        if (view.getUint32(i, true) !== 0x02014b50) continue;
+        const nameLength = view.getUint16(i + 28, true);
+        if (strFromU8(out.subarray(i + 46, i + 46 + nameLength)) === name) {
+            view.setUint32(i + 24, size, true);
+            return out;
+        }
+    }
+    throw new Error(`No central directory entry for ${name}`);
+}
+
+describe('unpack: size caps (zip bombs)', () => {
+    it('refuses a zip whose entries claim more than the cap, before inflating them', async () => {
+        const packed = await packWorkbook(packagedWorkbook(), exportData);
+        // 600 MB claimed for a few kilobytes on disk
+        const bomb = claimSize(packed, WORKBOOK_PATH, 600 * 1024 * 1024);
+        expect(errorOf(bomb)).toMatch(/too large to open: it unpacks to more than 512 MB/);
+    });
+
+    it('refuses a real bomb: little on disk, a lot once inflated', () => {
+        // 8 MB of zeros deflates to a few kilobytes
+        const bomb = zipSync({ [WORKBOOK_PATH]: new Uint8Array(8 * 1024 * 1024) }, { level: 9 });
+        expect(bomb.byteLength).toBeLessThan(64 * 1024);
+        const result = unpackWorkbook(bomb, { limits: { maxTotalBytes: 4 * 1024 * 1024 } });
+        expect(result.ok).toBe(false);
+        expect(result.diagnostics[0].message).toMatch(/too large to open/);
+    });
+
+    it('counts every entry, also the ones it would skip', () => {
+        const files: Zippable = {};
+        for (let i = 0; i < 1001; i++) files[`junk/${i}.txt`] = strToU8('x');
+        expect(errorOf(zipSync(files))).toMatch(/too many files to open \(more than 1000\)/);
+    });
+
+    it('refuses a file larger than the cap before reading it', () => {
+        const big = new Uint8Array(2048);
+        const result = unpackWorkbook(big, { limits: { maxTotalBytes: 1024 } });
+        expect(result.ok).toBe(false);
+        expect(result.diagnostics[0].message).toMatch(/too large to open: it is over/);
+    });
+
+    it('still opens a package under the caps', async () => {
+        const packed = await packWorkbook(packagedWorkbook(), exportData);
+        const result = unpackWorkbook(packed, { limits: { maxEntries: 4 } });
+        expect(result.ok).toBe(true);
+    });
+});

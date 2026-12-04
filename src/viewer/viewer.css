@@ -1,0 +1,349 @@
+/*
+ * The read-only viewer and the Share dialog. Semantic tokens only (src/ui/theme/tokens.css);
+ * the pieces it shares with the editor (top bar, tabs, tiles, filter cards) keep the
+ * editor's classes. Motion: the Share dialog opens now and then, so it scales in; nothing
+ * else in the viewer moves on its own.
+ */
+
+/* ---------- page ---------- */
+.dm-viewer {
+    display: grid;
+    height: 100vh;
+    grid-template-rows: var(--topbar-h) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        'top'
+        'work'
+        'tabs';
+    background: var(--surface-panel);
+}
+.dm-viewer *,
+.dm-viewer *::before,
+.dm-viewer *::after {
+    box-sizing: border-box;
+}
+.dm-viewer-top {
+    min-width: 0;
+}
+.dm-viewer-top .dm-title {
+    overflow: hidden;
+}
+.dm-viewer-top .dm-title b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.dm-viewer-work {
+    grid-area: work;
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+}
+.dm-viewer-tabs {
+    height: var(--tabbar-h);
+}
+.dm-viewer-status-page .dm-landing {
+    grid-area: work;
+}
+
+/* ---------- a sheet on its own tab ---------- */
+.dm-viewer-sheet {
+    display: flex;
+    gap: var(--space-5);
+    padding: var(--space-6);
+}
+.dm-viewer-sheet-card {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-panel);
+    background: var(--surface-canvas);
+}
+.dm-viewer-sheet-card .dm-zone-sheet {
+    padding: var(--space-3) var(--space-7) var(--space-5);
+}
+.dm-viewer-sheet-head {
+    padding: var(--space-6) var(--space-7) 0;
+}
+.dm-viewer-sheet-head h2 {
+    margin: 0;
+    font-size: var(--text-xl);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
+    color: var(--ink-1);
+}
+.dm-viewer-sheet-head p {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-sm);
+    color: var(--ink-3);
+}
+.dm-viewer-side {
+    flex: none;
+    padding: 0;
+}
+
+/* ---------- controls ---------- */
+/* A filter card inside a dashboard tile: the tile is the card */
+.dm-viewer-zone-control {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+}
+.dm-viewer-zone-control h2 {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    margin: 0;
+    padding: 0 var(--space-4);
+    border-bottom: var(--hairline) solid var(--rule);
+}
+.dm-viewer-zone-control .dm-card-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+.dm-zone[data-kind='parameterControl'] .dm-card {
+    border: 0;
+}
+.dm-viewer-input {
+    width: 100%;
+    height: 28px;
+    padding: 0 var(--space-3);
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background: var(--surface-canvas);
+    color: var(--ink-1);
+    font: inherit;
+    font-size: var(--text-sm);
+    transition: border-color var(--dur-fast) ease;
+}
+.dm-viewer-input:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+}
+.dm-viewer-input[aria-invalid='true'] {
+    border-color: var(--status-critical);
+}
+.dm-viewer-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+}
+.dm-viewer-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--ink-1);
+}
+.dm-viewer-option input {
+    accent-color: var(--accent);
+}
+.dm-viewer-slider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+.dm-viewer-slider input {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--accent);
+}
+.dm-viewer-nav {
+    display: grid;
+    place-items: center;
+    height: 100%;
+}
+.dm-viewer-image-link {
+    display: contents;
+}
+.dm-viewer-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.dm-viewer-image[data-fit='fill'] {
+    object-fit: cover;
+}
+.dm-viewer-image[data-fit='center'] {
+    object-fit: none;
+}
+
+/* ---------- problems found while opening ---------- */
+.dm-viewer-problems {
+    position: relative;
+}
+.dm-viewer-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--status-warning);
+}
+.dm-viewer-dot[data-severity='error'] {
+    background: var(--status-critical);
+}
+.dm-viewer-problem-list {
+    position: absolute;
+    z-index: 200;
+    top: calc(100% + var(--space-3));
+    right: 0;
+    width: min(360px, calc(100vw - var(--space-8)));
+    max-height: 50vh;
+    margin: 0;
+    padding: var(--space-4) var(--space-5);
+    overflow: auto;
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-panel);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-pop);
+    list-style: none;
+    font-size: var(--text-sm);
+    line-height: var(--leading-prose);
+    color: var(--ink-2);
+    transform-origin: top right;
+    animation: dm-viewer-pop var(--dur-fast) var(--ease-out);
+}
+.dm-viewer-problem-list li + li {
+    margin-top: var(--space-3);
+}
+
+/* ---------- Share dialog (editor top bar) ---------- */
+.dm-share-dialog {
+    width: min(500px, calc(100vw - var(--space-8)));
+    max-height: calc(100vh - var(--space-8));
+    padding: 0;
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-window);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-pop);
+    color: var(--ink-1);
+    font-size: var(--text-md);
+}
+/* Modal: scales from the middle, not from the button. Closing is instant. */
+.dm-share-dialog[open] {
+    transform-origin: center;
+    animation: dm-viewer-pop var(--dur-base) var(--ease-out);
+}
+.dm-share-dialog::backdrop {
+    background: color-mix(in srgb, var(--surface-app), transparent 40%);
+    animation: dm-viewer-fade var(--dur-fast) ease;
+}
+.dm-share-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-5) var(--space-3) var(--space-6);
+}
+.dm-share-head h2 {
+    flex: 1;
+    margin: 0;
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+}
+.dm-share-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-3) var(--space-6) var(--space-6);
+}
+.dm-share-step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+.dm-share-step h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--ink-1);
+}
+.dm-share-num {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent-wash);
+    color: var(--accent-ink);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+}
+.dm-share-step p {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-prose);
+    color: var(--ink-2);
+}
+.dm-share-step code {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+}
+.dm-share-row {
+    display: flex;
+    gap: var(--space-3);
+}
+.dm-share-row .dm-viewer-input {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+}
+.dm-share-row .dm-btn {
+    flex: none;
+}
+.dm-share-note {
+    min-height: calc(var(--text-sm) * var(--leading-ui));
+    font-size: var(--text-sm);
+    color: var(--ink-3);
+}
+.dm-share-note[data-tone='error'] {
+    color: var(--status-critical);
+}
+.dm-share-note[data-tone='good'] {
+    color: var(--status-good);
+}
+.dm-share-sample {
+    padding: var(--space-5);
+    border-radius: var(--radius-panel);
+    background: var(--accent-wash);
+}
+.dm-share-sample p {
+    color: var(--accent-ink);
+}
+
+@keyframes dm-viewer-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+}
+@keyframes dm-viewer-fade {
+    from {
+        opacity: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .dm-share-dialog[open],
+    .dm-viewer-problem-list {
+        animation-name: dm-viewer-fade;
+    }
+}
+
+/* A legend tile: the legend cards fill the tile */
+.dm-viewer-zone-legend {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    padding: var(--space-3);
+    overflow: auto;
+}
+.dm-viewer-zone-legend .dm-legend {
+    width: 100%;
+    margin: 0;
+}

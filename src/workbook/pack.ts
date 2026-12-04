@@ -35,6 +35,33 @@ export type Manifest = z.infer<typeof manifestSchema>;
 // src/data, bound to the engine; it's a parameter so this module doesn't need DuckDB.
 export type ExportData = (dataSourceId: Id) => Promise<Uint8Array>;
 
+// Caps on what unpacking may inflate. A .dmwx can come from any URL (the viewer, #30), and a
+// zip's headers can promise far more than its few bytes on disk: a zip bomb.
+export interface UnpackLimits {
+    // Entries in the zip, counted before any is inflated, ours or not
+    maxEntries: number;
+    // The sum of the sizes the zip says its entries unpack to, for the entries we read
+    maxTotalBytes: number;
+}
+
+export const UNPACK_LIMITS: UnpackLimits = {
+    maxEntries: 1000,
+    maxTotalBytes: 512 * 1024 * 1024,
+};
+
+export interface UnpackOptions extends OpenOptions {
+    // Only lowered by tests; the defaults are UNPACK_LIMITS
+    limits?: Partial<UnpackLimits>;
+}
+
+// Thrown from inside unzipSync's filter to stop it before the next entry is inflated
+class LimitError extends Error {}
+
+function sizeText(bytes: number): string {
+    const mb = 1024 * 1024;
+    return bytes >= mb ? `${Math.round(bytes / mb)} MB` : `${Math.ceil(bytes / 1024)} KB`;
+}
+
 export interface Unpacked {
     workbook: Workbook;
     // Parquet bytes per data source id, for every embedded source that was in the zip
@@ -91,17 +118,46 @@ export async function packWorkbook(
 
 // .dmwx bytes -> the workbook and its data, or why it can't be opened. Missing data for an
 // embedded source is a warning: the workbook still opens and that source needs reloading.
-export function unpackWorkbook(bytes: Uint8Array, options: OpenOptions = {}): Result<Unpacked> {
-    // Unzip only the entries we know about, so stray files in a crafted zip are never inflated
+export function unpackWorkbook(bytes: Uint8Array, options: UnpackOptions = {}): Result<Unpacked> {
+    const limits = { ...UNPACK_LIMITS, ...options.limits };
+    if (bytes.byteLength > limits.maxTotalBytes) {
+        return fail(
+            `This packaged workbook is too large to open: it is over ${sizeText(limits.maxTotalBytes)}`,
+        );
+    }
+
+    // Unzip only the entries we know about, so stray files in a crafted zip are never inflated.
+    // The filter runs for every entry before that entry is inflated, with the size the zip
+    // claims for it. fflate inflates into a buffer of exactly that size and never grows it, so
+    // capping the claimed sizes caps the memory, even when the claim is a lie.
     let entries: Record<string, Uint8Array>;
+    let seen = 0;
+    let total = 0;
     try {
         entries = unzipSync(bytes, {
-            filter: (file) =>
-                file.name === MANIFEST_PATH ||
-                file.name === WORKBOOK_PATH ||
-                /^data\/[^/]+\.parquet$/.test(file.name),
+            filter: (file) => {
+                seen++;
+                if (seen > limits.maxEntries) {
+                    throw new LimitError(
+                        `This packaged workbook has too many files to open (more than ${limits.maxEntries})`,
+                    );
+                }
+                const wanted =
+                    file.name === MANIFEST_PATH ||
+                    file.name === WORKBOOK_PATH ||
+                    /^data\/[^/]+\.parquet$/.test(file.name);
+                if (!wanted) return false;
+                total += file.originalSize;
+                if (total > limits.maxTotalBytes) {
+                    throw new LimitError(
+                        `This packaged workbook is too large to open: it unpacks to more than ${sizeText(limits.maxTotalBytes)}`,
+                    );
+                }
+                return true;
+            },
         });
     } catch (error) {
+        if (error instanceof LimitError) return fail(error.message);
         return fail(
             `This file isn't a packaged workbook: it isn't a valid zip (${errorMessage(error)})`,
         );
