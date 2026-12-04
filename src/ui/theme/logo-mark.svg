@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Diagram Maker">
+  <!-- Registration corners: the frame a draughtsman marks before drawing. Ink follows currentColor. -->
+  <path d="M2 8V2h6M22 16v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+  <!-- Three rising marks; the last is the vermilion accent (the one you are placing). -->
+  <rect x="6" y="13" width="3" height="5" rx="0.5" fill="currentColor"/>
+  <rect x="10.5" y="9.5" width="3" height="8.5" rx="0.5" fill="currentColor"/>
+  <rect x="15" y="6" width="3" height="12" rx="0.5" fill="#ec4f27"/>
+</svg>

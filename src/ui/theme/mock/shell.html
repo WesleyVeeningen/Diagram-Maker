@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Diagram Maker shell mock</title>
+        <!--
+  Static mock of the app shell for DM-9. Not product code: it exists to show the
+  tokens in tokens.css working together. Open with ?theme=dark or ?theme=light
+  to force a theme; otherwise it follows the OS.
+  Chart numbers are placeholders shaped like the Orders fixture.
+-->
+        <link rel="stylesheet" href="../tokens.css" />
+        <link rel="stylesheet" href="../base.css" />
+        <style>
+            html,
+            body {
+                height: 100%;
+            }
+            body {
+                overflow: hidden;
+            }
+
+            .app {
+                display: grid;
+                height: 100vh;
+                grid-template-rows: var(--topbar-h) 1fr var(--tabbar-h) var(--statusbar-h);
+                grid-template-columns: var(--pane-data-w) var(--pane-cards-w) 1fr;
+                grid-template-areas:
+                    'top top top'
+                    'data cards work'
+                    'data tabs tabs'
+                    'status status status';
+            }
+
+            /* ---------- icons: authored, 16px box, 1.5 stroke ---------- */
+            .i {
+                width: 16px;
+                height: 16px;
+                flex: none;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.5;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+            .i-sm {
+                width: 14px;
+                height: 14px;
+            }
+
+            /* ---------- top bar ---------- */
+            .top {
+                grid-area: top;
+                display: flex;
+                align-items: center;
+                gap: var(--space-5);
+                padding: 0 var(--space-5) 0 var(--space-6);
+                background: var(--surface-panel);
+                border-bottom: var(--hairline) solid var(--rule);
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: var(--space-4);
+                color: var(--ink-1);
+            }
+            .brand svg {
+                width: 22px;
+                height: 22px;
+            }
+            .brand b {
+                font-weight: var(--weight-semibold);
+                font-size: var(--text-md);
+                letter-spacing: -0.005em;
+            }
+            .crumb {
+                display: flex;
+                align-items: center;
+                gap: var(--space-4);
+                color: var(--ink-2);
+                padding-left: var(--space-5);
+                border-left: var(--hairline) solid var(--rule);
+                height: 20px;
+            }
+            .crumb strong {
+                color: var(--ink-1);
+                font-weight: var(--weight-medium);
+            }
+            .saved {
+                font-size: var(--text-xs);
+                color: var(--ink-3);
+                display: inline-flex;
+                align-items: center;
+                gap: var(--space-2);
+            }
+            .saved::before {
+                content: '';
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: var(--dm-status-good);
+            }
+            .tools {
+                display: flex;
+                align-items: center;
+                gap: var(--space-1);
+                margin-left: var(--space-6);
+            }
+            .spacer {
+                flex: 1;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                gap: var(--space-3);
+                height: 28px;
+                padding: 0 var(--space-4);
+                border: var(--hairline) solid transparent;
+                border-radius: var(--radius-control);
+                background: transparent;
+                color: var(--ink-2);
+                font: inherit;
+                font-size: var(--text-sm);
+                cursor: pointer;
+                transition:
+                    background-color var(--dur-fast) ease,
+                    transform var(--dur-fast) var(--ease-out);
+            }
+            .btn:active {
+                transform: scale(0.97);
+            }
+            @media (hover: hover) and (pointer: fine) {
+                .btn:hover {
+                    background: var(--surface-hover);
+                    color: var(--ink-1);
+                }
+            }
+            .btn.icon {
+                width: 28px;
+                padding: 0;
+                justify-content: center;
+            }
+            .btn.outline {
+                border-color: var(--rule-strong);
+                color: var(--ink-1);
+            }
+            .btn.primary {
+                background: var(--ink-1);
+                color: var(--ink-inverse);
+                font-weight: var(--weight-medium);
+            }
+            @media (hover: hover) and (pointer: fine) {
+                .btn.primary:hover {
+                    background: var(--dm-graphite-9);
+                    color: var(--ink-inverse);
+                }
+            }
+            :root[data-theme='dark'] .btn.primary:hover {
+                background: var(--dm-graphite-4);
+            }
+            .sep {
+                width: 1px;
+                height: 18px;
+                background: var(--rule);
+                margin: 0 var(--space-2);
+            }
+
+            /* ---------- data pane ---------- */
+            .data {
+                grid-area: data;
+                display: flex;
+                flex-direction: column;
+                min-height: 0;
+                background: var(--surface-panel);
+                border-right: var(--hairline) solid var(--rule);
+            }
+            .pane-head {
+                padding: var(--space-5) var(--space-5) var(--space-4);
+            }
+            .source {
+                display: flex;
+                align-items: center;
+                gap: var(--space-4);
+                padding: var(--space-3) var(--space-4);
+                border: var(--hairline) solid var(--rule);
+                border-radius: var(--radius-control);
+                background: var(--surface-canvas);
+            }
+            .source .name {
+                font-weight: var(--weight-medium);
+            }
+            .source .meta {
+                margin-left: auto;
+                font-size: var(--text-xs);
+                color: var(--ink-3);
+            }
+            .search {
+                display: flex;
+                align-items: center;
+                gap: var(--space-3);
+                margin-top: var(--space-4);
+                height: 28px;
+                padding: 0 var(--space-4);
+                border-radius: var(--radius-control);
+                background: var(--surface-sunken);
+                color: var(--ink-3);
+                font-size: var(--text-sm);
+            }
+            .fields {
+                overflow: auto;
+                padding: 0 var(--space-3) var(--space-5);
+            }
+            .group-title {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: var(--space-5) var(--space-3) var(--space-2);
+                font-size: var(--text-xs);
+                font-weight: var(--weight-semibold);
+                color: var(--ink-2);
+                text-transform: uppercase;
+                letter-spacing: var(--tracking-caps);
+            }
+            .group-title span {
+                font-weight: var(--weight-regular);
+                color: var(--ink-3);
+                text-transform: none;
+                letter-spacing: 0;
+            }
+            .field {
+                display: flex;
+                align-items: center;
+                gap: var(--space-4);
+                height: 26px;
+                padding: 0 var(--space-3);
+                border-radius: var(--radius-control);
+                font-size: var(--text-sm);
+                color: var(--ink-1);
+            }
+            .field .i {
+                color: var(--ink-3);
+            }
+            .field.m .i {
+                color: var(--dm-seq-600);
+            }
+            :root[data-theme='dark'] .field.m .i {
+                color: var(--dm-seq-400);
+            }
+            .field.hover {
+                background: var(--surface-hover);
+            }
+            .field.dragging {
+                opacity: 0.4;
+            }
+            .field .calc {
+                margin-left: auto;
+                font-family: var(--font-mono);
+                font-size: var(--text-xs);
+                color: var(--ink-3);
+            }
+            .field.child {
+                padding-left: var(--space-7);
+            }
+
+            /* ---------- cards column: pages, filters, marks ---------- */
+            .cards {
+                grid-area: cards;
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-4);
+                padding: var(--space-4);
+                background: var(--surface-panel);
+                border-right: var(--hairline) solid var(--rule);
+                overflow: auto;
+            }
+            .card {
+                border: var(--hairline) solid var(--rule);
+                border-radius: var(--radius-panel);
+                background: var(--surface-canvas);
+            }
+            .card h2 {
+                margin: 0;
+                padding: var(--space-3) var(--space-4);
+                font-size: var(--text-xs);
+                font-weight: var(--weight-semibold);
+                color: var(--ink-2);
+                text-transform: uppercase;
+                letter-spacing: var(--tracking-caps);
+                border-bottom: var(--hairline) solid var(--rule);
+            }
+            .card .body {
+                padding: var(--space-4);
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-2);
+            }
+            .card .body > .well,
+            .card .body > .insert,
+            .card .body > .marktype,
+            .card .body > .encodings,
+            .card .body > .pill-row,
+            .card .body > .lg {
+                align-self: stretch;
+            }
+            .well {
+                min-height: var(--pill-h);
+                border-radius: var(--radius-pill);
+                border: var(--hairline) dashed var(--rule-strong);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: var(--space-2) var(--space-3);
+                text-align: center;
+                font-size: var(--text-sm);
+                color: var(--ink-3);
+            }
+
+            /* drop target: the one place vermilion shows up in a resting shell */
+            .card.drop {
+                border-color: var(--accent);
+                box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+            }
+            .card.drop h2 {
+                color: var(--accent-ink);
+                background: var(--accent-wash);
+                border-bottom-color: color-mix(in srgb, var(--accent) 40%, transparent);
+                border-radius: 5px 5px 0 0;
+            }
+            .insert {
+                height: 2px;
+                background: var(--accent);
+                border-radius: 1px;
+                margin: 1px 0;
+                position: relative;
+            }
+            .insert::before {
+                content: '';
+                position: absolute;
+                left: -3px;
+                top: -2px;
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: var(--accent);
+            }
+
+            .marktype {
+                display: flex;
+                align-items: center;
+                gap: var(--space-3);
+                height: 28px;
+                padding: 0 var(--space-4);
+                border: var(--hairline) solid var(--rule-strong);
+                border-radius: var(--radius-control);
+                font-size: var(--text-sm);
+            }
+            .marktype .chev {
+                margin-left: auto;
+                color: var(--ink-3);
+            }
+            .encodings {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--space-2);
+                margin: var(--space-2) 0;
+            }
+            .enc {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: var(--space-1);
+                padding: var(--space-3) 0;
+                border-radius: var(--radius-control);
+                font-size: var(--text-xs);
+                color: var(--ink-2);
+            }
+            .enc.on {
+                background: var(--surface-selected);
+                color: var(--ink-1);
+            }
+            .enc .sw,
+            .pill-row .sw {
+                display: grid;
+                grid-template-columns: repeat(2, 6px);
+                gap: 1px;
+            }
+            .pill-row .sw {
+                grid-template-columns: repeat(2, 5px);
+            }
+            .pill-row .sw i {
+                width: 5px;
+                height: 5px;
+                border-radius: 1px;
+            }
+            .enc .sw i {
+                width: 6px;
+                height: 6px;
+                border-radius: 1px;
+            }
+
+            /* ---------- pills ---------- */
+            .pill {
+                display: inline-flex;
+                align-items: center;
+                gap: var(--space-3);
+                height: var(--pill-h);
+                padding: 0 var(--space-4) 0 var(--space-3);
+                border-radius: var(--radius-pill);
+                border: var(--hairline) solid;
+                font-family: var(--font-mono);
+                font-size: var(--text-sm);
+                font-weight: var(--weight-medium);
+                white-space: nowrap;
+                max-width: 100%;
+                min-width: 0;
+            }
+            .pill .lbl {
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .pill .i {
+                width: 12px;
+                height: 12px;
+                stroke-width: 1.6;
+            }
+            .pill.d {
+                background: var(--pill-discrete-bg);
+                border-color: var(--pill-discrete-border);
+                color: var(--pill-discrete-ink);
+            }
+            .pill.c {
+                background: var(--pill-continuous-bg);
+                border-color: var(--pill-continuous-border);
+                color: var(--pill-continuous-ink);
+            }
+            .pill .agg {
+                font-weight: var(--weight-regular);
+                opacity: 0.75;
+            }
+            .pill.ghost {
+                position: absolute;
+                box-shadow: var(--shadow-drag);
+                transform: rotate(-1.5deg);
+                z-index: 5;
+            }
+            .pill-row {
+                display: flex;
+                align-items: center;
+                gap: var(--space-3);
+            }
+            .pill-row .lead {
+                color: var(--ink-3);
+            }
+
+            /* ---------- work area: shelves + sheet ---------- */
+            .work {
+                grid-area: work;
+                min-width: 0;
+                min-height: 0;
+                display: grid;
+                grid-template-rows: auto auto 1fr;
+                grid-template-columns: 1fr var(--pane-legend-w);
+                background-color: var(--surface-app);
+                background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.2px);
+                background-size: 12px 12px;
+                background-position: 6px 6px;
+            }
+            .shelf {
+                grid-column: 1 / -1;
+                display: flex;
+                align-items: center;
+                gap: var(--space-3);
+                height: calc(var(--shelf-h) + 8px);
+                padding: 0 var(--space-5);
+                background: var(--surface-panel);
+                border-bottom: var(--hairline) solid var(--rule);
+            }
+            .shelf label {
+                width: 84px;
+                flex: none;
+                display: flex;
+                align-items: center;
+                gap: var(--space-3);
+                font-size: var(--text-xs);
+                font-weight: var(--weight-semibold);
+                color: var(--ink-2);
+                text-transform: uppercase;
+                letter-spacing: var(--tracking-caps);
+            }
+            .shelf .track {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                gap: var(--space-3);
+                height: var(--shelf-h);
+                padding: 0 var(--space-3);
+                border-radius: var(--radius-control);
+                background: var(--surface-sunken);
+            }
+
+            .sheet-wrap {
+                padding: var(--space-6) var(--space-5) var(--space-6) var(--space-6);
+                min-height: 0;
+                display: flex;
+            }
+            .sheet {
+                position: relative;
+                flex: 1;
+                background: var(--surface-canvas);
+                border: var(--hairline) solid var(--rule);
+                border-radius: 2px;
+                display: flex;
+                flex-direction: column;
+                padding: var(--space-6) var(--space-7) var(--space-5) var(--space-6);
+            }
+            /* registration corners, echoing the logo mark */
+            .sheet::before,
+            .sheet::after {
+                content: '';
+                position: absolute;
+                width: 10px;
+                height: 10px;
+                border: 0 solid var(--ink-3);
+            }
+            .sheet::before {
+                top: -6px;
+                left: -6px;
+                border-top-width: 1.5px;
+                border-left-width: 1.5px;
+            }
+            .sheet::after {
+                bottom: -6px;
+                right: -6px;
+                border-bottom-width: 1.5px;
+                border-right-width: 1.5px;
+            }
+
+            .sheet-head {
+                display: flex;
+                align-items: baseline;
+                gap: var(--space-5);
+            }
+            .sheet-head h1 {
+                margin: 0;
+                font-size: var(--text-xl);
+                font-weight: var(--weight-semibold);
+                letter-spacing: -0.01em;
+                line-height: var(--leading-tight);
+            }
+            .sheet-head p {
+                margin: var(--space-1) 0 0;
+                color: var(--ink-2);
+                font-size: var(--text-sm);
+            }
+            .sheet-head .acts {
+                margin-left: auto;
+                display: flex;
+                gap: var(--space-1);
+            }
+            .chart {
+                position: relative;
+                flex: 1;
+                min-height: 0;
+                margin-top: var(--space-6);
+            }
+            .chart svg {
+                width: 100%;
+                height: 100%;
+                display: block;
+                overflow: visible;
+            }
+            .chart text {
+                font-family: var(--font-sans);
+            }
+
+            /* tooltip */
+            .tip {
+                position: absolute;
+                z-index: 4;
+                min-width: 188px;
+                padding: var(--space-4) var(--space-5);
+                background: var(--surface-raised);
+                color: var(--ink-1);
+                border: var(--hairline) solid var(--rule);
+                border-radius: var(--radius-panel);
+                box-shadow: var(--shadow-pop);
+                font-size: var(--text-sm);
+            }
+            .tip .t {
+                display: flex;
+                align-items: center;
+                gap: var(--space-3);
+                font-weight: var(--weight-semibold);
+                margin-bottom: var(--space-3);
+            }
+            .tip .t i {
+                width: 8px;
+                height: 8px;
+                border-radius: 2px;
+            }
+            .tip dl {
+                display: grid;
+                grid-template-columns: auto auto;
+                gap: var(--space-1) var(--space-6);
+                margin: 0;
+            }
+            .tip dt {
+                color: var(--ink-2);
+            }
+            .tip dd {
+                margin: 0;
+                text-align: right;
+                font-variant-numeric: tabular-nums;
+            }
+
+            /* legend column */
+            .legend {
+                grid-row: 3;
+                grid-column: 2;
+                padding: var(--space-6) var(--space-5) var(--space-6) 0;
+            }
+            .legend .card .body {
+                gap: var(--space-3);
+            }
+            .lg {
+                display: flex;
+                align-items: center;
+                gap: var(--space-4);
+                font-size: var(--text-sm);
+            }
+            .lg i {
+                width: 10px;
+                height: 10px;
+                border-radius: 2px;
+                flex: none;
+            }
+            .lg span {
+                margin-left: auto;
+                color: var(--ink-3);
+                font-variant-numeric: tabular-nums;
+                font-size: var(--text-xs);
+            }
+
+            /* ---------- sheet tabs + status ---------- */
+            .tabs {
+                grid-area: tabs;
+                display: flex;
+                align-items: stretch;
+                gap: var(--space-1);
+                padding: 0 var(--space-4);
+                background: var(--surface-panel);
+                border-top: var(--hairline) solid var(--rule);
+            }
+            .tab {
+                display: flex;
+                align-items: center;
+                gap: var(--space-3);
+                padding: 0 var(--space-5);
+                font-size: var(--text-sm);
+                color: var(--ink-2);
+                border-top: 2px solid transparent;
+                margin-top: -1px;
+            }
+            .tab.on {
+                color: var(--ink-1);
+                background: var(--surface-canvas);
+                border-top-color: var(--ink-1);
+                font-weight: var(--weight-medium);
+            }
+            .tab .i {
+                width: 14px;
+                height: 14px;
+                color: var(--ink-3);
+            }
+            .status {
+                grid-area: status;
+                display: flex;
+                align-items: center;
+                gap: var(--space-6);
+                padding: 0 var(--space-5);
+                font-size: var(--text-xs);
+                color: var(--ink-2);
+                background: var(--surface-app);
+                border-top: var(--hairline) solid var(--rule);
+                font-variant-numeric: tabular-nums;
+            }
+            .status b {
+                font-weight: var(--weight-medium);
+                color: var(--ink-1);
+            }
+            .status .r {
+                margin-left: auto;
+            }
+        </style>
+    </head>
+    <body>
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+            <defs>
+                <symbol id="i-text" viewBox="0 0 16 16">
+                    <path d="M3 4.5h10M3 8h10M3 11.5h6" />
+                </symbol>
+                <symbol id="i-number" viewBox="0 0 16 16">
+                    <path d="M2.5 12.5h11M4 12.5v-2M8 12.5v-4M12 12.5v-2M4 4.5l4 2.5 4-3" />
+                </symbol>
+                <symbol id="i-date" viewBox="0 0 16 16">
+                    <rect x="2.5" y="3.5" width="11" height="10" rx="1.5" />
+                    <path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" />
+                </symbol>
+                <symbol id="i-geo" viewBox="0 0 16 16">
+                    <path d="M8 14s4.5-4.2 4.5-7.5a4.5 4.5 0 1 0-9 0C3.5 9.8 8 14 8 14Z" />
+                    <circle cx="8" cy="6.5" r="1.5" />
+                </symbol>
+                <symbol id="i-calc" viewBox="0 0 16 16">
+                    <path d="M5 13.5c1.5 0 2-1 2.3-3l1-6c.3-1.8.8-2.5 2.2-2.5M4.5 7h6" />
+                </symbol>
+                <symbol id="i-search" viewBox="0 0 16 16">
+                    <circle cx="7" cy="7" r="4.25" />
+                    <path d="m10.25 10.25 3.25 3.25" />
+                </symbol>
+                <symbol id="i-undo" viewBox="0 0 16 16">
+                    <path d="M5.5 3.5 2.5 6.5l3 3" />
+                    <path d="M2.5 6.5h7a3.5 3.5 0 0 1 0 7H7" />
+                </symbol>
+                <symbol id="i-redo" viewBox="0 0 16 16">
+                    <path d="m10.5 3.5 3 3-3 3" />
+                    <path d="M13.5 6.5h-7a3.5 3.5 0 0 0 0 7H9" />
+                </symbol>
+                <symbol id="i-swap" viewBox="0 0 16 16">
+                    <path d="M5 2.5v11M2.5 11 5 13.5 7.5 11M11 13.5v-11M8.5 5 11 2.5 13.5 5" />
+                </symbol>
+                <symbol id="i-sort" viewBox="0 0 16 16">
+                    <path d="M2.5 4h11M2.5 8h7.5M2.5 12h4" />
+                </symbol>
+                <symbol id="i-spark" viewBox="0 0 16 16">
+                    <path
+                        d="M8 2v3M8 11v3M2 8h3M11 8h3M4 4l1.8 1.8M10.2 10.2 12 12M12 4l-1.8 1.8M5.8 10.2 4 12"
+                    />
+                </symbol>
+                <symbol id="i-moon" viewBox="0 0 16 16">
+                    <path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z" />
+                </symbol>
+                <symbol id="i-cols" viewBox="0 0 16 16">
+                    <path d="M2.5 3.5v9M6.5 3.5v9M10.5 3.5v9M14 3.5v9" />
+                </symbol>
+                <symbol id="i-rows" viewBox="0 0 16 16">
+                    <path d="M3.5 2.5h9M3.5 6.5h9M3.5 10.5h9M3.5 14h9" />
+                </symbol>
+                <symbol id="i-bar" viewBox="0 0 16 16">
+                    <path d="M2.5 3.5h7M2.5 8h11M2.5 12.5h5" />
+                </symbol>
+                <symbol id="i-chev" viewBox="0 0 16 16">
+                    <path d="m4.5 6.5 3.5 3.5 3.5-3.5" />
+                </symbol>
+                <symbol id="i-size" viewBox="0 0 16 16">
+                    <rect x="2.5" y="8" width="5" height="5" rx="1" />
+                    <rect x="6.5" y="2.5" width="7" height="7" rx="1" />
+                </symbol>
+                <symbol id="i-label" viewBox="0 0 16 16">
+                    <path d="M3.5 13 7 3h2l3.5 10M5 9.5h6" />
+                </symbol>
+                <symbol id="i-detail" viewBox="0 0 16 16">
+                    <circle cx="4.5" cy="5" r="1.5" />
+                    <circle cx="11.5" cy="5" r="1.5" />
+                    <circle cx="4.5" cy="11" r="1.5" />
+                    <circle cx="11.5" cy="11" r="1.5" />
+                </symbol>
+                <symbol id="i-tip" viewBox="0 0 16 16">
+                    <path d="M2.5 3.5h11v7h-6l-3 3v-3h-2z" />
+                </symbol>
+                <symbol id="i-table" viewBox="0 0 16 16">
+                    <rect x="2.5" y="3" width="11" height="10" rx="1" />
+                    <path d="M2.5 6.5h11M2.5 10h11M6.5 3v10" />
+                </symbol>
+                <symbol id="i-more" viewBox="0 0 16 16">
+                    <circle cx="4" cy="8" r=".75" />
+                    <circle cx="8" cy="8" r=".75" />
+                    <circle cx="12" cy="8" r=".75" />
+                </symbol>
+                <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" /></symbol>
+                <symbol id="i-sheet" viewBox="0 0 16 16">
+                    <rect x="2.5" y="2.5" width="11" height="11" rx="1.5" />
+                    <path d="M5 11V8M8 11V5.5M11 11V7" />
+                </symbol>
+                <symbol id="i-board" viewBox="0 0 16 16">
+                    <rect x="2.5" y="2.5" width="11" height="11" rx="1.5" />
+                    <path d="M2.5 7.5h11M8 7.5v6" />
+                </symbol>
+                <symbol id="i-filter" viewBox="0 0 16 16">
+                    <path d="M2.5 3.5h11l-4.25 5v4.5l-2.5-1.25V8.5z" />
+                </symbol>
+            </defs>
+        </svg>
+
+        <div class="app">
+            <header class="top">
+                <div class="brand">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M2 8V2h6M22 16v6h-6"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="square"
+                        />
+                        <rect x="6" y="13" width="3" height="5" rx="0.5" fill="currentColor" />
+                        <rect
+                            x="10.5"
+                            y="9.5"
+                            width="3"
+                            height="8.5"
+                            rx="0.5"
+                            fill="currentColor"
+                        />
+                        <rect x="15" y="6" width="3" height="12" rx="0.5" fill="var(--accent)" />
+                    </svg>
+                    <b>Diagram Maker</b>
+                </div>
+                <div class="crumb">
+                    <strong>Orders review</strong><span class="saved">Saved</span>
+                </div>
+                <div class="tools">
+                    <button class="btn icon" aria-label="Undo">
+                        <svg class="i"><use href="#i-undo" /></svg>
+                    </button>
+                    <button class="btn icon" aria-label="Redo">
+                        <svg class="i"><use href="#i-redo" /></svg>
+                    </button>
+                    <span class="sep"></span>
+                    <button class="btn icon" aria-label="Swap rows and columns">
+                        <svg class="i"><use href="#i-swap" /></svg>
+                    </button>
+                    <button class="btn icon" aria-label="Sort descending">
+                        <svg class="i"><use href="#i-sort" /></svg>
+                    </button>
+                    <span class="sep"></span>
+                    <button class="btn">
+                        <svg class="i"><use href="#i-spark" /></svg>Suggest a chart
+                    </button>
+                </div>
+                <div class="spacer"></div>
+                <button class="btn icon" aria-label="Switch theme" id="theme">
+                    <svg class="i"><use href="#i-moon" /></svg>
+                </button>
+                <button class="btn outline">Present</button>
+                <button class="btn primary">Share</button>
+            </header>
+
+            <aside class="data" aria-label="Data">
+                <div class="pane-head">
+                    <div class="source">
+                        <svg class="i" style="color: var(--ink-3)"><use href="#i-table" /></svg
+                        ><span class="name">Orders</span><span class="meta tnum">9,994 rows</span>
+                    </div>
+                    <div class="search">
+                        <svg class="i i-sm"><use href="#i-search" /></svg>Search fields
+                    </div>
+                </div>
+                <div class="fields">
+                    <div class="group-title">Dimensions <span>11</span></div>
+                    <div class="field">
+                        <svg class="i i-sm"><use href="#i-text" /></svg>Category
+                    </div>
+                    <div class="field child">
+                        <svg class="i i-sm"><use href="#i-text" /></svg>Sub-Category
+                    </div>
+                    <div class="field">
+                        <svg class="i i-sm"><use href="#i-text" /></svg>Customer Name
+                    </div>
+                    <div class="field">
+                        <svg class="i i-sm"><use href="#i-date" /></svg>Order Date
+                    </div>
+                    <div class="field">
+                        <svg class="i i-sm"><use href="#i-date" /></svg>Ship Date
+                    </div>
+                    <div class="field hover">
+                        <svg class="i i-sm"><use href="#i-text" /></svg>Segment
+                    </div>
+                    <div class="field dragging">
+                        <svg class="i i-sm"><use href="#i-text" /></svg>Ship Mode
+                    </div>
+                    <div class="field">
+                        <svg class="i i-sm"><use href="#i-geo" /></svg>Region
+                    </div>
+                    <div class="field child">
+                        <svg class="i i-sm"><use href="#i-geo" /></svg>State
+                    </div>
+                    <div class="field child">
+                        <svg class="i i-sm"><use href="#i-geo" /></svg>City
+                    </div>
+                    <div class="field">
+                        <svg class="i i-sm"><use href="#i-text" /></svg>Product Name
+                    </div>
+
+                    <div class="group-title">Measures <span>5</span></div>
+                    <div class="field m">
+                        <svg class="i i-sm"><use href="#i-number" /></svg>Sales
+                    </div>
+                    <div class="field m">
+                        <svg class="i i-sm"><use href="#i-number" /></svg>Profit
+                    </div>
+                    <div class="field m">
+                        <svg class="i i-sm"><use href="#i-number" /></svg>Quantity
+                    </div>
+                    <div class="field m">
+                        <svg class="i i-sm"><use href="#i-number" /></svg>Discount
+                    </div>
+                    <div class="field m">
+                        <svg class="i i-sm"><use href="#i-calc" /></svg>Profit Ratio<span
+                            class="calc"
+                            >calc</span
+                        >
+                    </div>
+
+                    <div class="group-title">Parameters <span>1</span></div>
+                    <div class="field">
+                        <svg class="i i-sm"><use href="#i-number" /></svg>Top N
+                    </div>
+                </div>
+            </aside>
+
+            <section class="cards" aria-label="Pages, filters and marks">
+                <div class="card">
+                    <h2>Pages</h2>
+                    <div class="body"><div class="well">Drop a field to page through</div></div>
+                </div>
+                <div class="card drop">
+                    <h2>Filters</h2>
+                    <div class="body">
+                        <span class="pill d"
+                            ><svg class="i"><use href="#i-date" /></svg>YEAR(Order Date)</span
+                        >
+                        <span class="pill d"
+                            ><svg class="i"><use href="#i-geo" /></svg>Region</span
+                        >
+                        <div class="insert" aria-hidden="true"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>Marks</h2>
+                    <div class="body">
+                        <div class="marktype">
+                            <svg class="i"><use href="#i-bar" /></svg>Bar<svg class="i chev">
+                                <use href="#i-chev" />
+                            </svg>
+                        </div>
+                        <div class="encodings">
+                            <div class="enc on">
+                                <span class="sw"
+                                    ><i style="background: var(--series-1)"></i
+                                    ><i style="background: var(--series-2)"></i
+                                    ><i style="background: var(--series-3)"></i
+                                    ><i style="background: var(--series-4)"></i></span
+                                >Color
+                            </div>
+                            <div class="enc">
+                                <svg class="i"><use href="#i-size" /></svg>Size
+                            </div>
+                            <div class="enc">
+                                <svg class="i"><use href="#i-label" /></svg>Label
+                            </div>
+                            <div class="enc">
+                                <svg class="i"><use href="#i-detail" /></svg>Detail
+                            </div>
+                            <div class="enc">
+                                <svg class="i"><use href="#i-tip" /></svg>Tooltip
+                            </div>
+                        </div>
+                        <div class="pill-row">
+                            <span class="sw lead" aria-label="Color"
+                                ><i style="background: var(--series-1)"></i
+                                ><i style="background: var(--series-2)"></i
+                                ><i style="background: var(--series-3)"></i
+                                ><i style="background: var(--series-4)"></i></span
+                            ><span class="pill d"
+                                ><svg class="i"><use href="#i-text" /></svg>Segment</span
+                            >
+                        </div>
+                        <div class="pill-row">
+                            <svg class="i i-sm lead"><use href="#i-tip" /></svg
+                            ><span class="pill c"
+                                ><svg class="i"><use href="#i-number" /></svg
+                                ><span class="lbl"
+                                    ><span class="agg">AGG</span>(Profit Ratio)</span
+                                ></span
+                            >
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- the pill being dragged from the data pane onto Filters -->
+            <span class="pill d ghost" style="left: 300px; top: 238px"
+                ><svg class="i"><use href="#i-text" /></svg>Ship Mode</span
+            >
+
+            <main class="work">
+                <div class="shelf">
+                    <label
+                        ><svg class="i i-sm"><use href="#i-cols" /></svg>Columns</label
+                    >
+                    <div class="track">
+                        <span class="pill c"
+                            ><svg class="i"><use href="#i-number" /></svg
+                            ><span class="lbl"><span class="agg">SUM</span>(Sales)</span></span
+                        >
+                    </div>
+                </div>
+                <div class="shelf">
+                    <label
+                        ><svg class="i i-sm"><use href="#i-rows" /></svg>Rows</label
+                    >
+                    <div class="track">
+                        <span class="pill d"
+                            ><svg class="i"><use href="#i-text" /></svg>Sub-Category</span
+                        >
+                    </div>
+                </div>
+
+                <div class="sheet-wrap">
+                    <article class="sheet">
+                        <div class="sheet-head">
+                            <div>
+                                <h1>Sales by sub-category</h1>
+                                <p>Top 10 sub-categories, 2026, split by customer segment</p>
+                            </div>
+                            <div class="acts">
+                                <button class="btn">
+                                    <svg class="i"><use href="#i-table" /></svg>View data
+                                </button>
+                                <button class="btn icon" aria-label="More">
+                                    <svg class="i"><use href="#i-more" /></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart" id="chart"></div>
+                    </article>
+                </div>
+
+                <aside class="legend">
+                    <div class="card">
+                        <h2>Segment</h2>
+                        <div class="body">
+                            <div class="lg">
+                                <i style="background: var(--series-1)"></i>Consumer<span
+                                    >50.6%</span
+                                >
+                            </div>
+                            <div class="lg">
+                                <i style="background: var(--series-2)"></i>Corporate<span
+                                    >30.7%</span
+                                >
+                            </div>
+                            <div class="lg">
+                                <i style="background: var(--series-3)"></i>Home Office<span
+                                    >18.7%</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </main>
+
+            <nav class="tabs" aria-label="Sheets">
+                <div class="tab">
+                    <svg class="i"><use href="#i-table" /></svg>Data source
+                </div>
+                <div class="tab on">
+                    <svg class="i"><use href="#i-sheet" /></svg>Sales by sub-category
+                </div>
+                <div class="tab">
+                    <svg class="i"><use href="#i-sheet" /></svg>Profit by state
+                </div>
+                <div class="tab">
+                    <svg class="i"><use href="#i-sheet" /></svg>Monthly trend
+                </div>
+                <div class="tab">
+                    <svg class="i"><use href="#i-board" /></svg>Regional overview
+                </div>
+                <button class="btn icon" aria-label="New sheet" style="align-self: center">
+                    <svg class="i"><use href="#i-plus" /></svg>
+                </button>
+            </nav>
+
+            <footer class="status">
+                <span><b>30</b> marks</span>
+                <span><b>10</b> rows by <b>1</b> column</span>
+                <span>SUM(Sales) <b>1,284,370</b></span>
+                <span class="r">Orders · extract refreshed 09:12</span>
+            </footer>
+        </div>
+
+        <script>
+            // Theme override from ?theme=light|dark, plus the toggle button.
+            const q = new URLSearchParams(location.search).get('theme');
+            if (q) document.documentElement.dataset.theme = q;
+            document.getElementById('theme').addEventListener('click', () => {
+                const dark = getComputedStyle(document.documentElement).colorScheme === 'dark';
+                document.documentElement.dataset.theme = dark ? 'light' : 'dark';
+            });
+
+            // Placeholder numbers shaped like the Orders fixture: [sub-category, consumer, corporate, home office]
+            const rows = [
+                ['Phones', 170250, 101290, 58470],
+                ['Chairs', 168040, 96184, 63500],
+                ['Storage', 112930, 68140, 42350],
+                ['Tables', 106890, 61250, 38610],
+                ['Binders', 104210, 60770, 38420],
+                ['Machines', 95120, 57330, 36590],
+                ['Accessories', 85660, 51810, 29280],
+                ['Copiers', 70980, 43200, 35620],
+                ['Bookcases', 59910, 33820, 21150],
+                ['Appliances', 54980, 33130, 19050],
+            ];
+            const hover = [1, 1]; // Chairs, Corporate
+
+            const el = document.getElementById('chart');
+            const { width: W, height: H } = el.getBoundingClientRect();
+            const left = 92,
+                bottom = 26,
+                padTop = 4,
+                right = 8;
+            const max = 350000;
+            const x = (v) => left + (v / max) * (W - left - right);
+            const band = (H - padTop - bottom) / rows.length;
+            const barH = Math.min(18, band * 0.62);
+            const ns = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(ns, 'svg');
+            const add = (tag, attrs, parent = svg) => {
+                const n = document.createElementNS(ns, tag);
+                for (const k in attrs) n.setAttribute(k, attrs[k]);
+                parent.appendChild(n);
+                return n;
+            };
+
+            // gridlines + ticks
+            for (let v = 0; v <= max; v += 50000) {
+                add('line', {
+                    x1: x(v),
+                    x2: x(v),
+                    y1: padTop,
+                    y2: H - bottom,
+                    stroke: v ? 'var(--chart-grid)' : 'var(--chart-axis)',
+                    'stroke-width': 1,
+                    'shape-rendering': 'crispEdges',
+                });
+                const t = add('text', {
+                    x: x(v),
+                    y: H - bottom + 16,
+                    'text-anchor': 'middle',
+                    'font-size': 11,
+                    fill: 'var(--chart-label)',
+                    style: 'font-variant-numeric: tabular-nums',
+                });
+                t.textContent = v === 0 ? '0' : '$' + v / 1000 + 'k';
+            }
+
+            // bars: stacked segments with a 2px surface gap, 4px rounding on the data end only
+            const r = 4,
+                gap = 2;
+            let tip = null;
+            rows.forEach(([name, ...vals], i) => {
+                const cy = padTop + band * i + band / 2,
+                    y = cy - barH / 2;
+                const label = add('text', {
+                    x: left - 10,
+                    y: cy + 4,
+                    'text-anchor': 'end',
+                    'font-size': 12,
+                    fill: 'var(--ink-1)',
+                });
+                label.textContent = name;
+                let acc = 0;
+                vals.forEach((v, s) => {
+                    const x0 = x(acc) + (s ? gap / 2 : 0),
+                        x1 = x(acc + v) - (s < vals.length - 1 ? gap / 2 : 0);
+                    acc += v;
+                    const end = s === vals.length - 1;
+                    const d = end
+                        ? `M${x0},${y}H${x1 - r}Q${x1},${y} ${x1},${y + r}V${y + barH - r}Q${x1},${y + barH} ${x1 - r},${y + barH}H${x0}Z`
+                        : `M${x0},${y}H${x1}V${y + barH}H${x0}Z`;
+                    const p = add('path', { d, fill: `var(--series-${s + 1})` });
+                    if (hover[0] === i && hover[1] === s) {
+                        p.setAttribute('stroke', 'var(--ink-1)');
+                        p.setAttribute('stroke-width', 1.5);
+                        tip = { x: x1, y: y + barH, total: vals.reduce((a, b) => a + b, 0), v };
+                    }
+                });
+            });
+            el.appendChild(svg);
+
+            // static tooltip on the hovered mark
+            if (tip) {
+                const t = document.createElement('div');
+                t.className = 'tip';
+                const pct = Math.round((tip.v / tip.total) * 100);
+                t.innerHTML = `<div class="t"><i style="background:var(--series-2)"></i>Chairs · Corporate</div>
+      <dl><dt>Sales</dt><dd>$${tip.v.toLocaleString('en-US')}</dd>
+      <dt>Share of row</dt><dd>${pct}%</dd>
+      <dt>Profit ratio</dt><dd>8.1%</dd></dl>`;
+                t.style.left = tip.x - 40 + 'px';
+                t.style.top = tip.y + 8 + 'px';
+                el.appendChild(t);
+            }
+        </script>
+    </body>
+</html>
