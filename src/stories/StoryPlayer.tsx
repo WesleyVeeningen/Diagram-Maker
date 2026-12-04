@@ -4,10 +4,9 @@
 // story keeps it again.
 import './stories.css';
 import { useEffect, useRef } from 'react';
-import type { Id, Workbook } from '../spec/index.ts';
+import type { Id, Story, Workbook } from '../spec/index.ts';
 import { useEditorStore } from '../ui/context.ts';
 import { useLivePoint } from './useLivePoint.ts';
-import type { Story } from './schema.ts';
 import { StoryFrame } from './StoryFrame.tsx';
 import { useStoryCursor } from './useStoryCursor.ts';
 

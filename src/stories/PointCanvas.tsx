@@ -2,14 +2,13 @@
 // scratch store useLivePoint made, with the point's highlights put back.
 import { useEffect } from 'react';
 import { useStore } from 'zustand';
-import type { Id } from '../spec/index.ts';
+import type { Id, StoryPoint } from '../spec/index.ts';
 import { EditorContext } from '../ui/context.ts';
 import { onZoneMarkEvent, zoneActionState } from '../ui/dashboard/events.ts';
 import type { EditorStore } from '../ui/store/editorStore.ts';
 import { SheetPage } from '../viewer/SheetPage.tsx';
 import { ViewerDashboard } from '../viewer/ViewerDashboard.tsx';
 import { pointHighlights } from './model.ts';
-import type { StoryPoint } from './schema.ts';
 
 interface PointCanvasProps {
     store: EditorStore;

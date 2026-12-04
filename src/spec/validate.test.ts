@@ -1,7 +1,7 @@
 import { examples } from './examples/index.ts';
 import { MEASURE_VALUES } from './resolve.ts';
 import type { Sheet } from './sheet.ts';
-import { blankWorkbook } from './testing.ts';
+import { blankWorkbook, expectValid, storyWorkbook } from './testing.ts';
 import { validate } from './validate.ts';
 import type { Workbook } from './workbook.ts';
 
@@ -31,7 +31,7 @@ describe('validate', () => {
             };
             expect(messages(broken)).toEqual(
                 expect.arrayContaining([
-                    'Duplicate sheet or dashboard id "sheet1"',
+                    'Duplicate sheet, dashboard or story id "sheet1"',
                     'Tab order lists unknown "ghost"',
                 ]),
             );
@@ -493,7 +493,7 @@ describe('validate', () => {
                 'Unknown sheet "ghost"',
                 'Unknown filter "ghost" on "sheet1"',
                 'Unknown parameter "ghost"',
-                'Unknown sheet or dashboard "ghost"',
+                'Unknown sheet, dashboard or story "ghost"',
                 'Unknown sheet "ghost"',
                 // The only source sheet is unknown, so no source field can be found either
                 'Unknown field "region"',
@@ -501,8 +501,87 @@ describe('validate', () => {
                 'Unknown dashboard "ghost"',
                 'Unknown parameter "ghost"',
                 '"region" is not a set',
-                'Unknown sheet or dashboard "ghost"',
+                'Unknown sheet, dashboard or story "ghost"',
                 '"n3" is not a web page tile',
+            ]);
+        });
+    });
+
+    describe('stories', () => {
+        it('accepts stories in the tab order, and go-to actions and buttons aimed at them', () => {
+            const wb = storyWorkbook();
+            expectValid(wb);
+            const dashboard = wb.dashboards[0];
+            expectValid({
+                ...wb,
+                dashboards: [
+                    {
+                        ...dashboard,
+                        floating: [
+                            ...dashboard.floating,
+                            {
+                                node: {
+                                    id: 'n99',
+                                    type: 'item',
+                                    item: { kind: 'navigation', target: 'story1', label: 'Story' },
+                                },
+                                x: 0,
+                                y: 0,
+                                width: 100,
+                                height: 30,
+                            },
+                        ],
+                    },
+                ],
+            });
+        });
+
+        it('a story id shares the namespace and the tab order with sheets and dashboards', () => {
+            const wb = storyWorkbook();
+            const story = wb.stories![0];
+            expect(messages({ ...wb, stories: [story, { ...story, id: 'sheet1' }] })).toEqual([
+                'Duplicate sheet, dashboard or story id "sheet1"',
+            ]);
+            expect(messages({ ...wb, order: wb.order.filter((id) => id !== 'story1') })).toEqual([
+                '"story1" is missing from the tab order',
+                'Unknown sheet, dashboard or story "story1"',
+            ]);
+        });
+
+        it('checks point ids and what each point shows', () => {
+            const wb = storyWorkbook();
+            const story = wb.stories![0];
+            const [first, second] = story.points;
+            const broken: Workbook = {
+                ...wb,
+                stories: [
+                    {
+                        ...story,
+                        points: [
+                            first,
+                            { ...second, id: 'point1' },
+                            { ...first, id: 'p3', target: 'story1' },
+                            { ...first, id: 'p4', target: 'gone' },
+                        ],
+                    },
+                ],
+            };
+            expect(validate(broken)).toEqual([
+                {
+                    severity: 'error',
+                    message: 'Duplicate story point id "point1"',
+                    path: ['stories', 0, 'points'],
+                },
+                {
+                    severity: 'error',
+                    message: `A story point can't show a story ("story1")`,
+                    path: ['stories', 0, 'points', 2, 'target'],
+                },
+                {
+                    severity: 'warning',
+                    message: 'Story point shows "gone", which is gone',
+                    path: ['stories', 0, 'points', 3, 'target'],
+                },
             ]);
         });
     });

@@ -70,7 +70,7 @@ export const dashboardItemSchema = z
         }),
         z.strictObject({ kind: z.literal('webPage'), url: z.string() }),
         z.strictObject({ kind: z.literal('blank') }),
-        // Goes to a sheet or dashboard
+        // Goes to a sheet, dashboard or story
         z.strictObject({ kind: z.literal('navigation'), target: idSchema, label: z.string() }),
     ])
     .meta({ id: 'DashboardItem' });

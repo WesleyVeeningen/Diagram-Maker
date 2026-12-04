@@ -9,6 +9,7 @@ export * from './dataSource.ts';
 export * from './analytics.ts';
 export * from './sheet.ts';
 export * from './dashboard.ts';
+export * from './story.ts';
 export * from './workbook.ts';
 
 // Versioning, JSON Schema and validation

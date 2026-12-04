@@ -10,6 +10,7 @@
                 "parameters": { "type": "array", "items": { "$ref": "#/$defs/Parameter" } },
                 "sheets": { "type": "array", "items": { "$ref": "#/$defs/Sheet" } },
                 "dashboards": { "type": "array", "items": { "$ref": "#/$defs/Dashboard" } },
+                "stories": { "type": "array", "items": { "$ref": "#/$defs/Story" } },
                 "order": { "type": "array", "items": { "$ref": "#/$defs/Id" } }
             },
             "required": ["version", "dataSources", "parameters", "sheets", "dashboards", "order"],
@@ -2158,6 +2159,101 @@
                 "root": { "$ref": "#/$defs/LayoutNode" },
                 "floating": { "type": "array", "items": { "$ref": "#/$defs/Floating" } }
             },
+            "additionalProperties": false
+        },
+        "Story": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "name": { "type": "string", "minLength": 1 },
+                "showTitle": { "type": "boolean" },
+                "size": { "$ref": "#/$defs/DashboardSize" },
+                "navigator": {
+                    "type": "string",
+                    "enum": ["captions", "numbers", "dots", "arrows"]
+                },
+                "points": { "type": "array", "items": { "$ref": "#/$defs/StoryPoint" } }
+            },
+            "required": ["id", "name", "showTitle", "size", "navigator", "points"],
+            "additionalProperties": false
+        },
+        "StoryPoint": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "target": { "$ref": "#/$defs/Id" },
+                "caption": { "type": "string" },
+                "state": { "$ref": "#/$defs/PointState" }
+            },
+            "required": ["id", "target", "caption", "state"],
+            "additionalProperties": false
+        },
+        "PointState": {
+            "type": "object",
+            "properties": {
+                "filters": {
+                    "type": "object",
+                    "propertyNames": { "$ref": "#/$defs/Id" },
+                    "additionalProperties": { "$ref": "#/$defs/FilterPatch" }
+                },
+                "parameters": {
+                    "type": "object",
+                    "propertyNames": { "$ref": "#/$defs/Id" },
+                    "additionalProperties": { "$ref": "#/$defs/Scalar" }
+                },
+                "highlights": {
+                    "type": "object",
+                    "propertyNames": { "$ref": "#/$defs/Id" },
+                    "additionalProperties": {
+                        "type": "array",
+                        "items": { "$ref": "#/$defs/HighlightMatch" }
+                    }
+                },
+                "sets": {
+                    "type": "object",
+                    "propertyNames": { "$ref": "#/$defs/Id" },
+                    "additionalProperties": {
+                        "type": "object",
+                        "propertyNames": { "$ref": "#/$defs/Id" },
+                        "additionalProperties": { "$ref": "#/$defs/SetDefinition" }
+                    }
+                }
+            },
+            "required": ["filters", "parameters", "highlights", "sets"],
+            "additionalProperties": false
+        },
+        "FilterPatch": {
+            "type": "object",
+            "properties": {
+                "set": { "type": "array", "items": { "$ref": "#/$defs/Filter" } },
+                "removed": { "type": "array", "items": { "$ref": "#/$defs/Id" } }
+            },
+            "required": ["set", "removed"],
+            "additionalProperties": false
+        },
+        "HighlightMatch": {
+            "type": "object",
+            "properties": {
+                "fields": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "field": { "$ref": "#/$defs/Id" },
+                            "date": { "$ref": "#/$defs/DateOption" },
+                            "dataType": { "$ref": "#/$defs/DataType" }
+                        },
+                        "required": ["field", "dataType"],
+                        "additionalProperties": false
+                    }
+                },
+                "tuples": {
+                    "type": "array",
+                    "items": { "type": "array", "items": { "$ref": "#/$defs/Scalar" } }
+                },
+                "part": { "$ref": "#/$defs/DatePart" }
+            },
+            "required": ["fields", "tuples"],
             "additionalProperties": false
         }
     }

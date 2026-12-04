@@ -25,7 +25,9 @@ export function isDashboard(workbook: Workbook, id: Id): boolean {
 
 export function tabName(workbook: Workbook, id: Id): string {
     const tab =
-        workbook.sheets.find((s) => s.id === id) ?? workbook.dashboards.find((d) => d.id === id);
+        workbook.sheets.find((s) => s.id === id) ??
+        workbook.dashboards.find((d) => d.id === id) ??
+        workbook.stories?.find((s) => s.id === id);
     return tab?.name ?? id;
 }
 

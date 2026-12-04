@@ -307,6 +307,23 @@ test('stories: build, caption, reorder, update, save, reopen and play', async ({
     expect(await captions(reopened)).toEqual(expected.map((p) => p.caption));
     await checkPoints(reopened, (index) => reopened.getByTestId('story-entry').nth(index).click());
     await expect(reopened.getByTestId('story-update')).toBeDisabled();
+    await expect(reopened.getByTestId('open-problems')).toHaveCount(0);
+
+    // A file whose point shows a sheet that is gone still opens, and the editor says why
+    const broken = JSON.parse(dmwText);
+    broken.stories[0].points[0].target = 'sheet9';
+    await reopened.getByTestId('open-workbook-input').setInputFiles({
+        name: 'Broken.dmw',
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(broken)),
+    });
+    await expect(reopened.getByTestId('open-problems')).toHaveText('1 problem');
+    await reopened.getByTestId('open-problems').click();
+    await expect(reopened.getByTestId('open-problems-list')).toHaveText(
+        'Story point shows "sheet9", which is gone',
+    );
+    await reopened.keyboard.press('Escape');
+    await expect(reopened.getByTestId('open-problems-list')).toHaveCount(0);
     await reopened.close();
 
     // 8. Share as .dmwx and play it in the viewer, stepping with the arrow keys

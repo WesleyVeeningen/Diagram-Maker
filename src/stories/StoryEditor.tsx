@@ -7,7 +7,13 @@ import '../viewer/viewer.css';
 import './stories.css';
 import { useEffect, useRef } from 'react';
 import { presetOf, sizePresets } from '../dashboard/index.ts';
-import type { DashboardSize, Id } from '../spec/index.ts';
+import {
+    type DashboardSize,
+    type Id,
+    type NavigatorStyle,
+    navigatorStyles,
+    type Story,
+} from '../spec/index.ts';
 import { useEditor, useEditorStore } from '../ui/context.ts';
 import { Icon } from '../ui/shell/Icon.tsx';
 import {
@@ -22,7 +28,6 @@ import {
 import { useLivePoint } from './useLivePoint.ts';
 import { pointTargets } from './model.ts';
 import { DuplicateIcon } from './tabs.tsx';
-import { navigatorStyles, type NavigatorStyle, type Story } from './schema.ts';
 import { StoryFrame } from './StoryFrame.tsx';
 import { useStoryCursor } from './useStoryCursor.ts';
 

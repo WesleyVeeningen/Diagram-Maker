@@ -9,9 +9,10 @@ import {
     renameSheet,
     setFilterCondition,
     setParameterValue,
+    validate,
     type Workbook,
 } from '../spec/index.ts';
-import { blankWorkbook, deepFreeze, sheetOf } from '../spec/testing.ts';
+import { blankWorkbook, deepFreeze, expectValid, sheetOf } from '../spec/testing.ts';
 import {
     addPoint,
     addStory,
@@ -32,7 +33,6 @@ import {
     setStoryOptions,
     storiesOf,
 } from './model.ts';
-import { storySchema } from './schema.ts';
 
 // Sheet 1 with a Region filter that keeps West, Sheet 2, a dashboard and a parameter
 function base(): Workbook {
@@ -70,7 +70,8 @@ describe('stories', () => {
         const wb = addStory(base());
         expect(wb.order).toEqual(['sheet1', 'sheet2', 'dashboard1', 'story1']);
         const story = getStory(wb, 'story1')!;
-        expect(storySchema.parse(story)).toEqual(story);
+        expectValid(wb);
+        expectValid(withStory());
         expect(story).toMatchObject({ name: 'Story 1', navigator: 'captions', points: [] });
         expect(getStory(addStory(wb), 'story2')?.name).toBe('Story 2');
     });
@@ -173,6 +174,14 @@ describe('story points', () => {
         const wb = removeSheet(withStory(), 'sheet2');
         expect(getStory(wb, 'story1')!.points[1].target).toBe('sheet2');
         expect(pointTargets(wb).map((t) => t.id)).not.toContain('sheet2');
+        // The file still opens; validate() says what's missing
+        expect(validate(wb)).toEqual([
+            {
+                severity: 'warning',
+                message: 'Story point shows "sheet2", which is gone',
+                path: ['stories', 0, 'points', 1, 'target'],
+            },
+        ]);
     });
 });
 

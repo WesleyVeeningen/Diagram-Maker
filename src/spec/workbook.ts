@@ -6,6 +6,7 @@ import { aggregationSchema, idSchema, scalarSchema } from './common.ts';
 import { dashboardSchema } from './dashboard.ts';
 import { dataSourceSchema } from './dataSource.ts';
 import { sheetSchema } from './sheet.ts';
+import { storySchema } from './story.ts';
 
 // Bump on every change that makes an older file invalid, and add a migration for it
 export const CURRENT_VERSION = 1;
@@ -54,7 +55,10 @@ export const workbookSchema = z
         parameters: z.array(parameterSchema),
         sheets: z.array(sheetSchema),
         dashboards: z.array(dashboardSchema),
-        // Tab order of sheets and dashboards
+        // Stories (#33). Left out when there are none, so files without stories look as
+        // they did before stories existed.
+        stories: z.array(storySchema).optional(),
+        // Tab order of sheets, dashboards and stories
         order: z.array(idSchema),
     })
     .meta({

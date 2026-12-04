@@ -3,7 +3,8 @@
 // in the session: open the data file first, then the workbook that uses it.
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { download } from '../../export/download.ts';
-import type { Workbook } from '../../spec/index.ts';
+import type { Diagnostic, Workbook } from '../../spec/index.ts';
+import { Problems } from '../../viewer/Problems.tsx';
 import { openWorkbook, saveWorkbook } from '../../workbook/index.ts';
 import { useEditor, useEditorStore } from '../context.ts';
 import { modKey } from '../shortcuts.ts';
@@ -29,6 +30,12 @@ export function WorkbookFiles() {
     const hasWork = useEditor((s) => s.workbook.sheets.length > 0);
     const inputRef = useRef<HTMLInputElement>(null);
     const [problem, setProblem] = useState<string>();
+    // What validate() found in the file opened last (it opens anyway, as in the viewer), and
+    // which open that was, so every file starts with the list closed
+    const [opened, setOpened] = useState<{ count: number; diagnostics: Diagnostic[] }>({
+        count: 0,
+        diagnostics: [],
+    });
 
     function save() {
         const workbook = store.getState().workbook;
@@ -46,6 +53,7 @@ export function WorkbookFiles() {
             return;
         }
         setProblem(undefined);
+        setOpened((o) => ({ count: o.count + 1, diagnostics: result.diagnostics }));
         const current = store.getState().workbook;
         const loaded = new Set(current.dataSources.map((d) => d.id));
         const missing = result.value.dataSources.filter((d) => !loaded.has(d.id));
@@ -89,6 +97,7 @@ export function WorkbookFiles() {
                     {problem}
                 </span>
             ) : null}
+            <Problems key={opened.count} diagnostics={opened.diagnostics} testId="open-problems" />
             <label className="dm-btn" title={`Open a .dmw workbook (${modKey}O)`}>
                 Open
                 <input
