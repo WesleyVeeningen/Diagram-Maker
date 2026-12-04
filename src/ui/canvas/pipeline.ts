@@ -8,15 +8,25 @@
 // - Rows are remembered per data source and SQL. Undo, redo and swapping Rows and Columns
 //   (same SQL, other layout) draw again without asking DuckDB.
 // - A sheet that doesn't compile keeps its last good view; the diagnostics come with it.
-import { assemble, compile, type PaneGrid, type Row } from '../../compiler/index.ts';
+import {
+    assemble,
+    compile,
+    type PaneGrid,
+    type QueryColumn,
+    type Row,
+} from '../../compiler/index.ts';
 import { isAbortError } from '../../data/index.ts';
 import { fromPaneGrid, type RenderInput } from '../../render/index.ts';
+import type { CompileResult } from '../../compiler/index.ts';
 import type { DataSource, Diagnostic, Parameter, Sheet } from '../../spec/index.ts';
 
 export interface View {
     sheetId: string;
     grid: PaneGrid;
     input: RenderInput;
+    // The query's columns: which field (and date cut) each row value belongs to, so a
+    // selected mark can be read back as field values (dashboard actions, #28)
+    columns: QueryColumn[];
 }
 
 export interface ViewState {
@@ -120,7 +130,8 @@ export function createViewPipeline(options: PipelineOptions): ViewPipeline {
                 const view = {
                     sheetId: sheet.id,
                     grid,
-                    input: fromPaneGrid(grid, compiled.paneLayout),
+                    input: withFullKeys(fromPaneGrid(grid, compiled.paneLayout), compiled),
+                    columns: compiled.plan.columns,
                 };
                 set(
                     { phase: 'ready', view, diagnostics: [...diagnostics, ...grid.warnings] },
@@ -159,4 +170,27 @@ export function createViewPipeline(options: PipelineOptions): ViewPipeline {
             cancelPending();
         },
     };
+}
+
+type Compiled = Extract<CompileResult, { ok: true }>;
+
+// A mark's key is its dimension values. The renderer's default leaves out dimensions that
+// draw no header or encoding: a continuous date on an axis, a field on Label or Tooltip.
+// Those marks would then share one key, so selecting one selects them all and dashboard
+// actions (#28) can't tell them apart. Every dimension the query groups by goes after the
+// default fields, so keys that were already complete stay exactly as they were.
+function withFullKeys(input: RenderInput, compiled: Compiled): RenderInput {
+    const { encoding } = input;
+    const { paneLayout, plan } = compiled;
+    const base = [
+        ...paneLayout.rows.headers.map((h) => h.column),
+        ...paneLayout.columns.headers.map((h) => h.column),
+        ...(encoding.color?.type === 'discrete' ? [encoding.color.field] : []),
+        ...(encoding.shape ? [encoding.shape.field] : []),
+        ...(encoding.detail ?? []),
+        ...(encoding.path ? [encoding.path] : []),
+    ];
+    const missing = plan.lod.filter((column) => !base.includes(column));
+    if (missing.length === 0) return input;
+    return { ...input, encoding: { ...encoding, key: [...new Set([...base, ...missing])] } };
 }

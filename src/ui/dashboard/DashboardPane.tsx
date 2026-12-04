@@ -22,10 +22,16 @@ import {
     type SolvedLayout,
     type TiledDropTarget,
 } from '../../dashboard/index.ts';
+import {
+    dashboardSheets,
+    toggleUseAsFilter,
+    filterFromSheetAction,
+} from '../../dashboard/actions/index.ts';
 import type { Dashboard, DashboardItem, DashboardSize, Id, Workbook } from '../../spec/index.ts';
 import { useEditorStore } from '../context.ts';
 import { Icon, type IconName } from '../shell/Icon.tsx';
 import { dashboardCommand } from './commands.ts';
+import { ActionsSection } from './ActionsSection.tsx';
 import { pressToDrag } from './dragState.ts';
 import { zoneLabel } from './labels.ts';
 
@@ -353,6 +359,8 @@ export function DashboardPane({
                 <p className="dm-dash-note">Hold Shift while dropping for the other one.</p>
             </section>
 
+            <ActionsSection dashboard={dashboard} workbook={workbook} />
+
             <SizeSection
                 dashboard={dashboard}
                 onChange={(size) =>
@@ -370,6 +378,7 @@ export function DashboardPane({
                         {zoneLabel(selected.node.item, workbook)}
                     </h2>
                     <TileSettings
+                        workbook={workbook}
                         dashboard={dashboard}
                         id={selected.node.id}
                         item={selected.node.item}
@@ -395,6 +404,7 @@ function addFloatingAt(
 }
 
 interface TileSettingsProps {
+    workbook: Workbook;
     dashboard: Dashboard;
     id: Id;
     item: DashboardItem;
@@ -405,6 +415,7 @@ interface TileSettingsProps {
 }
 
 function TileSettings({
+    workbook,
     dashboard,
     id,
     item,
@@ -530,6 +541,10 @@ function TileSettings({
                 </label>
             ) : null}
 
+            {item.kind === 'sheet' ? (
+                <UseAsFilter workbook={workbook} dashboard={dashboard} sheetId={item.sheetId} />
+            ) : null}
+
             {item.kind === 'text' ? (
                 <textarea
                     className="dm-dash-textarea"
@@ -565,5 +580,42 @@ function TileSettings({
                 Remove from dashboard
             </button>
         </>
+    );
+}
+
+// "Use as filter": clicking a mark in this sheet filters every other sheet on the dashboard
+function UseAsFilter({
+    workbook,
+    dashboard,
+    sheetId,
+}: {
+    workbook: Workbook;
+    dashboard: Dashboard;
+    sheetId: Id;
+}) {
+    const store = useEditorStore();
+    const on = !!filterFromSheetAction(dashboard, sheetId);
+    const name = workbook.sheets.find((s) => s.id === sheetId)?.name ?? sheetId;
+    const others = dashboardSheets(dashboard).length > 1;
+    return (
+        <label
+            className="dm-dash-check"
+            title={others || on ? undefined : 'Add another sheet to filter first'}
+        >
+            <input
+                type="checkbox"
+                data-testid="use-as-filter"
+                checked={on}
+                disabled={!on && !others}
+                onChange={() =>
+                    store.getState().dispatch({
+                        label: on ? `Stop using ${name} as filter` : `Use ${name} as filter`,
+                        apply: (wb) => toggleUseAsFilter(wb, dashboard.id, sheetId, name),
+                        select: () => dashboard.id,
+                    })
+                }
+            />
+            Use as filter
+        </label>
     );
 }

@@ -546,3 +546,137 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
+/* ---------- actions (#28) ---------- */
+.dm-action-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+.dm-action-open {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border: 0;
+    border-radius: var(--radius-control);
+    background: none;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background-color var(--dur-fast) ease,
+        transform var(--dur-fast) var(--ease-out);
+}
+.dm-action-open:active {
+    transform: scale(0.98);
+}
+.dm-action-open:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+}
+@media (hover: hover) and (pointer: fine) {
+    .dm-action-open:hover {
+        background: var(--surface-hover);
+    }
+}
+.dm-action-name {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--ink-1);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.dm-action-meta {
+    font-size: var(--text-xs);
+    color: var(--ink-3);
+}
+
+/* Selected fields: source → target pairs */
+.dm-action-pairs {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+}
+.dm-action-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+}
+.dm-action-pair > .dm-icon {
+    color: var(--ink-3);
+    transform: rotate(-90deg);
+}
+
+/* The menu of menu-run actions at the pointer. It grows out of the click, quickly: it
+   answers a click, so it never makes anyone wait. */
+.dm-action-menu {
+    position: fixed;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    min-width: 160px;
+    max-width: 260px;
+    padding: var(--space-2);
+    border-radius: var(--radius-panel);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-pop);
+    transform-origin: top left;
+    transition:
+        opacity var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out);
+    @starting-style {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+}
+.dm-action-menu-item {
+    height: 28px;
+    padding: 0 var(--space-4);
+    border: 0;
+    border-radius: var(--radius-control);
+    background: none;
+    color: var(--ink-1);
+    font: inherit;
+    font-size: var(--text-sm);
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.dm-action-menu-item:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+}
+@media (hover: hover) and (pointer: fine) {
+    .dm-action-menu-item:hover {
+        background: var(--surface-hover);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .dm-action-menu {
+        transition: opacity var(--dur-fast) ease;
+        @starting-style {
+            transform: none;
+        }
+    }
+}
+
+/* Segmented choices in the actions dialog keep each label on one line */
+.dm-action-segmented {
+    align-self: flex-start;
+    max-width: 100%;
+}
+.dm-action-segmented button {
+    white-space: nowrap;
+}

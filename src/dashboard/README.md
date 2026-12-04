@@ -17,6 +17,7 @@ gesture ─► tiledTargetAt / previewTiledDrop ─► addTiled / moveToTiled / 
 | `layout/edit.ts`  | Add, move, remove, float, tile and resize tiles; every edit returns the same object when nothing changed |
 | `layout/hit.ts`   | Which tile a drop splits and on which side, and the exact rectangle the dropped tile will take           |
 | `workbook.ts`     | `renameDashboard`, `removeDashboard`, `updateDashboardIn`                                                |
+| `actions/`        | Dashboard actions (#28): filter, highlight, parameter, set, go to sheet and URL. See `actions/README.md` |
 
 ## Rules
 

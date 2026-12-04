@@ -11,6 +11,10 @@ export interface ZoneTestHook {
     sheetId: string;
     state(): ViewState;
     scene(): Chart['scene'];
+    // The chart's selected mark keys (editor zones)
+    selection?(): Chart['selection'];
+    // The keys dashboard actions highlight on it (editor zones)
+    highlight?(): Chart['selection'];
 }
 
 export interface DashboardTestHook {
