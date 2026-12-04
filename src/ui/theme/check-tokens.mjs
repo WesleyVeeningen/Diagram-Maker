@@ -22,14 +22,33 @@ const read = (block, name) =>
     block.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'i'))?.[1].toLowerCase();
 
 const expected = [];
-t.graphite.forEach((hex, i) => expected.push([lightBlock, `dm-graphite-${i}`, hex]));
-for (const [step, hex] of Object.entries(t.vermilion))
-    expected.push([lightBlock, `dm-vermilion-${step}`, hex]);
+for (const [step, hex] of Object.entries(t.violet))
+    expected.push([lightBlock, `dm-violet-${step}`, hex]);
+const uiNames = {
+    app: 'surface-app',
+    panel: 'surface-panel',
+    canvas: 'surface-canvas',
+    sunken: 'surface-sunken',
+    raised: 'surface-raised',
+    ink1: 'ink-1',
+    ink2: 'ink-2',
+    ink3: 'ink-3',
+    chartGrid: 'chart-grid',
+    chartAxis: 'chart-axis',
+};
+for (const [mode, block] of [
+    ['light', lightBlock],
+    ['dark', darkBlock],
+]) {
+    for (const [key, hex] of Object.entries(t.ui[mode])) expected.push([block, uiNames[key], hex]);
+    for (const [name, hex] of Object.entries(t.status[mode]))
+        expected.push([block, `status-${name}`, hex]);
+    expected.push([block, 'series-other', t.otherSeries[mode]]);
+    expected.push([block, 'div-mid', t.diverging.midpoint[mode]]);
+}
 t.sequential.forEach((hex, i) => expected.push([lightBlock, `dm-seq-${(i + 1) * 100}`, hex]));
 t.diverging.negative.forEach((hex, i) => expected.push([lightBlock, `dm-div-neg-${5 - i}`, hex]));
 t.diverging.positive.forEach((hex, i) => expected.push([lightBlock, `dm-div-pos-${i + 1}`, hex]));
-for (const [name, hex] of Object.entries(t.status))
-    expected.push([lightBlock, `dm-status-${name}`, hex]);
 t.categorical.light.forEach((hex, i) => expected.push([lightBlock, `series-${i + 1}`, hex]));
 t.categorical.dark.forEach((hex, i) => expected.push([darkBlock, `series-${i + 1}`, hex]));
 
