@@ -262,7 +262,7 @@ export function addViewLods(context: LodStageContext) {
         .map((column) => ({
             sql: column.sql,
             field: column.field,
-            exact: !column.date || column.date.mode === 'exact',
+            date: dateKey(column.date),
         }));
 
     for (const column of columns) {
@@ -308,6 +308,12 @@ function viewMeasure(planner: LodPlanner, field: CalcField, column: LodColumn): 
     }
     const name = field.name.replaceAll(']', ']]');
     return { formula: `${aggregateFunctions[column.aggregation]}([${name}])` };
+}
+
+// A pill's date option the way LodDim writes it: 'part:year', 'trunc:month'
+function dateKey(date: DateOption | undefined): string | undefined {
+    if (!date || date.mode === 'exact') return undefined;
+    return date.mode === 'part' ? `part:${date.part}` : `trunc:${date.level}`;
 }
 
 // Where a pill sits, as a diagnostic path (the way compile() reports pills)

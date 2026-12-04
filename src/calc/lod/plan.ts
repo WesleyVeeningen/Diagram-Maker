@@ -36,12 +36,13 @@ import {
 } from '../sql/toSql.ts';
 import { fixedKeysIn, fixedNames, lodToken } from './token.ts';
 
-// One dimension of a level of detail: SQL over the rows, and the field when it is a plain
-// field (a date field only counts as itself when it isn't cut to a date part)
+// One dimension of a level of detail: SQL over the rows, and the field it reads when it is
+// a field or a date part or truncation of one, like YEAR([Order Date]) ('part:year')
 export interface LodDim {
     sql: string;
     field?: string;
-    exact: boolean;
+    // 'part:<part>' or 'trunc:<level>'; undefined for the field as it is
+    date?: string;
 }
 
 export interface Cte {
@@ -199,9 +200,8 @@ export class LodPlanner {
     // An INCLUDE or EXCLUDE inside something at level `level`: a CTE at its own dims
     planViewLod(node: LodExpr, checked: Checked, level: LodDim[], step: Step): Planned {
         const own = node.dims.map((dim) => ({
-            sql: this.dimOf(checked, dim).sql,
-            field: dim.kind === 'field' ? this.fieldId(dim.name) : undefined,
-            exact: true,
+            ...this.dimOf(checked, dim),
+            ...this.fieldOf(dim),
         }));
         const dims =
             node.type === 'include'
@@ -308,7 +308,27 @@ export class LodPlanner {
 
     // A dimension of an LOD as row-level SQL (FIXED results in it are tokens)
     private dimOf(checked: Checked, dim: Expr): LodDim {
-        return { sql: this.compile(checked, dim, this.collecting), exact: true };
+        return { sql: this.compile(checked, dim, this.collecting) };
+    }
+
+    // The field a dim reads, when it is [Field], YEAR([Field]) and the like, DATEPART('part',
+    // [Field]) or DATETRUNC('level', [Field]). The view's date pills compile to other SQL
+    // than these functions, so dims are matched by field and date, not by SQL alone.
+    private fieldOf(dim: Expr): { field?: string; date?: string } {
+        if (dim.kind === 'field') return { field: this.fieldId(dim.name) };
+        if (dim.kind !== 'call') return {};
+        const [first, second] = dim.args;
+        if (dim.args.length === 1 && first.kind === 'field' && datePartFunctions.has(dim.name)) {
+            return { field: this.fieldId(first.name), date: `part:${dim.name.toLowerCase()}` };
+        }
+        const cut = { DATEPART: 'part', DATETRUNC: 'trunc' }[dim.name];
+        if (cut && dim.args.length === 2 && first.kind === 'string' && second.kind === 'field') {
+            return {
+                field: this.fieldId(second.name),
+                date: `${cut}:${first.value.toLowerCase()}`,
+            };
+        }
+        return {};
     }
 
     fieldId(name: string): string | undefined {
@@ -440,14 +460,19 @@ function joinFixed(key: string, dims: string[]): string {
     return `LEFT JOIN ${names.cte} ON ${match.join(' AND ')}`;
 }
 
+// Date parts written as their own function: YEAR([Order Date]) is DATEPART('year', ...)
+const datePartFunctions = new Set(['YEAR', 'QUARTER', 'MONTH', 'WEEK', 'DAY']);
+
 // INCLUDE of a dim the level already has adds nothing
 function sameDim(level: LodDim, dim: LodDim): boolean {
     if (level.sql === dim.sql) return true;
-    return dim.field !== undefined && level.field === dim.field && level.exact;
+    return dim.field !== undefined && level.field === dim.field && level.date === dim.date;
 }
 
-// EXCLUDE of a field drops it from the level at any date level
+// EXCLUDE of a field drops it from the level at any date level; EXCLUDE YEAR([Order Date])
+// only drops the year
 function excludes(dim: LodDim, level: LodDim): boolean {
     if (level.sql === dim.sql) return true;
-    return dim.field !== undefined && level.field === dim.field;
+    if (dim.field === undefined || level.field !== dim.field) return false;
+    return dim.date === undefined || dim.date === level.date;
 }

@@ -12,9 +12,9 @@ import { quoteId } from '../sql/quote.ts';
 const FIXED_PREFIX = '$lod_';
 const VIEW_PREFIX = '$vlod_';
 
-// "$lod_<key>" with its quotes, as it appears in SQL. The key is lower-case hex.
-const fixedPattern = /"\$lod_([0-9a-f]+)"/g;
-const viewPattern = /"\$vlod_[0-9a-f]+"/;
+// "$lod_<key>" and "$vlod_<key>" without their quotes. The key is lower-case hex.
+const fixedPattern = /^\$lod_([0-9a-f]+)$/;
+const viewPattern = /^\$vlod_[0-9a-f]+$/;
 
 export function lodToken(expr: LodExpr, translator: NodeTranslator): string {
     const dims = expr.dims.map((dim) => translator.visit(dim));
@@ -25,11 +25,43 @@ export function lodToken(expr: LodExpr, translator: NodeTranslator): string {
 
 // The keys of the FIXED columns some SQL reads, in order of first use
 export function fixedKeysIn(sql: string): string[] {
-    return [...new Set([...sql.matchAll(fixedPattern)].map((match) => match[1]))];
+    const keys = new Set<string>();
+    for (const name of quotedNames(sql)) {
+        const match = fixedPattern.exec(name);
+        if (match) keys.add(match[1]);
+    }
+    return [...keys];
 }
 
 export function readsViewLod(sql: string): boolean {
-    return viewPattern.test(sql);
+    return quotedNames(sql).some((name) => viewPattern.test(name));
+}
+
+// Every double-quoted identifier in some SQL, skipping string literals, so text a user typed
+// ('"$lod_…"') never reads as a column
+function quotedNames(sql: string): string[] {
+    const names: string[] = [];
+    let i = 0;
+    while (i < sql.length) {
+        const quote = sql[i];
+        if (quote !== '"' && quote !== "'") {
+            i++;
+            continue;
+        }
+        // Up to the closing quote; a doubled quote is an escaped one
+        let text = '';
+        i++;
+        while (i < sql.length) {
+            if (sql[i] === quote) {
+                if (sql[i + 1] !== quote) break;
+                i++;
+            }
+            text += sql[i++];
+        }
+        i++;
+        if (quote === '"') names.push(text);
+    }
+    return names;
 }
 
 // The FIXED column for a key, and the names of its CTE and join columns

@@ -305,6 +305,42 @@ describe('nested LODs', () => {
     });
 });
 
+describe('date dims', () => {
+    // Every order line, from fixed-lod-customer-cohort-by-year.json (all customers)
+    const grandTotal = Number(readExpected('fixed-lod-customer-cohort-by-year')[0].sum_sales);
+    const cases = [
+        ['YEAR([Order Date])', { mode: 'part', part: 'year' }],
+        ["DATEPART('year', [Order Date])", { mode: 'part', part: 'year' }],
+        ['MONTH([Order Date])', { mode: 'part', part: 'month' }],
+        ["DATETRUNC('month', [Order Date])", { mode: 'trunc', level: 'month' }],
+        ['[Order Date]', { mode: 'part', part: 'year' }],
+    ] as const;
+
+    it.each(cases)('EXCLUDE %s drops the matching date pill from the view', (dimSql, date) => {
+        const total = calc('total', 'Total', `AVG({EXCLUDE ${dimSql} : SUM([Sales])})`, agg);
+        const rows = run([total], {
+            rows: [dim('p1', 'order_date', { date })],
+            columns: [measure('p2', 'total', 'agg')],
+        });
+        expect(rows.length).toBeGreaterThan(1);
+        for (const row of rows) expect(row.m0).toBeCloseTo(grandTotal, 2);
+    });
+
+    it('EXCLUDE YEAR([Order Date]) keeps a month pill', () => {
+        const total = calc(
+            'total',
+            'Total',
+            'AVG({EXCLUDE YEAR([Order Date]) : SUM([Sales])})',
+            agg,
+        );
+        const rows = run([total], {
+            rows: [dim('p1', 'order_date', { date: { mode: 'part', part: 'month' } })],
+            columns: [measure('p2', 'total', 'agg'), measure('p3', 'sales', 'sum')],
+        });
+        for (const row of rows) expect(row.m0).toBe(row.m1);
+    });
+});
+
 describe('nulls', () => {
     it('a null dimension value is its own group in a FIXED (null city)', () => {
         const lines = calc('city_lines', 'City Lines', '{FIXED [City] : COUNT([Order ID])}', {

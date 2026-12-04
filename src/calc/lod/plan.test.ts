@@ -180,3 +180,20 @@ describe('where the order of operations rules an LOD out', () => {
         ]);
     });
 });
+
+it('text that looks like an LOD column is just text', () => {
+    const lookalike = withCalcs(
+        source,
+        calc('text', 'Text', `IF [Category] = '"$lod_0000000000000000"' THEN 1 ELSE 0 END`, {
+            dataType: 'integer',
+            role: 'dimension',
+            kind: 'discrete',
+        }),
+    );
+    expect(
+        errorsOf(
+            { rows: [dim('p1', 'text')], columns: [measure('p2', 'fixed', 'min')] },
+            lookalike,
+        ),
+    ).toEqual([]);
+});
