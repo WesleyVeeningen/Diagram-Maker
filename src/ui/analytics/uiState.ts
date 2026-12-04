@@ -28,5 +28,6 @@ export const useAnalyticsUi = create<AnalyticsUi>()(() => ({}));
 export function targetKey(target: DropTarget): string {
     if (target.kind === 'axis') return `axis:${target.pillId}:${target.scope}`;
     if (target.kind === 'model') return `model:${target.model}`;
+    if (target.kind === 'forecast' || target.kind === 'cluster') return target.kind;
     return `totals:${target.which}`;
 }

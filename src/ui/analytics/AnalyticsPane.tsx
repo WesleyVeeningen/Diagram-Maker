@@ -114,6 +114,23 @@ function Ghost() {
 }
 
 function itemDetail(item: AnalyticsItem, captions: Record<string, string>): string {
+    if (item.kind === 'forecast') {
+        const model =
+            item.model.mode === 'auto'
+                ? 'Automatic'
+                : item.model.mode === 'autoNoSeason'
+                  ? 'Automatic, no season'
+                  : 'Custom';
+        const interval = item.predictionInterval
+            ? `${Math.round(item.predictionInterval * 100)}% interval`
+            : 'No interval';
+        return `${model} · ${interval}`;
+    }
+    if (item.kind === 'cluster') {
+        const k = item.clusters === 'auto' ? 'Automatic' : `${item.clusters} clusters`;
+        const n = item.variables.length;
+        return `${k} · ${n} ${n === 1 ? 'variable' : 'variables'}`;
+    }
     if (!('axisPillId' in item)) return item.kind === 'trendLine' ? 'Every pane' : '';
     const axis = captions[item.axisPillId] ?? 'Axis';
     return `${axis} · ${scopeLabels[item.scope]}`;
@@ -130,9 +147,7 @@ function totalsSummary(sheet: Sheet): string | null {
 function ViewItems({ sheet, captions }: { sheet: Sheet; captions: Record<string, string> }) {
     const store = useEditorStore();
     const totals = totalsSummary(sheet);
-    const shown = sheet.analytics.filter(
-        (item) => item.kind !== 'forecast' && item.kind !== 'cluster' && item.kind !== 'boxPlot',
-    );
+    const shown = sheet.analytics;
     if (shown.length === 0 && !totals) {
         return <p className="dm-an-empty">Drag an item onto the view to add it.</p>;
     }

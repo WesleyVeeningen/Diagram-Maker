@@ -312,3 +312,47 @@
 .dm-an-spacer {
     flex: 1;
 }
+
+/* ---------- describe a forecast or clustering (#34) ---------- */
+.dm-an-describe {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+    padding-top: var(--space-4);
+    border-top: var(--hairline) solid var(--rule);
+}
+.dm-an-describe h3 {
+    margin: 0;
+}
+.dm-an-table-wrap {
+    overflow-x: auto;
+}
+.dm-an-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+}
+.dm-an-table th,
+.dm-an-table td {
+    padding: var(--space-1) var(--space-2);
+    border-bottom: var(--hairline) solid var(--rule);
+    text-align: right;
+    white-space: nowrap;
+}
+.dm-an-table th:first-child {
+    padding-left: 0;
+    text-align: left;
+}
+.dm-an-table thead th {
+    color: var(--ink-3);
+    font-weight: var(--weight-medium);
+}
+.dm-an-table tbody th {
+    color: var(--ink-2);
+    font-weight: var(--weight-regular);
+}
+.dm-an-table td {
+    color: var(--ink-1);
+}

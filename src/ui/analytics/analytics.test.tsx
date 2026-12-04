@@ -283,3 +283,155 @@ describe('Analytics pane', () => {
         expect(screen.queryByTestId('analytics-menu')).toBeNull();
     });
 });
+
+// A line of SUM(Sales) by continuous month: a date across, a measure up
+function timeInput(): RenderInput {
+    return {
+        layout: {
+            axes: [
+                { id: 'x:p1', orientation: 'x', field: 'd0', domain: ['2024-01-01', '2024-12-01'] },
+                { id: 'y:p2', orientation: 'y', field: 'm0', domain: [0, 100] },
+            ],
+            panes: [{ xAxis: 'x:p1', yAxis: 'y:p2' }],
+            rowHeaders: [],
+            colHeaders: [],
+        },
+        rows: [{ d0: '2024-01-01', m0: 10 }],
+        encoding: { fields: { m0: { label: 'SUM(Sales)' } } },
+    } as unknown as RenderInput;
+}
+
+function timeWorkbook(): Workbook {
+    let wb = blankWorkbook();
+    wb = addFieldToShelf(
+        wb,
+        'sheet1',
+        'order_date',
+        { shelf: 'columns' },
+        { id: 'p1', kind: 'continuous', date: { mode: 'trunc', level: 'month' } },
+    );
+    wb = addFieldToShelf(wb, 'sheet1', 'sales', { shelf: 'rows' }, { id: 'p2' });
+    return wb;
+}
+
+describe('forecast, clusters and box plots (#34)', () => {
+    it('offers Forecast only over a continuous date, once', () => {
+        const store = createEditorStore(timeWorkbook());
+        const [target] = targetsFor(item('forecast'), dropContext(sheetOf(store), timeInput()));
+        expect(target).toMatchObject({ label: 'Forecast', group: 'SUM(Sales)' });
+        expect(target.disabled).toBeUndefined();
+        const bars = targetsFor(item('forecast'), dropContext(workbook().sheets[0], input()));
+        expect(bars[0].disabled).toBe('Needs a continuous date across and a measure up');
+
+        store
+            .getState()
+            .dispatch(
+                dropCommand(
+                    item('forecast'),
+                    target.target,
+                    dropContext(sheetOf(store), timeInput()),
+                )!,
+            );
+        expect(sheetOf(store).analytics).toEqual([
+            expect.objectContaining({
+                kind: 'forecast',
+                length: { mode: 'auto' },
+                model: { mode: 'auto' },
+                predictionInterval: 0.95,
+            }),
+        ]);
+        const again = targetsFor(item('forecast'), dropContext(sheetOf(store), timeInput()));
+        expect(again[0].disabled).toBe('Already in the view');
+        store.getState().undo();
+        expect(sheetOf(store).analytics).toEqual([]);
+    });
+
+    it('clusters on the measures in the view, in one undo step', () => {
+        const store = createEditorStore(timeWorkbook());
+        const context = dropContext(sheetOf(store), timeInput());
+        expect(context.measures).toEqual([{ field: 'sales', caption: 'SUM(Sales)' }]);
+        const [target] = targetsFor(item('cluster'), context);
+        expect(target).toMatchObject({ label: 'Clusters', disabled: undefined });
+        store.getState().dispatch(dropCommand(item('cluster'), target.target, context)!);
+        expect(sheetOf(store).analytics).toEqual([
+            expect.objectContaining({ kind: 'cluster', clusters: 'auto', variables: ['sales'] }),
+        ]);
+        store.getState().undo();
+        expect(sheetOf(store).analytics).toEqual([]);
+    });
+
+    it('drops a box plot on an axis at a scope', () => {
+        const store = createEditorStore(workbook());
+        const context = dropContext(sheetOf(store), input());
+        expect(targetsFor(item('boxPlot'), context).map((t) => t.label)).toEqual([
+            'Table',
+            'Pane',
+            'Cell',
+        ]);
+        store
+            .getState()
+            .dispatch(
+                dropCommand(
+                    item('boxPlot'),
+                    { kind: 'axis', pillId: 'p3', scope: 'cell' },
+                    context,
+                )!,
+            );
+        expect(sheetOf(store).analytics[0]).toMatchObject({
+            kind: 'boxPlot',
+            scope: 'cell',
+            axisPillId: 'p3',
+            whiskers: 'iqr',
+            hideUnderlyingMarks: false,
+        });
+    });
+
+    it('edits a forecast in one step and lists it in the pane', () => {
+        const store = createEditorStore(timeWorkbook());
+        const context = dropContext(sheetOf(store), timeInput());
+        store.getState().dispatch(dropCommand(item('forecast'), { kind: 'forecast' }, context)!);
+        const added = sheetOf(store).analytics[0];
+        render(
+            <EditorContext.Provider value={store}>
+                <AnalyticsPane sheet={sheetOf(store)} captions={{}} />
+            </EditorContext.Provider>,
+        );
+        expect(screen.getByTestId(`analytics-item-${added.id}`)).toHaveTextContent(
+            'Automatic · 95% interval',
+        );
+
+        const dataSource = store.getState().workbook.dataSources[0];
+        render(
+            <EditorContext.Provider value={store}>
+                <AnalyticsLayer
+                    sheet={sheetOf(store)}
+                    dataSource={dataSource}
+                    input={timeInput()}
+                />
+            </EditorContext.Provider>,
+        );
+        // The layer closes dialogs when it mounts on a sheet, so open it afterwards
+        act(() => useAnalyticsUi.setState({ editing: added.id }));
+        const dialog = screen.getByTestId('analytics-dialog');
+        // No view has run the forecast here, so the describe part says so
+        expect(within(dialog).getByTestId('forecast-diagnostic')).toHaveTextContent(
+            'No forecast is drawn on this view yet.',
+        );
+        fireEvent.change(within(dialog).getByLabelText('Forecast length'), {
+            target: { value: 'exact' },
+        });
+        fireEvent.change(within(dialog).getByLabelText('Prediction interval'), {
+            target: { value: '0.9' },
+        });
+        fireEvent.click(within(dialog).getByText('OK'));
+        expect(sheetOf(store).analytics[0]).toMatchObject({
+            length: { mode: 'exact', periods: 12 },
+            predictionInterval: 0.9,
+        });
+        store.getState().undo();
+        expect(sheetOf(store).analytics[0]).toMatchObject({
+            length: { mode: 'auto' },
+            predictionInterval: 0.95,
+        });
+    });
+});

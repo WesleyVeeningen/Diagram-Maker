@@ -14,6 +14,7 @@ import type {
     TextShape,
 } from '../types.ts';
 import type { AnalyticsResult, ReferenceGroup, TrendGroup } from './compute.ts';
+import { drawModels } from './forecast/index.ts';
 
 const DAY = 86_400_000;
 // Pointer reach of a line, in px
@@ -37,6 +38,11 @@ function fromPx(scale: PaneScale, px: number): number {
 const crisp = (v: number) => Math.round(v) + 0.5;
 
 export function drawAnalytics(scene: Scene, result: AnalyticsResult, theme: ChartTheme): Scene {
+    const drawn = drawLines(scene, result, theme);
+    return result.models ? drawModels(drawn, result.models, theme) : drawn;
+}
+
+function drawLines(scene: Scene, result: AnalyticsResult, theme: ChartTheme): Scene {
     if (result.groups.length === 0) return scene;
     const under: SceneNode[] = [];
     const over: SceneNode[] = [];

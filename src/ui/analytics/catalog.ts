@@ -2,7 +2,8 @@
 // Pure, so the drop rules and the items they build are tested without a DOM.
 //
 // Reference lines, bands and distributions drop on an axis at a scope (Table, Pane, Cell).
-// A trend line drops on a model. Totals drop on which totals to show.
+// A trend line drops on a model. Totals drop on which totals to show. A forecast and
+// clusters drop on the whole view (#34); a box plot on an axis like a reference line.
 import type { RenderInput } from '../../render/index.ts';
 import type { AnalyticsItem, AnalyticsValue, Id, Sheet } from '../../spec/index.ts';
 import type { Command } from '../store/editorStore.ts';
@@ -15,7 +16,9 @@ export type TotalsTarget = 'subtotals' | 'columnGrand' | 'rowGrand';
 export type DropTarget =
     | { kind: 'axis'; pillId: Id; scope: Scope }
     | { kind: 'model'; model: TrendType }
-    | { kind: 'totals'; which: TotalsTarget };
+    | { kind: 'totals'; which: TotalsTarget }
+    | { kind: 'forecast' }
+    | { kind: 'cluster' };
 
 export interface PaletteItem {
     key: string;
@@ -31,9 +34,12 @@ export const palette: PaletteItem[] = [
     { key: 'medianQuartiles', group: 'Summarize', label: 'Median with Quartiles', targets: 'axis' },
     { key: 'percentile', group: 'Summarize', label: 'Percentile Line', targets: 'axis' },
     { key: 'totals', group: 'Summarize', label: 'Totals', targets: 'totals' },
+    { key: 'boxPlot', group: 'Summarize', label: 'Box Plot', targets: 'axis' },
     { key: 'averageCI', group: 'Model', label: 'Average with 95% CI', targets: 'axis' },
     { key: 'medianCI', group: 'Model', label: 'Median with 95% CI', targets: 'axis' },
     { key: 'trend', group: 'Model', label: 'Trend Line', targets: 'model' },
+    { key: 'forecast', group: 'Model', label: 'Forecast', targets: 'forecast' },
+    { key: 'cluster', group: 'Model', label: 'Cluster', targets: 'cluster' },
     { key: 'referenceLine', group: 'Custom', label: 'Reference Line', targets: 'axis' },
     { key: 'referenceBand', group: 'Custom', label: 'Reference Band', targets: 'axis' },
     { key: 'distributionBand', group: 'Custom', label: 'Distribution Band', targets: 'axis' },
@@ -71,6 +77,10 @@ export interface DropContext {
     axes: ViewAxis[];
     // Some pane has a continuous axis across and down
     trendable: boolean;
+    // Some pane has a continuous date across and a measure up
+    forecastable: boolean;
+    // Measures in the view a clustering can use, axes first
+    measures: { field: Id; caption: string }[];
     // Header pills on Rows and Columns that can carry a subtotal (not the innermost)
     subtotalPills: Id[];
     rowHeaders: number;
@@ -105,6 +115,21 @@ export function dropContext(sheet: Sheet, input: RenderInput | undefined): DropC
         });
     }
     const trendable = (layout?.panes ?? []).some((pane) => pane.xAxis && pane.yAxis);
+    const axisById = new Map((layout?.axes ?? []).map((axis) => [axis.id, axis]));
+    const forecastable = (layout?.panes ?? []).some((pane) => {
+        const x = pane.xAxis ? axisById.get(pane.xAxis) : undefined;
+        const y = pane.yAxis ? axisById.get(pane.yAxis) : undefined;
+        return typeof x?.domain[0] === 'string' && typeof y?.domain[0] === 'number';
+    });
+    const measures: { field: Id; caption: string }[] = [];
+    const addMeasure = (field: Id, caption: string) => {
+        if (!measures.some((m) => m.field === field)) measures.push({ field, caption });
+    };
+    for (const axis of axes) addMeasure(axis.field, axis.caption);
+    const encodings = sheet.layers[0]?.encodings;
+    for (const pill of [encodings?.color, encodings?.size, ...(encodings?.detail ?? [])]) {
+        if (pill?.aggregation) addMeasure(pill.field, pill.field);
+    }
     const headers = (shelf: Sheet['rows']) =>
         shelf.filter((pill) => !pill.kind || pill.kind === 'discrete');
     // Headers are the discrete pills in front of the first axis; a cheap, safe reading
@@ -116,6 +141,8 @@ export function dropContext(sheet: Sheet, input: RenderInput | undefined): DropC
         sheet,
         axes,
         trendable,
+        forecastable,
+        measures,
         subtotalPills: [...outer(sheet.rows, rowHeaders), ...outer(sheet.columns, columnHeaders)],
         rowHeaders,
         columnHeaders,
@@ -155,6 +182,31 @@ export function targetsFor(
             disabled: context.trendable ? undefined : 'Needs a continuous axis across and down',
         }));
     }
+    const has = (kind: string) => context.sheet.analytics.some((a) => a.kind === kind);
+    if (item.targets === 'forecast') {
+        const disabled = has('forecast')
+            ? 'Already in the view'
+            : context.forecastable
+              ? undefined
+              : 'Needs a continuous date across and a measure up';
+        const along = context.axes.filter((axis) => axis.orientation === 'y');
+        return [
+            {
+                target: { kind: 'forecast' as const },
+                label: 'Forecast',
+                group: along.map((axis) => axis.caption).join(', ') || undefined,
+                disabled,
+            },
+        ];
+    }
+    if (item.targets === 'cluster') {
+        const disabled = has('cluster')
+            ? 'Already in the view'
+            : context.measures.length === 0
+              ? 'Needs a measure in the view'
+              : undefined;
+        return [{ target: { kind: 'cluster' as const }, label: 'Clusters', disabled }];
+    }
     const { totals } = context.sheet;
     return (Object.keys(totalsLabels) as TotalsTarget[]).map((which) => {
         let disabled: string | undefined;
@@ -186,6 +238,28 @@ export function roundNice(value: number): number {
 
 // The items a drop adds
 export function buildItems(key: string, target: DropTarget, context: DropContext): NewItem[] {
+    if (target.kind === 'forecast') {
+        return [
+            {
+                kind: 'forecast',
+                length: { mode: 'auto' },
+                model: { mode: 'auto' },
+                ignoreLast: 0,
+                fillMissingWithZero: false,
+                predictionInterval: 0.95,
+            },
+        ];
+    }
+    if (target.kind === 'cluster') {
+        if (context.measures.length === 0) return [];
+        return [
+            {
+                kind: 'cluster',
+                clusters: 'auto',
+                variables: context.measures.map((m) => m.field),
+            },
+        ];
+    }
     if (target.kind === 'model') {
         return [
             {
@@ -264,6 +338,8 @@ export function buildItems(key: string, target: DropTarget, context: DropContext
                     label: { mode: 'none' },
                 },
             ];
+        case 'boxPlot':
+            return [{ kind: 'boxPlot', ...on, whiskers: 'iqr', hideUnderlyingMarks: false }];
         case 'distributionBand':
             return [
                 {
