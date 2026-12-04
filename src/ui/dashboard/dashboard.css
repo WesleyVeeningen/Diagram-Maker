@@ -1,0 +1,548 @@
+/*
+ * The dashboard editor: pane, canvas, tiles, split and resize handles, drop feedback.
+ * Semantic tokens only (docs/design.md). Motion: direct manipulation follows the pointer
+ * with no easing at all; only the drop indicator, new tiles and handle reveals animate.
+ */
+
+/* Padding stays inside the sizes the layout engine gives */
+.dm-dash-pane,
+.dm-dash-pane *,
+.dm-dash-work,
+.dm-dash-work * {
+    box-sizing: border-box;
+}
+
+/* ---------- pane ---------- */
+.dm-dash-pane {
+    overflow-y: auto;
+}
+.dm-dash-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border-bottom: var(--hairline) solid var(--rule);
+}
+.dm-dash-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.dm-dash-entry {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    height: 28px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-control);
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    transition: background-color var(--dur-fast) ease;
+}
+.dm-dash-entry .dm-icon {
+    color: var(--ink-3);
+}
+.dm-dash-entry:active:not([aria-disabled='true']) {
+    background: var(--surface-selected);
+}
+.dm-dash-entry:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+}
+.dm-dash-entry[aria-disabled='true'] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+@media (hover: hover) and (pointer: fine) {
+    .dm-dash-entry:not([aria-disabled='true']):hover {
+        background: var(--surface-hover);
+        color: var(--ink-1);
+    }
+}
+.dm-dash-note {
+    margin: 0;
+    font-size: var(--text-xs);
+    line-height: var(--leading-ui);
+    color: var(--ink-3);
+}
+.dm-dash-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+.dm-dash-numbers {
+    display: flex;
+    gap: var(--space-3);
+}
+.dm-dash-numbers.is-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+.dm-dash-number {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+    font-size: var(--text-xs);
+    color: var(--ink-3);
+}
+.dm-dash-number span {
+    flex: none;
+}
+.dm-dash-number input,
+.dm-dash-select,
+.dm-dash-textarea {
+    min-width: 0;
+    width: 100%;
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-control);
+    background: var(--surface-sunken);
+    color: var(--ink-1);
+    font: inherit;
+    font-size: var(--text-sm);
+}
+.dm-dash-number input,
+.dm-dash-select {
+    height: 26px;
+    padding: 0 var(--space-3);
+    font-variant-numeric: tabular-nums;
+}
+.dm-dash-textarea {
+    padding: var(--space-3);
+    line-height: var(--leading-ui);
+    resize: vertical;
+}
+.dm-dash-number input:focus-visible,
+.dm-dash-select:focus-visible,
+.dm-dash-textarea:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -1px;
+}
+.dm-dash-check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+}
+.dm-dash-section > .dm-btn {
+    align-self: flex-start;
+}
+
+/* ---------- work area and canvas ---------- */
+.dm-dash-work {
+    grid-row: work;
+    grid-column: cards-start / work-end;
+    min-width: 0;
+    min-height: 0;
+    background: var(--surface-panel);
+}
+.dm-dash-stage {
+    display: flex;
+    height: 100%;
+    padding: var(--space-7);
+    overflow: auto;
+}
+/* margin: auto centres a canvas smaller than the stage and still scrolls a larger one */
+.dm-dash-canvas {
+    position: relative;
+    flex: none;
+    margin: auto;
+    background: var(--surface-canvas);
+    border-radius: var(--radius-panel);
+    box-shadow: 0 0 0 var(--hairline) var(--rule);
+}
+.dm-dash-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    margin: var(--space-2);
+    border: var(--hairline) dashed var(--rule-strong);
+    border-radius: var(--radius-panel);
+    font-size: var(--text-md);
+    color: var(--ink-3);
+    text-align: center;
+    pointer-events: none;
+}
+.dm-dash-empty p {
+    margin: 0;
+}
+.dm-dash-empty-title {
+    font-size: var(--text-xxl);
+    font-weight: var(--weight-medium);
+    letter-spacing: -0.01em;
+    color: var(--ink-1);
+}
+
+/* ---------- tiles ---------- */
+.dm-zone {
+    position: absolute;
+    padding: var(--space-2);
+    outline: none;
+}
+.dm-zone-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-panel);
+    background: var(--surface-canvas);
+    /* A new tile settles in place; it never grows out of nothing */
+    transition:
+        opacity 180ms var(--ease-out),
+        transform 180ms var(--ease-out),
+        border-color var(--dur-fast) ease;
+}
+@starting-style {
+    .dm-zone-card {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+}
+.dm-zone[data-floating='true'] .dm-zone-card {
+    box-shadow: var(--shadow-pop);
+}
+.dm-zone[data-kind='blank'] .dm-zone-card {
+    border-style: dashed;
+    background: transparent;
+}
+.dm-zone[data-selected='true'] .dm-zone-card,
+.dm-zone[data-drop-target] .dm-zone-card {
+    border-color: var(--accent-strong);
+    box-shadow: 0 0 0 1px var(--accent-strong);
+}
+.dm-zone[data-floating='true'][data-selected='true'] .dm-zone-card {
+    box-shadow:
+        0 0 0 1px var(--accent-strong),
+        var(--shadow-pop);
+}
+.dm-zone:focus-visible .dm-zone-card {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+/* The grip: a short bar at the top edge, the handle for moving a tile */
+.dm-zone-grip {
+    position: absolute;
+    z-index: 3;
+    top: var(--space-2);
+    left: 50%;
+    width: 48px;
+    height: 14px;
+    transform: translateX(-50%);
+    cursor: grab;
+    touch-action: none;
+}
+.dm-zone-grip::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 12px;
+    right: 12px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--ink-3);
+    opacity: 0;
+    transition: opacity var(--dur-fast) ease;
+}
+.dm-zone[data-selected='true'] .dm-zone-grip::before {
+    opacity: 0.55;
+}
+@media (hover: hover) and (pointer: fine) {
+    .dm-zone:hover .dm-zone-grip::before {
+        opacity: 0.4;
+    }
+    .dm-zone .dm-zone-grip:hover::before {
+        opacity: 0.9;
+    }
+}
+@media (hover: none) {
+    .dm-zone-grip::before {
+        opacity: 0.4;
+    }
+}
+
+.dm-zone-sheet {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: var(--space-5) var(--space-5) var(--space-4);
+}
+.dm-zone-title {
+    margin: 0 0 var(--space-3);
+    overflow: hidden;
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    color: var(--ink-1);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.dm-view.dm-zone-view {
+    margin-top: 0;
+}
+.dm-zone-message {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--ink-3);
+    text-align: center;
+    pointer-events: none;
+}
+.dm-zone-text {
+    margin: 0;
+    padding: var(--space-4) var(--space-5);
+    overflow: hidden;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
+    color: var(--ink-1);
+    white-space: pre-wrap;
+}
+.dm-zone-blank {
+    flex: 1;
+}
+.dm-zone-placeholder {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    flex: 1;
+    padding: var(--space-5);
+    background: var(--surface-sunken);
+    font-size: var(--text-sm);
+    color: var(--ink-3);
+}
+.dm-zone-placeholder p {
+    margin: 0;
+}
+.dm-zone-placeholder-title {
+    font-weight: var(--weight-semibold);
+    color: var(--ink-2);
+}
+
+/* ---------- split handles between tiled neighbours ---------- */
+.dm-split {
+    position: absolute;
+    touch-action: none;
+}
+.dm-split[data-direction='horizontal'] {
+    cursor: col-resize;
+}
+.dm-split[data-direction='vertical'] {
+    cursor: row-resize;
+}
+/* The seam lights up under the pointer and while it is held */
+.dm-split::after {
+    content: '';
+    position: absolute;
+    border-radius: 1px;
+    background: var(--accent-strong);
+    opacity: 0;
+    transition: opacity 120ms ease;
+}
+.dm-split[data-direction='horizontal']::after {
+    inset: var(--space-4) calc(50% - 1px);
+}
+.dm-split[data-direction='vertical']::after {
+    inset: calc(50% - 1px) var(--space-4);
+}
+.dm-split:active::after {
+    opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+    .dm-split:hover::after {
+        opacity: 1;
+    }
+}
+
+/* ---------- resize handles on the selected floating tile ---------- */
+.dm-float-frame {
+    position: absolute;
+    pointer-events: none;
+}
+.dm-float-handle {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid var(--accent-strong);
+    border-radius: 3px;
+    background: var(--surface-canvas);
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    touch-action: none;
+}
+/* A bigger hit area than what is drawn */
+.dm-float-handle::before {
+    content: '';
+    position: absolute;
+    inset: -7px;
+}
+.dm-float-handle[data-dir='nw'] {
+    top: var(--space-2);
+    left: var(--space-2);
+    cursor: nwse-resize;
+}
+.dm-float-handle[data-dir='n'] {
+    top: var(--space-2);
+    left: 50%;
+    cursor: ns-resize;
+}
+.dm-float-handle[data-dir='ne'] {
+    top: var(--space-2);
+    left: calc(100% - var(--space-2));
+    cursor: nesw-resize;
+}
+.dm-float-handle[data-dir='e'] {
+    top: 50%;
+    left: calc(100% - var(--space-2));
+    cursor: ew-resize;
+}
+.dm-float-handle[data-dir='se'] {
+    top: calc(100% - var(--space-2));
+    left: calc(100% - var(--space-2));
+    cursor: nwse-resize;
+}
+.dm-float-handle[data-dir='s'] {
+    top: calc(100% - var(--space-2));
+    left: 50%;
+    cursor: ns-resize;
+}
+.dm-float-handle[data-dir='sw'] {
+    top: calc(100% - var(--space-2));
+    left: var(--space-2);
+    cursor: nesw-resize;
+}
+.dm-float-handle[data-dir='w'] {
+    top: 50%;
+    left: var(--space-2);
+    cursor: ew-resize;
+}
+
+/* ---------- drop feedback ---------- */
+/* One wash over the whole canvas, clipped to where the tile will land. Moving between
+   targets glides the clip; the first frame is already in place and only fades in. */
+.dm-drop-indicator {
+    position: absolute;
+    z-index: 200;
+    inset: 0;
+    background: color-mix(in srgb, var(--accent) 24%, transparent);
+    pointer-events: none;
+    transition:
+        clip-path 140ms var(--ease-out),
+        opacity 120ms ease;
+}
+@starting-style {
+    .dm-drop-indicator {
+        opacity: 0;
+    }
+}
+.dm-drop-indicator[data-kind='floating'] {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+/* The chip under the pointer while dragging onto the canvas */
+.dm-dash-ghost {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    height: 26px;
+    padding: 0 var(--space-5);
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-drag);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--ink-1);
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity 120ms ease;
+}
+@starting-style {
+    .dm-dash-ghost {
+        opacity: 0;
+    }
+}
+.dm-dash-ghost .dm-icon {
+    color: var(--accent-strong);
+}
+.dm-dash-ghost-tag {
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--accent-wash);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent-ink);
+}
+
+/* While anything is dragged or resized: no text selection under the pointer */
+:root.dm-dash-dragging,
+:root.dm-dash-dragging * {
+    user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dm-zone-card {
+        transition:
+            opacity 180ms ease,
+            border-color var(--dur-fast) ease;
+    }
+    @starting-style {
+        .dm-zone-card {
+            transform: none;
+        }
+    }
+    /* The indicator jumps between targets instead of gliding */
+    .dm-drop-indicator {
+        transition: opacity 120ms ease;
+    }
+}
+
+/* ---------- tab bar and file buttons ---------- */
+.dm-tab.dm-tab-rename {
+    width: 160px;
+    background: var(--surface-canvas);
+    box-shadow: inset 0 2px 0 var(--accent);
+    color: var(--ink-1);
+    cursor: text;
+    outline: none;
+}
+.dm-files {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-right: var(--space-3);
+}
+.dm-files .dm-btn:focus-within {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+.dm-files-problem {
+    max-width: 280px;
+    overflow: hidden;
+    font-size: var(--text-xs);
+    color: var(--status-warning);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { swapCommand } from '../commands.ts';
 import { useEditor, useEditorStore } from '../context.ts';
+import { WorkbookFiles } from '../dashboard/WorkbookFiles.tsx';
 import { modKey } from '../shortcuts.ts';
 import { Icon } from './Icon.tsx';
 import { LogoMark } from './LogoMark.tsx';
@@ -77,6 +78,7 @@ export function TopBar({ specOpen, onToggleSpec }: TopBarProps) {
                 </button>
             </div>
             <div className="dm-spacer" />
+            <WorkbookFiles />
             <button
                 type="button"
                 className="dm-btn is-icon"
