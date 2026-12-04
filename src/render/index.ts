@@ -6,7 +6,13 @@ export { drawCanvas, drawScene, drawHover, targetAlpha, marksForKey } from './ca
 export { toSVG, toSVG as sceneToSvg } from './svg.ts';
 export { buildHitIndex, type Hit, type HitIndex } from './hit.ts';
 export { createCanvasRenderer, type Renderer, type RendererOptions } from './renderer.ts';
-export { createChart, canvasMeasure, type Chart, type ChartOptions } from './chart.ts';
+export {
+    createChart,
+    canvasMeasure,
+    type Chart,
+    type ChartOptions,
+    type SceneOverlay,
+} from './chart.ts';
 export { approxMeasure, formatValue } from './format.ts';
 export { SYMBOLS } from './color.ts';
 export type * from './types.ts';

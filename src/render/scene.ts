@@ -28,6 +28,7 @@ import type {
     MeasureText,
     Pane,
     PaneLayout,
+    PaneScale,
     Rect,
     RenderEncoding,
     RenderMarkType,
@@ -464,11 +465,18 @@ export function buildScene(
     if (encoding.size && sized) legends.push(sizeLegend(ctx, encoding.size, markType));
 
     // Clip a pane only when something pokes out of it: clipping costs a save/restore.
-    const panes = layout.panes.map((p, index) => ({
-        index,
-        rect: cellRect(p.row, p.col),
-        clip: false,
-    }));
+    const panes: Scene['panes'] = layout.panes.map((p, index) => {
+        const rect = cellRect(p.row, p.col);
+        const xs = colAxis[p.col] && xScales.get(colAxis[p.col]!.id);
+        const ys = rowAxis[p.row] && yScales.get(rowAxis[p.row]!.id);
+        return {
+            index,
+            rect,
+            clip: false,
+            ...(xs ? { x: paneScale(xs, [rect.x + inset, rect.x + rect.width - inset]) } : {}),
+            ...(ys ? { y: paneScale(ys, [rect.y + rect.height - inset, rect.y + inset]) } : {}),
+        };
+    });
     for (const m of marks) {
         const r = panes[m.pane].rect;
         const b = m.bounds;
@@ -501,6 +509,10 @@ export function buildScene(
             fonts: { sans: theme.font, mono: theme.monoFont },
         },
     };
+}
+
+function paneScale(s: AxisScale, range: [number, number]): PaneScale {
+    return { axis: s.axis.id, field: s.axis.field, time: s.time, domain: s.domain, range };
 }
 
 /** A few sizes for the legend: each member (discrete), or the smallest to the largest value. */
