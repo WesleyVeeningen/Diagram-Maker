@@ -2,15 +2,15 @@
 
 Diagram Maker copies how Tableau works (fields dragged onto shelves, a Marks card, sheets and dashboards), not how it looks. This doc sets our own look. The tokens live in `src/ui/theme/`:
 
-| File | What it is |
-|---|---|
-| `tokens.css` | Every token as a CSS custom property, light and dark. Components use these. |
-| `base.css` | Self-hosted IBM Plex, plus the browser surfaces: selection, focus ring, caret, scrollbars, tabular numerals. |
-| `tokens.ts` | The same palette values for code that needs raw hex (the chart renderer, exports), plus `seriesColors()`. |
-| `check-tokens.mjs` | `node src/ui/theme/check-tokens.mjs` fails if `tokens.css` and `tokens.ts` disagree. |
-| `logo-mark.svg` | The logo mark. |
-| `mock/shell.html` | Static mock of the app shell. Open it with `?theme=dark` or `?theme=light`. |
-| `mock/shell-light.png`, `mock/shell-dark.png` | Headless screenshots of the mock, 1440×900. |
+| File                                          | What it is                                                                                                   |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `tokens.css`                                  | Every token as a CSS custom property, light and dark. Components use these.                                  |
+| `base.css`                                    | Self-hosted IBM Plex, plus the browser surfaces: selection, focus ring, caret, scrollbars, tabular numerals. |
+| `tokens.ts`                                   | The same palette values for code that needs raw hex (the chart renderer, exports), plus `seriesColors()`.    |
+| `check-tokens.mjs`                            | `node src/ui/theme/check-tokens.mjs` fails if `tokens.css` and `tokens.ts` disagree.                         |
+| `logo-mark.svg`                               | The logo mark.                                                                                               |
+| `mock/shell.html`                             | Static mock of the app shell. Open it with `?theme=dark` or `?theme=light`.                                  |
+| `mock/shell-light.png`, `mock/shell-dark.png` | Headless screenshots of the mock, 1440×900.                                                                  |
 
 ![App shell mock, light](../src/ui/theme/mock/shell-light.png)
 
@@ -41,18 +41,18 @@ The mark (`logo-mark.svg`) is two registration corners around three rising bars.
 
 OKLCH hue 250 at chroma 0.006. Fourteen steps, from `--dm-graphite-0` (lightest) to `--dm-graphite-13`.
 
-| Role | Token | Light | Dark |
-|---|---|---|---|
-| Drafting table (behind everything) | `--surface-app` | graphite-2 `#edf0f4` | graphite-13 `#101214` |
-| Panels, shelves, cards | `--surface-panel` | graphite-1 `#f4f7fb` | graphite-12 `#15171a` |
-| Sheet and chart surface | `--surface-canvas` | graphite-0 `#fafcfe` | graphite-11 `#1c1e21` |
-| Inputs, empty shelf wells | `--surface-sunken` | graphite-3 | graphite-13 |
-| Menus, tooltips | `--surface-raised` | `#ffffff` | graphite-10 |
-| Primary text | `--ink-1` | graphite-11 | graphite-2 |
-| Secondary text, axis titles | `--ink-2` | graphite-8 (6.9:1 on panel) | graphite-5 (9.6:1) |
-| Tertiary text | `--ink-3` | `#66696c` (5.1:1 on panel) | graphite-6 (6.3:1) |
-| Region hairlines | `--rule` | graphite-4 | graphite-10 |
-| Control borders | `--rule-strong` | graphite-5 | graphite-9 |
+| Role                               | Token              | Light                       | Dark                  |
+| ---------------------------------- | ------------------ | --------------------------- | --------------------- |
+| Drafting table (behind everything) | `--surface-app`    | graphite-2 `#edf0f4`        | graphite-13 `#101214` |
+| Panels, shelves, cards             | `--surface-panel`  | graphite-1 `#f4f7fb`        | graphite-12 `#15171a` |
+| Sheet and chart surface            | `--surface-canvas` | graphite-0 `#fafcfe`        | graphite-11 `#1c1e21` |
+| Inputs, empty shelf wells          | `--surface-sunken` | graphite-3                  | graphite-13           |
+| Menus, tooltips                    | `--surface-raised` | `#ffffff`                   | graphite-10           |
+| Primary text                       | `--ink-1`          | graphite-11                 | graphite-2            |
+| Secondary text, axis titles        | `--ink-2`          | graphite-8 (6.9:1 on panel) | graphite-5 (9.6:1)    |
+| Tertiary text                      | `--ink-3`          | `#66696c` (5.1:1 on panel)  | graphite-6 (6.3:1)    |
+| Region hairlines                   | `--rule`           | graphite-4                  | graphite-10           |
+| Control borders                    | `--rule-strong`    | graphite-5                  | graphite-9            |
 
 All text tokens clear WCAG AA (4.5:1) on every surface they sit on.
 
@@ -66,27 +66,27 @@ Vermilion and the critical status red are close in hue. That is acceptable becau
 
 Fixed order. Assign slots in sequence and never cycle. **The order is the colour-blind safety mechanism: do not reorder it.**
 
-| Slot | Name | Light | Dark |
-|---|---|---|---|
-| 1 | cobalt | `#325ac2` | `#5981e0` |
-| 2 | viridian | `#0d8f73` | `#23aa8a` |
-| 3 | ochre | `#d79700` | `#cd9219` |
-| 4 | plum | `#a43687` | `#c35aa4` |
-| 5 | moss | `#679725` | `#73a434` |
-| 6 | cerulean | `#3bacda` | `#45a8d2` |
-| 7 | rust | `#ba4e25` | `#cf6139` |
-| 8 | heather | `#aa84d4` | `#ad87d7` |
+| Slot  | Name     | Light      | Dark       |
+| ----- | -------- | ---------- | ---------- |
+| 1     | cobalt   | `#325ac2`  | `#5981e0`  |
+| 2     | viridian | `#0d8f73`  | `#23aa8a`  |
+| 3     | ochre    | `#d79700`  | `#cd9219`  |
+| 4     | plum     | `#a43687`  | `#c35aa4`  |
+| 5     | moss     | `#679725`  | `#73a434`  |
+| 6     | cerulean | `#3bacda`  | `#45a8d2`  |
+| 7     | rust     | `#ba4e25`  | `#cf6139`  |
+| 8     | heather  | `#aa84d4`  | `#ad87d7`  |
 | Other | graphite | graphite-6 | graphite-7 |
 
 How it was chosen: eight hues were set in OKLCH, then all 40,320 orderings were scored with the `dataviz` skill's validator. The chosen order is among the best for minimum adjacent colour-blind separation in both modes, and its first three slots also pass the all-pairs test. Results (OKLab ΔE×100, Machado 2009 protan/deutan simulation):
 
-| Check | Light (on `#fafcfe`) | Dark (on `#1c1e21`) |
-|---|---|---|
-| Lightness band, chroma floor | pass | pass |
-| Worst adjacent CVD ΔE (target ≥ 8) | 13.2 | 11.2 |
-| Worst adjacent normal-vision ΔE (floor ≥ 15) | 22.2 | 19.4 |
-| Slots 1–3 all-pairs CVD ΔE | 13.2 | 11.2 |
-| Contrast ≥ 3:1 vs surface | ochre, cerulean and heather fall below: relief needed | all pass |
+| Check                                        | Light (on `#fafcfe`)                                  | Dark (on `#1c1e21`) |
+| -------------------------------------------- | ----------------------------------------------------- | ------------------- |
+| Lightness band, chroma floor                 | pass                                                  | pass                |
+| Worst adjacent CVD ΔE (target ≥ 8)           | 13.2                                                  | 11.2                |
+| Worst adjacent normal-vision ΔE (floor ≥ 15) | 22.2                                                  | 19.4                |
+| Slots 1–3 all-pairs CVD ΔE                   | 13.2                                                  | 11.2                |
+| Contrast ≥ 3:1 vs surface                    | ochre, cerulean and heather fall below: relief needed | all pass            |
 
 Rules that follow:
 
@@ -117,14 +117,14 @@ Gridlines `--chart-grid` (hairline, recessive), baseline `--chart-axis`, tick la
 
 Mono is for things that are code: pill expressions (`SUM(Sales)`, `YEAR(Order Date)`), calculated-field formulas, and the `calc` tag. Field names in the data pane are plain sans, so mono is not used as decoration.
 
-| Token | Size | Use |
-|---|---|---|
-| `--text-xs` | 11px | axis ticks, section labels in caps, status bar |
-| `--text-sm` | 12px | pills, field list, buttons, tooltips |
-| `--text-md` | 13px | UI body |
-| `--text-lg` | 15px | panel titles |
-| `--text-xl` | 18px | sheet title |
-| `--text-xxl` | 22px | dashboard title, empty states |
+| Token        | Size | Use                                            |
+| ------------ | ---- | ---------------------------------------------- |
+| `--text-xs`  | 11px | axis ticks, section labels in caps, status bar |
+| `--text-sm`  | 12px | pills, field list, buttons, tooltips           |
+| `--text-md`  | 13px | UI body                                        |
+| `--text-lg`  | 15px | panel titles                                   |
+| `--text-xl`  | 18px | sheet title                                    |
+| `--text-xxl` | 22px | dashboard title, empty states                  |
 
 13px is the UI body size on purpose: this is a dense tool, like an IDE. Line height is `--leading-ui` 1.4, or 1.2 for titles. Weights are 400, 500 and 600. Caps labels use `--tracking-caps` 0.06em and appear only on panel and section headings. Numbers in tables, axes and the status bar use `font-variant-numeric: tabular-nums`.
 
@@ -157,14 +157,14 @@ Pane widths and bar heights are tokens (`--pane-data-w`, `--topbar-h` and so on)
 
 **Field pills**
 
-| | Discrete | Continuous |
-|---|---|---|
-| Shape | outlined, canvas fill | filled, `--pill-continuous-bg` |
-| Border | `--pill-discrete-border` (ink) | `--pill-continuous-border` (cobalt) |
-| Text | mono, ink | mono, cobalt-800 |
-| Aggregation | none | `SUM` / `AGG` at 75% opacity, then `(Field)` |
+|             | Discrete                       | Continuous                                   |
+| ----------- | ------------------------------ | -------------------------------------------- |
+| Shape       | outlined, canvas fill          | filled, `--pill-continuous-bg`               |
+| Border      | `--pill-discrete-border` (ink) | `--pill-continuous-border` (cobalt)          |
+| Text        | mono, ink                      | mono, cobalt-800                             |
+| Aggregation | none                           | `SUM` / `AGG` at 75% opacity, then `(Field)` |
 
-Type icons, at 12–14px: text lines for strings, a calendar for dates, a pin for geography, a ruler with a trend line for numbers, and a script *f* for calculations. Measures tint their icon cobalt. Dimensions keep `--ink-3`.
+Type icons, at 12–14px: text lines for strings, a calendar for dates, a pin for geography, a ruler with a trend line for numbers, and a script _f_ for calculations. Measures tint their icon cobalt. Dimensions keep `--ink-3`.
 
 **States shown in the mock:** a hovered field (`--surface-hover`), a field being dragged (40% opacity in the list plus a floating ghost pill), an active drop target (vermilion border, a 3px vermilion halo at 18%, a vermilion-wash header and an insertion line), the selected encoding (`--surface-selected`), a hovered mark (outline and tooltip), and the active sheet tab (2px ink top rule on the canvas colour).
 
@@ -187,15 +187,18 @@ Light is the default. Dark follows the OS unless the root element has `data-them
 ## Using the tokens
 
 ```css
-@import "../ui/theme/tokens.css";
-@import "../ui/theme/base.css";
+@import '../ui/theme/tokens.css';
+@import '../ui/theme/base.css';
 
-.shelf { background: var(--surface-panel); border-bottom: var(--hairline) solid var(--rule); }
+.shelf {
+  background: var(--surface-panel);
+  border-bottom: var(--hairline) solid var(--rule);
+}
 ```
 
 ```ts
-import { seriesColors, sequential } from "../ui/theme/tokens";
-const colors = seriesColors(segments.length, mode, "adjacent");
+import { seriesColors, sequential } from '../ui/theme/tokens';
+const colors = seriesColors(segments.length, mode, 'adjacent');
 ```
 
 Before shipping a palette change, re-run the `dataviz` validator on both modes and `node src/ui/theme/check-tokens.mjs`, then update the tables above.
