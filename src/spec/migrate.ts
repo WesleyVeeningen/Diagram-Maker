@@ -11,15 +11,20 @@ export interface Migration {
     to: number;
     up(raw: unknown): unknown;
     // Shapes the file keeps in more than one place get a hook of their own, so a migration
-    // that changes one can't miss a copy. Each runs after `up`, on every copy at the places
-    // the current spec keeps them (see FILTERS and SET_DEFINITIONS). A migration that also
-    // moves them somewhere else does that in `up`.
+    // that changes one can't miss a copy. Each runs after `up` on every `Filter` (sheets and
+    // story point patches) or `SetDefinition` (set fields and story points); see FILTERS and
+    // SET_DEFINITIONS. Data source filters are another shape, and conditions they share
+    // with `Filter` are lifted in `up`. So is anything a migration moves somewhere else.
     filter?(raw: unknown): unknown;
     setDefinition?(raw: unknown): unknown;
 }
 
 // Where a path step goes: a key, every item of an array, or every value of a record
 type Step = string | '[]' | '{}';
+
+// The paths below are where the current version keeps these shapes. A version that moves
+// them must key the tables by version instead of editing them, or the hooks of migrations
+// that already shipped would look in the wrong place.
 
 // Filters: on sheets, and in the patches story points lay over sheets
 const FILTERS: Step[][] = [

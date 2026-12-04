@@ -72,7 +72,9 @@ export interface NewSheet {
 // Adds a blank sheet at the end of the tab order
 export function addSheet(workbook: Workbook, options: NewSheet): Workbook {
     getDataSource(workbook, options.dataSourceId);
-    const taken = [...workbook.sheets, ...workbook.dashboards].map((item) => item.id);
+    const taken = [...workbook.sheets, ...workbook.dashboards, ...(workbook.stories ?? [])].map(
+        (item) => item.id,
+    );
     const id = options.id ?? nextId('sheet', taken);
     if (taken.includes(id)) throw new SpecError(`Id "${id}" is already used`);
 

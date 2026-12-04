@@ -116,6 +116,29 @@ describe('stories', () => {
         expect(removeStory(wb, 'story1').dashboards[0].actions).toEqual([]);
     });
 
+    it('removing a story removes the navigation buttons aimed at it', () => {
+        const wb = withStory();
+        const button = {
+            node: {
+                id: 'n9',
+                type: 'item' as const,
+                item: { kind: 'navigation' as const, target: 'story1', label: 'Story' },
+            },
+            x: 0,
+            y: 0,
+            width: 120,
+            height: 32,
+        };
+        const withButton = {
+            ...wb,
+            dashboards: wb.dashboards.map((d) => ({ ...d, floating: [button] })),
+        };
+        expectValid(withButton);
+        const removed = removeStory(withButton, 'story1');
+        expect(removed.dashboards[0].floating).toEqual([]);
+        expectValid(removed);
+    });
+
     it('offers sheets and dashboards as point targets, never stories', () => {
         expect(pointTargets(withStory()).map((t) => t.id)).toEqual([
             'sheet1',

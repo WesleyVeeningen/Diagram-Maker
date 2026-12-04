@@ -324,6 +324,9 @@ test('stories: build, caption, reorder, update, save, reopen and play', async ({
     );
     await reopened.keyboard.press('Escape');
     await expect(reopened.getByTestId('open-problems-list')).toHaveCount(0);
+    // The list follows the workbook: undoing the open takes the problem away
+    await reopened.keyboard.press('ControlOrMeta+z');
+    await expect(reopened.getByTestId('open-problems')).toHaveCount(0);
     await reopened.close();
 
     // 8. Share as .dmwx and play it in the viewer, stepping with the arrow keys

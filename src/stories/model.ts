@@ -10,6 +10,7 @@ import {
     type Id,
     type NavigatorStyle,
     nextId,
+    removeDashboardItems,
     type PointState,
     type Scalar,
     type Story,
@@ -120,17 +121,22 @@ export function renameStory(workbook: Workbook, storyId: Id, name: string): Work
     return updateStory(workbook, storyId, (s) => (s.name === name ? s : { ...s, name }));
 }
 
-// Removes the story, and the go-to actions that went to it, like removing a sheet does
+// Removes the story, and the go-to actions and navigation buttons that went to it, like
+// removing a sheet does
 export function removeStory(workbook: Workbook, storyId: Id): Workbook {
     if (!isStory(workbook, storyId)) throw new Error(`Unknown story "${storyId}"`);
     const goesHere = (action: Workbook['dashboards'][number]['actions'][number]) =>
         action.kind === 'goToSheet' && action.target === storyId;
+    const withoutButtons = removeDashboardItems(
+        workbook,
+        (item) => item.kind === 'navigation' && item.target === storyId,
+    );
     return {
         ...withStories(
-            workbook,
+            withoutButtons,
             storiesOf(workbook).filter((s) => s.id !== storyId),
         ),
-        dashboards: workbook.dashboards.map((dashboard) =>
+        dashboards: withoutButtons.dashboards.map((dashboard) =>
             dashboard.actions.some(goesHere)
                 ? { ...dashboard, actions: dashboard.actions.filter((a) => !goesHere(a)) }
                 : dashboard,

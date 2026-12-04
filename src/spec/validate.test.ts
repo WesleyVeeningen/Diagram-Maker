@@ -584,5 +584,75 @@ describe('validate', () => {
                 },
             ]);
         });
+
+        it('checks what a point lays over the workbook, as warnings', () => {
+            const wb = storyWorkbook();
+            const story = wb.stories![0];
+            const [first, second] = story.points;
+            const filter = first.state.filters.sheet1.set[0];
+            const broken: Workbook = {
+                ...wb,
+                stories: [
+                    {
+                        ...story,
+                        points: [
+                            {
+                                ...first,
+                                state: {
+                                    ...first.state,
+                                    filters: {
+                                        sheet1: {
+                                            set: [{ ...filter, field: 'ghost' }],
+                                            removed: [],
+                                        },
+                                        // Gone sheets are skipped when the point shows
+                                        sheet9: {
+                                            set: [{ ...filter, field: 'ghost' }],
+                                            removed: [],
+                                        },
+                                    },
+                                },
+                            },
+                            {
+                                ...second,
+                                state: {
+                                    ...second.state,
+                                    parameters: { top_n: 'ten', gone: 1 },
+                                    sets: {
+                                        orders: {
+                                            top_customers: {
+                                                kind: 'topN',
+                                                direction: 'top',
+                                                n: 3,
+                                                by: 'ghost',
+                                                aggregation: 'sum',
+                                            },
+                                        },
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                ],
+            };
+            const state = (i: number) => ['stories', 0, 'points', i, 'state'];
+            expect(validate(broken)).toEqual([
+                {
+                    severity: 'warning',
+                    message: 'Unknown field "ghost"',
+                    path: [...state(0), 'filters', 'sheet1', 'set', 0, 'field'],
+                },
+                {
+                    severity: 'warning',
+                    message: "Value doesn't match the parameter's type integer",
+                    path: [...state(1), 'parameters', 'top_n'],
+                },
+                {
+                    severity: 'warning',
+                    message: 'Unknown field "ghost"',
+                    path: [...state(1), 'sets', 'orders', 'top_customers', 'definition', 'by'],
+                },
+            ]);
+        });
     });
 });

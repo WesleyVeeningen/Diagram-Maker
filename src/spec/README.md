@@ -69,7 +69,7 @@ wb = setAggregation(wb, 'sheet1', 'p2', 'avg');
 
 Stories (#77) were added as an optional key, so files with and without them are both version 1.
 
-Filters and set definitions are kept in more than one place: on sheets and data sources, and in the state of story points. A migration that changes their shape does so in its `filter` or `setDefinition` hook rather than in `up`: `migrate` runs the hook on every copy, so no copy is missed.
+Filters and set definitions are kept in more than one place: on sheets and set fields, and in the state of story points. A migration that changes their shape does so in its `filter` or `setDefinition` hook rather than in `up`, and `migrate` runs the hook on every `Filter` and `SetDefinition` in the file. Data source filters are a different shape: when a change to a condition reaches them too, `up` lifts them.
 
 ## Changing the spec
 
@@ -78,7 +78,7 @@ The spec is the contract for seven parallel modules, so changes go through a PR 
 1. Change the zod schema. Prefer **additive** changes: a new optional key or a new union member. Old files stay valid, so no version bump is needed.
 2. A change that makes old files invalid (renaming or removing a key, changing a shape) needs:
    - `CURRENT_VERSION` + 1 in `workbook.ts`,
-   - a `Migration` from the old version in `migrations` (`migrate.ts`), working on raw JSON, with a test that opens an old file. A change to filters or set definitions goes in the migration's `filter` / `setDefinition` hook, so story points are lifted too,
+   - a `Migration` from the old version in `migrations` (`migrate.ts`), working on raw JSON, with a test that opens an old file. A change to `Filter` or `SetDefinition` goes in the migration's `filter` / `setDefinition` hook, so story points are lifted too,
    - never an edit to a migration that already shipped.
 3. Add or update a helper for every new user action, with unit tests.
 4. Add the rule to `validate()` when the schema can't express it.

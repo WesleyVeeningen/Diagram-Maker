@@ -1,9 +1,9 @@
 // Save and Open for .dmw workbooks (src/workbook): the spec as JSON, no data. Opening one
 // replaces the workbook as one undo step, so a wrong file is one Undo away. The data stays
 // in the session: open the data file first, then the workbook that uses it.
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { download } from '../../export/download.ts';
-import type { Diagnostic, Workbook } from '../../spec/index.ts';
+import { validate, type Workbook } from '../../spec/index.ts';
 import { Problems } from '../../viewer/Problems.tsx';
 import { openWorkbook, saveWorkbook } from '../../workbook/index.ts';
 import { useEditor, useEditorStore } from '../context.ts';
@@ -30,12 +30,12 @@ export function WorkbookFiles() {
     const hasWork = useEditor((s) => s.workbook.sheets.length > 0);
     const inputRef = useRef<HTMLInputElement>(null);
     const [problem, setProblem] = useState<string>();
-    // What validate() found in the file opened last (it opens anyway, as in the viewer), and
-    // which open that was, so every file starts with the list closed
-    const [opened, setOpened] = useState<{ count: number; diagnostics: Diagnostic[] }>({
-        count: 0,
-        diagnostics: [],
-    });
+    // After a file opens (with problems or not) the editor shows what validate() finds, kept
+    // up to date as the workbook changes, so fixing a problem or undoing the open clears it.
+    // `opens` counts the files opened, so each one starts with the list closed.
+    const [opens, setOpens] = useState(0);
+    const workbook = useEditor((s) => s.workbook);
+    const diagnostics = useMemo(() => (opens > 0 ? validate(workbook) : []), [opens, workbook]);
 
     function save() {
         const workbook = store.getState().workbook;
@@ -53,7 +53,7 @@ export function WorkbookFiles() {
             return;
         }
         setProblem(undefined);
-        setOpened((o) => ({ count: o.count + 1, diagnostics: result.diagnostics }));
+        setOpens((count) => count + 1);
         const current = store.getState().workbook;
         const loaded = new Set(current.dataSources.map((d) => d.id));
         const missing = result.value.dataSources.filter((d) => !loaded.has(d.id));
@@ -93,11 +93,11 @@ export function WorkbookFiles() {
     return (
         <div className="dm-files" role="group" aria-label="Workbook file">
             {problem ? (
-                <span className="dm-files-problem" role="status">
+                <span className="dm-files-problem" role="status" title={problem}>
                     {problem}
                 </span>
             ) : null}
-            <Problems key={opened.count} diagnostics={opened.diagnostics} testId="open-problems" />
+            <Problems key={opens} diagnostics={diagnostics} testId="open-problems" />
             <label className="dm-btn" title={`Open a .dmw workbook (${modKey}O)`}>
                 Open
                 <input
