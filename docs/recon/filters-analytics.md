@@ -19,9 +19,9 @@ Each step only sees the rows or marks that survive the steps above it.
    - Top N / Bottom N and "by formula" conditions on a dimension filter.
    - Computed sets (top-N and condition sets).
    - `{FIXED ...}` level of detail expressions.
-   - **[unverified]** The order *inside* this step (e.g. whether a Top N filter can see a FIXED result that was itself filtered) is not documented. Treat them as evaluated against the same input: the output of step 3.
+   - **[unverified]** The order _inside_ this step (e.g. whether a Top N filter can see a FIXED result that was itself filtered) is not documented. Treat them as evaluated against the same input: the output of step 3.
 5. **Dimension filters.** The "General" tab of a filter on a discrete dimension: picked list, wildcard match, relative date, date range on a dimension. Also action filters and filters on sets used as filters.
-6. **Data blending, INCLUDE and EXCLUDE LOD expressions.** Secondary data sources are aggregated at the linking fields and joined in. `{INCLUDE ...}` and `{EXCLUDE ...}` are computed here, so they *do* respect dimension filters.
+6. **Data blending, INCLUDE and EXCLUDE LOD expressions.** Secondary data sources are aggregated at the linking fields and joined in. `{INCLUDE ...}` and `{EXCLUDE ...}` are computed here, so they _do_ respect dimension filters.
    - **[unverified]** Whether blending happens strictly before INCLUDE/EXCLUDE or in parallel. The help diagram places them in one box.
 7. **Measure filters.** Filters on an aggregated measure (`SUM(Sales) >= 1000`), applied in the `HAVING` clause at the level of detail of the view.
 8. **Forecasts, table calculations, clusters and totals.** All work on the aggregated result set (the marks), not on rows.
@@ -29,7 +29,7 @@ Each step only sees the rows or marks that survive the steps above it.
    - Grand totals and subtotals.
    - Forecasts.
    - Clusters. **[unverified]** The help diagram lists clustering in this step; exact ordering relative to table calcs isn't documented.
-9. **Table calculation filters.** A filter on a table calculation field. It *hides* marks after every table calc is computed. Running totals, ranks and percent-of-total values are not recomputed.
+9. **Table calculation filters.** A filter on a table calculation field. It _hides_ marks after every table calc is computed. Running totals, ranks and percent-of-total values are not recomputed.
 10. **Trend lines and reference lines.** Drawn last, from the marks that are still in the view.
 
 Side notes:
@@ -97,7 +97,7 @@ Data for all examples: a Superstore-style table with `Region`, `Category`, `Cust
 
 View: `Customer` on Rows, `SUM(Sales)`. Filter A: `Customer` Top 10 by `SUM(Sales)`. Filter B: `Region = East`.
 
-- Top N (step 4) picks the 10 biggest customers *across all regions*.
+- Top N (step 4) picks the 10 biggest customers _across all regions_.
 - The Region filter (step 5) then removes the ones not in East.
 - Result: maybe 3 rows, not the 10 biggest East customers.
 
@@ -155,20 +155,20 @@ Both remove rows for every sheet. The difference is timing:
 
 ## 3. Filter types in detail
 
-| Filter | Where set | Step | Notes |
-|---|---|---|---|
-| Extract | Extract dialog → Add filter | 1 | Can also limit to Top N rows or a sample. Also "aggregate data for visible dimensions" and "hide unused fields". |
-| Data source | Data source page → Filters | 2 | Same UI as a dimension or measure filter. Applies to every sheet on the source. |
-| Context | Right click pill → Add to Context | 3 | Any dimension filter can be promoted. Pill turns grey and sorts to the top of the Filters shelf. |
-| Top N / conditional | Dimension filter → Top / Condition tab | 4 | Top: Top or Bottom N, by field + aggregation, N can be a parameter. Condition: by field (`SUM(Sales) > 1000`) or by formula. |
-| Dimension (general) | Dimension filter → General tab | 5 | Select from list / custom value list / use all. "Exclude" toggle inverts it. |
-| Wildcard | Dimension filter → Wildcard tab | 5 | See 3.1. |
-| Relative date | Date filter → Relative dates | 5 | See 3.2. |
-| Date range | Date filter → Range of dates / Starting / Ending | 5 | Continuous date. Inclusive on both ends. |
-| Measure | Drag a measure to Filters | 7 | Pick aggregation first (Sum, Avg, …, or "All values" for row level, which is then a step 5 row filter **[unverified]**). |
-| Range | Measure filter → Range of values / At least / At most / Special | 7 (or 5 for row level) | See 3.3. |
-| Table calc | Drag a table calc field to Filters | 9 | Hides marks only. |
-| Action | Dashboard filter actions | 5 | Behaves as a dimension filter on the target sheet. |
+| Filter              | Where set                                                       | Step                   | Notes                                                                                                                        |
+| ------------------- | --------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Extract             | Extract dialog → Add filter                                     | 1                      | Can also limit to Top N rows or a sample. Also "aggregate data for visible dimensions" and "hide unused fields".             |
+| Data source         | Data source page → Filters                                      | 2                      | Same UI as a dimension or measure filter. Applies to every sheet on the source.                                              |
+| Context             | Right click pill → Add to Context                               | 3                      | Any dimension filter can be promoted. Pill turns grey and sorts to the top of the Filters shelf.                             |
+| Top N / conditional | Dimension filter → Top / Condition tab                          | 4                      | Top: Top or Bottom N, by field + aggregation, N can be a parameter. Condition: by field (`SUM(Sales) > 1000`) or by formula. |
+| Dimension (general) | Dimension filter → General tab                                  | 5                      | Select from list / custom value list / use all. "Exclude" toggle inverts it.                                                 |
+| Wildcard            | Dimension filter → Wildcard tab                                 | 5                      | See 3.1.                                                                                                                     |
+| Relative date       | Date filter → Relative dates                                    | 5                      | See 3.2.                                                                                                                     |
+| Date range          | Date filter → Range of dates / Starting / Ending                | 5                      | Continuous date. Inclusive on both ends.                                                                                     |
+| Measure             | Drag a measure to Filters                                       | 7                      | Pick aggregation first (Sum, Avg, …, or "All values" for row level, which is then a step 5 row filter **[unverified]**).     |
+| Range               | Measure filter → Range of values / At least / At most / Special | 7 (or 5 for row level) | See 3.3.                                                                                                                     |
+| Table calc          | Drag a table calc field to Filters                              | 9                      | Hides marks only.                                                                                                            |
+| Action              | Dashboard filter actions                                        | 5                      | Behaves as a dimension filter on the target sheet.                                                                           |
 
 ### 3.1 Wildcard
 
@@ -211,23 +211,23 @@ The pane is a drag-and-drop palette in three groups. Each item drops onto a targ
 
 ### 4.1 Summarize
 
-| Item | What it adds |
-|---|---|
-| Constant Line | Reference line at a fixed value. |
-| Average Line | Reference line at the average of the measure. |
-| Median with Quartiles | Median line plus a distribution band from Q1 to Q3. |
-| Box Plot | Box (Q1–Q3), median line, whiskers. |
-| Totals | Grand totals / subtotals / column / row totals, same as the Analysis menu. |
+| Item                  | What it adds                                                               |
+| --------------------- | -------------------------------------------------------------------------- |
+| Constant Line         | Reference line at a fixed value.                                           |
+| Average Line          | Reference line at the average of the measure.                              |
+| Median with Quartiles | Median line plus a distribution band from Q1 to Q3.                        |
+| Box Plot              | Box (Q1–Q3), median line, whiskers.                                        |
+| Totals                | Grand totals / subtotals / column / row totals, same as the Analysis menu. |
 
 ### 4.2 Model
 
-| Item | What it adds |
-|---|---|
-| Average with 95% CI | Average line with a confidence band. |
-| Median with 95% CI | Median line with a confidence band. |
-| Trend Line | Fitted model (see 4.5). |
-| Forecast | Projected values (see 4.7). |
-| Cluster | k-means groups as a color dimension (see 4.8). |
+| Item                | What it adds                                   |
+| ------------------- | ---------------------------------------------- |
+| Average with 95% CI | Average line with a confidence band.           |
+| Median with 95% CI  | Median line with a confidence band.            |
+| Trend Line          | Fitted model (see 4.5).                        |
+| Forecast            | Projected values (see 4.7).                    |
+| Cluster             | k-means groups as a color dimension (see 4.8). |
 
 ### 4.3 Custom
 
