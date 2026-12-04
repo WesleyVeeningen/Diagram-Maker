@@ -84,8 +84,9 @@ describe('§2.1 Top N runs before a dimension filter', () => {
 });
 
 describe('§2.2 step 4 ignores dimension filters unless they are in context', () => {
-    // The recon uses {FIXED [Region] : SUM([Sales])}. FIXED LODs are #24; a condition filter
-    // ("Region where SUM(Sales) >= 1000") runs at the same step 4 and shows the same rule.
+    // The recon uses {FIXED [Region] : SUM([Sales])}, which src/calc/lod/orders.test.ts runs
+    // (#24). A condition filter ("Region where SUM(Sales) >= 1000") runs at the same step 4
+    // and shows the same rule.
     const regionsOver1000: Filter = {
         id: 'f1',
         field: 'region',
@@ -111,8 +112,6 @@ describe('§2.2 step 4 ignores dimension filters unless they are in context', ()
         });
         expect(rows.map((row) => row.d0)).toEqual(['West']);
     });
-
-    it.todo('FIXED ignores the Category filter, EXCLUDE respects it (needs LODs, #24)');
 });
 
 describe('§2.3 percent of total: dimension filter vs table calc filter', () => {

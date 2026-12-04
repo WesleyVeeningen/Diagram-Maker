@@ -163,15 +163,13 @@ describe('calculated fields in compile()', () => {
         ]);
     });
 
-    it('reports calc errors on the pill that uses the calc', () => {
+    it('compiles pills on LOD and table calc calcs without errors', () => {
         expect(
             diagnosticsOf({
                 rows: [{ id: 'p1', field: 'lod', aggregation: 'sum' }],
                 columns: [{ id: 'p2', field: 'running', aggregation: 'agg' }],
             }),
-        ).toEqual([
-            'error rows.0: "Region Sales": Level of detail expressions aren\'t supported yet.',
-        ]);
+        ).toEqual([]);
     });
 
     it('only reads an aggregate calc as AGG, and only an aggregate calc as AGG', () => {

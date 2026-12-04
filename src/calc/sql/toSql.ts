@@ -13,6 +13,7 @@ import type { CalcField, Field, Parameter } from '../../spec/index.ts';
 import type { BinaryExpr, CallExpr, Diagnostic, Expr, FieldRef, Span } from '../ast.ts';
 import { check, type CalcType, type CheckEnv, type Checked, type Level } from '../checker.ts';
 import { findFunction, type ParamType } from '../functions.ts';
+import { lodToken } from '../lod/token.ts';
 import { parse } from '../parser.ts';
 import { addDaysSql, type DateType, type WeekStart } from './dates.ts';
 import { callSql, CalcSpanError, type SqlArg } from './functions.ts';
@@ -35,6 +36,17 @@ export interface SqlScope {
     dataSourceName?: string;
     // SQL for one row's value of a field that isn't a calc. Defaults to readColumn.
     readField?: (field: Exclude<Field, CalcField>) => { sql: string } | { error: string };
+    // Level of detail expressions (src/calc/lod, #24) take over nodes through this. It sees
+    // every node first; undefined means "compile it the usual way".
+    translate?: (expr: Expr, translator: NodeTranslator) => string | undefined;
+}
+
+// What translate() gets: the checked formula the node belongs to (an inlined calc has its
+// own), and a way to compile other nodes of it with the same scope
+export interface NodeTranslator {
+    readonly checked: Checked;
+    readonly scope: SqlScope;
+    visit(expr: Expr): string;
 }
 
 export type SqlResult =
@@ -51,7 +63,7 @@ export function readColumn(field: Exclude<Field, CalcField>): { sql: string } | 
     return { error: `[${field.name}] can't be used in a calculation yet.` };
 }
 
-function checkEnv(scope: SqlScope, fieldId?: string): CheckEnv {
+export function checkEnv(scope: SqlScope, fieldId?: string): CheckEnv {
     return {
         fields: scope.fields,
         parameters: scope.parameters,
@@ -78,12 +90,17 @@ export function toSql(checked: Checked, scope: SqlScope): SqlResult {
     return new Translator(checked, scope, new Map(), []).run();
 }
 
+// One node of a checked formula, like the body of an LOD, compiled on its own
+export function exprToSql(checked: Checked, expr: Expr, scope: SqlScope): SqlResult {
+    return new Translator(checked, scope, new Map(), []).run(expr);
+}
+
 // A calculated field compiled while compiling another, so every use inlines the same SQL
 type CalcCache = Map<string, { sql: string } | { error: string }>;
 
-class Translator {
-    private checked: Checked;
-    private scope: SqlScope;
+class Translator implements NodeTranslator {
+    readonly checked: Checked;
+    readonly scope: SqlScope;
     private cache: CalcCache;
     // Calcs being compiled right now, outermost first, to stop a cycle the checker missed
     private stack: string[];
@@ -95,16 +112,18 @@ class Translator {
         this.stack = stack;
     }
 
-    run(): SqlResult {
+    run(root: Expr = this.checked.ast): SqlResult {
         try {
-            const sql = this.visit(this.checked.ast);
+            const sql = this.visit(root);
             if (sql.length > MAX_SQL_LENGTH) {
-                throw new CalcSpanError('This calculation is too complex.', this.checked.ast);
+                throw new CalcSpanError('This calculation is too complex.', root);
             }
-            return { ok: true, sql, dataType: this.checked.dataType, level: this.checked.level };
+            const info = this.checked.info.get(root);
+            const dataType = info?.dataType ?? this.checked.dataType;
+            return { ok: true, sql, dataType, level: info?.level ?? this.checked.level };
         } catch (error) {
             if (!(error instanceof CalcSqlError)) throw error;
-            const span = error instanceof CalcSpanError ? error.span : this.checked.ast;
+            const span = error instanceof CalcSpanError ? error.span : root;
             const diagnostic: Diagnostic = {
                 severity: 'error',
                 message: error.message,
@@ -135,7 +154,9 @@ class Translator {
         }
     }
 
-    private visit(expr: Expr): string {
+    visit(expr: Expr): string {
+        const custom = this.scope.translate?.(expr, this);
+        if (custom !== undefined) return custom;
         switch (expr.kind) {
             case 'number':
                 return this.at(expr, () => numberLiteral(expr.value, expr.isInteger));
@@ -187,8 +208,8 @@ class Translator {
                 return `CASE ${this.visit(expr.subject)} ${whens}${otherwise} END`;
             }
             case 'lod':
-                // TODO(#24): FIXED, INCLUDE and EXCLUDE plan their own CTEs
-                throw new CalcSpanError("Level of detail expressions aren't supported yet.", expr);
+                // A column the compiler joins in later (src/calc/lod)
+                return lodToken(expr, this);
         }
     }
 
