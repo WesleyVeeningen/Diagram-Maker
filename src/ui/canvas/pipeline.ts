@@ -11,7 +11,7 @@
 import { assemble, compile, type PaneGrid, type Row } from '../../compiler/index.ts';
 import { isAbortError } from '../../data/index.ts';
 import { fromPaneGrid, type RenderInput } from '../../render/index.ts';
-import type { DataSource, Diagnostic, Sheet } from '../../spec/index.ts';
+import type { DataSource, Diagnostic, Parameter, Sheet } from '../../spec/index.ts';
 
 export interface View {
     sheetId: string;
@@ -38,7 +38,8 @@ export interface PipelineOptions {
 }
 
 export interface ViewPipeline {
-    update(sheet: Sheet, dataSource: DataSource): void;
+    // parameters: the workbook's, whose current values calcs read (#22)
+    update(sheet: Sheet, dataSource: DataSource, parameters?: Parameter[]): void;
     readonly state: ViewState;
     dispose(): void;
 }
@@ -93,7 +94,7 @@ export function createViewPipeline(options: PipelineOptions): ViewPipeline {
             return state;
         },
 
-        update(sheet, dataSource) {
+        update(sheet, dataSource, parameters = []) {
             cancelPending();
             const revision = state.revision + 1;
             state = { ...state, revision };
@@ -101,7 +102,7 @@ export function createViewPipeline(options: PipelineOptions): ViewPipeline {
             const last = state.view?.sheetId === sheet.id ? state.view : undefined;
 
             // 1. Compile. Pure and fast, so it runs right away.
-            const compiled = compile(sheet, dataSource);
+            const compiled = compile(sheet, dataSource, { parameters });
             if (!compiled.ok) {
                 set({ phase: 'invalid', view: last, diagnostics: compiled.diagnostics }, revision);
                 return;
