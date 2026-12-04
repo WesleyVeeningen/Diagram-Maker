@@ -11,6 +11,7 @@ import { ConnectPane, FileDropOverlay, Landing } from '../canvas/Landing.tsx';
 import { SheetView } from '../canvas/SheetView.tsx';
 import { createDataSession, DataSessionContext, type DataSession } from '../canvas/session.ts';
 import { EditorContext, useEditor, useEditorStore } from '../context.ts';
+import { DashboardEditor } from '../dashboard/DashboardEditor.tsx';
 import { DragLayer } from '../dnd/DragLayer.tsx';
 import { FilterDialogProvider, QuickFilters } from '../filters/index.ts';
 import { activeSheet, sheetSource } from '../lookups.ts';
@@ -34,13 +35,20 @@ function Editor() {
 
     const sheet = activeSheet(workbook, activeId);
     const dataSource = sheet ? sheetSource(workbook, sheet) : workbook.dataSources[0];
+    const dashboard = workbook.dashboards.find((d) => d.id === activeId);
 
     return (
         <DragLayer>
             <div className={specOpen ? 'dm-app has-spec' : 'dm-app'}>
                 <TopBar specOpen={specOpen} onToggleSpec={() => setSpecOpen((open) => !open)} />
-                {dataSource ? <DataPane dataSource={dataSource} /> : <ConnectPane />}
-                {sheet && dataSource ? (
+                {dashboard ? (
+                    <DashboardEditor key={dashboard.id} dashboard={dashboard} />
+                ) : dataSource ? (
+                    <DataPane dataSource={dataSource} />
+                ) : (
+                    <ConnectPane />
+                )}
+                {dashboard ? null : sheet && dataSource ? (
                     <FilterDialogProvider sheet={sheet} dataSource={dataSource}>
                         <div className="dm-cards" aria-label="Pages, filters and marks">
                             <PagesCard sheet={sheet} dataSource={dataSource} />
