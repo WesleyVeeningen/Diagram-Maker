@@ -70,16 +70,33 @@ describe('toSql', () => {
         expect(errorsOf('SUM(')).toHaveLength(1);
     });
 
-    it('leaves table calcs to src/calc/table-calcs and says LODs are not supported yet', () => {
+    it('leaves table calcs to src/calc/table-calcs', () => {
         expect(errorsOf('RUNNING_SUM(SUM([Sales]))')).toEqual([
             'RUNNING_SUM is a table calculation: it runs on the marks, not in SQL. @ RUNNING_SUM',
         ]);
         expect(errorsOf('SUM([Sales]) / TOTAL(SUM([Sales]))')).toEqual([
             'TOTAL is a table calculation: it runs on the marks, not in SQL. @ TOTAL',
         ]);
-        expect(errorsOf('{FIXED [Region] : SUM([Sales])}')).toEqual([
-            "Level of detail expressions aren't supported yet. @ {FIXED [Region] : SUM([Sales])}",
-        ]);
+    });
+
+    it('compiles LODs to the column src/calc/lod joins in', () => {
+        const fixed = sqlOf('{FIXED [Region] : SUM([Sales])}');
+        expect(fixed).toMatch(/^"\$lod_[0-9a-f]{16}"$/);
+        // The same LOD written differently is the same column
+        expect(sqlOf('{ fixed [region]: sum([Sales]) }')).toBe(fixed);
+        expect(sqlOf('{FIXED [Region] : AVG([Sales])}')).not.toBe(fixed);
+        expect(sqlOf('{INCLUDE [Region] : SUM([Sales])}')).toMatch(/^"\$vlod_[0-9a-f]{16}"$/);
+        expect(sqlOf('[Sales] / {FIXED [Region] : SUM([Sales])}')).toBe(
+            `("sales" / NULLIF(${fixed}, 0))`,
+        );
+    });
+
+    it('lets the scope take over any node', () => {
+        const at: SqlScope = {
+            ...scope,
+            translate: (expr) => (expr.kind === 'field' ? '"swapped"' : undefined),
+        };
+        expect(sqlOf('[Sales] + 1', at)).toBe('("swapped" + 1)');
     });
 
     it('needs date parts, week starts and formats written as text', () => {
@@ -135,9 +152,9 @@ describe('toSql', () => {
             calc('broken', 'Broken', 'SUM('),
         );
         expect(sqlOf('[Margin] * 100', at)).toBe('((("profit" / NULLIF("sales", 0))) * 100)');
-        expect(errorsOf('[Sales] / [Per Region]', at)).toEqual([
-            "[Per Region]: Level of detail expressions aren't supported yet. @ [Per Region]",
-        ]);
+        expect(sqlOf('[Sales] / [Per Region]', at)).toMatch(
+            /^\("sales" \/ NULLIF\(\("\$lod_[0-9a-f]{16}"\), 0\)\)$/,
+        );
         expect(errorsOf('[Broken] + 1', at)).toEqual([
             '[Broken] has errors in its formula. @ [Broken]',
         ]);

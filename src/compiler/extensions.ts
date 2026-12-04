@@ -9,9 +9,10 @@ import {
     type Parameter,
     type Sheet,
 } from '../spec/index.ts';
+import { addFixedLods, addViewLods, type LodStageContext } from '../calc/lod/index.ts';
 import type { TableCalcPlanner, TableCalcStage } from '../calc/table-calcs/plan.ts';
 import { setCteName, setCteSql, setCtesReadBy } from '../calc/params/index.ts';
-import { compileCalc, setEnv, type Report } from './columns.ts';
+import { calcScope, compileCalc, setEnv, type Report } from './columns.ts';
 import {
     addSorts,
     placeDataSourceFilters,
@@ -54,15 +55,19 @@ export function addSheetFilters(context: StageContext) {
 }
 
 // Step 4: FIXED LODs (#24), computed sets (#25), Top N and conditions (#21) → CTEs over ctx.
-// Calc fields and sets are reported where their fields are read (columns.ts).
+// Calc fields and sets are reported where their fields are read (columns.ts). FIXED LODs
+// are planned with the row calcs that read them (addRowCalcs).
 export function addFixedStage(context: StageContext) {
     placeMemberFilters(context);
 }
 
 // Row-level calcs (#22) and joined FIXED results (#24) → rows
 // Every row-level calc a query column reads, directly or through a bin, group or set, becomes a column of
-// the rows stage named by its id. Errors were reported when the column was made.
-export function addRowCalcs({ dataSource, parameters, stages, columns }: StageContext) {
+// the rows stage named by its id. Errors were reported when the column was made. Then every
+// FIXED the query reads becomes a step 4 CTE joined into rows (src/calc/lod); it needs the
+// row calcs in place to see which ones they read.
+export function addRowCalcs(context: StageContext) {
+    const { dataSource, parameters, stages, columns } = context;
     const added = new Set<string>();
     for (const column of columns) {
         let field: Field | undefined = column.field
@@ -76,15 +81,30 @@ export function addRowCalcs({ dataSource, parameters, stages, columns }: StageCo
         if (field?.source !== 'calc' || added.has(field.id)) continue;
         added.add(field.id);
         const calc = compileCalc(field, dataSource, parameters);
-        if (calc.ok && calc.level !== 'aggregate') {
+        // INCLUDE and EXCLUDE only exist after the dimension filters (addViewLod)
+        if (calc.ok && calc.level !== 'aggregate' && calc.level !== 'viewLod') {
             stages.rowColumns.push(`${calc.sql} AS ${quoteId(field.id)}`);
         }
     }
+    addFixedLods(lodContext(context));
 }
 
-// Step 6: INCLUDE / EXCLUDE LODs (#24) → CTEs over dimf, joined into marks
+// Step 6: INCLUDE / EXCLUDE LODs (#24) → CTEs over dimf, looked up into the marks
 export function addViewLod(context: StageContext) {
-    void context;
+    addViewLods(lodContext(context));
+}
+
+// What src/calc/lod needs to fill its stages
+function lodContext(context: StageContext): LodStageContext {
+    const { stages } = context;
+    return {
+        ...context,
+        scope: calcScope(context.dataSource, context.parameters),
+        relations: {
+            fixed: () => relationBefore(stages, 'fixed'),
+            view: () => relationBefore(stages, 'viewLod'),
+        },
+    };
 }
 
 // Sort by field (#21): CTEs over dimf, looked up into the marks
