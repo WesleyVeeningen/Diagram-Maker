@@ -122,6 +122,8 @@ describe('ids', () => {
             'a1',
         ]);
         expect(dashboardIds(wb.dashboards[0])).toEqual([
+            'n0',
+            'n10',
             'n1',
             'n2',
             'n3',
@@ -131,7 +133,6 @@ describe('ids', () => {
             'n7',
             'n8',
             'n9',
-            'n10',
             'action1',
             'action2',
         ]);

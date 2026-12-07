@@ -199,100 +199,107 @@ const workbook: Workbook = {
             id: 'dashboard1',
             name: 'Sales overview',
             size: { mode: 'fixed', width: 1200, height: 800 },
+            // The title is a tile of its own above the sheets, so it never covers one
             root: {
-                id: 'n1',
+                id: 'n0',
                 type: 'container',
-                direction: 'horizontal',
+                direction: 'vertical',
                 distributeEvenly: false,
                 children: [
                     {
-                        id: 'n2',
-                        type: 'container',
-                        direction: 'vertical',
-                        distributeEvenly: true,
-                        children: [
-                            {
-                                id: 'n3',
-                                type: 'item',
-                                item: {
-                                    kind: 'sheet',
-                                    sheetId: 'sheet1',
-                                    fit: 'entire',
-                                    showTitle: true,
-                                },
-                            },
-                            {
-                                id: 'n4',
-                                type: 'item',
-                                item: {
-                                    kind: 'sheet',
-                                    sheetId: 'sheet2',
-                                    fit: 'entire',
-                                    showTitle: true,
-                                },
-                            },
-                        ],
+                        id: 'n10',
+                        type: 'item',
+                        item: { kind: 'text', text: 'Sales overview' },
+                        size: { mode: 'fixed', px: 48 },
                     },
                     {
-                        id: 'n5',
+                        id: 'n1',
                         type: 'container',
-                        direction: 'vertical',
+                        direction: 'horizontal',
                         distributeEvenly: false,
-                        size: { mode: 'fixed', px: 240 },
                         children: [
                             {
-                                id: 'n6',
-                                type: 'item',
-                                item: { kind: 'legend', sheetId: 'sheet1', encoding: 'color' },
+                                id: 'n2',
+                                type: 'container',
+                                direction: 'vertical',
+                                distributeEvenly: true,
+                                children: [
+                                    {
+                                        id: 'n3',
+                                        type: 'item',
+                                        item: {
+                                            kind: 'sheet',
+                                            sheetId: 'sheet1',
+                                            fit: 'entire',
+                                            showTitle: true,
+                                        },
+                                    },
+                                    {
+                                        id: 'n4',
+                                        type: 'item',
+                                        item: {
+                                            kind: 'sheet',
+                                            sheetId: 'sheet2',
+                                            fit: 'entire',
+                                            showTitle: true,
+                                        },
+                                    },
+                                ],
                             },
                             {
-                                id: 'n7',
-                                type: 'item',
-                                item: {
-                                    kind: 'filterCard',
-                                    sheetId: 'sheet1',
-                                    filterId: 'f2',
-                                    display: 'multiList',
-                                    values: 'relevant',
-                                    showApply: false,
-                                },
-                            },
-                            {
-                                id: 'n8',
-                                type: 'item',
-                                item: {
-                                    kind: 'parameterControl',
-                                    parameterId: 'top_n',
-                                    display: 'slider',
-                                },
-                            },
-                            {
-                                id: 'n9',
-                                type: 'item',
-                                item: {
-                                    kind: 'sheet',
-                                    sheetId: 'sheet3',
-                                    fit: 'fitWidth',
-                                    showTitle: true,
-                                },
+                                id: 'n5',
+                                type: 'container',
+                                direction: 'vertical',
+                                distributeEvenly: false,
+                                size: { mode: 'fixed', px: 240 },
+                                children: [
+                                    {
+                                        id: 'n6',
+                                        type: 'item',
+                                        item: {
+                                            kind: 'legend',
+                                            sheetId: 'sheet1',
+                                            encoding: 'color',
+                                        },
+                                    },
+                                    {
+                                        id: 'n7',
+                                        type: 'item',
+                                        item: {
+                                            kind: 'filterCard',
+                                            sheetId: 'sheet1',
+                                            filterId: 'f2',
+                                            display: 'multiList',
+                                            values: 'relevant',
+                                            showApply: false,
+                                        },
+                                    },
+                                    {
+                                        id: 'n8',
+                                        type: 'item',
+                                        item: {
+                                            kind: 'parameterControl',
+                                            parameterId: 'top_n',
+                                            display: 'slider',
+                                        },
+                                    },
+                                    {
+                                        id: 'n9',
+                                        type: 'item',
+                                        item: {
+                                            kind: 'sheet',
+                                            sheetId: 'sheet3',
+                                            fit: 'fitWidth',
+                                            showTitle: true,
+                                        },
+                                    },
+                                ],
                             },
                         ],
                     },
                 ],
             },
-            floating: [
-                {
-                    node: {
-                        id: 'n10',
-                        type: 'item',
-                        item: { kind: 'text', text: 'Sales overview' },
-                    },
-                    x: 16,
-                    y: 8,
-                    width: 400,
-                    height: 32,
-                },
-            ],
+            floating: [],
             actions: [
                 {
                     kind: 'filter',
