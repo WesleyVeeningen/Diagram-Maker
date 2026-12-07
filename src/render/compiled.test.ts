@@ -34,7 +34,7 @@ function pipeline(id: string) {
     const result = compile(ex.workbook.sheets[0], ex.workbook.dataSources[0]);
     if (!result.ok) throw new Error(JSON.stringify(result.diagnostics));
     const grid = assemble(result, rowsFor(result.plan.columns));
-    const input = fromPaneGrid(grid, result.paneLayout);
+    const input = fromPaneGrid(grid, result);
     const scene = buildScene(input.layout, input.rows, input.encoding, { theme: testTheme, size });
     return { grid, input, scene };
 }
@@ -82,5 +82,30 @@ describe('fromPaneGrid', () => {
         expect(input.encoding.stack).toBe(true);
         expect(input.encoding.color?.type).toBe('discrete');
         expect(scene.legends[0].entries).toHaveLength(3);
+    });
+
+    it('writes date parts as plain whole numbers: 2024, not 2,024', () => {
+        // ex2: YEAR(Order Date) on Columns, so the years are column headers
+        const { scene, input } = pipeline('ex2');
+        const year = Object.entries(input.encoding.fields ?? {}).find(([, info]) =>
+            info.label?.startsWith('YEAR('),
+        );
+        expect(year?.[1].format).toBe('integer');
+        const texts = scene.over.flatMap((shape) => (shape.type === 'text' ? [shape.text] : []));
+        expect(texts).toEqual(expect.arrayContaining(['2024', '2025', '2026']));
+        expect(texts.join(' ')).not.toMatch(/\d,\d{3}/);
+        // Tooltip titles read the header text too
+        expect(scene.marks.some((m) => m.tooltip.title.includes('2024'))).toBe(true);
+        expect(scene.marks.every((m) => !/\d,\d{3}\b/.test(m.tooltip.title))).toBe(true);
+    });
+
+    it('marks every date part, also on Pages, and leaves measures alone', () => {
+        // ex9: MONTH(Order Date) on Columns, YEAR(Order Date) on Pages
+        const { input } = pipeline('ex9');
+        const formats = Object.values(input.encoding.fields ?? {});
+        expect(formats.find((f) => f.label?.startsWith('MONTH('))?.format).toBe('integer');
+        expect(formats.filter((f) => f.label?.startsWith('SUM(')).map((f) => f.format)).toEqual(
+            formats.filter((f) => f.label?.startsWith('SUM(')).map(() => undefined),
+        );
     });
 });

@@ -198,10 +198,36 @@ describe('solveLayout', () => {
         const wb = examples.find((e) => e.id === 'dashboard')!.workbook;
         const layout = solveLayout(wb.dashboards[0], viewport);
         expect(layout.canvas).toEqual({ width: 1200, height: 800 });
-        // The right column is fixed at 240 px, the two stacked sheets share the rest evenly
-        expect(rectOf(layout, 'n5')).toEqual({ x: 960, y: 0, width: 240, height: 800 });
-        expect(zoneOf(layout, 'n3')?.rect).toEqual({ x: 0, y: 0, width: 960, height: 400 });
-        expect(zoneOf(layout, 'n4')?.rect).toEqual({ x: 0, y: 400, width: 960, height: 400 });
-        expect(zoneOf(layout, 'n10')).toMatchObject({ floating: true, z: 1 });
+        // The title takes a 48 px band across the top, the right column is fixed at 240 px,
+        // and the two stacked sheets share the rest evenly
+        expect(zoneOf(layout, 'n10')).toMatchObject({
+            floating: false,
+            rect: { x: 0, y: 0, width: 1200, height: 48 },
+        });
+        expect(rectOf(layout, 'n5')).toEqual({ x: 960, y: 48, width: 240, height: 752 });
+        expect(zoneOf(layout, 'n3')?.rect).toEqual({ x: 0, y: 48, width: 960, height: 376 });
+        expect(zoneOf(layout, 'n4')?.rect).toEqual({ x: 0, y: 424, width: 960, height: 376 });
+    });
+
+    it('covers no tile of the example dashboard with another', () => {
+        // A floating title over the first sheet hid its own title (Sales by region)
+        for (const example of examples.filter((e) => e.workbook.dashboards.length > 0)) {
+            for (const d of example.workbook.dashboards) {
+                const { zones } = solveLayout(d, viewport);
+                for (const a of zones)
+                    for (const b of zones) {
+                        if (a === b) continue;
+                        const overlapX = Math.min(a.rect.x + a.rect.width, b.rect.x + b.rect.width);
+                        const overlapY = Math.min(
+                            a.rect.y + a.rect.height,
+                            b.rect.y + b.rect.height,
+                        );
+                        const overlaps =
+                            overlapX > Math.max(a.rect.x, b.rect.x) &&
+                            overlapY > Math.max(a.rect.y, b.rect.y);
+                        expect(overlaps, `${a.nodeId} overlaps ${b.nodeId}`).toBe(false);
+                    }
+            }
+        }
     });
 });

@@ -29,7 +29,7 @@ export async function sheetScenes(
             const compiled = compile(sheet, ordersDataSource);
             if (!compiled.ok) throw new Error(JSON.stringify(compiled.diagnostics));
             const grid = assemble(compiled, db.run(compiled.sql ?? ''));
-            const input = fromPaneGrid(grid, compiled.paneLayout);
+            const input = fromPaneGrid(grid, compiled);
             return buildScene(input.layout, input.rows, input.encoding, { theme, size });
         });
     } finally {

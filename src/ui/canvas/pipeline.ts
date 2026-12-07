@@ -154,7 +154,7 @@ export function createViewPipeline(options: PipelineOptions): ViewPipeline {
                 const grid = assemble(compiled, rows);
                 const prepared = prepareView({
                     sheet,
-                    input: withFullKeys(fromPaneGrid(grid, compiled.paneLayout), compiled),
+                    input: withFullKeys(fromPaneGrid(grid, compiled), compiled),
                     compiled,
                     grid,
                     totalRows,

@@ -87,12 +87,13 @@ describe('removeDashboardItems', () => {
         );
         const root = after.dashboards[0].root;
         // Container n2 held only the two removed sheets, so it is gone
-        expect(root.type === 'container' && root.children.map((c) => c.id)).toEqual(['n5']);
+        const sheets = root.type === 'container' ? root.children[1] : undefined;
+        expect(sheets?.type === 'container' && sheets.children.map((c) => c.id)).toEqual(['n5']);
         expect(after.dashboards[0].floating).toBe(wb.dashboards[0].floating);
 
         const empty = removeDashboardItems(wb, () => true);
         expect(empty.dashboards[0].root).toMatchObject({
-            id: 'n1',
+            id: 'n0',
             type: 'container',
             children: [],
         });

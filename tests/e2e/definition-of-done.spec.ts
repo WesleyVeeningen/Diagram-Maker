@@ -249,6 +249,16 @@ test('v1: a new user builds, filters, calculates, makes a dashboard, saves and r
     await drag(page, page.getByTestId('field-region'), await endOf(rows));
     await drag(page, page.getByTestId('field-order_date'), await endOf(columns));
     await expect(columns.getByTestId('pill')).toHaveText(['YEAR(Order Date)']);
+    // A year header reads 2023, never 2,023
+    await expect
+        .poll(() =>
+            page.evaluate(() => {
+                const scene = window.__dmView?.scene();
+                if (window.__dmView?.state().phase !== 'ready' || !scene) return null;
+                return scene.over.flatMap((shape) => (shape.type === 'text' ? [shape.text] : []));
+            }),
+        )
+        .toEqual(expect.arrayContaining(['2023', '2024']));
     await columns.getByTestId('pill').click();
     await page
         .getByRole('menu', { name: 'YEAR(Order Date) options' })

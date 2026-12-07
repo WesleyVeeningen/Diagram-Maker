@@ -72,7 +72,8 @@ export function axisScale(
     }
     const make = (n: number) => {
         const s = scaleLinear().domain([lo, hi]).range([0, 1]).nice(n);
-        const values = s.ticks(n);
+        // A date part has no values between its whole numbers: no tick at 2023.5
+        const values = s.ticks(n).filter((v) => info?.format !== 'integer' || Number.isInteger(v));
         const [a, b] = s.domain();
         const fmt = tickFormatter(Math.max(Math.abs(a), Math.abs(b)), info?.format);
         return { s, ticks: values.map((v) => ({ norm: s(v), label: fmt(v) })) };
