@@ -7,6 +7,8 @@ import type { FontSpec, MeasureText, ValueFormat } from './types.ts';
 
 const full = d3Format(',.2~f');
 const whole = d3Format(',.0f');
+// No grouping: a year reads 2023. A fraction (a tick between years) keeps its decimals.
+const plain = d3Format('~f');
 const pct = d3Format('.1~%');
 const si = d3Format('.3~s');
 const ymd = utcFormat('%b %-d, %Y');
@@ -41,6 +43,7 @@ export function formatValue(v: Scalar, fmt?: ValueFormat): string {
     if (typeof v === 'string') return v;
     if (!Number.isFinite(v)) return String(v);
     if (fmt === undefined || fmt === 'number') return full(v);
+    if (fmt === 'integer') return plain(v);
     if (fmt === 'compact') return compact(v);
     if (fmt === 'currency') return (v < 0 ? '-$' : '$') + whole(Math.abs(v));
     if (fmt === 'percent') return pct(v);
@@ -53,6 +56,7 @@ export function formatValue(v: Scalar, fmt?: ValueFormat): string {
  */
 export function tickFormatter(maxAbs: number, fmt?: ValueFormat): (n: number) => string {
     if (fmt === 'percent') return (n) => pct(n);
+    if (fmt === 'integer') return plain;
     if (fmt !== undefined && typeof fmt === 'object' && 'd3' in fmt) return d3Format(fmt.d3);
     const big = maxAbs >= 10_000;
     const base = big ? (n: number) => si(n).replace('G', 'B') : (n: number) => full(n);

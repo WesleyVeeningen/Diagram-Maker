@@ -7,10 +7,13 @@ import type {
     HeaderNode as GridHeader,
     PaneGrid,
     PaneLayout as CompiledLayout,
+    QueryColumn,
+    QueryPlan,
     ResolvedMarkType,
 } from '../compiler/index.ts';
 import type {
     FieldInfo,
+    ValueFormat,
     HeaderNode,
     PaneLayout,
     RenderEncoding,
@@ -39,18 +42,34 @@ const MARK: Record<ResolvedMarkType, RenderMarkType> = {
     polygon: 'area',
 };
 
+// Aggregations that keep a date part's values as they are: MAX(YEAR(Order Date)) is a year
+const KEEPS_VALUES = new Set<QueryColumn['aggregation']>([undefined, 'min', 'max', 'attr']);
+
+// How a query column is written when the compiler knows better than the renderer's default.
+// A date part is a whole number (YEAR 2023, MONTH 7), never 2,023.
+function columnFormat(column: QueryColumn): ValueFormat | undefined {
+    if (column.date?.mode === 'part' && KEEPS_VALUES.has(column.aggregation)) return 'integer';
+    return undefined;
+}
+
 /**
  * Renderer input for one Marks card of an assembled grid. Dual axes and several cards
  * draw only `layerIndex` for now (the secondary axis is a follow-up).
  */
 export function fromPaneGrid(
     grid: PaneGrid,
-    compiled: CompiledLayout,
+    { paneLayout: compiled, plan }: { paneLayout: CompiledLayout; plan: QueryPlan },
     layerIndex = 0,
 ): RenderInput {
+    const formats = new Map<string, ValueFormat>();
+    for (const column of plan.columns) {
+        const format = columnFormat(column);
+        if (format) formats.set(column.name, format);
+    }
     const fields: Record<string, FieldInfo> = {};
     const caption = (column: string, label: string) => {
-        fields[column] ??= { label };
+        const format = formats.get(column);
+        fields[column] ??= format ? { label, format } : { label };
     };
     const memberCaption = new Map((compiled.measureValues ?? []).map((m) => [m.pill, m.caption]));
 

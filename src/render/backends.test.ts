@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { targetAlpha } from './canvas.ts';
 import { cubicBezier, parseCubicBezier } from './ease.ts';
 import { renderCases } from './fixtures.ts';
-import { compact, fitText, formatValue, approxMeasure } from './format.ts';
+import { axisScale } from './axes.ts';
+import { compact, fitText, formatValue, approxMeasure, tickFormatter } from './format.ts';
 import { buildHitIndex } from './hit.ts';
 import { buildScene } from './scene.ts';
 import { escapeXml, toSVG } from './svg.ts';
 import { testTheme } from './testing.ts';
+import type { Axis } from './types.ts';
 
 const size = { width: 640, height: 400 };
 const scene = (id: string) => {
@@ -98,6 +100,30 @@ describe('format', () => {
         expect(formatValue(null)).toBe('Null');
         expect(formatValue(2024, { d3: 'd' })).toBe('2024');
         expect(compact(2_400_000_000)).toBe('2.4B');
+    });
+
+    it('writes date parts without a thousands separator', () => {
+        expect(formatValue(2023)).toBe('2,023');
+        expect(formatValue(2023, 'integer')).toBe('2023');
+        expect(formatValue(12, 'integer')).toBe('12');
+        expect(formatValue(2023.5, 'integer')).toBe('2023.5');
+        expect(formatValue(null, 'integer')).toBe('Null');
+        // Tick labels stay plain even past 10,000, where other axes go compact
+        expect(tickFormatter(20_000, 'integer')(10_500)).toBe('10500');
+    });
+
+    it('ticks a date part axis on whole numbers only', () => {
+        const axis: Axis = {
+            id: 'x',
+            field: 'year',
+            orientation: 'x',
+            domain: [2023, 2024],
+            sharedBy: 'column',
+        };
+        const scale = axisScale(axis, { format: 'integer' }, 800, approxMeasure, '400 11px sans');
+        expect(scale.ticks.map((t) => t.label)).toEqual(['2023', '2024']);
+        const plain = axisScale(axis, undefined, 800, approxMeasure, '400 11px sans');
+        expect(plain.ticks.length).toBeGreaterThan(2);
     });
 
     it('fits text with an ellipsis', () => {

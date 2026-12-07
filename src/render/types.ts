@@ -66,9 +66,11 @@ export type RenderMarkType = 'bar' | 'line' | 'area' | 'circle' | 'square' | 'te
 /**
  * How a value is written. A d3-format specifier (",.0f"), or one of the presets.
  * `date` / `month` / `year` and `{ time }` (a d3-time-format specifier, UTC) take ISO strings.
+ * `integer` writes a number with no thousands separator, for date parts: 2023, not 2,023.
  */
 export type ValueFormat =
     | 'number'
+    | 'integer'
     | 'compact'
     | 'currency'
     | 'percent'

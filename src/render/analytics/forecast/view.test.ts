@@ -36,7 +36,7 @@ function draw(sheet: Sheet) {
     const grid = assemble(compiled, rows);
     const prepared = prepareView({
         sheet,
-        input: fromPaneGrid(grid, compiled.paneLayout),
+        input: fromPaneGrid(grid, compiled),
         compiled,
         grid,
         totalRows: null,
