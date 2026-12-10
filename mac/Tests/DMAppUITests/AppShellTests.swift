@@ -61,6 +61,13 @@ import UniformTypeIdentifiers
         #expect(!WorkbookDocument.isNativeType("public.plain-text"))
         #expect(WorkbookDocument.autosavesInPlace)
         #expect(NSClassFromString("WorkbookDocument") === WorkbookDocument.self)
+        #expect(NSClassFromString("PackagedWorkbookDocument") === PackagedWorkbookDocument.self)
+        let controller = DocumentController()
+        #expect(
+            controller.documentClass(forType: UTType.packagedWorkbook.identifier)
+                == PackagedWorkbookDocument.self)
+        #expect(
+            controller.documentClass(forType: UTType.workbook.identifier) == WorkbookDocument.self)
     }
 
     @Test func `the sample workbook decodes through the strict reader`() {
@@ -99,16 +106,25 @@ import UniformTypeIdentifiers
                 as? [String] == ["dmwx"])
     }
 
-    @Test func `opens both as an editor and owner, with WorkbookDocument`() throws {
+    @Test func `opens both as an editor and owner, each with its document class`() throws {
         let documents = try #require(plist["CFBundleDocumentTypes"] as? [[String: Any]])
-        let contentTypes = documents.flatMap { $0["LSItemContentTypes"] as? [String] ?? [] }
+        let classes: [String: String] = [
+            UTType.workbook.identifier: "WorkbookDocument",
+            UTType.packagedWorkbook.identifier: "PackagedWorkbookDocument",
+        ]
+        let owned = documents.filter { $0["CFBundleTypeRole"] as? String == "Editor" }
         #expect(
-            Set(contentTypes) == [UTType.workbook.identifier, UTType.packagedWorkbook.identifier])
-        for document in documents {
-            #expect(document["CFBundleTypeRole"] as? String == "Editor")
+            Set(owned.flatMap { $0["LSItemContentTypes"] as? [String] ?? [] })
+                == Set(classes.keys))
+        for document in owned {
+            let type = try #require((document["LSItemContentTypes"] as? [String])?.first)
             #expect(document["LSHandlerRank"] as? String == "Owner")
-            #expect(document["NSDocumentClass"] as? String == "WorkbookDocument")
+            #expect(document["NSDocumentClass"] as? String == classes[type])
         }
+        // Data files are viewed, never owned: opening one starts a workbook
+        let viewers = documents.filter { $0["CFBundleTypeRole"] as? String == "Viewer" }
+        #expect(!viewers.isEmpty)
+        for viewer in viewers { #expect(viewer["LSHandlerRank"] as? String == "Alternate") }
     }
 
     @Test func `the Swift type constants match the plist`() {

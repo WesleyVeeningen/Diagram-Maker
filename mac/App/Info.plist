@@ -91,7 +91,28 @@
                 <string>app.diagrammaker.packaged-workbook</string>
             </array>
             <key>NSDocumentClass</key>
-            <string>WorkbookDocument</string>
+            <string>PackagedWorkbookDocument</string>
+        </dict>
+        <!-- Data files: opening one starts a new workbook on it, so the app is only a viewer of them -->
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Data File</string>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+            <key>LSHandlerRank</key>
+            <string>Alternate</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>public.comma-separated-values-text</string>
+                <string>public.tab-separated-values-text</string>
+                <string>public.json</string>
+            </array>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>parquet</string>
+                <string>jsonl</string>
+                <string>ndjson</string>
+            </array>
         </dict>
     </array>
 </dict>
