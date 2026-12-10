@@ -44,6 +44,22 @@ import Testing
         #expect(values[1] == 1 && values[128] == 128)
     }
 
+    @Test func `a null string reads as empty text and is marked null`() async throws {
+        let engine = try makeEngine()
+        let result = try await engine.run(
+            "SELECT * FROM (VALUES ('a'), (NULL), ('b')) t(v) ORDER BY v NULLS FIRST")
+        let column = try #require(result.columns.first)
+        guard case .string(let buffer) = column.data else { throw ColumnMismatch() }
+        #expect(!column.isValid(0))
+        #expect(buffer[0] == "")
+        #expect(column.text(at: 0) == nil)
+        #expect(buffer[1] == "a" && buffer[2] == "b")
+
+        let allNull = try await engine.run("SELECT NULL::VARCHAR AS v FROM range(3)")
+        guard case .string(let empty) = allNull.columns[0].data else { throw ColumnMismatch() }
+        #expect((0..<3).map { empty[$0] } == ["", "", ""])
+    }
+
     @Test func `a column without nulls has no bitmap`() async throws {
         let engine = try makeEngine()
         let result = try await engine.run("SELECT i FROM range(5000) t(i)")

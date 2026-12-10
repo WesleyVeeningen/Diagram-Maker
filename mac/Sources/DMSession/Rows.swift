@@ -24,7 +24,9 @@ nonisolated private func resultColumn(_ column: Column) -> ResultColumn {
     case .decimal(let unscaled, let scale):
         let divisor = pow(10, Double(scale))
         data = .number(unscaled.map { Double($0) / divisor })
-    case .string(let buffer): data = .text(buffer.indices.map { buffer.dictionary[Int($0)] })
+    case .string(let buffer):
+        // A null row's index is -1: the subscript reads it as "", and `valid` marks it null
+        data = .text(buffer.indices.indices.map { buffer[$0] })
     case .date(let days):
         data = .text(days.map { CivilDate(daysSinceEpoch: Int($0)).iso })
     case .timestamp(let micros): data = .text(micros.map(isoDateTime))
