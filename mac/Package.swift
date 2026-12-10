@@ -63,7 +63,9 @@ let modules: [Module] = [
             "DMRender", "DMRenderMetal", "DMDashboard", "DMStories", "DMWorkbook", "DMExport",
             "DMSession", "DMPreview",
         ],
-        mainActor: true),
+        mainActor: true,
+        // The committed view snapshots are images the tests read, not sources
+        testExclude: ["__Snapshots__"]),
 ]
 
 func settings(mainActor: Bool) -> [SwiftSetting] {
