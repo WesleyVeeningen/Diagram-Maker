@@ -35,6 +35,7 @@ struct SheetPill: View {
             .dragSource(.pill(pill.id), text: text) {
                 controller?.session.drop(.pill(pill.id), on: .remove, slot: nil)
             }
+            .drillToggle(pillId: pill.id, title: title)
             .contextMenu { PillMenu(pill: pill, dataSource: dataSource) }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(title) on \(place)")

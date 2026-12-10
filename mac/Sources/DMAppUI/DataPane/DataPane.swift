@@ -137,6 +137,7 @@ struct FieldSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Tokens.space[1]) {
             SectionHeader(title: title, count: count, isOpen: $isOpen)
+                .dataPaneMenu(dataSource)
             if isOpen {
                 ForEach(items, id: \.self) { item in
                     switch item {
@@ -232,6 +233,7 @@ struct FieldRow: View {
         }
         .onHover { isHovered = $0 }
         .dragSource(.field(field.id), text: text)
+        .fieldMenu(field, dataSource)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(field.name.string), \(field.role.rawValue)")
         .accessibilityHint("Space to add it to a shelf")
@@ -280,6 +282,8 @@ struct ParameterSection: View {
                     }
                     .padding(.horizontal, Tokens.space[4])
                     .frame(height: 26)
+                    .contentShape(Rectangle())
+                    .parameterMenu(parameter)
                     .accessibilityElement(children: .combine)
                 }
             }
