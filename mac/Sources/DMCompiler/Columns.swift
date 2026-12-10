@@ -177,15 +177,6 @@ func calcScope(_ dataSource: DataSource, _ parameters: [Parameter]) -> SqlScope 
                         report.diagnostics.first?.message ?? "Can't read [\(inner.name.string)]."))
             }
             return .success(sql)
-        },
-        // The columns an LOD expression reads are joined in by #107. Until then a calc with one
-        // is an error, not a query that names a column nothing makes.
-        translate: { expr, _ in
-            if case .lod = expr.kind {
-                throw CalcSqlError(
-                    "Level of detail expressions are not supported yet", at: expr.span)
-            }
-            return nil
         })
 }
 
