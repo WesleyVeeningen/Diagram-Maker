@@ -1,4 +1,5 @@
 import AppKit
+import DMExport
 import DMSession
 
 /// The main menu, built from the table below (the types are in CommandTable.swift). Data,
@@ -25,6 +26,17 @@ public enum MainMenu {
         modifiers: NSEvent.ModifierFlags = .command
     ) -> MenuItemSpec {
         .command(MenuCommand(title, id: id, key: key, modifiers: modifiers))
+    }
+
+    /// A File › Export row: asks where to save, then DMExport writes the file
+    private static func exportRow(_ title: String, _ id: CommandID, _ format: ExportFormat)
+        -> MenuItemSpec
+    {
+        .command(
+            MenuCommand(
+                title, id: id,
+                perform: { session in ExportCommands.run(format, session: session) },
+                isEnabled: { ExportCommands.canExport(format, $0) }))
     }
 
     private static func system(
@@ -74,13 +86,19 @@ public enum MainMenu {
                 .submenu(
                     "Export",
                     [
-                        later("PNG Image…", .exportPNG), later("SVG Image…", .exportSVG),
-                        later("PDF…", .exportPDF), later("Data as CSV…", .exportCSV),
+                        exportRow("PNG Image…", .exportPNG, .png),
+                        exportRow("SVG Image…", .exportSVG, .svg),
+                        exportRow("PDF…", .exportPDF, .pdf),
+                        exportRow("Data as CSV…", .exportCSV, .csv),
                     ]),
                 later("Share…", .share),
                 .separator,
                 later("Page Setup…", .pageSetup, key: "p", modifiers: [.command, .shift]),
-                later("Print…", .print, key: "p"),
+                .command(
+                    MenuCommand(
+                        "Print…", id: .print, key: "p",
+                        perform: { session in ExportCommands.print(session: session) },
+                        isEnabled: { ExportCommands.canExport(.pdf, $0) })),
             ])
     }
 

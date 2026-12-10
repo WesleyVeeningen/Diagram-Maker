@@ -79,7 +79,7 @@ import Testing
 
     @Test func `commands of later issues are in the menus and disabled`() throws {
         let later: [CommandID] = [
-            .connectToData, .exportPNG, .exportCSV, .share, .print, .newDataSource,
+            .connectToData, .share, .newDataSource,
             .duplicateSheet, .clearSheet, .newDashboard, .newStory, .aggregateMeasures,
             .createCalculatedField, .formatFont, .showMe, .presentationMode,
         ]
