@@ -24,11 +24,13 @@ struct Module {
     let name: String
     let dependencies: [String]
     var mainActor = false
+    /// Files in the test folder that are data, not sources (SwiftPM warns about them otherwise)
+    var testExclude: [String] = []
 }
 
 let modules: [Module] = [
     Module(name: "DMCore", dependencies: []),
-    Module(name: "DMSpec", dependencies: ["DMCore"]),
+    Module(name: "DMSpec", dependencies: ["DMCore"], testExclude: ["schema.lock"]),
     Module(name: "DMCalc", dependencies: ["DMCore", "DMSpec"]),
     Module(name: "DMShowMe", dependencies: ["DMSpec"]),
     Module(name: "DMCompiler", dependencies: ["DMCore", "DMSpec", "DMCalc", "DMShowMe"]),
@@ -73,6 +75,7 @@ let libraryTargets: [Target] = modules.flatMap { module -> [Target] in
         .testTarget(
             name: "\(module.name)Tests",
             dependencies: [.byName(name: module.name)],
+            exclude: module.testExclude,
             swiftSettings: settings(mainActor: module.mainActor)),
     ]
 }
