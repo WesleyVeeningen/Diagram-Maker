@@ -1,0 +1,77 @@
+{
+  "compile": "golden/compile/view-relative-date-now.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "MONTH(Order Date)",
+        "column": "d0",
+        "domain": [
+          "2024-02-01",
+          "2024-02-01"
+        ],
+        "id": "x:p1",
+        "orientation": "x",
+        "pill": "p1",
+        "side": "primary"
+      },
+      {
+        "caption": "SUM(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          1025.05
+        ],
+        "id": "y:p2",
+        "orientation": "y",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [],
+    "cols": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "marks": [
+      {
+        "d0": "2024-02-01",
+        "m0": 1025.05
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p1"
+        ],
+        "yAxes": [
+          "y:p2"
+        ]
+      }
+    ],
+    "rowHeaders": [],
+    "rows": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "2024-02-01",
+      "m0": 1025.05
+    }
+  ]
+}

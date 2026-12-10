@@ -1,0 +1,3 @@
+{
+  "why": "When a key appears twice the last one wins (JSON.parse)"
+}

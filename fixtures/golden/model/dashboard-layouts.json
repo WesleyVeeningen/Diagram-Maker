@@ -1,0 +1,4413 @@
+{
+  "cases": [
+    {
+      "dashboard": {
+        "actions": [
+          {
+            "fields": {
+              "mode": "selected",
+              "pairs": [
+                {
+                  "source": "region",
+                  "target": "region"
+                }
+              ]
+            },
+            "id": "action1",
+            "kind": "filter",
+            "name": "Filter by region",
+            "onClear": "showAll",
+            "runOn": "select",
+            "singleSelectOnly": false,
+            "sources": [
+              "sheet1"
+            ],
+            "targets": [
+              "sheet2"
+            ]
+          },
+          {
+            "fields": {
+              "mode": "all"
+            },
+            "id": "action2",
+            "kind": "highlight",
+            "name": "Highlight customers",
+            "runOn": "hover",
+            "sources": [
+              "sheet3"
+            ],
+            "targets": [
+              "sheet1"
+            ]
+          }
+        ],
+        "floating": [],
+        "id": "dashboard1",
+        "name": "Sales overview",
+        "root": {
+          "children": [
+            {
+              "id": "n10",
+              "item": {
+                "kind": "text",
+                "text": "Sales overview"
+              },
+              "size": {
+                "mode": "fixed",
+                "px": 48
+              },
+              "type": "item"
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "id": "n3",
+                      "item": {
+                        "fit": "entire",
+                        "kind": "sheet",
+                        "sheetId": "sheet1",
+                        "showTitle": true
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n4",
+                      "item": {
+                        "fit": "entire",
+                        "kind": "sheet",
+                        "sheetId": "sheet2",
+                        "showTitle": true
+                      },
+                      "type": "item"
+                    }
+                  ],
+                  "direction": "vertical",
+                  "distributeEvenly": true,
+                  "id": "n2",
+                  "type": "container"
+                },
+                {
+                  "children": [
+                    {
+                      "id": "n6",
+                      "item": {
+                        "encoding": "color",
+                        "kind": "legend",
+                        "sheetId": "sheet1"
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n7",
+                      "item": {
+                        "display": "multiList",
+                        "filterId": "f2",
+                        "kind": "filterCard",
+                        "sheetId": "sheet1",
+                        "showApply": false,
+                        "values": "relevant"
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n8",
+                      "item": {
+                        "display": "slider",
+                        "kind": "parameterControl",
+                        "parameterId": "top_n"
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n9",
+                      "item": {
+                        "fit": "fitWidth",
+                        "kind": "sheet",
+                        "sheetId": "sheet3",
+                        "showTitle": true
+                      },
+                      "type": "item"
+                    }
+                  ],
+                  "direction": "vertical",
+                  "distributeEvenly": false,
+                  "id": "n5",
+                  "size": {
+                    "mode": "fixed",
+                    "px": 240
+                  },
+                  "type": "container"
+                }
+              ],
+              "direction": "horizontal",
+              "distributeEvenly": false,
+              "id": "n1",
+              "type": "container"
+            }
+          ],
+          "direction": "vertical",
+          "distributeEvenly": false,
+          "id": "n0",
+          "type": "container"
+        },
+        "size": {
+          "height": 800,
+          "mode": "fixed",
+          "width": 1200
+        }
+      },
+      "name": "example-dashboard-dashboard1",
+      "solved": [
+        {
+          "layout": {
+            "canvas": {
+              "height": 800,
+              "width": 1200
+            },
+            "containers": [
+              {
+                "children": [
+                  {
+                    "length": 48,
+                    "nodeId": "n10"
+                  },
+                  {
+                    "length": 752,
+                    "nodeId": "n1"
+                  }
+                ],
+                "depth": 0,
+                "direction": "vertical",
+                "floating": false,
+                "nodeId": "n0",
+                "rect": {
+                  "height": 800,
+                  "width": 1200,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "children": [
+                  {
+                    "length": 960,
+                    "nodeId": "n2"
+                  },
+                  {
+                    "length": 240,
+                    "nodeId": "n5"
+                  }
+                ],
+                "depth": 1,
+                "direction": "horizontal",
+                "floating": false,
+                "nodeId": "n1",
+                "parentId": "n0",
+                "rect": {
+                  "height": 752,
+                  "width": 1200,
+                  "x": 0,
+                  "y": 48
+                },
+                "z": 0
+              },
+              {
+                "children": [
+                  {
+                    "length": 376,
+                    "nodeId": "n3"
+                  },
+                  {
+                    "length": 376,
+                    "nodeId": "n4"
+                  }
+                ],
+                "depth": 2,
+                "direction": "vertical",
+                "floating": false,
+                "nodeId": "n2",
+                "parentId": "n1",
+                "rect": {
+                  "height": 752,
+                  "width": 960,
+                  "x": 0,
+                  "y": 48
+                },
+                "z": 0
+              },
+              {
+                "children": [
+                  {
+                    "length": 188,
+                    "nodeId": "n6"
+                  },
+                  {
+                    "length": 188,
+                    "nodeId": "n7"
+                  },
+                  {
+                    "length": 188,
+                    "nodeId": "n8"
+                  },
+                  {
+                    "length": 188,
+                    "nodeId": "n9"
+                  }
+                ],
+                "depth": 2,
+                "direction": "vertical",
+                "floating": false,
+                "nodeId": "n5",
+                "parentId": "n1",
+                "rect": {
+                  "height": 752,
+                  "width": 240,
+                  "x": 960,
+                  "y": 48
+                },
+                "z": 0
+              }
+            ],
+            "zones": [
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "text",
+                  "text": "Sales overview"
+                },
+                "nodeId": "n10",
+                "parentId": "n0",
+                "rect": {
+                  "height": 48,
+                  "width": 1200,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "fit": "entire",
+                  "kind": "sheet",
+                  "sheetId": "sheet1",
+                  "showTitle": true
+                },
+                "nodeId": "n3",
+                "parentId": "n2",
+                "rect": {
+                  "height": 376,
+                  "width": 960,
+                  "x": 0,
+                  "y": 48
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "fit": "entire",
+                  "kind": "sheet",
+                  "sheetId": "sheet2",
+                  "showTitle": true
+                },
+                "nodeId": "n4",
+                "parentId": "n2",
+                "rect": {
+                  "height": 376,
+                  "width": 960,
+                  "x": 0,
+                  "y": 424
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "encoding": "color",
+                  "kind": "legend",
+                  "sheetId": "sheet1"
+                },
+                "nodeId": "n6",
+                "parentId": "n5",
+                "rect": {
+                  "height": 188,
+                  "width": 240,
+                  "x": 960,
+                  "y": 48
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "display": "multiList",
+                  "filterId": "f2",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "relevant"
+                },
+                "nodeId": "n7",
+                "parentId": "n5",
+                "rect": {
+                  "height": 188,
+                  "width": 240,
+                  "x": 960,
+                  "y": 236
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "display": "slider",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n8",
+                "parentId": "n5",
+                "rect": {
+                  "height": 188,
+                  "width": 240,
+                  "x": 960,
+                  "y": 424
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "fit": "fitWidth",
+                  "kind": "sheet",
+                  "sheetId": "sheet3",
+                  "showTitle": true
+                },
+                "nodeId": "n9",
+                "parentId": "n5",
+                "rect": {
+                  "height": 188,
+                  "width": 240,
+                  "x": 960,
+                  "y": 612
+                },
+                "z": 0
+              }
+            ]
+          },
+          "viewport": {
+            "height": 900,
+            "width": 1440
+          }
+        },
+        {
+          "layout": {
+            "canvas": {
+              "height": 800,
+              "width": 1200
+            },
+            "containers": [
+              {
+                "children": [
+                  {
+                    "length": 48,
+                    "nodeId": "n10"
+                  },
+                  {
+                    "length": 752,
+                    "nodeId": "n1"
+                  }
+                ],
+                "depth": 0,
+                "direction": "vertical",
+                "floating": false,
+                "nodeId": "n0",
+                "rect": {
+                  "height": 800,
+                  "width": 1200,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "children": [
+                  {
+                    "length": 960,
+                    "nodeId": "n2"
+                  },
+                  {
+                    "length": 240,
+                    "nodeId": "n5"
+                  }
+                ],
+                "depth": 1,
+                "direction": "horizontal",
+                "floating": false,
+                "nodeId": "n1",
+                "parentId": "n0",
+                "rect": {
+                  "height": 752,
+                  "width": 1200,
+                  "x": 0,
+                  "y": 48
+                },
+                "z": 0
+              },
+              {
+                "children": [
+                  {
+                    "length": 376,
+                    "nodeId": "n3"
+                  },
+                  {
+                    "length": 376,
+                    "nodeId": "n4"
+                  }
+                ],
+                "depth": 2,
+                "direction": "vertical",
+                "floating": false,
+                "nodeId": "n2",
+                "parentId": "n1",
+                "rect": {
+                  "height": 752,
+                  "width": 960,
+                  "x": 0,
+                  "y": 48
+                },
+                "z": 0
+              },
+              {
+                "children": [
+                  {
+                    "length": 188,
+                    "nodeId": "n6"
+                  },
+                  {
+                    "length": 188,
+                    "nodeId": "n7"
+                  },
+                  {
+                    "length": 188,
+                    "nodeId": "n8"
+                  },
+                  {
+                    "length": 188,
+                    "nodeId": "n9"
+                  }
+                ],
+                "depth": 2,
+                "direction": "vertical",
+                "floating": false,
+                "nodeId": "n5",
+                "parentId": "n1",
+                "rect": {
+                  "height": 752,
+                  "width": 240,
+                  "x": 960,
+                  "y": 48
+                },
+                "z": 0
+              }
+            ],
+            "zones": [
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "text",
+                  "text": "Sales overview"
+                },
+                "nodeId": "n10",
+                "parentId": "n0",
+                "rect": {
+                  "height": 48,
+                  "width": 1200,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "fit": "entire",
+                  "kind": "sheet",
+                  "sheetId": "sheet1",
+                  "showTitle": true
+                },
+                "nodeId": "n3",
+                "parentId": "n2",
+                "rect": {
+                  "height": 376,
+                  "width": 960,
+                  "x": 0,
+                  "y": 48
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "fit": "entire",
+                  "kind": "sheet",
+                  "sheetId": "sheet2",
+                  "showTitle": true
+                },
+                "nodeId": "n4",
+                "parentId": "n2",
+                "rect": {
+                  "height": 376,
+                  "width": 960,
+                  "x": 0,
+                  "y": 424
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "encoding": "color",
+                  "kind": "legend",
+                  "sheetId": "sheet1"
+                },
+                "nodeId": "n6",
+                "parentId": "n5",
+                "rect": {
+                  "height": 188,
+                  "width": 240,
+                  "x": 960,
+                  "y": 48
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "display": "multiList",
+                  "filterId": "f2",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "relevant"
+                },
+                "nodeId": "n7",
+                "parentId": "n5",
+                "rect": {
+                  "height": 188,
+                  "width": 240,
+                  "x": 960,
+                  "y": 236
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "display": "slider",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n8",
+                "parentId": "n5",
+                "rect": {
+                  "height": 188,
+                  "width": 240,
+                  "x": 960,
+                  "y": 424
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "fit": "fitWidth",
+                  "kind": "sheet",
+                  "sheetId": "sheet3",
+                  "showTitle": true
+                },
+                "nodeId": "n9",
+                "parentId": "n5",
+                "rect": {
+                  "height": 188,
+                  "width": 240,
+                  "x": 960,
+                  "y": 612
+                },
+                "z": 0
+              }
+            ]
+          },
+          "viewport": {
+            "height": 600,
+            "width": 800
+          }
+        },
+        {
+          "layout": {
+            "canvas": {
+              "height": 800,
+              "width": 1200
+            },
+            "containers": [
+              {
+                "children": [
+                  {
+                    "length": 48,
+                    "nodeId": "n10"
+                  },
+                  {
+                    "length": 752,
+                    "nodeId": "n1"
+                  }
+                ],
+                "depth": 0,
+                "direction": "vertical",
+                "floating": false,
+                "nodeId": "n0",
+                "rect": {
+                  "height": 800,
+                  "width": 1200,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "children": [
+                  {
+                    "length": 960,
+                    "nodeId": "n2"
+                  },
+                  {
+                    "length": 240,
+                    "nodeId": "n5"
+                  }
+                ],
+                "depth": 1,
+                "direction": "horizontal",
+                "floating": false,
+                "nodeId": "n1",
+                "parentId": "n0",
+                "rect": {
+                  "height": 752,
+                  "width": 1200,
+                  "x": 0,
+                  "y": 48
+                },
+                "z": 0
+              },
+              {
+                "children": [
+                  {
+                    "length": 376,
+                    "nodeId": "n3"
+                  },
+                  {
+                    "length": 376,
+                    "nodeId": "n4"
+                  }
+                ],
+                "depth": 2,
+                "direction": "vertical",
+                "floating": false,
+                "nodeId": "n2",
+                "parentId": "n1",
+                "rect": {
+                  "height": 752,
+                  "width": 960,
+                  "x": 0,
+                  "y": 48
+                },
+                "z": 0
+              },
+              {
+                "children": [
+                  {
+                    "length": 188,
+                    "nodeId": "n6"
+                  },
+                  {
+                    "length": 188,
+                    "nodeId": "n7"
+                  },
+                  {
+                    "length": 188,
+                    "nodeId": "n8"
+                  },
+                  {
+                    "length": 188,
+                    "nodeId": "n9"
+                  }
+                ],
+                "depth": 2,
+                "direction": "vertical",
+                "floating": false,
+                "nodeId": "n5",
+                "parentId": "n1",
+                "rect": {
+                  "height": 752,
+                  "width": 240,
+                  "x": 960,
+                  "y": 48
+                },
+                "z": 0
+              }
+            ],
+            "zones": [
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "text",
+                  "text": "Sales overview"
+                },
+                "nodeId": "n10",
+                "parentId": "n0",
+                "rect": {
+                  "height": 48,
+                  "width": 1200,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "fit": "entire",
+                  "kind": "sheet",
+                  "sheetId": "sheet1",
+                  "showTitle": true
+                },
+                "nodeId": "n3",
+                "parentId": "n2",
+                "rect": {
+                  "height": 376,
+                  "width": 960,
+                  "x": 0,
+                  "y": 48
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "fit": "entire",
+                  "kind": "sheet",
+                  "sheetId": "sheet2",
+                  "showTitle": true
+                },
+                "nodeId": "n4",
+                "parentId": "n2",
+                "rect": {
+                  "height": 376,
+                  "width": 960,
+                  "x": 0,
+                  "y": 424
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "encoding": "color",
+                  "kind": "legend",
+                  "sheetId": "sheet1"
+                },
+                "nodeId": "n6",
+                "parentId": "n5",
+                "rect": {
+                  "height": 188,
+                  "width": 240,
+                  "x": 960,
+                  "y": 48
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "display": "multiList",
+                  "filterId": "f2",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "relevant"
+                },
+                "nodeId": "n7",
+                "parentId": "n5",
+                "rect": {
+                  "height": 188,
+                  "width": 240,
+                  "x": 960,
+                  "y": 236
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "display": "slider",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n8",
+                "parentId": "n5",
+                "rect": {
+                  "height": 188,
+                  "width": 240,
+                  "x": 960,
+                  "y": 424
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "fit": "fitWidth",
+                  "kind": "sheet",
+                  "sheetId": "sheet3",
+                  "showTitle": true
+                },
+                "nodeId": "n9",
+                "parentId": "n5",
+                "rect": {
+                  "height": 188,
+                  "width": 240,
+                  "x": 960,
+                  "y": 612
+                },
+                "z": 0
+              }
+            ]
+          },
+          "viewport": {
+            "height": 667,
+            "width": 375
+          }
+        },
+        {
+          "layout": {
+            "canvas": {
+              "height": 800,
+              "width": 1200
+            },
+            "containers": [
+              {
+                "children": [
+                  {
+                    "length": 48,
+                    "nodeId": "n10"
+                  },
+                  {
+                    "length": 752,
+                    "nodeId": "n1"
+                  }
+                ],
+                "depth": 0,
+                "direction": "vertical",
+                "floating": false,
+                "nodeId": "n0",
+                "rect": {
+                  "height": 800,
+                  "width": 1200,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "children": [
+                  {
+                    "length": 960,
+                    "nodeId": "n2"
+                  },
+                  {
+                    "length": 240,
+                    "nodeId": "n5"
+                  }
+                ],
+                "depth": 1,
+                "direction": "horizontal",
+                "floating": false,
+                "nodeId": "n1",
+                "parentId": "n0",
+                "rect": {
+                  "height": 752,
+                  "width": 1200,
+                  "x": 0,
+                  "y": 48
+                },
+                "z": 0
+              },
+              {
+                "children": [
+                  {
+                    "length": 376,
+                    "nodeId": "n3"
+                  },
+                  {
+                    "length": 376,
+                    "nodeId": "n4"
+                  }
+                ],
+                "depth": 2,
+                "direction": "vertical",
+                "floating": false,
+                "nodeId": "n2",
+                "parentId": "n1",
+                "rect": {
+                  "height": 752,
+                  "width": 960,
+                  "x": 0,
+                  "y": 48
+                },
+                "z": 0
+              },
+              {
+                "children": [
+                  {
+                    "length": 188,
+                    "nodeId": "n6"
+                  },
+                  {
+                    "length": 188,
+                    "nodeId": "n7"
+                  },
+                  {
+                    "length": 188,
+                    "nodeId": "n8"
+                  },
+                  {
+                    "length": 188,
+                    "nodeId": "n9"
+                  }
+                ],
+                "depth": 2,
+                "direction": "vertical",
+                "floating": false,
+                "nodeId": "n5",
+                "parentId": "n1",
+                "rect": {
+                  "height": 752,
+                  "width": 240,
+                  "x": 960,
+                  "y": 48
+                },
+                "z": 0
+              }
+            ],
+            "zones": [
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "text",
+                  "text": "Sales overview"
+                },
+                "nodeId": "n10",
+                "parentId": "n0",
+                "rect": {
+                  "height": 48,
+                  "width": 1200,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "fit": "entire",
+                  "kind": "sheet",
+                  "sheetId": "sheet1",
+                  "showTitle": true
+                },
+                "nodeId": "n3",
+                "parentId": "n2",
+                "rect": {
+                  "height": 376,
+                  "width": 960,
+                  "x": 0,
+                  "y": 48
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "fit": "entire",
+                  "kind": "sheet",
+                  "sheetId": "sheet2",
+                  "showTitle": true
+                },
+                "nodeId": "n4",
+                "parentId": "n2",
+                "rect": {
+                  "height": 376,
+                  "width": 960,
+                  "x": 0,
+                  "y": 424
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "encoding": "color",
+                  "kind": "legend",
+                  "sheetId": "sheet1"
+                },
+                "nodeId": "n6",
+                "parentId": "n5",
+                "rect": {
+                  "height": 188,
+                  "width": 240,
+                  "x": 960,
+                  "y": 48
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "display": "multiList",
+                  "filterId": "f2",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "relevant"
+                },
+                "nodeId": "n7",
+                "parentId": "n5",
+                "rect": {
+                  "height": 188,
+                  "width": 240,
+                  "x": 960,
+                  "y": 236
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "display": "slider",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n8",
+                "parentId": "n5",
+                "rect": {
+                  "height": 188,
+                  "width": 240,
+                  "x": 960,
+                  "y": 424
+                },
+                "z": 0
+              },
+              {
+                "depth": 3,
+                "floating": false,
+                "item": {
+                  "fit": "fitWidth",
+                  "kind": "sheet",
+                  "sheetId": "sheet3",
+                  "showTitle": true
+                },
+                "nodeId": "n9",
+                "parentId": "n5",
+                "rect": {
+                  "height": 188,
+                  "width": 240,
+                  "x": 960,
+                  "y": 612
+                },
+                "z": 0
+              }
+            ]
+          },
+          "viewport": {
+            "height": 100,
+            "width": 100
+          }
+        }
+      ]
+    },
+    {
+      "dashboard": {
+        "actions": [
+          {
+            "fields": {
+              "mode": "selected",
+              "pairs": [
+                {
+                  "source": "region",
+                  "target": "region"
+                }
+              ]
+            },
+            "id": "a_filter",
+            "kind": "filter",
+            "name": "Filter by selection",
+            "onClear": "showAll",
+            "runOn": "select",
+            "singleSelectOnly": true,
+            "sources": [
+              "sheet1"
+            ],
+            "targetDashboard": "dash1",
+            "targets": [
+              "sheet2"
+            ]
+          },
+          {
+            "fields": {
+              "mode": "all"
+            },
+            "id": "a_filter2",
+            "kind": "filter",
+            "name": "Filter all",
+            "onClear": "excludeAll",
+            "runOn": "menu",
+            "singleSelectOnly": false,
+            "sources": [
+              "sheet1"
+            ],
+            "targets": [
+              "sheet2"
+            ]
+          },
+          {
+            "fields": {
+              "mode": "all"
+            },
+            "id": "a_filter3",
+            "kind": "filter",
+            "name": "Filter keep",
+            "onClear": "keep",
+            "runOn": "hover",
+            "singleSelectOnly": false,
+            "sources": [
+              "sheet1"
+            ],
+            "targets": [
+              "sheet3"
+            ]
+          },
+          {
+            "fields": {
+              "fields": [
+                "region"
+              ],
+              "mode": "selected"
+            },
+            "id": "a_hl",
+            "kind": "highlight",
+            "name": "Highlight selected",
+            "runOn": "hover",
+            "sources": [
+              "sheet1"
+            ],
+            "targets": [
+              "sheet2"
+            ]
+          },
+          {
+            "fields": {
+              "mode": "all"
+            },
+            "id": "a_hl2",
+            "kind": "highlight",
+            "name": "Highlight all",
+            "runOn": "select",
+            "sources": [
+              "sheet1"
+            ],
+            "targets": [
+              "sheet2"
+            ]
+          },
+          {
+            "fields": {
+              "mode": "dates",
+              "part": "month"
+            },
+            "id": "a_hl3",
+            "kind": "highlight",
+            "name": "Highlight dates",
+            "runOn": "select",
+            "sources": [
+              "sheet1"
+            ],
+            "targets": [
+              "sheet2"
+            ]
+          },
+          {
+            "encodeValues": true,
+            "id": "a_url",
+            "kind": "url",
+            "multipleValues": {
+              "delimiter": ",",
+              "escape": "\\"
+            },
+            "name": "Open URL",
+            "runOn": "select",
+            "sources": [
+              "sheet1"
+            ],
+            "target": {
+              "mode": "newTab"
+            },
+            "template": "https://example.com/?region=<region>"
+          },
+          {
+            "encodeValues": false,
+            "id": "a_url2",
+            "kind": "url",
+            "name": "Open same tab",
+            "runOn": "select",
+            "sources": [
+              "sheet1"
+            ],
+            "target": {
+              "mode": "sameTab"
+            },
+            "template": "https://example.com/"
+          },
+          {
+            "encodeValues": true,
+            "id": "a_url3",
+            "kind": "url",
+            "name": "Open in page",
+            "runOn": "select",
+            "sources": [
+              "sheet1"
+            ],
+            "target": {
+              "itemId": "n_web",
+              "mode": "webPage"
+            },
+            "template": "https://example.com/"
+          },
+          {
+            "aggregation": "max",
+            "field": "region",
+            "id": "a_param",
+            "kind": "parameter",
+            "name": "Pick region",
+            "onClear": {
+              "mode": "set",
+              "value": "East"
+            },
+            "parameterId": "pick_region",
+            "runOn": "select",
+            "sources": [
+              "sheet1"
+            ]
+          },
+          {
+            "field": "region",
+            "id": "a_param2",
+            "kind": "parameter",
+            "name": "Pick region again",
+            "onClear": {
+              "mode": "keep"
+            },
+            "parameterId": "pick_region",
+            "runOn": "select",
+            "sources": [
+              "sheet1"
+            ]
+          },
+          {
+            "id": "a_set",
+            "kind": "set",
+            "mode": "assign",
+            "name": "Assign set",
+            "onClear": "addAll",
+            "runOn": "select",
+            "setField": "picked_customers",
+            "sources": [
+              "sheet1"
+            ]
+          },
+          {
+            "id": "a_set2",
+            "kind": "set",
+            "mode": "assign",
+            "name": "Assign set, clear",
+            "onClear": "removeAll",
+            "runOn": "select",
+            "setField": "picked_customers",
+            "sources": [
+              "sheet1"
+            ]
+          },
+          {
+            "id": "a_set3",
+            "kind": "set",
+            "mode": "assign",
+            "name": "Assign set, keep",
+            "onClear": "keep",
+            "runOn": "select",
+            "setField": "picked_customers",
+            "sources": [
+              "sheet1"
+            ]
+          },
+          {
+            "id": "a_go",
+            "kind": "goToSheet",
+            "name": "Go to sheet",
+            "runOn": "select",
+            "sources": [
+              "sheet1"
+            ],
+            "target": "sheet2"
+          }
+        ],
+        "deviceLayouts": {
+          "desktop": {
+            "size": {
+              "mode": "automatic"
+            }
+          },
+          "phone": {},
+          "tablet": {
+            "floating": [],
+            "root": {
+              "children": [],
+              "direction": "horizontal",
+              "distributeEvenly": false,
+              "id": "n_root",
+              "type": "container"
+            },
+            "size": {
+              "height": 1024,
+              "mode": "fixed",
+              "width": 768
+            }
+          }
+        },
+        "floating": [
+          {
+            "height": 100,
+            "hidden": true,
+            "node": {
+              "id": "n_float",
+              "item": {
+                "kind": "text",
+                "text": "Floating"
+              },
+              "type": "item"
+            },
+            "width": 200,
+            "x": 10,
+            "y": 20
+          },
+          {
+            "height": 50,
+            "node": {
+              "id": "n_float2",
+              "item": {
+                "kind": "blank"
+              },
+              "type": "item"
+            },
+            "width": 50,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "id": "dash1",
+        "name": "Everything",
+        "root": {
+          "children": [
+            {
+              "children": [
+                {
+                  "id": "n_sheet",
+                  "item": {
+                    "fit": "entire",
+                    "kind": "sheet",
+                    "sheetId": "sheet1",
+                    "showTitle": false
+                  },
+                  "size": {
+                    "mode": "fill",
+                    "weight": 2
+                  },
+                  "type": "item"
+                },
+                {
+                  "id": "n_sheet2",
+                  "item": {
+                    "fit": "fitWidth",
+                    "kind": "sheet",
+                    "sheetId": "sheet2",
+                    "showTitle": true
+                  },
+                  "type": "item"
+                },
+                {
+                  "id": "n_sheet3",
+                  "item": {
+                    "fit": "fitHeight",
+                    "kind": "sheet",
+                    "sheetId": "sheet3",
+                    "showTitle": true
+                  },
+                  "type": "item"
+                },
+                {
+                  "id": "n_sheet4",
+                  "item": {
+                    "fit": "standard",
+                    "kind": "sheet",
+                    "sheetId": "sheet3",
+                    "showTitle": true
+                  },
+                  "type": "item"
+                }
+              ],
+              "direction": "horizontal",
+              "distributeEvenly": false,
+              "id": "n_row",
+              "size": {
+                "mode": "fixed",
+                "px": 400
+              },
+              "type": "container"
+            },
+            {
+              "id": "n_legend",
+              "item": {
+                "encoding": "color",
+                "kind": "legend",
+                "layerId": "l1",
+                "sheetId": "sheet1"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_legend2",
+              "item": {
+                "encoding": "size",
+                "kind": "legend",
+                "sheetId": "sheet1"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_legend3",
+              "item": {
+                "encoding": "shape",
+                "kind": "legend",
+                "sheetId": "sheet1"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_card0",
+              "item": {
+                "display": "singleList",
+                "filterId": "f4",
+                "kind": "filterCard",
+                "sheetId": "sheet1",
+                "showApply": true,
+                "values": "all"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_card1",
+              "item": {
+                "display": "singleDropdown",
+                "filterId": "f4",
+                "kind": "filterCard",
+                "sheetId": "sheet1",
+                "showApply": false,
+                "values": "relevant"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_card2",
+              "item": {
+                "display": "singleSlider",
+                "filterId": "f4",
+                "kind": "filterCard",
+                "sheetId": "sheet1",
+                "showApply": true,
+                "values": "context"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_card3",
+              "item": {
+                "display": "multiList",
+                "filterId": "f4",
+                "kind": "filterCard",
+                "sheetId": "sheet1",
+                "showApply": false,
+                "values": "all"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_card4",
+              "item": {
+                "display": "multiDropdown",
+                "filterId": "f4",
+                "kind": "filterCard",
+                "sheetId": "sheet1",
+                "showApply": true,
+                "values": "relevant"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_card5",
+              "item": {
+                "display": "wildcard",
+                "filterId": "f4",
+                "kind": "filterCard",
+                "sheetId": "sheet1",
+                "showApply": false,
+                "values": "context"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_card6",
+              "item": {
+                "display": "range",
+                "filterId": "f4",
+                "kind": "filterCard",
+                "sheetId": "sheet1",
+                "showApply": true,
+                "values": "all"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_card7",
+              "item": {
+                "display": "relativeDate",
+                "filterId": "f4",
+                "kind": "filterCard",
+                "sheetId": "sheet1",
+                "showApply": false,
+                "values": "relevant"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_param0",
+              "item": {
+                "display": "list",
+                "kind": "parameterControl",
+                "parameterId": "top_n"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_param1",
+              "item": {
+                "display": "dropdown",
+                "kind": "parameterControl",
+                "parameterId": "top_n"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_param2",
+              "item": {
+                "display": "slider",
+                "kind": "parameterControl",
+                "parameterId": "top_n"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_param3",
+              "item": {
+                "display": "typeIn",
+                "kind": "parameterControl",
+                "parameterId": "top_n"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_text",
+              "item": {
+                "kind": "text",
+                "text": "Héllo — wörld"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_image",
+              "item": {
+                "fit": "fill",
+                "kind": "image",
+                "link": "https://example.com",
+                "src": "data:image/png;base64,AAAA"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_image2",
+              "item": {
+                "fit": "fit",
+                "kind": "image",
+                "src": "data:image/png;base64,AAAA"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_image3",
+              "item": {
+                "fit": "center",
+                "kind": "image",
+                "src": "data:image/png;base64,AAAA"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_web",
+              "item": {
+                "kind": "webPage",
+                "url": "https://example.com"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_blank",
+              "item": {
+                "kind": "blank"
+              },
+              "type": "item"
+            },
+            {
+              "id": "n_nav",
+              "item": {
+                "kind": "navigation",
+                "label": "Back",
+                "target": "dash1"
+              },
+              "type": "item"
+            }
+          ],
+          "direction": "vertical",
+          "distributeEvenly": true,
+          "id": "n_root",
+          "size": {
+            "mode": "fill",
+            "weight": 1.5
+          },
+          "type": "container"
+        },
+        "size": {
+          "maxHeight": 1200,
+          "maxWidth": 1600,
+          "minHeight": 600,
+          "minWidth": 800,
+          "mode": "range"
+        }
+      },
+      "name": "everything-dashboard-dash1",
+      "solved": [
+        {
+          "layout": {
+            "canvas": {
+              "height": 1066,
+              "width": 1440
+            },
+            "containers": [
+              {
+                "children": [
+                  {
+                    "length": 90,
+                    "nodeId": "n_row"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_legend"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_legend2"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_legend3"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card0"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card1"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card2"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card3"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card4"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card5"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card6"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card7"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_param0"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_param1"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_param2"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_param3"
+                  },
+                  {
+                    "length": 28,
+                    "nodeId": "n_text"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_image"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_image2"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_image3"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_web"
+                  },
+                  {
+                    "length": 8,
+                    "nodeId": "n_blank"
+                  },
+                  {
+                    "length": 28,
+                    "nodeId": "n_nav"
+                  }
+                ],
+                "depth": 0,
+                "direction": "vertical",
+                "floating": false,
+                "nodeId": "n_root",
+                "rect": {
+                  "height": 1066,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "children": [
+                  {
+                    "length": 576,
+                    "nodeId": "n_sheet"
+                  },
+                  {
+                    "length": 288,
+                    "nodeId": "n_sheet2"
+                  },
+                  {
+                    "length": 288,
+                    "nodeId": "n_sheet3"
+                  },
+                  {
+                    "length": 288,
+                    "nodeId": "n_sheet4"
+                  }
+                ],
+                "depth": 1,
+                "direction": "horizontal",
+                "floating": false,
+                "nodeId": "n_row",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 90,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              }
+            ],
+            "zones": [
+              {
+                "depth": 2,
+                "floating": false,
+                "item": {
+                  "fit": "entire",
+                  "kind": "sheet",
+                  "sheetId": "sheet1",
+                  "showTitle": false
+                },
+                "nodeId": "n_sheet",
+                "parentId": "n_row",
+                "rect": {
+                  "height": 90,
+                  "width": 576,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 2,
+                "floating": false,
+                "item": {
+                  "fit": "fitWidth",
+                  "kind": "sheet",
+                  "sheetId": "sheet2",
+                  "showTitle": true
+                },
+                "nodeId": "n_sheet2",
+                "parentId": "n_row",
+                "rect": {
+                  "height": 90,
+                  "width": 288,
+                  "x": 576,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 2,
+                "floating": false,
+                "item": {
+                  "fit": "fitHeight",
+                  "kind": "sheet",
+                  "sheetId": "sheet3",
+                  "showTitle": true
+                },
+                "nodeId": "n_sheet3",
+                "parentId": "n_row",
+                "rect": {
+                  "height": 90,
+                  "width": 288,
+                  "x": 864,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 2,
+                "floating": false,
+                "item": {
+                  "fit": "standard",
+                  "kind": "sheet",
+                  "sheetId": "sheet3",
+                  "showTitle": true
+                },
+                "nodeId": "n_sheet4",
+                "parentId": "n_row",
+                "rect": {
+                  "height": 90,
+                  "width": 288,
+                  "x": 1152,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "encoding": "color",
+                  "kind": "legend",
+                  "layerId": "l1",
+                  "sheetId": "sheet1"
+                },
+                "nodeId": "n_legend",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 90
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "encoding": "size",
+                  "kind": "legend",
+                  "sheetId": "sheet1"
+                },
+                "nodeId": "n_legend2",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 138
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "encoding": "shape",
+                  "kind": "legend",
+                  "sheetId": "sheet1"
+                },
+                "nodeId": "n_legend3",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 186
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "singleList",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": true,
+                  "values": "all"
+                },
+                "nodeId": "n_card0",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 234
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "singleDropdown",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "relevant"
+                },
+                "nodeId": "n_card1",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 282
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "singleSlider",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": true,
+                  "values": "context"
+                },
+                "nodeId": "n_card2",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 330
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "multiList",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "all"
+                },
+                "nodeId": "n_card3",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 378
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "multiDropdown",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": true,
+                  "values": "relevant"
+                },
+                "nodeId": "n_card4",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 426
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "wildcard",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "context"
+                },
+                "nodeId": "n_card5",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 474
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "range",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": true,
+                  "values": "all"
+                },
+                "nodeId": "n_card6",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 522
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "relativeDate",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "relevant"
+                },
+                "nodeId": "n_card7",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 570
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "list",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n_param0",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 618
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "dropdown",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n_param1",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 666
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "slider",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n_param2",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 714
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "typeIn",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n_param3",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 762
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "text",
+                  "text": "Héllo — wörld"
+                },
+                "nodeId": "n_text",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 28,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 810
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "fit": "fill",
+                  "kind": "image",
+                  "link": "https://example.com",
+                  "src": "data:image/png;base64,AAAA"
+                },
+                "nodeId": "n_image",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 838
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "fit": "fit",
+                  "kind": "image",
+                  "src": "data:image/png;base64,AAAA"
+                },
+                "nodeId": "n_image2",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 886
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "fit": "center",
+                  "kind": "image",
+                  "src": "data:image/png;base64,AAAA"
+                },
+                "nodeId": "n_image3",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 934
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "webPage",
+                  "url": "https://example.com"
+                },
+                "nodeId": "n_web",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 982
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "blank"
+                },
+                "nodeId": "n_blank",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 8,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 1030
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "navigation",
+                  "label": "Back",
+                  "target": "dash1"
+                },
+                "nodeId": "n_nav",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 28,
+                  "width": 1440,
+                  "x": 0,
+                  "y": 1038
+                },
+                "z": 0
+              },
+              {
+                "depth": 0,
+                "floating": true,
+                "item": {
+                  "kind": "blank"
+                },
+                "nodeId": "n_float2",
+                "rect": {
+                  "height": 50,
+                  "width": 50,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 2
+              }
+            ]
+          },
+          "viewport": {
+            "height": 900,
+            "width": 1440
+          }
+        },
+        {
+          "layout": {
+            "canvas": {
+              "height": 1066,
+              "width": 800
+            },
+            "containers": [
+              {
+                "children": [
+                  {
+                    "length": 90,
+                    "nodeId": "n_row"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_legend"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_legend2"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_legend3"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card0"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card1"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card2"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card3"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card4"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card5"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card6"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card7"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_param0"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_param1"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_param2"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_param3"
+                  },
+                  {
+                    "length": 28,
+                    "nodeId": "n_text"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_image"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_image2"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_image3"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_web"
+                  },
+                  {
+                    "length": 8,
+                    "nodeId": "n_blank"
+                  },
+                  {
+                    "length": 28,
+                    "nodeId": "n_nav"
+                  }
+                ],
+                "depth": 0,
+                "direction": "vertical",
+                "floating": false,
+                "nodeId": "n_root",
+                "rect": {
+                  "height": 1066,
+                  "width": 800,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "children": [
+                  {
+                    "length": 320,
+                    "nodeId": "n_sheet"
+                  },
+                  {
+                    "length": 160,
+                    "nodeId": "n_sheet2"
+                  },
+                  {
+                    "length": 160,
+                    "nodeId": "n_sheet3"
+                  },
+                  {
+                    "length": 160,
+                    "nodeId": "n_sheet4"
+                  }
+                ],
+                "depth": 1,
+                "direction": "horizontal",
+                "floating": false,
+                "nodeId": "n_row",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 90,
+                  "width": 800,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              }
+            ],
+            "zones": [
+              {
+                "depth": 2,
+                "floating": false,
+                "item": {
+                  "fit": "entire",
+                  "kind": "sheet",
+                  "sheetId": "sheet1",
+                  "showTitle": false
+                },
+                "nodeId": "n_sheet",
+                "parentId": "n_row",
+                "rect": {
+                  "height": 90,
+                  "width": 320,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 2,
+                "floating": false,
+                "item": {
+                  "fit": "fitWidth",
+                  "kind": "sheet",
+                  "sheetId": "sheet2",
+                  "showTitle": true
+                },
+                "nodeId": "n_sheet2",
+                "parentId": "n_row",
+                "rect": {
+                  "height": 90,
+                  "width": 160,
+                  "x": 320,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 2,
+                "floating": false,
+                "item": {
+                  "fit": "fitHeight",
+                  "kind": "sheet",
+                  "sheetId": "sheet3",
+                  "showTitle": true
+                },
+                "nodeId": "n_sheet3",
+                "parentId": "n_row",
+                "rect": {
+                  "height": 90,
+                  "width": 160,
+                  "x": 480,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 2,
+                "floating": false,
+                "item": {
+                  "fit": "standard",
+                  "kind": "sheet",
+                  "sheetId": "sheet3",
+                  "showTitle": true
+                },
+                "nodeId": "n_sheet4",
+                "parentId": "n_row",
+                "rect": {
+                  "height": 90,
+                  "width": 160,
+                  "x": 640,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "encoding": "color",
+                  "kind": "legend",
+                  "layerId": "l1",
+                  "sheetId": "sheet1"
+                },
+                "nodeId": "n_legend",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 90
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "encoding": "size",
+                  "kind": "legend",
+                  "sheetId": "sheet1"
+                },
+                "nodeId": "n_legend2",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 138
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "encoding": "shape",
+                  "kind": "legend",
+                  "sheetId": "sheet1"
+                },
+                "nodeId": "n_legend3",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 186
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "singleList",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": true,
+                  "values": "all"
+                },
+                "nodeId": "n_card0",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 234
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "singleDropdown",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "relevant"
+                },
+                "nodeId": "n_card1",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 282
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "singleSlider",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": true,
+                  "values": "context"
+                },
+                "nodeId": "n_card2",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 330
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "multiList",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "all"
+                },
+                "nodeId": "n_card3",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 378
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "multiDropdown",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": true,
+                  "values": "relevant"
+                },
+                "nodeId": "n_card4",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 426
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "wildcard",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "context"
+                },
+                "nodeId": "n_card5",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 474
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "range",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": true,
+                  "values": "all"
+                },
+                "nodeId": "n_card6",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 522
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "relativeDate",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "relevant"
+                },
+                "nodeId": "n_card7",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 570
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "list",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n_param0",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 618
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "dropdown",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n_param1",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 666
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "slider",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n_param2",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 714
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "typeIn",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n_param3",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 762
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "text",
+                  "text": "Héllo — wörld"
+                },
+                "nodeId": "n_text",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 28,
+                  "width": 800,
+                  "x": 0,
+                  "y": 810
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "fit": "fill",
+                  "kind": "image",
+                  "link": "https://example.com",
+                  "src": "data:image/png;base64,AAAA"
+                },
+                "nodeId": "n_image",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 838
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "fit": "fit",
+                  "kind": "image",
+                  "src": "data:image/png;base64,AAAA"
+                },
+                "nodeId": "n_image2",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 886
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "fit": "center",
+                  "kind": "image",
+                  "src": "data:image/png;base64,AAAA"
+                },
+                "nodeId": "n_image3",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 934
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "webPage",
+                  "url": "https://example.com"
+                },
+                "nodeId": "n_web",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 982
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "blank"
+                },
+                "nodeId": "n_blank",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 8,
+                  "width": 800,
+                  "x": 0,
+                  "y": 1030
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "navigation",
+                  "label": "Back",
+                  "target": "dash1"
+                },
+                "nodeId": "n_nav",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 28,
+                  "width": 800,
+                  "x": 0,
+                  "y": 1038
+                },
+                "z": 0
+              },
+              {
+                "depth": 0,
+                "floating": true,
+                "item": {
+                  "kind": "blank"
+                },
+                "nodeId": "n_float2",
+                "rect": {
+                  "height": 50,
+                  "width": 50,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 2
+              }
+            ]
+          },
+          "viewport": {
+            "height": 600,
+            "width": 800
+          }
+        },
+        {
+          "layout": {
+            "canvas": {
+              "height": 1066,
+              "width": 800
+            },
+            "containers": [
+              {
+                "children": [
+                  {
+                    "length": 90,
+                    "nodeId": "n_row"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_legend"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_legend2"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_legend3"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card0"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card1"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card2"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card3"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card4"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card5"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card6"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card7"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_param0"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_param1"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_param2"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_param3"
+                  },
+                  {
+                    "length": 28,
+                    "nodeId": "n_text"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_image"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_image2"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_image3"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_web"
+                  },
+                  {
+                    "length": 8,
+                    "nodeId": "n_blank"
+                  },
+                  {
+                    "length": 28,
+                    "nodeId": "n_nav"
+                  }
+                ],
+                "depth": 0,
+                "direction": "vertical",
+                "floating": false,
+                "nodeId": "n_root",
+                "rect": {
+                  "height": 1066,
+                  "width": 800,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "children": [
+                  {
+                    "length": 320,
+                    "nodeId": "n_sheet"
+                  },
+                  {
+                    "length": 160,
+                    "nodeId": "n_sheet2"
+                  },
+                  {
+                    "length": 160,
+                    "nodeId": "n_sheet3"
+                  },
+                  {
+                    "length": 160,
+                    "nodeId": "n_sheet4"
+                  }
+                ],
+                "depth": 1,
+                "direction": "horizontal",
+                "floating": false,
+                "nodeId": "n_row",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 90,
+                  "width": 800,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              }
+            ],
+            "zones": [
+              {
+                "depth": 2,
+                "floating": false,
+                "item": {
+                  "fit": "entire",
+                  "kind": "sheet",
+                  "sheetId": "sheet1",
+                  "showTitle": false
+                },
+                "nodeId": "n_sheet",
+                "parentId": "n_row",
+                "rect": {
+                  "height": 90,
+                  "width": 320,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 2,
+                "floating": false,
+                "item": {
+                  "fit": "fitWidth",
+                  "kind": "sheet",
+                  "sheetId": "sheet2",
+                  "showTitle": true
+                },
+                "nodeId": "n_sheet2",
+                "parentId": "n_row",
+                "rect": {
+                  "height": 90,
+                  "width": 160,
+                  "x": 320,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 2,
+                "floating": false,
+                "item": {
+                  "fit": "fitHeight",
+                  "kind": "sheet",
+                  "sheetId": "sheet3",
+                  "showTitle": true
+                },
+                "nodeId": "n_sheet3",
+                "parentId": "n_row",
+                "rect": {
+                  "height": 90,
+                  "width": 160,
+                  "x": 480,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 2,
+                "floating": false,
+                "item": {
+                  "fit": "standard",
+                  "kind": "sheet",
+                  "sheetId": "sheet3",
+                  "showTitle": true
+                },
+                "nodeId": "n_sheet4",
+                "parentId": "n_row",
+                "rect": {
+                  "height": 90,
+                  "width": 160,
+                  "x": 640,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "encoding": "color",
+                  "kind": "legend",
+                  "layerId": "l1",
+                  "sheetId": "sheet1"
+                },
+                "nodeId": "n_legend",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 90
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "encoding": "size",
+                  "kind": "legend",
+                  "sheetId": "sheet1"
+                },
+                "nodeId": "n_legend2",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 138
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "encoding": "shape",
+                  "kind": "legend",
+                  "sheetId": "sheet1"
+                },
+                "nodeId": "n_legend3",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 186
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "singleList",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": true,
+                  "values": "all"
+                },
+                "nodeId": "n_card0",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 234
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "singleDropdown",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "relevant"
+                },
+                "nodeId": "n_card1",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 282
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "singleSlider",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": true,
+                  "values": "context"
+                },
+                "nodeId": "n_card2",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 330
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "multiList",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "all"
+                },
+                "nodeId": "n_card3",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 378
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "multiDropdown",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": true,
+                  "values": "relevant"
+                },
+                "nodeId": "n_card4",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 426
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "wildcard",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "context"
+                },
+                "nodeId": "n_card5",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 474
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "range",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": true,
+                  "values": "all"
+                },
+                "nodeId": "n_card6",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 522
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "relativeDate",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "relevant"
+                },
+                "nodeId": "n_card7",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 570
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "list",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n_param0",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 618
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "dropdown",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n_param1",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 666
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "slider",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n_param2",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 714
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "typeIn",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n_param3",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 762
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "text",
+                  "text": "Héllo — wörld"
+                },
+                "nodeId": "n_text",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 28,
+                  "width": 800,
+                  "x": 0,
+                  "y": 810
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "fit": "fill",
+                  "kind": "image",
+                  "link": "https://example.com",
+                  "src": "data:image/png;base64,AAAA"
+                },
+                "nodeId": "n_image",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 838
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "fit": "fit",
+                  "kind": "image",
+                  "src": "data:image/png;base64,AAAA"
+                },
+                "nodeId": "n_image2",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 886
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "fit": "center",
+                  "kind": "image",
+                  "src": "data:image/png;base64,AAAA"
+                },
+                "nodeId": "n_image3",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 934
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "webPage",
+                  "url": "https://example.com"
+                },
+                "nodeId": "n_web",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 982
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "blank"
+                },
+                "nodeId": "n_blank",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 8,
+                  "width": 800,
+                  "x": 0,
+                  "y": 1030
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "navigation",
+                  "label": "Back",
+                  "target": "dash1"
+                },
+                "nodeId": "n_nav",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 28,
+                  "width": 800,
+                  "x": 0,
+                  "y": 1038
+                },
+                "z": 0
+              },
+              {
+                "depth": 0,
+                "floating": true,
+                "item": {
+                  "kind": "blank"
+                },
+                "nodeId": "n_float2",
+                "rect": {
+                  "height": 50,
+                  "width": 50,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 2
+              }
+            ]
+          },
+          "viewport": {
+            "height": 667,
+            "width": 375
+          }
+        },
+        {
+          "layout": {
+            "canvas": {
+              "height": 1066,
+              "width": 800
+            },
+            "containers": [
+              {
+                "children": [
+                  {
+                    "length": 90,
+                    "nodeId": "n_row"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_legend"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_legend2"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_legend3"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card0"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card1"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card2"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card3"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card4"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card5"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card6"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_card7"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_param0"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_param1"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_param2"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_param3"
+                  },
+                  {
+                    "length": 28,
+                    "nodeId": "n_text"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_image"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_image2"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_image3"
+                  },
+                  {
+                    "length": 48,
+                    "nodeId": "n_web"
+                  },
+                  {
+                    "length": 8,
+                    "nodeId": "n_blank"
+                  },
+                  {
+                    "length": 28,
+                    "nodeId": "n_nav"
+                  }
+                ],
+                "depth": 0,
+                "direction": "vertical",
+                "floating": false,
+                "nodeId": "n_root",
+                "rect": {
+                  "height": 1066,
+                  "width": 800,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "children": [
+                  {
+                    "length": 320,
+                    "nodeId": "n_sheet"
+                  },
+                  {
+                    "length": 160,
+                    "nodeId": "n_sheet2"
+                  },
+                  {
+                    "length": 160,
+                    "nodeId": "n_sheet3"
+                  },
+                  {
+                    "length": 160,
+                    "nodeId": "n_sheet4"
+                  }
+                ],
+                "depth": 1,
+                "direction": "horizontal",
+                "floating": false,
+                "nodeId": "n_row",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 90,
+                  "width": 800,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              }
+            ],
+            "zones": [
+              {
+                "depth": 2,
+                "floating": false,
+                "item": {
+                  "fit": "entire",
+                  "kind": "sheet",
+                  "sheetId": "sheet1",
+                  "showTitle": false
+                },
+                "nodeId": "n_sheet",
+                "parentId": "n_row",
+                "rect": {
+                  "height": 90,
+                  "width": 320,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 2,
+                "floating": false,
+                "item": {
+                  "fit": "fitWidth",
+                  "kind": "sheet",
+                  "sheetId": "sheet2",
+                  "showTitle": true
+                },
+                "nodeId": "n_sheet2",
+                "parentId": "n_row",
+                "rect": {
+                  "height": 90,
+                  "width": 160,
+                  "x": 320,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 2,
+                "floating": false,
+                "item": {
+                  "fit": "fitHeight",
+                  "kind": "sheet",
+                  "sheetId": "sheet3",
+                  "showTitle": true
+                },
+                "nodeId": "n_sheet3",
+                "parentId": "n_row",
+                "rect": {
+                  "height": 90,
+                  "width": 160,
+                  "x": 480,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 2,
+                "floating": false,
+                "item": {
+                  "fit": "standard",
+                  "kind": "sheet",
+                  "sheetId": "sheet3",
+                  "showTitle": true
+                },
+                "nodeId": "n_sheet4",
+                "parentId": "n_row",
+                "rect": {
+                  "height": 90,
+                  "width": 160,
+                  "x": 640,
+                  "y": 0
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "encoding": "color",
+                  "kind": "legend",
+                  "layerId": "l1",
+                  "sheetId": "sheet1"
+                },
+                "nodeId": "n_legend",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 90
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "encoding": "size",
+                  "kind": "legend",
+                  "sheetId": "sheet1"
+                },
+                "nodeId": "n_legend2",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 138
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "encoding": "shape",
+                  "kind": "legend",
+                  "sheetId": "sheet1"
+                },
+                "nodeId": "n_legend3",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 186
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "singleList",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": true,
+                  "values": "all"
+                },
+                "nodeId": "n_card0",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 234
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "singleDropdown",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "relevant"
+                },
+                "nodeId": "n_card1",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 282
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "singleSlider",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": true,
+                  "values": "context"
+                },
+                "nodeId": "n_card2",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 330
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "multiList",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "all"
+                },
+                "nodeId": "n_card3",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 378
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "multiDropdown",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": true,
+                  "values": "relevant"
+                },
+                "nodeId": "n_card4",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 426
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "wildcard",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "context"
+                },
+                "nodeId": "n_card5",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 474
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "range",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": true,
+                  "values": "all"
+                },
+                "nodeId": "n_card6",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 522
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "relativeDate",
+                  "filterId": "f4",
+                  "kind": "filterCard",
+                  "sheetId": "sheet1",
+                  "showApply": false,
+                  "values": "relevant"
+                },
+                "nodeId": "n_card7",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 570
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "list",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n_param0",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 618
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "dropdown",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n_param1",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 666
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "slider",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n_param2",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 714
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "display": "typeIn",
+                  "kind": "parameterControl",
+                  "parameterId": "top_n"
+                },
+                "nodeId": "n_param3",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 762
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "text",
+                  "text": "Héllo — wörld"
+                },
+                "nodeId": "n_text",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 28,
+                  "width": 800,
+                  "x": 0,
+                  "y": 810
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "fit": "fill",
+                  "kind": "image",
+                  "link": "https://example.com",
+                  "src": "data:image/png;base64,AAAA"
+                },
+                "nodeId": "n_image",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 838
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "fit": "fit",
+                  "kind": "image",
+                  "src": "data:image/png;base64,AAAA"
+                },
+                "nodeId": "n_image2",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 886
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "fit": "center",
+                  "kind": "image",
+                  "src": "data:image/png;base64,AAAA"
+                },
+                "nodeId": "n_image3",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 934
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "webPage",
+                  "url": "https://example.com"
+                },
+                "nodeId": "n_web",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 48,
+                  "width": 800,
+                  "x": 0,
+                  "y": 982
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "blank"
+                },
+                "nodeId": "n_blank",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 8,
+                  "width": 800,
+                  "x": 0,
+                  "y": 1030
+                },
+                "z": 0
+              },
+              {
+                "depth": 1,
+                "floating": false,
+                "item": {
+                  "kind": "navigation",
+                  "label": "Back",
+                  "target": "dash1"
+                },
+                "nodeId": "n_nav",
+                "parentId": "n_root",
+                "rect": {
+                  "height": 28,
+                  "width": 800,
+                  "x": 0,
+                  "y": 1038
+                },
+                "z": 0
+              },
+              {
+                "depth": 0,
+                "floating": true,
+                "item": {
+                  "kind": "blank"
+                },
+                "nodeId": "n_float2",
+                "rect": {
+                  "height": 50,
+                  "width": 50,
+                  "x": 0,
+                  "y": 0
+                },
+                "z": 2
+              }
+            ]
+          },
+          "viewport": {
+            "height": 100,
+            "width": 100
+          }
+        }
+      ]
+    }
+  ],
+  "description": "solveLayout(dashboard, viewport) for the example dashboards at four viewport sizes"
+}

@@ -1,0 +1,2009 @@
+{
+  "assemble": "golden/assemble/example-ex4-sheet1.json",
+  "input": {
+    "encoding": {
+      "detail": [],
+      "fields": {
+        "d0": {
+          "format": "integer",
+          "label": "YEAR(Order Date)"
+        },
+        "d1": {
+          "label": "Region"
+        },
+        "m0": {
+          "label": "SUM(Sales)"
+        }
+      },
+      "label": [],
+      "markType": "bar",
+      "stack": true,
+      "tooltip": []
+    },
+    "layout": {
+      "axes": [
+        {
+          "domain": [
+            0,
+            4269.7
+          ],
+          "field": "m0",
+          "id": "y:p3",
+          "orientation": "y",
+          "sharedBy": "row"
+        }
+      ],
+      "colHeaders": [
+        {
+          "children": [
+            {
+              "children": [],
+              "field": "d1",
+              "value": "East"
+            },
+            {
+              "children": [],
+              "field": "d1",
+              "value": "North"
+            },
+            {
+              "children": [],
+              "field": "d1",
+              "value": "South"
+            },
+            {
+              "children": [],
+              "field": "d1",
+              "value": "West"
+            }
+          ],
+          "field": "d0",
+          "value": 2023
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "field": "d1",
+              "value": "East"
+            },
+            {
+              "children": [],
+              "field": "d1",
+              "value": "North"
+            },
+            {
+              "children": [],
+              "field": "d1",
+              "value": "South"
+            },
+            {
+              "children": [],
+              "field": "d1",
+              "value": "West"
+            }
+          ],
+          "field": "d0",
+          "value": 2024
+        }
+      ],
+      "panes": [
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 0
+          },
+          "row": 0,
+          "yAxis": "y:p3"
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 1
+          },
+          "row": 0,
+          "yAxis": "y:p3"
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 2
+          },
+          "row": 0,
+          "yAxis": "y:p3"
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 3
+          },
+          "row": 0,
+          "yAxis": "y:p3"
+        },
+        {
+          "col": 4,
+          "layer": 0,
+          "marks": {
+            "0": 4
+          },
+          "row": 0,
+          "yAxis": "y:p3"
+        },
+        {
+          "col": 5,
+          "layer": 0,
+          "marks": {
+            "0": 5
+          },
+          "row": 0,
+          "yAxis": "y:p3"
+        },
+        {
+          "col": 6,
+          "layer": 0,
+          "marks": {
+            "0": 6
+          },
+          "row": 0,
+          "yAxis": "y:p3"
+        },
+        {
+          "col": 7,
+          "layer": 0,
+          "marks": {
+            "0": 7
+          },
+          "row": 0,
+          "yAxis": "y:p3"
+        }
+      ],
+      "rowHeaders": []
+    },
+    "rows": [
+      {
+        "d0": 2023,
+        "d1": "East",
+        "m0": 2840.2000000000003
+      },
+      {
+        "d0": 2023,
+        "d1": "North",
+        "m0": 1219.3
+      },
+      {
+        "d0": 2023,
+        "d1": "South",
+        "m0": 1096.1999999999998
+      },
+      {
+        "d0": 2023,
+        "d1": "West",
+        "m0": 4269.7
+      },
+      {
+        "d0": 2024,
+        "d1": "East",
+        "m0": 1232.8
+      },
+      {
+        "d0": 2024,
+        "d1": "North",
+        "m0": 1613.5
+      },
+      {
+        "d0": 2024,
+        "d1": "South",
+        "m0": 1555.3999999999999
+      },
+      {
+        "d0": 2024,
+        "d1": "West",
+        "m0": 2170.65
+      }
+    ]
+  },
+  "scene": {
+    "axes": [
+      {
+        "id": "y:p3",
+        "rect": {
+          "height": 332,
+          "width": 58,
+          "x": 8,
+          "y": 60
+        }
+      }
+    ],
+    "background": "#fff",
+    "headers": [
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            2023,
+            "East"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 70.75,
+          "x": 66,
+          "y": 34
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            2023,
+            "North"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 70.75,
+          "x": 136.75,
+          "y": 34
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            2023,
+            "South"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 70.75,
+          "x": 207.5,
+          "y": 34
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            2023,
+            "West"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 70.75,
+          "x": 278.25,
+          "y": 34
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            2023
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 283,
+          "x": 66,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            2024,
+            "East"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 70.75,
+          "x": 349,
+          "y": 34
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            2024,
+            "North"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 70.75,
+          "x": 419.75,
+          "y": 34
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            2024,
+            "South"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 70.75,
+          "x": 490.5,
+          "y": 34
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            2024,
+            "West"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 70.75,
+          "x": 561.25,
+          "y": 34
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            2024
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 283,
+          "x": 349,
+          "y": 8
+        }
+      }
+    ],
+    "height": 400,
+    "legends": [],
+    "markType": "bar",
+    "marks": [
+      {
+        "bounds": {
+          "height": 209.54364444444445,
+          "width": 24,
+          "x": 89.375,
+          "y": 182.45635555555555
+        },
+        "color": "#c01",
+        "id": 0,
+        "key": [
+          2023,
+          "East"
+        ],
+        "keyId": "[2023,\"East\"]",
+        "pane": 0,
+        "row": 0,
+        "shape": {
+          "fill": "#c01",
+          "height": 209.54364444444445,
+          "radii": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 89.375,
+          "y": 182.45635555555555
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "2,840.2"
+            }
+          ],
+          "title": "2023 · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 89.95724444444443,
+          "width": 24,
+          "x": 160.125,
+          "y": 302.0427555555556
+        },
+        "color": "#c01",
+        "id": 1,
+        "key": [
+          2023,
+          "North"
+        ],
+        "keyId": "[2023,\"North\"]",
+        "pane": 1,
+        "row": 1,
+        "shape": {
+          "fill": "#c01",
+          "height": 89.95724444444443,
+          "radii": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 160.125,
+          "y": 302.0427555555556
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,219.3"
+            }
+          ],
+          "title": "2023 · North"
+        }
+      },
+      {
+        "bounds": {
+          "height": 80.87519999999995,
+          "width": 24,
+          "x": 230.875,
+          "y": 311.12480000000005
+        },
+        "color": "#c01",
+        "id": 2,
+        "key": [
+          2023,
+          "South"
+        ],
+        "keyId": "[2023,\"South\"]",
+        "pane": 2,
+        "row": 2,
+        "shape": {
+          "fill": "#c01",
+          "height": 80.87519999999995,
+          "radii": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 230.875,
+          "y": 311.12480000000005
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,096.2"
+            }
+          ],
+          "title": "2023 · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 315.0089777777778,
+          "width": 24,
+          "x": 301.625,
+          "y": 76.99102222222223
+        },
+        "color": "#c01",
+        "id": 3,
+        "key": [
+          2023,
+          "West"
+        ],
+        "keyId": "[2023,\"West\"]",
+        "pane": 3,
+        "row": 3,
+        "shape": {
+          "fill": "#c01",
+          "height": 315.0089777777778,
+          "radii": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 301.625,
+          "y": 76.99102222222223
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "4,269.7"
+            }
+          ],
+          "title": "2023 · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 90.95324444444446,
+          "width": 24,
+          "x": 372.375,
+          "y": 301.04675555555554
+        },
+        "color": "#c01",
+        "id": 4,
+        "key": [
+          2024,
+          "East"
+        ],
+        "keyId": "[2024,\"East\"]",
+        "pane": 4,
+        "row": 4,
+        "shape": {
+          "fill": "#c01",
+          "height": 90.95324444444446,
+          "radii": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 372.375,
+          "y": 301.04675555555554
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,232.8"
+            }
+          ],
+          "title": "2024 · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 119.04044444444446,
+          "width": 24,
+          "x": 443.125,
+          "y": 272.95955555555554
+        },
+        "color": "#c01",
+        "id": 5,
+        "key": [
+          2024,
+          "North"
+        ],
+        "keyId": "[2024,\"North\"]",
+        "pane": 5,
+        "row": 5,
+        "shape": {
+          "fill": "#c01",
+          "height": 119.04044444444446,
+          "radii": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 443.125,
+          "y": 272.95955555555554
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,613.5"
+            }
+          ],
+          "title": "2024 · North"
+        }
+      },
+      {
+        "bounds": {
+          "height": 114.75395555555554,
+          "width": 24,
+          "x": 513.875,
+          "y": 277.24604444444446
+        },
+        "color": "#c01",
+        "id": 6,
+        "key": [
+          2024,
+          "South"
+        ],
+        "keyId": "[2024,\"South\"]",
+        "pane": 6,
+        "row": 6,
+        "shape": {
+          "fill": "#c01",
+          "height": 114.75395555555554,
+          "radii": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 513.875,
+          "y": 277.24604444444446
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,555.4"
+            }
+          ],
+          "title": "2024 · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 160.14573333333334,
+          "width": 24,
+          "x": 584.625,
+          "y": 231.85426666666666
+        },
+        "color": "#c01",
+        "id": 7,
+        "key": [
+          2024,
+          "West"
+        ],
+        "keyId": "[2024,\"West\"]",
+        "pane": 7,
+        "row": 7,
+        "shape": {
+          "fill": "#c01",
+          "height": 160.14573333333334,
+          "radii": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 584.625,
+          "y": 231.85426666666666
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "2,170.65"
+            }
+          ],
+          "title": "2024 · West"
+        }
+      }
+    ],
+    "over": [
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "0",
+        "type": "text",
+        "x": 60,
+        "y": 392
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "500",
+        "type": "text",
+        "x": 60,
+        "y": 355.1111111111111
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "1,000",
+        "type": "text",
+        "x": 60,
+        "y": 318.22222222222223
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "1,500",
+        "type": "text",
+        "x": 60,
+        "y": 281.33333333333337
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "2,000",
+        "type": "text",
+        "x": 60,
+        "y": 244.44444444444446
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "2,500",
+        "type": "text",
+        "x": 60,
+        "y": 207.55555555555554
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "3,000",
+        "type": "text",
+        "x": 60,
+        "y": 170.66666666666669
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "3,500",
+        "type": "text",
+        "x": 60,
+        "y": 133.77777777777777
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "4,000",
+        "type": "text",
+        "x": 60,
+        "y": 96.88888888888891
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "4,500",
+        "type": "text",
+        "x": 60,
+        "y": 60
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "rotate": -90,
+        "text": "SUM(Sales)",
+        "type": "text",
+        "x": 17,
+        "y": 226
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "East",
+        "type": "text",
+        "x": 101.375,
+        "y": 47
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "North",
+        "type": "text",
+        "x": 172.125,
+        "y": 47
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "South",
+        "type": "text",
+        "x": 242.875,
+        "y": 47
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "West",
+        "type": "text",
+        "x": 313.625,
+        "y": 47
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 500
+        },
+        "text": "2023",
+        "type": "text",
+        "x": 207.5,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "East",
+        "type": "text",
+        "x": 384.375,
+        "y": 47
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "North",
+        "type": "text",
+        "x": 455.125,
+        "y": 47
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "South",
+        "type": "text",
+        "x": 525.875,
+        "y": 47
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "West",
+        "type": "text",
+        "x": 596.625,
+        "y": 47
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 500
+        },
+        "text": "2024",
+        "type": "text",
+        "x": 490.5,
+        "y": 21
+      }
+    ],
+    "panes": [
+      {
+        "clip": false,
+        "index": 0,
+        "rect": {
+          "height": 332,
+          "width": 70.75,
+          "x": 66,
+          "y": 60
+        },
+        "y": {
+          "axis": "y:p3",
+          "domain": [
+            0,
+            4500
+          ],
+          "field": "m0",
+          "range": [
+            392,
+            60
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 1,
+        "rect": {
+          "height": 332,
+          "width": 70.75,
+          "x": 136.75,
+          "y": 60
+        },
+        "y": {
+          "axis": "y:p3",
+          "domain": [
+            0,
+            4500
+          ],
+          "field": "m0",
+          "range": [
+            392,
+            60
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 2,
+        "rect": {
+          "height": 332,
+          "width": 70.75,
+          "x": 207.5,
+          "y": 60
+        },
+        "y": {
+          "axis": "y:p3",
+          "domain": [
+            0,
+            4500
+          ],
+          "field": "m0",
+          "range": [
+            392,
+            60
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 3,
+        "rect": {
+          "height": 332,
+          "width": 70.75,
+          "x": 278.25,
+          "y": 60
+        },
+        "y": {
+          "axis": "y:p3",
+          "domain": [
+            0,
+            4500
+          ],
+          "field": "m0",
+          "range": [
+            392,
+            60
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 4,
+        "rect": {
+          "height": 332,
+          "width": 70.75,
+          "x": 349,
+          "y": 60
+        },
+        "y": {
+          "axis": "y:p3",
+          "domain": [
+            0,
+            4500
+          ],
+          "field": "m0",
+          "range": [
+            392,
+            60
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 5,
+        "rect": {
+          "height": 332,
+          "width": 70.75,
+          "x": 419.75,
+          "y": 60
+        },
+        "y": {
+          "axis": "y:p3",
+          "domain": [
+            0,
+            4500
+          ],
+          "field": "m0",
+          "range": [
+            392,
+            60
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 6,
+        "rect": {
+          "height": 332,
+          "width": 70.75,
+          "x": 490.5,
+          "y": 60
+        },
+        "y": {
+          "axis": "y:p3",
+          "domain": [
+            0,
+            4500
+          ],
+          "field": "m0",
+          "range": [
+            392,
+            60
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 7,
+        "rect": {
+          "height": 332,
+          "width": 70.75,
+          "x": 561.25,
+          "y": 60
+        },
+        "y": {
+          "axis": "y:p3",
+          "domain": [
+            0,
+            4500
+          ],
+          "field": "m0",
+          "range": [
+            392,
+            60
+          ],
+          "time": false
+        }
+      }
+    ],
+    "series": [],
+    "style": {
+      "dimOpacity": 0.22,
+      "fonts": {
+        "mono": "monospace",
+        "sans": "sans-serif"
+      },
+      "hover": "#111",
+      "surface": "#fff"
+    },
+    "under": [
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 136.75,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 136.75,
+        "y1": 355.5,
+        "y2": 355.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 136.75,
+        "y1": 318.5,
+        "y2": 318.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 136.75,
+        "y1": 281.5,
+        "y2": 281.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 136.75,
+        "y1": 244.5,
+        "y2": 244.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 136.75,
+        "y1": 208.5,
+        "y2": 208.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 136.75,
+        "y1": 171.5,
+        "y2": 171.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 136.75,
+        "y1": 134.5,
+        "y2": 134.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 136.75,
+        "y1": 97.5,
+        "y2": 97.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 136.75,
+        "y1": 60.5,
+        "y2": 60.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 136.75,
+        "x2": 207.5,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 136.75,
+        "x2": 207.5,
+        "y1": 355.5,
+        "y2": 355.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 136.75,
+        "x2": 207.5,
+        "y1": 318.5,
+        "y2": 318.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 136.75,
+        "x2": 207.5,
+        "y1": 281.5,
+        "y2": 281.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 136.75,
+        "x2": 207.5,
+        "y1": 244.5,
+        "y2": 244.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 136.75,
+        "x2": 207.5,
+        "y1": 208.5,
+        "y2": 208.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 136.75,
+        "x2": 207.5,
+        "y1": 171.5,
+        "y2": 171.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 136.75,
+        "x2": 207.5,
+        "y1": 134.5,
+        "y2": 134.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 136.75,
+        "x2": 207.5,
+        "y1": 97.5,
+        "y2": 97.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 136.75,
+        "x2": 207.5,
+        "y1": 60.5,
+        "y2": 60.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 278.25,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 278.25,
+        "y1": 355.5,
+        "y2": 355.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 278.25,
+        "y1": 318.5,
+        "y2": 318.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 278.25,
+        "y1": 281.5,
+        "y2": 281.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 278.25,
+        "y1": 244.5,
+        "y2": 244.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 278.25,
+        "y1": 208.5,
+        "y2": 208.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 278.25,
+        "y1": 171.5,
+        "y2": 171.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 278.25,
+        "y1": 134.5,
+        "y2": 134.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 278.25,
+        "y1": 97.5,
+        "y2": 97.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 278.25,
+        "y1": 60.5,
+        "y2": 60.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 278.25,
+        "x2": 349,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 278.25,
+        "x2": 349,
+        "y1": 355.5,
+        "y2": 355.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 278.25,
+        "x2": 349,
+        "y1": 318.5,
+        "y2": 318.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 278.25,
+        "x2": 349,
+        "y1": 281.5,
+        "y2": 281.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 278.25,
+        "x2": 349,
+        "y1": 244.5,
+        "y2": 244.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 278.25,
+        "x2": 349,
+        "y1": 208.5,
+        "y2": 208.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 278.25,
+        "x2": 349,
+        "y1": 171.5,
+        "y2": 171.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 278.25,
+        "x2": 349,
+        "y1": 134.5,
+        "y2": 134.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 278.25,
+        "x2": 349,
+        "y1": 97.5,
+        "y2": 97.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 278.25,
+        "x2": 349,
+        "y1": 60.5,
+        "y2": 60.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 419.75,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 419.75,
+        "y1": 355.5,
+        "y2": 355.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 419.75,
+        "y1": 318.5,
+        "y2": 318.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 419.75,
+        "y1": 281.5,
+        "y2": 281.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 419.75,
+        "y1": 244.5,
+        "y2": 244.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 419.75,
+        "y1": 208.5,
+        "y2": 208.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 419.75,
+        "y1": 171.5,
+        "y2": 171.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 419.75,
+        "y1": 134.5,
+        "y2": 134.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 419.75,
+        "y1": 97.5,
+        "y2": 97.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 419.75,
+        "y1": 60.5,
+        "y2": 60.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 419.75,
+        "x2": 490.5,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 419.75,
+        "x2": 490.5,
+        "y1": 355.5,
+        "y2": 355.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 419.75,
+        "x2": 490.5,
+        "y1": 318.5,
+        "y2": 318.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 419.75,
+        "x2": 490.5,
+        "y1": 281.5,
+        "y2": 281.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 419.75,
+        "x2": 490.5,
+        "y1": 244.5,
+        "y2": 244.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 419.75,
+        "x2": 490.5,
+        "y1": 208.5,
+        "y2": 208.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 419.75,
+        "x2": 490.5,
+        "y1": 171.5,
+        "y2": 171.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 419.75,
+        "x2": 490.5,
+        "y1": 134.5,
+        "y2": 134.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 419.75,
+        "x2": 490.5,
+        "y1": 97.5,
+        "y2": 97.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 419.75,
+        "x2": 490.5,
+        "y1": 60.5,
+        "y2": 60.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 561.25,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 561.25,
+        "y1": 355.5,
+        "y2": 355.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 561.25,
+        "y1": 318.5,
+        "y2": 318.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 561.25,
+        "y1": 281.5,
+        "y2": 281.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 561.25,
+        "y1": 244.5,
+        "y2": 244.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 561.25,
+        "y1": 208.5,
+        "y2": 208.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 561.25,
+        "y1": 171.5,
+        "y2": 171.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 561.25,
+        "y1": 134.5,
+        "y2": 134.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 561.25,
+        "y1": 97.5,
+        "y2": 97.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 561.25,
+        "y1": 60.5,
+        "y2": 60.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 561.25,
+        "x2": 632,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 561.25,
+        "x2": 632,
+        "y1": 355.5,
+        "y2": 355.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 561.25,
+        "x2": 632,
+        "y1": 318.5,
+        "y2": 318.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 561.25,
+        "x2": 632,
+        "y1": 281.5,
+        "y2": 281.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 561.25,
+        "x2": 632,
+        "y1": 244.5,
+        "y2": 244.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 561.25,
+        "x2": 632,
+        "y1": 208.5,
+        "y2": 208.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 561.25,
+        "x2": 632,
+        "y1": 171.5,
+        "y2": 171.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 561.25,
+        "x2": 632,
+        "y1": 134.5,
+        "y2": 134.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 561.25,
+        "x2": 632,
+        "y1": 97.5,
+        "y2": 97.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 561.25,
+        "x2": 632,
+        "y1": 60.5,
+        "y2": 60.5
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349.5,
+        "x2": 349.5,
+        "y1": 8,
+        "y2": 392
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 632,
+        "y1": 60.5,
+        "y2": 60.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 136.75,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 136.75,
+        "x2": 207.5,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 278.25,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 278.25,
+        "x2": 349,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 419.75,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 419.75,
+        "x2": 490.5,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 561.25,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 561.25,
+        "x2": 632,
+        "y1": 392.5,
+        "y2": 392.5
+      }
+    ],
+    "width": 640
+  },
+  "size": {
+    "height": 400,
+    "width": 640
+  },
+  "theme": "src/render/testing.ts testTheme"
+}

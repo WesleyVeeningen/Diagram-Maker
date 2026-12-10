@@ -1,0 +1,16 @@
+{
+  "diagnostics": [
+    {
+      "message": "Unknown field \"nope\"",
+      "path": [
+        "sheets",
+        0,
+        "rows",
+        0,
+        "field"
+      ],
+      "severity": "error"
+    }
+  ],
+  "why": "A pill points at a field the data source does not have"
+}

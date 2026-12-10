@@ -1,0 +1,405 @@
+{
+  "compile": "golden/compile/example-ex3-sheet1.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Profit)",
+        "column": "m0",
+        "domain": [
+          -76.8,
+          550
+        ],
+        "id": "x:p3",
+        "orientation": "x",
+        "pill": "p3",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [],
+    "cols": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "marks": [
+      {
+        "d0": "Furniture",
+        "d1": "Bookcases",
+        "m0": 32.22
+      },
+      {
+        "d0": "Furniture",
+        "d1": "Chairs",
+        "m0": 105.4
+      },
+      {
+        "d0": "Furniture",
+        "d1": "Furnishings",
+        "m0": 102
+      },
+      {
+        "d0": "Furniture",
+        "d1": "Tables",
+        "m0": -76.8
+      },
+      {
+        "d0": "Office Supplies",
+        "d1": "Binders",
+        "m0": 21.059999999999995
+      },
+      {
+        "d0": "Office Supplies",
+        "d1": "Paper",
+        "m0": 78.38
+      },
+      {
+        "d0": "Office Supplies",
+        "d1": "Storage",
+        "m0": 100.8
+      },
+      {
+        "d0": "Technology",
+        "d1": "Accessories",
+        "m0": 237.46
+      },
+      {
+        "d0": "Technology",
+        "d1": "Machines",
+        "m0": 550
+      },
+      {
+        "d0": "Technology",
+        "d1": "Phones",
+        "m0": 489.9599999999999
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          1
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          2
+        ],
+        "row": 2,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          3
+        ],
+        "row": 3,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          4
+        ],
+        "row": 4,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          5
+        ],
+        "row": 5,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          6
+        ],
+        "row": 6,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          7
+        ],
+        "row": 7,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          8
+        ],
+        "row": 8,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          9
+        ],
+        "row": 9,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      }
+    ],
+    "rowHeaders": [
+      {
+        "children": [
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 0,
+            "value": "Bookcases"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 1,
+            "value": "Chairs"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 2,
+            "value": "Furnishings"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 3,
+            "value": "Tables"
+          }
+        ],
+        "level": 0,
+        "span": 4,
+        "start": 0,
+        "value": "Furniture"
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 4,
+            "value": "Binders"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 5,
+            "value": "Paper"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 6,
+            "value": "Storage"
+          }
+        ],
+        "level": 0,
+        "span": 3,
+        "start": 4,
+        "value": "Office Supplies"
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 7,
+            "value": "Accessories"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 8,
+            "value": "Machines"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 9,
+            "value": "Phones"
+          }
+        ],
+        "level": 0,
+        "span": 3,
+        "start": 7,
+        "value": "Technology"
+      }
+    ],
+    "rows": [
+      {
+        "tuple": [
+          "Furniture",
+          "Bookcases"
+        ]
+      },
+      {
+        "tuple": [
+          "Furniture",
+          "Chairs"
+        ]
+      },
+      {
+        "tuple": [
+          "Furniture",
+          "Furnishings"
+        ]
+      },
+      {
+        "tuple": [
+          "Furniture",
+          "Tables"
+        ]
+      },
+      {
+        "tuple": [
+          "Office Supplies",
+          "Binders"
+        ]
+      },
+      {
+        "tuple": [
+          "Office Supplies",
+          "Paper"
+        ]
+      },
+      {
+        "tuple": [
+          "Office Supplies",
+          "Storage"
+        ]
+      },
+      {
+        "tuple": [
+          "Technology",
+          "Accessories"
+        ]
+      },
+      {
+        "tuple": [
+          "Technology",
+          "Machines"
+        ]
+      },
+      {
+        "tuple": [
+          "Technology",
+          "Phones"
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "Furniture",
+      "d1": "Bookcases",
+      "m0": 32.22
+    },
+    {
+      "d0": "Furniture",
+      "d1": "Chairs",
+      "m0": 105.4
+    },
+    {
+      "d0": "Furniture",
+      "d1": "Furnishings",
+      "m0": 102
+    },
+    {
+      "d0": "Furniture",
+      "d1": "Tables",
+      "m0": -76.8
+    },
+    {
+      "d0": "Office Supplies",
+      "d1": "Binders",
+      "m0": 21.059999999999995
+    },
+    {
+      "d0": "Office Supplies",
+      "d1": "Paper",
+      "m0": 78.38
+    },
+    {
+      "d0": "Office Supplies",
+      "d1": "Storage",
+      "m0": 100.8
+    },
+    {
+      "d0": "Technology",
+      "d1": "Accessories",
+      "m0": 237.46
+    },
+    {
+      "d0": "Technology",
+      "d1": "Machines",
+      "m0": 550
+    },
+    {
+      "d0": "Technology",
+      "d1": "Phones",
+      "m0": 489.9599999999999
+    }
+  ]
+}

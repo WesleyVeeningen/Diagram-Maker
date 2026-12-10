@@ -1,0 +1,6 @@
+{
+  "reason": "An object where a scalar is required",
+  "webMessages": [
+    "The workbook doesn't match the spec: sheets.0.filters.0.condition.values.0: Invalid input"
+  ]
+}

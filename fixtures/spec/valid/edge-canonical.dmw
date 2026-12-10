@@ -1,0 +1,495 @@
+{
+  "dashboards": [],
+  "dataSources": [
+    {
+      "connection": {
+        "embedded": false,
+        "fileName": "orders.csv",
+        "format": "csv",
+        "kind": "file"
+      },
+      "dataSourceFilters": [],
+      "extractFilters": [],
+      "fields": [
+        {
+          "column": "order_id",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "order_id",
+          "kind": "discrete",
+          "name": "Order ID",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "order_date",
+          "dataType": "date",
+          "defaultAggregation": "max",
+          "id": "order_date",
+          "kind": "discrete",
+          "name": "Order Date",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "ship_date",
+          "dataType": "date",
+          "defaultAggregation": "max",
+          "id": "ship_date",
+          "kind": "discrete",
+          "name": "Ship Date",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "customer_name",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "customer_name",
+          "kind": "discrete",
+          "name": "Customer Name",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "region",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "region",
+          "kind": "discrete",
+          "name": "Region",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "state",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "state",
+          "kind": "discrete",
+          "name": "State",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "city",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "city",
+          "kind": "discrete",
+          "name": "City",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "category",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "category",
+          "kind": "discrete",
+          "name": "Category",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "sub_category",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "sub_category",
+          "kind": "discrete",
+          "name": "Sub-Category",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "segment",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "segment",
+          "kind": "discrete",
+          "name": "Segment",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "product",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "product",
+          "kind": "discrete",
+          "name": "Product",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "sales",
+          "dataType": "float",
+          "defaultAggregation": "sum",
+          "id": "sales",
+          "kind": "continuous",
+          "name": "Sales",
+          "role": "measure",
+          "source": "column"
+        },
+        {
+          "column": "quantity",
+          "dataType": "integer",
+          "defaultAggregation": "sum",
+          "id": "quantity",
+          "kind": "continuous",
+          "name": "Quantity",
+          "role": "measure",
+          "source": "column"
+        },
+        {
+          "column": "discount",
+          "dataType": "float",
+          "defaultAggregation": "avg",
+          "id": "discount",
+          "kind": "continuous",
+          "name": "Discount",
+          "role": "measure",
+          "source": "column"
+        },
+        {
+          "column": "profit",
+          "dataType": "float",
+          "defaultAggregation": "sum",
+          "id": "profit",
+          "kind": "continuous",
+          "name": "Profit",
+          "role": "measure",
+          "source": "column"
+        },
+        {
+          "column": "café",
+          "dataType": "string",
+          "defaultAggregation": "count",
+          "id": "café",
+          "kind": "discrete",
+          "name": "Café (composed)",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "café",
+          "dataType": "string",
+          "defaultAggregation": "count",
+          "id": "café",
+          "kind": "discrete",
+          "name": "Café (decomposed)",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "aliases": {
+            "2": "two",
+            "10": "ten",
+            "01": "zero one",
+            "4294967295": "not an index",
+            "a": "A",
+            "b": "B",
+            "café": "decomposed",
+            "café": "composed",
+            "quote\"back\\slash/": "escapes",
+            " ": "line separator",
+            "\ud800": "lone surrogate",
+            "😀": "emoji"
+          },
+          "column": "Zoë",
+          "dataType": "string",
+          "defaultAggregation": "count",
+          "id": "Zoë",
+          "kind": "discrete",
+          "name": "Zoë",
+          "role": "dimension",
+          "source": "column"
+        }
+      ],
+      "hierarchies": [],
+      "id": "orders",
+      "name": "Orders",
+      "transforms": [],
+      "weekStart": "sunday"
+    }
+  ],
+  "order": [
+    "10",
+    "2",
+    "b",
+    "story"
+  ],
+  "parameters": [
+    {
+      "allowed": {
+        "kind": "all"
+      },
+      "dataType": "float",
+      "id": "big",
+      "name": "Big",
+      "value": 1e+21
+    },
+    {
+      "allowed": {
+        "kind": "all"
+      },
+      "dataType": "float",
+      "id": "small",
+      "name": "Small",
+      "value": 1e-7
+    },
+    {
+      "allowed": {
+        "kind": "range",
+        "max": 9007199254740992,
+        "min": -9007199254740992,
+        "step": 0.1
+      },
+      "dataType": "float",
+      "id": "safe",
+      "name": "Safe",
+      "value": 9007199254740992
+    },
+    {
+      "allowed": {
+        "kind": "all"
+      },
+      "dataType": "float",
+      "id": "fraction",
+      "name": "Fraction",
+      "value": 0.30000000000000004
+    },
+    {
+      "allowed": {
+        "kind": "all"
+      },
+      "dataType": "float",
+      "id": "wide",
+      "name": "Wide",
+      "value": 123456789012345680000
+    },
+    {
+      "allowed": {
+        "kind": "all"
+      },
+      "dataType": "float",
+      "id": "tiny",
+      "name": "Tiny",
+      "value": 5e-324
+    },
+    {
+      "allowed": {
+        "kind": "all"
+      },
+      "dataType": "float",
+      "id": "max",
+      "name": "Max",
+      "value": 1.7976931348623157e+308
+    },
+    {
+      "allowed": {
+        "kind": "all"
+      },
+      "dataType": "float",
+      "id": "negative",
+      "name": "Negative",
+      "value": -1.5e-9
+    },
+    {
+      "allowed": {
+        "kind": "list",
+        "values": [
+          {
+            "value": null
+          },
+          {
+            "alias": "empty",
+            "value": ""
+          },
+          {
+            "value": "x"
+          }
+        ]
+      },
+      "dataType": "string",
+      "id": "blank",
+      "name": "Blank",
+      "value": null
+    },
+    {
+      "allowed": {
+        "kind": "all"
+      },
+      "dataType": "string",
+      "id": "text",
+      "name": "Text",
+      "value": ""
+    }
+  ],
+  "sheets": [
+    {
+      "analytics": [],
+      "columns": [],
+      "dataSourceId": "orders",
+      "filters": [],
+      "id": "10",
+      "layers": [
+        {
+          "encodings": {
+            "detail": [],
+            "label": [],
+            "tooltip": []
+          },
+          "id": "l1",
+          "markType": "auto"
+        }
+      ],
+      "measureValues": [],
+      "name": "Sheet 10",
+      "options": {
+        "aggregateMeasures": true,
+        "showEmptyColumns": false,
+        "showEmptyRows": false,
+        "stack": "auto"
+      },
+      "pages": [],
+      "rows": [
+        {
+          "field": "café",
+          "id": "p1"
+        }
+      ],
+      "totals": {
+        "columnGrandTotals": false,
+        "columnGrandTotalsAt": "bottom",
+        "rowGrandTotals": false,
+        "rowGrandTotalsAt": "right",
+        "using": "automatic"
+      }
+    },
+    {
+      "analytics": [],
+      "columns": [],
+      "dataSourceId": "orders",
+      "filters": [],
+      "id": "2",
+      "layers": [
+        {
+          "encodings": {
+            "detail": [],
+            "label": [],
+            "tooltip": []
+          },
+          "id": "l1",
+          "markType": "auto"
+        }
+      ],
+      "measureValues": [],
+      "name": "Sheet 2",
+      "options": {
+        "aggregateMeasures": true,
+        "showEmptyColumns": false,
+        "showEmptyRows": false,
+        "stack": "auto"
+      },
+      "pages": [],
+      "rows": [
+        {
+          "field": "café",
+          "id": "p1"
+        }
+      ],
+      "totals": {
+        "columnGrandTotals": false,
+        "columnGrandTotalsAt": "bottom",
+        "rowGrandTotals": false,
+        "rowGrandTotalsAt": "right",
+        "using": "automatic"
+      }
+    },
+    {
+      "analytics": [],
+      "columns": [],
+      "dataSourceId": "orders",
+      "filters": [],
+      "id": "b",
+      "layers": [
+        {
+          "encodings": {
+            "detail": [],
+            "label": [],
+            "tooltip": []
+          },
+          "id": "l1",
+          "markType": "auto"
+        }
+      ],
+      "measureValues": [],
+      "name": "Sheet b",
+      "options": {
+        "aggregateMeasures": true,
+        "showEmptyColumns": false,
+        "showEmptyRows": false,
+        "stack": "auto"
+      },
+      "pages": [],
+      "rows": [
+        {
+          "field": "Zoë",
+          "id": "p1"
+        }
+      ],
+      "totals": {
+        "columnGrandTotals": false,
+        "columnGrandTotalsAt": "bottom",
+        "rowGrandTotals": false,
+        "rowGrandTotalsAt": "right",
+        "using": "automatic"
+      }
+    }
+  ],
+  "stories": [
+    {
+      "id": "story",
+      "name": "Index-like keys",
+      "navigator": "captions",
+      "points": [
+        {
+          "caption": "Keys \"2\" and \"10\" sort before \"b\"",
+          "id": "point",
+          "state": {
+            "filters": {
+              "2": {
+                "removed": [],
+                "set": []
+              },
+              "10": {
+                "removed": [
+                  "f"
+                ],
+                "set": []
+              },
+              "b": {
+                "removed": [],
+                "set": []
+              }
+            },
+            "highlights": {},
+            "parameters": {
+              "2": null,
+              "10": 1,
+              "text": "x"
+            },
+            "sets": {}
+          },
+          "target": "2"
+        }
+      ],
+      "showTitle": true,
+      "size": {
+        "mode": "automatic"
+      }
+    }
+  ],
+  "version": 1
+}

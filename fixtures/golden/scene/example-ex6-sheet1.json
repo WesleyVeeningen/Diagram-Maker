@@ -1,0 +1,1099 @@
+{
+  "assemble": "golden/assemble/example-ex6-sheet1.json",
+  "input": {
+    "encoding": {
+      "detail": [
+        "d0"
+      ],
+      "fields": {
+        "d0": {
+          "label": "Customer Name"
+        },
+        "m0": {
+          "label": "SUM(Sales)"
+        },
+        "m1": {
+          "label": "SUM(Profit)"
+        }
+      },
+      "label": [],
+      "markType": "circle",
+      "stack": false,
+      "tooltip": []
+    },
+    "layout": {
+      "axes": [
+        {
+          "domain": [
+            0,
+            3145.7
+          ],
+          "field": "m0",
+          "id": "x:p1",
+          "orientation": "x",
+          "sharedBy": "column"
+        },
+        {
+          "domain": [
+            -37.75,
+            331
+          ],
+          "field": "m1",
+          "id": "y:p2",
+          "orientation": "y",
+          "sharedBy": "row"
+        }
+      ],
+      "colHeaders": [],
+      "panes": [
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 0,
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 4,
+            "5": 5,
+            "6": 6,
+            "7": 7,
+            "8": 8,
+            "9": 9,
+            "10": 10,
+            "11": 11
+          },
+          "row": 0,
+          "xAxis": "x:p1",
+          "yAxis": "y:p2"
+        }
+      ],
+      "rowHeaders": []
+    },
+    "rows": [
+      {
+        "d0": "Anna de Vries",
+        "m0": 1447.5,
+        "m1": 331
+      },
+      {
+        "d0": "Bram Jansen",
+        "m0": 1022,
+        "m1": 36.9
+      },
+      {
+        "d0": "Chloé Martin",
+        "m0": 1048.75,
+        "m1": 143.82
+      },
+      {
+        "d0": "Dmitri Volkov",
+        "m0": 1801.9,
+        "m1": 129.17000000000002
+      },
+      {
+        "d0": "Eva Lindqvist",
+        "m0": 363.3,
+        "m1": 89.53999999999999
+      },
+      {
+        "d0": "Farah Haddad",
+        "m0": 1116,
+        "m1": 105
+      },
+      {
+        "d0": "Gustavo Peña",
+        "m0": 274,
+        "m1": -0.040000000000000924
+      },
+      {
+        "d0": "Hiro Tanaka",
+        "m0": 1880.3,
+        "m1": 151.79999999999998
+      },
+      {
+        "d0": "Ines Kowalczyk",
+        "m0": 390.8,
+        "m1": 63.540000000000006
+      },
+      {
+        "d0": "Jonas Müller",
+        "m0": 3145.7,
+        "m1": 305.07
+      },
+      {
+        "d0": "Lucia Russo",
+        "m0": 1261.6,
+        "m1": -37.75
+      },
+      {
+        "d0": "Mateo Alvarez",
+        "m0": 2245.9,
+        "m1": 322.43
+      }
+    ]
+  },
+  "scene": {
+    "axes": [
+      {
+        "id": "y:p2",
+        "rect": {
+          "height": 343,
+          "width": 48,
+          "x": 8,
+          "y": 8
+        }
+      },
+      {
+        "id": "x:p1",
+        "rect": {
+          "height": 41,
+          "width": 576,
+          "x": 56,
+          "y": 351
+        }
+      }
+    ],
+    "background": "#fff",
+    "headers": [],
+    "height": 400,
+    "legends": [],
+    "markType": "circle",
+    "marks": [
+      {
+        "bounds": {
+          "height": 9.0270333367641,
+          "width": 9.0270333367641,
+          "x": 291.08648333161796,
+          "y": 27.01898333161792
+        },
+        "color": "#c01",
+        "id": 0,
+        "key": [
+          "Anna de Vries"
+        ],
+        "keyId": "[\"Anna de Vries\"]",
+        "pane": 0,
+        "row": 0,
+        "shape": {
+          "cx": 295.6,
+          "cy": 31.53249999999997,
+          "fill": "#c01",
+          "r": 4.51351666838205,
+          "stroke": "#fff",
+          "strokeWidth": 1,
+          "type": "circle"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,447.5"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "331"
+            }
+          ],
+          "title": "circle"
+        }
+      },
+      {
+        "bounds": {
+          "height": 9.0270333367641,
+          "width": 9.0270333367641,
+          "x": 223.00648333161794,
+          "y": 267.44573333161793
+        },
+        "color": "#c01",
+        "id": 1,
+        "key": [
+          "Bram Jansen"
+        ],
+        "keyId": "[\"Bram Jansen\"]",
+        "pane": 0,
+        "row": 1,
+        "shape": {
+          "cx": 227.51999999999998,
+          "cy": 271.95925,
+          "fill": "#c01",
+          "r": 4.51351666838205,
+          "stroke": "#fff",
+          "strokeWidth": 1,
+          "type": "circle"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,022"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "36.9"
+            }
+          ],
+          "title": "circle"
+        }
+      },
+      {
+        "bounds": {
+          "height": 9.0270333367641,
+          "width": 9.0270333367641,
+          "x": 227.28648333161797,
+          "y": 180.03863333161797
+        },
+        "color": "#c01",
+        "id": 2,
+        "key": [
+          "Chloé Martin"
+        ],
+        "keyId": "[\"Chloé Martin\"]",
+        "pane": 0,
+        "row": 2,
+        "shape": {
+          "cx": 231.8,
+          "cy": 184.55215,
+          "fill": "#c01",
+          "r": 4.51351666838205,
+          "stroke": "#fff",
+          "strokeWidth": 1,
+          "type": "circle"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,048.75"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "143.82"
+            }
+          ],
+          "title": "circle"
+        }
+      },
+      {
+        "bounds": {
+          "height": 9.0270333367641,
+          "width": 9.0270333367641,
+          "x": 347.7904833316179,
+          "y": 192.01500833161796
+        },
+        "color": "#c01",
+        "id": 3,
+        "key": [
+          "Dmitri Volkov"
+        ],
+        "keyId": "[\"Dmitri Volkov\"]",
+        "pane": 0,
+        "row": 3,
+        "shape": {
+          "cx": 352.304,
+          "cy": 196.528525,
+          "fill": "#c01",
+          "r": 4.51351666838205,
+          "stroke": "#fff",
+          "strokeWidth": 1,
+          "type": "circle"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,801.9"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "129.17"
+            }
+          ],
+          "title": "circle"
+        }
+      },
+      {
+        "bounds": {
+          "height": 9.0270333367641,
+          "width": 9.0270333367641,
+          "x": 117.61448333161795,
+          "y": 224.41253333161796
+        },
+        "color": "#c01",
+        "id": 4,
+        "key": [
+          "Eva Lindqvist"
+        ],
+        "keyId": "[\"Eva Lindqvist\"]",
+        "pane": 0,
+        "row": 4,
+        "shape": {
+          "cx": 122.128,
+          "cy": 228.92605,
+          "fill": "#c01",
+          "r": 4.51351666838205,
+          "stroke": "#fff",
+          "strokeWidth": 1,
+          "type": "circle"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "363.3"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "89.54"
+            }
+          ],
+          "title": "circle"
+        }
+      },
+      {
+        "bounds": {
+          "height": 9.0270333367641,
+          "width": 9.0270333367641,
+          "x": 238.04648333161796,
+          "y": 211.77398333161796
+        },
+        "color": "#c01",
+        "id": 5,
+        "key": [
+          "Farah Haddad"
+        ],
+        "keyId": "[\"Farah Haddad\"]",
+        "pane": 0,
+        "row": 5,
+        "shape": {
+          "cx": 242.56,
+          "cy": 216.2875,
+          "fill": "#c01",
+          "r": 4.51351666838205,
+          "stroke": "#fff",
+          "strokeWidth": 1,
+          "type": "circle"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,116"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "105"
+            }
+          ],
+          "title": "circle"
+        }
+      },
+      {
+        "bounds": {
+          "height": 9.0270333367641,
+          "width": 9.0270333367641,
+          "x": 103.32648333161795,
+          "y": 297.6441833316179
+        },
+        "color": "#c01",
+        "id": 6,
+        "key": [
+          "Gustavo Peña"
+        ],
+        "keyId": "[\"Gustavo Peña\"]",
+        "pane": 0,
+        "row": 6,
+        "shape": {
+          "cx": 107.84,
+          "cy": 302.1577,
+          "fill": "#c01",
+          "r": 4.51351666838205,
+          "stroke": "#fff",
+          "strokeWidth": 1,
+          "type": "circle"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "274"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "−0.04"
+            }
+          ],
+          "title": "circle"
+        }
+      },
+      {
+        "bounds": {
+          "height": 9.0270333367641,
+          "width": 9.0270333367641,
+          "x": 360.3344833316179,
+          "y": 173.51498333161797
+        },
+        "color": "#c01",
+        "id": 7,
+        "key": [
+          "Hiro Tanaka"
+        ],
+        "keyId": "[\"Hiro Tanaka\"]",
+        "pane": 0,
+        "row": 7,
+        "shape": {
+          "cx": 364.84799999999996,
+          "cy": 178.0285,
+          "fill": "#c01",
+          "r": 4.51351666838205,
+          "stroke": "#fff",
+          "strokeWidth": 1,
+          "type": "circle"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,880.3"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "151.8"
+            }
+          ],
+          "title": "circle"
+        }
+      },
+      {
+        "bounds": {
+          "height": 9.0270333367641,
+          "width": 9.0270333367641,
+          "x": 122.01448333161794,
+          "y": 245.66753333161796
+        },
+        "color": "#c01",
+        "id": 8,
+        "key": [
+          "Ines Kowalczyk"
+        ],
+        "keyId": "[\"Ines Kowalczyk\"]",
+        "pane": 0,
+        "row": 8,
+        "shape": {
+          "cx": 126.52799999999999,
+          "cy": 250.18105,
+          "fill": "#c01",
+          "r": 4.51351666838205,
+          "stroke": "#fff",
+          "strokeWidth": 1,
+          "type": "circle"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "390.8"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "63.54"
+            }
+          ],
+          "title": "circle"
+        }
+      },
+      {
+        "bounds": {
+          "height": 9.0270333367641,
+          "width": 9.0270333367641,
+          "x": 562.798483331618,
+          "y": 48.21675833161795
+        },
+        "color": "#c01",
+        "id": 9,
+        "key": [
+          "Jonas Müller"
+        ],
+        "keyId": "[\"Jonas Müller\"]",
+        "pane": 0,
+        "row": 9,
+        "shape": {
+          "cx": 567.312,
+          "cy": 52.730275000000006,
+          "fill": "#c01",
+          "r": 4.51351666838205,
+          "stroke": "#fff",
+          "strokeWidth": 1,
+          "type": "circle"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "3,145.7"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "305.07"
+            }
+          ],
+          "title": "circle"
+        }
+      },
+      {
+        "bounds": {
+          "height": 9.0270333367641,
+          "width": 9.0270333367641,
+          "x": 261.3424833316179,
+          "y": 328.47210833161796
+        },
+        "color": "#c01",
+        "id": 10,
+        "key": [
+          "Lucia Russo"
+        ],
+        "keyId": "[\"Lucia Russo\"]",
+        "pane": 0,
+        "row": 10,
+        "shape": {
+          "cx": 265.856,
+          "cy": 332.985625,
+          "fill": "#c01",
+          "r": 4.51351666838205,
+          "stroke": "#fff",
+          "strokeWidth": 1,
+          "type": "circle"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,261.6"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "−37.75"
+            }
+          ],
+          "title": "circle"
+        }
+      },
+      {
+        "bounds": {
+          "height": 9.0270333367641,
+          "width": 9.0270333367641,
+          "x": 418.8304833316179,
+          "y": 34.02495833161795
+        },
+        "color": "#c01",
+        "id": 11,
+        "key": [
+          "Mateo Alvarez"
+        ],
+        "keyId": "[\"Mateo Alvarez\"]",
+        "pane": 0,
+        "row": 11,
+        "shape": {
+          "cx": 423.344,
+          "cy": 38.538475000000005,
+          "fill": "#c01",
+          "r": 4.51351666838205,
+          "stroke": "#fff",
+          "strokeWidth": 1,
+          "type": "circle"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "2,245.9"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "322.43"
+            }
+          ],
+          "title": "circle"
+        }
+      }
+    ],
+    "over": [
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "−50",
+        "type": "text",
+        "x": 50,
+        "y": 343
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "0",
+        "type": "text",
+        "x": 50,
+        "y": 302.125
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "50",
+        "type": "text",
+        "x": 50,
+        "y": 261.25
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "100",
+        "type": "text",
+        "x": 50,
+        "y": 220.375
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "150",
+        "type": "text",
+        "x": 50,
+        "y": 179.5
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "200",
+        "type": "text",
+        "x": 50,
+        "y": 138.625
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "250",
+        "type": "text",
+        "x": 50,
+        "y": 97.75
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "300",
+        "type": "text",
+        "x": 50,
+        "y": 56.875
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "350",
+        "type": "text",
+        "x": 50,
+        "y": 16
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "rotate": -90,
+        "text": "SUM(Profit)",
+        "type": "text",
+        "x": 17,
+        "y": 179.5
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "0",
+        "type": "text",
+        "x": 64,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "500",
+        "type": "text",
+        "x": 144,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "1,000",
+        "type": "text",
+        "x": 224,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "1,500",
+        "type": "text",
+        "x": 304,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "2,000",
+        "type": "text",
+        "x": 384,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "2,500",
+        "type": "text",
+        "x": 464,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "3,000",
+        "type": "text",
+        "x": 544,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "3,500",
+        "type": "text",
+        "x": 623.15,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "bottom",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "text": "SUM(Sales)",
+        "type": "text",
+        "x": 344,
+        "y": 390
+      }
+    ],
+    "panes": [
+      {
+        "clip": false,
+        "index": 0,
+        "rect": {
+          "height": 343,
+          "width": 576,
+          "x": 56,
+          "y": 8
+        },
+        "x": {
+          "axis": "x:p1",
+          "domain": [
+            0,
+            3500
+          ],
+          "field": "m0",
+          "range": [
+            64,
+            624
+          ],
+          "time": false
+        },
+        "y": {
+          "axis": "y:p2",
+          "domain": [
+            -50,
+            350
+          ],
+          "field": "m1",
+          "range": [
+            343,
+            16
+          ],
+          "time": false
+        }
+      }
+    ],
+    "series": [],
+    "style": {
+      "dimOpacity": 0.22,
+      "fonts": {
+        "mono": "monospace",
+        "sans": "sans-serif"
+      },
+      "hover": "#111",
+      "surface": "#fff"
+    },
+    "under": [
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 343.5,
+        "y2": 343.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 302.5,
+        "y2": 302.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 261.5,
+        "y2": 261.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 220.5,
+        "y2": 220.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 180.5,
+        "y2": 180.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 139.5,
+        "y2": 139.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 98.5,
+        "y2": 98.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 57.5,
+        "y2": 57.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 16.5,
+        "y2": 16.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 64.5,
+        "x2": 64.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 144.5,
+        "x2": 144.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 224.5,
+        "x2": 224.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 304.5,
+        "x2": 304.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 384.5,
+        "x2": 384.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 464.5,
+        "x2": 464.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 544.5,
+        "x2": 544.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 624.5,
+        "x2": 624.5,
+        "y1": 8,
+        "y2": 351
+      }
+    ],
+    "width": 640
+  },
+  "size": {
+    "height": 400,
+    "width": 640
+  },
+  "theme": "src/render/testing.ts testTheme"
+}

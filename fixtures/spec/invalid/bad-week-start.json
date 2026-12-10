@@ -1,0 +1,6 @@
+{
+  "reason": "A week start that is not sunday or monday",
+  "webMessages": [
+    "The workbook doesn't match the spec: dataSources.0.weekStart: Invalid option: expected one of \"sunday\"|\"monday\""
+  ]
+}

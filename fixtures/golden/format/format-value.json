@@ -1,0 +1,1757 @@
+{
+  "cases": [
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "Null"
+        },
+        {
+          "format": "number",
+          "text": "Null"
+        },
+        {
+          "format": "integer",
+          "text": "Null"
+        },
+        {
+          "format": "compact",
+          "text": "Null"
+        },
+        {
+          "format": "currency",
+          "text": "Null"
+        },
+        {
+          "format": "percent",
+          "text": "Null"
+        },
+        {
+          "format": "date",
+          "text": "Null"
+        },
+        {
+          "format": "month",
+          "text": "Null"
+        },
+        {
+          "format": "year",
+          "text": "Null"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "Null"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "Null"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "Null"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "Null"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "Null"
+        }
+      ],
+      "value": null
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "True"
+        },
+        {
+          "format": "number",
+          "text": "True"
+        },
+        {
+          "format": "integer",
+          "text": "True"
+        },
+        {
+          "format": "compact",
+          "text": "True"
+        },
+        {
+          "format": "currency",
+          "text": "True"
+        },
+        {
+          "format": "percent",
+          "text": "True"
+        },
+        {
+          "format": "date",
+          "text": "True"
+        },
+        {
+          "format": "month",
+          "text": "True"
+        },
+        {
+          "format": "year",
+          "text": "True"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "True"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "True"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "True"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "True"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "True"
+        }
+      ],
+      "value": true
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "False"
+        },
+        {
+          "format": "number",
+          "text": "False"
+        },
+        {
+          "format": "integer",
+          "text": "False"
+        },
+        {
+          "format": "compact",
+          "text": "False"
+        },
+        {
+          "format": "currency",
+          "text": "False"
+        },
+        {
+          "format": "percent",
+          "text": "False"
+        },
+        {
+          "format": "date",
+          "text": "False"
+        },
+        {
+          "format": "month",
+          "text": "False"
+        },
+        {
+          "format": "year",
+          "text": "False"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "False"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "False"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "False"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "False"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "False"
+        }
+      ],
+      "value": false
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "0"
+        },
+        {
+          "format": "number",
+          "text": "0"
+        },
+        {
+          "format": "integer",
+          "text": "0"
+        },
+        {
+          "format": "compact",
+          "text": "0"
+        },
+        {
+          "format": "currency",
+          "text": "$0"
+        },
+        {
+          "format": "percent",
+          "text": "0%"
+        },
+        {
+          "format": "date",
+          "text": "Jan 1, 1970"
+        },
+        {
+          "format": "month",
+          "text": "Jan 1970"
+        },
+        {
+          "format": "year",
+          "text": "1970"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "0.0"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "$0"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "0.0%"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "Jan 1970"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "1970-01-01"
+        }
+      ],
+      "value": 0
+    },
+    {
+      "infinite": false,
+      "negativeZero": true,
+      "results": [
+        {
+          "format": null,
+          "text": "0"
+        },
+        {
+          "format": "number",
+          "text": "0"
+        },
+        {
+          "format": "integer",
+          "text": "0"
+        },
+        {
+          "format": "compact",
+          "text": "0"
+        },
+        {
+          "format": "currency",
+          "text": "$0"
+        },
+        {
+          "format": "percent",
+          "text": "0%"
+        },
+        {
+          "format": "date",
+          "text": "Jan 1, 1970"
+        },
+        {
+          "format": "month",
+          "text": "Jan 1970"
+        },
+        {
+          "format": "year",
+          "text": "1970"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "0.0"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "$0"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "0.0%"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "Jan 1970"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "1970-01-01"
+        }
+      ],
+      "value": 0
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "1"
+        },
+        {
+          "format": "number",
+          "text": "1"
+        },
+        {
+          "format": "integer",
+          "text": "1"
+        },
+        {
+          "format": "compact",
+          "text": "1"
+        },
+        {
+          "format": "currency",
+          "text": "$1"
+        },
+        {
+          "format": "percent",
+          "text": "100%"
+        },
+        {
+          "format": "date",
+          "text": "Jan 1, 1970"
+        },
+        {
+          "format": "month",
+          "text": "Jan 1970"
+        },
+        {
+          "format": "year",
+          "text": "1970"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "1.0"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "$1"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "100.0%"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "Jan 1970"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "1970-01-01"
+        }
+      ],
+      "value": 1
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "−1"
+        },
+        {
+          "format": "number",
+          "text": "−1"
+        },
+        {
+          "format": "integer",
+          "text": "−1"
+        },
+        {
+          "format": "compact",
+          "text": "−1"
+        },
+        {
+          "format": "currency",
+          "text": "-$1"
+        },
+        {
+          "format": "percent",
+          "text": "−100%"
+        },
+        {
+          "format": "date",
+          "text": "Dec 31, 1969"
+        },
+        {
+          "format": "month",
+          "text": "Dec 1969"
+        },
+        {
+          "format": "year",
+          "text": "1969"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "−1.0"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "−$1"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "−100.0%"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "Dec 1969"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "1969-12-31"
+        }
+      ],
+      "value": -1
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "0.12"
+        },
+        {
+          "format": "number",
+          "text": "0.12"
+        },
+        {
+          "format": "integer",
+          "text": "0.1234"
+        },
+        {
+          "format": "compact",
+          "text": "0.12"
+        },
+        {
+          "format": "currency",
+          "text": "$0"
+        },
+        {
+          "format": "percent",
+          "text": "12.3%"
+        },
+        {
+          "format": "date",
+          "text": "Jan 1, 1970"
+        },
+        {
+          "format": "month",
+          "text": "Jan 1970"
+        },
+        {
+          "format": "year",
+          "text": "1970"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "0.1"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "$0"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "12.3%"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "Jan 1970"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "1970-01-01"
+        }
+      ],
+      "value": 0.1234
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "12"
+        },
+        {
+          "format": "number",
+          "text": "12"
+        },
+        {
+          "format": "integer",
+          "text": "12"
+        },
+        {
+          "format": "compact",
+          "text": "12"
+        },
+        {
+          "format": "currency",
+          "text": "$12"
+        },
+        {
+          "format": "percent",
+          "text": "1200%"
+        },
+        {
+          "format": "date",
+          "text": "Jan 1, 1970"
+        },
+        {
+          "format": "month",
+          "text": "Jan 1970"
+        },
+        {
+          "format": "year",
+          "text": "1970"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "12.0"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "$12"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "1200.0%"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "Jan 1970"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "1970-01-01"
+        }
+      ],
+      "value": 12
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "1,234.57"
+        },
+        {
+          "format": "number",
+          "text": "1,234.57"
+        },
+        {
+          "format": "integer",
+          "text": "1234.5678"
+        },
+        {
+          "format": "compact",
+          "text": "1.23k"
+        },
+        {
+          "format": "currency",
+          "text": "$1,235"
+        },
+        {
+          "format": "percent",
+          "text": "123456.8%"
+        },
+        {
+          "format": "date",
+          "text": "Jan 1, 1970"
+        },
+        {
+          "format": "month",
+          "text": "Jan 1970"
+        },
+        {
+          "format": "year",
+          "text": "1970"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "1,234.6"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "$1,235"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "123456.8%"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "Jan 1970"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "1970-01-01"
+        }
+      ],
+      "value": 1234.5678
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "−98,765.43"
+        },
+        {
+          "format": "number",
+          "text": "−98,765.43"
+        },
+        {
+          "format": "integer",
+          "text": "−98765.4321"
+        },
+        {
+          "format": "compact",
+          "text": "−98.8k"
+        },
+        {
+          "format": "currency",
+          "text": "-$98,765"
+        },
+        {
+          "format": "percent",
+          "text": "−9876543.2%"
+        },
+        {
+          "format": "date",
+          "text": "Dec 31, 1969"
+        },
+        {
+          "format": "month",
+          "text": "Dec 1969"
+        },
+        {
+          "format": "year",
+          "text": "1969"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "−98,765.4"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "−$98,765"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "−9876543.2%"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "Dec 1969"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "1969-12-31"
+        }
+      ],
+      "value": -98765.4321
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "1,234,567"
+        },
+        {
+          "format": "number",
+          "text": "1,234,567"
+        },
+        {
+          "format": "integer",
+          "text": "1234567"
+        },
+        {
+          "format": "compact",
+          "text": "1.23M"
+        },
+        {
+          "format": "currency",
+          "text": "$1,234,567"
+        },
+        {
+          "format": "percent",
+          "text": "123456700%"
+        },
+        {
+          "format": "date",
+          "text": "Jan 1, 1970"
+        },
+        {
+          "format": "month",
+          "text": "Jan 1970"
+        },
+        {
+          "format": "year",
+          "text": "1970"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "1,234,567.0"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "$1,234,567"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "123456700.0%"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "Jan 1970"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "1970-01-01"
+        }
+      ],
+      "value": 1234567
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "12,345,678,901"
+        },
+        {
+          "format": "number",
+          "text": "12,345,678,901"
+        },
+        {
+          "format": "integer",
+          "text": "12345678901"
+        },
+        {
+          "format": "compact",
+          "text": "12.3B"
+        },
+        {
+          "format": "currency",
+          "text": "$12,345,678,901"
+        },
+        {
+          "format": "percent",
+          "text": "1234567890100%"
+        },
+        {
+          "format": "date",
+          "text": "May 23, 1970"
+        },
+        {
+          "format": "month",
+          "text": "May 1970"
+        },
+        {
+          "format": "year",
+          "text": "1970"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "12,345,678,901.0"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "$12,345,678,901"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "1234567890100.0%"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "May 1970"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "1970-05-23"
+        }
+      ],
+      "value": 12345678901
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "1e+21"
+        },
+        {
+          "format": "number",
+          "text": "1e+21"
+        },
+        {
+          "format": "integer",
+          "text": "1e+21"
+        },
+        {
+          "format": "compact",
+          "text": "1Z"
+        },
+        {
+          "format": "currency",
+          "text": "$1e+21"
+        },
+        {
+          "format": "percent",
+          "text": "1e+23%"
+        },
+        {
+          "format": "date",
+          "text": " NaN, 0NaN"
+        },
+        {
+          "format": "month",
+          "text": " 0NaN"
+        },
+        {
+          "format": "year",
+          "text": "0NaN"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "1e+21"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "$1e+21"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "1e+23%"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": " 0NaN"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "0NaN-NaN-NaN"
+        }
+      ],
+      "value": 1e+21
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "0"
+        },
+        {
+          "format": "number",
+          "text": "0"
+        },
+        {
+          "format": "integer",
+          "text": "0"
+        },
+        {
+          "format": "compact",
+          "text": "0"
+        },
+        {
+          "format": "currency",
+          "text": "$0"
+        },
+        {
+          "format": "percent",
+          "text": "0%"
+        },
+        {
+          "format": "date",
+          "text": "Jan 1, 1970"
+        },
+        {
+          "format": "month",
+          "text": "Jan 1970"
+        },
+        {
+          "format": "year",
+          "text": "1970"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "0.0"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "$0"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "0.0%"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "Jan 1970"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "1970-01-01"
+        }
+      ],
+      "value": 1e-7
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "0.5"
+        },
+        {
+          "format": "number",
+          "text": "0.5"
+        },
+        {
+          "format": "integer",
+          "text": "0.5"
+        },
+        {
+          "format": "compact",
+          "text": "0.5"
+        },
+        {
+          "format": "currency",
+          "text": "$1"
+        },
+        {
+          "format": "percent",
+          "text": "50%"
+        },
+        {
+          "format": "date",
+          "text": "Jan 1, 1970"
+        },
+        {
+          "format": "month",
+          "text": "Jan 1970"
+        },
+        {
+          "format": "year",
+          "text": "1970"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "0.5"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "$1"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "50.0%"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "Jan 1970"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "1970-01-01"
+        }
+      ],
+      "value": 0.5
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "text"
+        },
+        {
+          "format": "number",
+          "text": "text"
+        },
+        {
+          "format": "integer",
+          "text": "text"
+        },
+        {
+          "format": "compact",
+          "text": "text"
+        },
+        {
+          "format": "currency",
+          "text": "text"
+        },
+        {
+          "format": "percent",
+          "text": "text"
+        },
+        {
+          "format": "date",
+          "text": "text"
+        },
+        {
+          "format": "month",
+          "text": "text"
+        },
+        {
+          "format": "year",
+          "text": "text"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "text"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "text"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "text"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "text"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "text"
+        }
+      ],
+      "value": "text"
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": ""
+        },
+        {
+          "format": "number",
+          "text": ""
+        },
+        {
+          "format": "integer",
+          "text": ""
+        },
+        {
+          "format": "compact",
+          "text": ""
+        },
+        {
+          "format": "currency",
+          "text": ""
+        },
+        {
+          "format": "percent",
+          "text": ""
+        },
+        {
+          "format": "date",
+          "text": ""
+        },
+        {
+          "format": "month",
+          "text": ""
+        },
+        {
+          "format": "year",
+          "text": ""
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": ""
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": ""
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": ""
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": ""
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": ""
+        }
+      ],
+      "value": ""
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "2024-02-29"
+        },
+        {
+          "format": "number",
+          "text": "2024-02-29"
+        },
+        {
+          "format": "integer",
+          "text": "2024-02-29"
+        },
+        {
+          "format": "compact",
+          "text": "2024-02-29"
+        },
+        {
+          "format": "currency",
+          "text": "2024-02-29"
+        },
+        {
+          "format": "percent",
+          "text": "2024-02-29"
+        },
+        {
+          "format": "date",
+          "text": "Feb 29, 2024"
+        },
+        {
+          "format": "month",
+          "text": "Feb 2024"
+        },
+        {
+          "format": "year",
+          "text": "2024"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "2024-02-29"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "2024-02-29"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "2024-02-29"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "Feb 2024"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "2024-02-29"
+        }
+      ],
+      "value": "2024-02-29"
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "2024-02-29T13:45:30"
+        },
+        {
+          "format": "number",
+          "text": "2024-02-29T13:45:30"
+        },
+        {
+          "format": "integer",
+          "text": "2024-02-29T13:45:30"
+        },
+        {
+          "format": "compact",
+          "text": "2024-02-29T13:45:30"
+        },
+        {
+          "format": "currency",
+          "text": "2024-02-29T13:45:30"
+        },
+        {
+          "format": "percent",
+          "text": "2024-02-29T13:45:30"
+        },
+        {
+          "format": "date",
+          "text": "Feb 29, 2024"
+        },
+        {
+          "format": "month",
+          "text": "Feb 2024"
+        },
+        {
+          "format": "year",
+          "text": "2024"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "2024-02-29T13:45:30"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "2024-02-29T13:45:30"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "2024-02-29T13:45:30"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "Feb 2024"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "2024-02-29"
+        }
+      ],
+      "value": "2024-02-29T13:45:30"
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "2023-12-31"
+        },
+        {
+          "format": "number",
+          "text": "2023-12-31"
+        },
+        {
+          "format": "integer",
+          "text": "2023-12-31"
+        },
+        {
+          "format": "compact",
+          "text": "2023-12-31"
+        },
+        {
+          "format": "currency",
+          "text": "2023-12-31"
+        },
+        {
+          "format": "percent",
+          "text": "2023-12-31"
+        },
+        {
+          "format": "date",
+          "text": "Dec 31, 2023"
+        },
+        {
+          "format": "month",
+          "text": "Dec 2023"
+        },
+        {
+          "format": "year",
+          "text": "2023"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "2023-12-31"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "2023-12-31"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "2023-12-31"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "Dec 2023"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "2023-12-31"
+        }
+      ],
+      "value": "2023-12-31"
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "not a date"
+        },
+        {
+          "format": "number",
+          "text": "not a date"
+        },
+        {
+          "format": "integer",
+          "text": "not a date"
+        },
+        {
+          "format": "compact",
+          "text": "not a date"
+        },
+        {
+          "format": "currency",
+          "text": "not a date"
+        },
+        {
+          "format": "percent",
+          "text": "not a date"
+        },
+        {
+          "format": "date",
+          "text": "not a date"
+        },
+        {
+          "format": "month",
+          "text": "not a date"
+        },
+        {
+          "format": "year",
+          "text": "not a date"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "not a date"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "not a date"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "not a date"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "not a date"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "not a date"
+        }
+      ],
+      "value": "not a date"
+    },
+    {
+      "infinite": false,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "1,709,213,130,000"
+        },
+        {
+          "format": "number",
+          "text": "1,709,213,130,000"
+        },
+        {
+          "format": "integer",
+          "text": "1709213130000"
+        },
+        {
+          "format": "compact",
+          "text": "1.71T"
+        },
+        {
+          "format": "currency",
+          "text": "$1,709,213,130,000"
+        },
+        {
+          "format": "percent",
+          "text": "170921313000000%"
+        },
+        {
+          "format": "date",
+          "text": "Feb 29, 2024"
+        },
+        {
+          "format": "month",
+          "text": "Feb 2024"
+        },
+        {
+          "format": "year",
+          "text": "2024"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "1,709,213,130,000.0"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "$1,709,213,130,000"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "170921313000000.0%"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": "Feb 2024"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "2024-02-29"
+        }
+      ],
+      "value": 1709213130000
+    },
+    {
+      "infinite": true,
+      "negativeZero": false,
+      "results": [
+        {
+          "format": null,
+          "text": "Infinity"
+        },
+        {
+          "format": "number",
+          "text": "Infinity"
+        },
+        {
+          "format": "integer",
+          "text": "Infinity"
+        },
+        {
+          "format": "compact",
+          "text": "Infinity"
+        },
+        {
+          "format": "currency",
+          "text": "Infinity"
+        },
+        {
+          "format": "percent",
+          "text": "Infinity"
+        },
+        {
+          "format": "date",
+          "text": " NaN, 0NaN"
+        },
+        {
+          "format": "month",
+          "text": " 0NaN"
+        },
+        {
+          "format": "year",
+          "text": "0NaN"
+        },
+        {
+          "format": {
+            "d3": ",.1f"
+          },
+          "text": "Infinity"
+        },
+        {
+          "format": {
+            "d3": "$,.0f"
+          },
+          "text": "Infinity"
+        },
+        {
+          "format": {
+            "d3": ".1%"
+          },
+          "text": "Infinity"
+        },
+        {
+          "format": {
+            "time": "%b %Y"
+          },
+          "text": " 0NaN"
+        },
+        {
+          "format": {
+            "time": "%Y-%m-%d"
+          },
+          "text": "0NaN-NaN-NaN"
+        }
+      ],
+      "value": "Infinity"
+    }
+  ],
+  "description": "formatValue(value, format) from src/render/format.ts: what labels, headers and tooltips show."
+}

@@ -1,0 +1,822 @@
+{
+  "assemble": "golden/assemble/example-ex2-sheet1.json",
+  "input": {
+    "encoding": {
+      "detail": [],
+      "fields": {
+        "d0": {
+          "format": "integer",
+          "label": "YEAR(Order Date)"
+        },
+        "d1": {
+          "label": "Region"
+        },
+        "m0": {
+          "label": "SUM(Sales)"
+        }
+      },
+      "label": [
+        "m0"
+      ],
+      "markType": "text",
+      "stack": false,
+      "tooltip": []
+    },
+    "layout": {
+      "axes": [],
+      "colHeaders": [
+        {
+          "children": [],
+          "field": "d0",
+          "value": 2023
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": 2024
+        }
+      ],
+      "panes": [
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 0
+          },
+          "row": 0
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 1
+          },
+          "row": 0
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 2
+          },
+          "row": 1
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 3
+          },
+          "row": 1
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 4
+          },
+          "row": 2
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 5
+          },
+          "row": 2
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 6
+          },
+          "row": 3
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 7
+          },
+          "row": 3
+        }
+      ],
+      "rowHeaders": [
+        {
+          "children": [],
+          "field": "d1",
+          "value": "East"
+        },
+        {
+          "children": [],
+          "field": "d1",
+          "value": "North"
+        },
+        {
+          "children": [],
+          "field": "d1",
+          "value": "South"
+        },
+        {
+          "children": [],
+          "field": "d1",
+          "value": "West"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "d0": 2023,
+        "d1": "East",
+        "m0": 2840.2000000000003
+      },
+      {
+        "d0": 2024,
+        "d1": "East",
+        "m0": 1232.8
+      },
+      {
+        "d0": 2023,
+        "d1": "North",
+        "m0": 1219.3
+      },
+      {
+        "d0": 2024,
+        "d1": "North",
+        "m0": 1613.5
+      },
+      {
+        "d0": 2023,
+        "d1": "South",
+        "m0": 1096.1999999999998
+      },
+      {
+        "d0": 2024,
+        "d1": "South",
+        "m0": 1555.3999999999999
+      },
+      {
+        "d0": 2023,
+        "d1": "West",
+        "m0": 4269.7
+      },
+      {
+        "d0": 2024,
+        "d1": "West",
+        "m0": 2170.65
+      }
+    ]
+  },
+  "scene": {
+    "axes": [],
+    "background": "#fff",
+    "headers": [
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "East"
+          ]
+        },
+        "rect": {
+          "height": 89.5,
+          "width": 49.77,
+          "x": 8,
+          "y": 34
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "North"
+          ]
+        },
+        "rect": {
+          "height": 89.5,
+          "width": 49.77,
+          "x": 8,
+          "y": 123.5
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "South"
+          ]
+        },
+        "rect": {
+          "height": 89.5,
+          "width": 49.77,
+          "x": 8,
+          "y": 213
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "West"
+          ]
+        },
+        "rect": {
+          "height": 89.5,
+          "width": 49.77,
+          "x": 8,
+          "y": 302.5
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            2023
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 287.115,
+          "x": 57.77,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            2024
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 287.115,
+          "x": 344.885,
+          "y": 8
+        }
+      }
+    ],
+    "height": 400,
+    "legends": [],
+    "markType": "text",
+    "marks": [
+      {
+        "bounds": {
+          "height": 18,
+          "width": 47.2,
+          "x": 287.685,
+          "y": 69.75
+        },
+        "color": "#c01",
+        "id": 0,
+        "key": [
+          "East",
+          2023
+        ],
+        "keyId": "[\"East\",2023]",
+        "pane": 0,
+        "row": 0,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "2,840.2",
+          "type": "text",
+          "x": 332.885,
+          "y": 78.75
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "2,840.2"
+            }
+          ],
+          "title": "East · 2023"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 47.2,
+          "x": 574.8,
+          "y": 69.75
+        },
+        "color": "#c01",
+        "id": 1,
+        "key": [
+          "East",
+          2024
+        ],
+        "keyId": "[\"East\",2024]",
+        "pane": 1,
+        "row": 1,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "1,232.8",
+          "type": "text",
+          "x": 620,
+          "y": 78.75
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,232.8"
+            }
+          ],
+          "title": "East · 2024"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 47.2,
+          "x": 287.685,
+          "y": 159.25
+        },
+        "color": "#c01",
+        "id": 2,
+        "key": [
+          "North",
+          2023
+        ],
+        "keyId": "[\"North\",2023]",
+        "pane": 2,
+        "row": 2,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "1,219.3",
+          "type": "text",
+          "x": 332.885,
+          "y": 168.25
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,219.3"
+            }
+          ],
+          "title": "North · 2023"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 47.2,
+          "x": 574.8,
+          "y": 159.25
+        },
+        "color": "#c01",
+        "id": 3,
+        "key": [
+          "North",
+          2024
+        ],
+        "keyId": "[\"North\",2024]",
+        "pane": 3,
+        "row": 3,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "1,613.5",
+          "type": "text",
+          "x": 620,
+          "y": 168.25
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,613.5"
+            }
+          ],
+          "title": "North · 2024"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 47.2,
+          "x": 287.685,
+          "y": 248.75
+        },
+        "color": "#c01",
+        "id": 4,
+        "key": [
+          "South",
+          2023
+        ],
+        "keyId": "[\"South\",2023]",
+        "pane": 4,
+        "row": 4,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "1,096.2",
+          "type": "text",
+          "x": 332.885,
+          "y": 257.75
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,096.2"
+            }
+          ],
+          "title": "South · 2023"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 47.2,
+          "x": 574.8,
+          "y": 248.75
+        },
+        "color": "#c01",
+        "id": 5,
+        "key": [
+          "South",
+          2024
+        ],
+        "keyId": "[\"South\",2024]",
+        "pane": 5,
+        "row": 5,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "1,555.4",
+          "type": "text",
+          "x": 620,
+          "y": 257.75
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,555.4"
+            }
+          ],
+          "title": "South · 2024"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 47.2,
+          "x": 287.685,
+          "y": 338.25
+        },
+        "color": "#c01",
+        "id": 6,
+        "key": [
+          "West",
+          2023
+        ],
+        "keyId": "[\"West\",2023]",
+        "pane": 6,
+        "row": 6,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "4,269.7",
+          "type": "text",
+          "x": 332.885,
+          "y": 347.25
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "4,269.7"
+            }
+          ],
+          "title": "West · 2023"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 54.400000000000006,
+          "x": 567.6,
+          "y": 338.25
+        },
+        "color": "#c01",
+        "id": 7,
+        "key": [
+          "West",
+          2024
+        ],
+        "keyId": "[\"West\",2024]",
+        "pane": 7,
+        "row": 7,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "2,170.65",
+          "type": "text",
+          "x": 620,
+          "y": 347.25
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "2,170.65"
+            }
+          ],
+          "title": "West · 2024"
+        }
+      }
+    ],
+    "over": [
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "East",
+        "type": "text",
+        "x": 49.77,
+        "y": 78.75
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "North",
+        "type": "text",
+        "x": 49.77,
+        "y": 168.25
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "South",
+        "type": "text",
+        "x": 49.77,
+        "y": 257.75
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "West",
+        "type": "text",
+        "x": 49.77,
+        "y": 347.25
+      },
+      {
+        "align": "left",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 500
+        },
+        "text": "Region",
+        "type": "text",
+        "x": 16,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "2023",
+        "type": "text",
+        "x": 201.32750000000001,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "2024",
+        "type": "text",
+        "x": 488.4425,
+        "y": 21
+      }
+    ],
+    "panes": [
+      {
+        "clip": false,
+        "index": 0,
+        "rect": {
+          "height": 89.5,
+          "width": 287.115,
+          "x": 57.77,
+          "y": 34
+        }
+      },
+      {
+        "clip": false,
+        "index": 1,
+        "rect": {
+          "height": 89.5,
+          "width": 287.115,
+          "x": 344.885,
+          "y": 34
+        }
+      },
+      {
+        "clip": false,
+        "index": 2,
+        "rect": {
+          "height": 89.5,
+          "width": 287.115,
+          "x": 57.77,
+          "y": 123.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 3,
+        "rect": {
+          "height": 89.5,
+          "width": 287.115,
+          "x": 344.885,
+          "y": 123.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 4,
+        "rect": {
+          "height": 89.5,
+          "width": 287.115,
+          "x": 57.77,
+          "y": 213
+        }
+      },
+      {
+        "clip": false,
+        "index": 5,
+        "rect": {
+          "height": 89.5,
+          "width": 287.115,
+          "x": 344.885,
+          "y": 213
+        }
+      },
+      {
+        "clip": false,
+        "index": 6,
+        "rect": {
+          "height": 89.5,
+          "width": 287.115,
+          "x": 57.77,
+          "y": 302.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 7,
+        "rect": {
+          "height": 89.5,
+          "width": 287.115,
+          "x": 344.885,
+          "y": 302.5
+        }
+      }
+    ],
+    "series": [],
+    "style": {
+      "dimOpacity": 0.22,
+      "fonts": {
+        "mono": "monospace",
+        "sans": "sans-serif"
+      },
+      "hover": "#111",
+      "surface": "#fff"
+    },
+    "under": [
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 8,
+        "x2": 632,
+        "y1": 124.5,
+        "y2": 124.5
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 8,
+        "x2": 632,
+        "y1": 213.5,
+        "y2": 213.5
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 8,
+        "x2": 632,
+        "y1": 303.5,
+        "y2": 303.5
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 57.77,
+        "x2": 632,
+        "y1": 34.5,
+        "y2": 34.5
+      }
+    ],
+    "width": 640
+  },
+  "size": {
+    "height": 400,
+    "width": 640
+  },
+  "theme": "src/render/testing.ts testTheme"
+}

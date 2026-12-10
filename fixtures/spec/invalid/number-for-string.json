@@ -1,0 +1,6 @@
+{
+  "reason": "A number where text is required",
+  "webMessages": [
+    "The workbook doesn't match the spec: sheets.0.name: Invalid input: expected string, received number"
+  ]
+}

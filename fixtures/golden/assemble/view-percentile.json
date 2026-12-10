@@ -1,0 +1,169 @@
+{
+  "compile": "golden/compile/view-percentile.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "Percentile of SUM(Sales)",
+        "column": "$tc_p2",
+        "domain": [
+          0,
+          1
+        ],
+        "id": "x:p2",
+        "orientation": "x",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [],
+    "cols": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "marks": [
+      {
+        "$tc_p2": 1,
+        "d0": "East",
+        "m0": 4073.0000000000005
+      },
+      {
+        "$tc_p2": 1,
+        "d0": "North",
+        "m0": 2832.8
+      },
+      {
+        "$tc_p2": 1,
+        "d0": "South",
+        "m0": 2651.6
+      },
+      {
+        "$tc_p2": 1,
+        "d0": "West",
+        "m0": 6440.349999999999
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          1
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          2
+        ],
+        "row": 2,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          3
+        ],
+        "row": 3,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      }
+    ],
+    "rowHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": "East"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": "North"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 2,
+        "value": "South"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 3,
+        "value": "West"
+      }
+    ],
+    "rows": [
+      {
+        "tuple": [
+          "East"
+        ]
+      },
+      {
+        "tuple": [
+          "North"
+        ]
+      },
+      {
+        "tuple": [
+          "South"
+        ]
+      },
+      {
+        "tuple": [
+          "West"
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "East",
+      "m0": 4073.0000000000005
+    },
+    {
+      "d0": "North",
+      "m0": 2832.8
+    },
+    {
+      "d0": "South",
+      "m0": 2651.6
+    },
+    {
+      "d0": "West",
+      "m0": 6440.349999999999
+    }
+  ]
+}

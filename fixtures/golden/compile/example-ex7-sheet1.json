@@ -1,0 +1,390 @@
+{
+  "from": "src/spec/examples: Small multiples",
+  "input": {
+    "dataSource": {
+      "connection": {
+        "embedded": false,
+        "fileName": "orders.csv",
+        "format": "csv",
+        "kind": "file"
+      },
+      "dataSourceFilters": [],
+      "extractFilters": [],
+      "fields": [
+        {
+          "column": "order_id",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "order_id",
+          "kind": "discrete",
+          "name": "Order ID",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "order_date",
+          "dataType": "date",
+          "defaultAggregation": "max",
+          "id": "order_date",
+          "kind": "discrete",
+          "name": "Order Date",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "ship_date",
+          "dataType": "date",
+          "defaultAggregation": "max",
+          "id": "ship_date",
+          "kind": "discrete",
+          "name": "Ship Date",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "customer_name",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "customer_name",
+          "kind": "discrete",
+          "name": "Customer Name",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "region",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "region",
+          "kind": "discrete",
+          "name": "Region",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "state",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "state",
+          "kind": "discrete",
+          "name": "State",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "city",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "city",
+          "kind": "discrete",
+          "name": "City",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "category",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "category",
+          "kind": "discrete",
+          "name": "Category",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "sub_category",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "sub_category",
+          "kind": "discrete",
+          "name": "Sub-Category",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "segment",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "segment",
+          "kind": "discrete",
+          "name": "Segment",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "product",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "product",
+          "kind": "discrete",
+          "name": "Product",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "sales",
+          "dataType": "float",
+          "defaultAggregation": "sum",
+          "id": "sales",
+          "kind": "continuous",
+          "name": "Sales",
+          "role": "measure",
+          "source": "column"
+        },
+        {
+          "column": "quantity",
+          "dataType": "integer",
+          "defaultAggregation": "sum",
+          "id": "quantity",
+          "kind": "continuous",
+          "name": "Quantity",
+          "role": "measure",
+          "source": "column"
+        },
+        {
+          "column": "discount",
+          "dataType": "float",
+          "defaultAggregation": "avg",
+          "id": "discount",
+          "kind": "continuous",
+          "name": "Discount",
+          "role": "measure",
+          "source": "column"
+        },
+        {
+          "column": "profit",
+          "dataType": "float",
+          "defaultAggregation": "sum",
+          "id": "profit",
+          "kind": "continuous",
+          "name": "Profit",
+          "role": "measure",
+          "source": "column"
+        }
+      ],
+      "hierarchies": [],
+      "id": "orders",
+      "name": "Orders",
+      "transforms": [],
+      "weekStart": "sunday"
+    },
+    "sheet": {
+      "analytics": [],
+      "columns": [
+        {
+          "field": "region",
+          "id": "p1"
+        },
+        {
+          "aggregation": "sum",
+          "field": "sales",
+          "id": "p2"
+        }
+      ],
+      "dataSourceId": "orders",
+      "filters": [],
+      "id": "sheet1",
+      "layers": [
+        {
+          "encodings": {
+            "detail": [],
+            "label": [],
+            "tooltip": []
+          },
+          "id": "l1",
+          "markType": "auto"
+        }
+      ],
+      "measureValues": [],
+      "name": "Small multiples",
+      "options": {
+        "aggregateMeasures": true,
+        "showEmptyColumns": false,
+        "showEmptyRows": false,
+        "stack": "auto"
+      },
+      "pages": [],
+      "rows": [
+        {
+          "field": "segment",
+          "id": "p3"
+        },
+        {
+          "field": "category",
+          "id": "p4"
+        }
+      ],
+      "totals": {
+        "columnGrandTotals": false,
+        "columnGrandTotalsAt": "bottom",
+        "rowGrandTotals": false,
+        "rowGrandTotalsAt": "right",
+        "using": "automatic"
+      }
+    }
+  },
+  "options": {
+    "now": "2024-12-31",
+    "parameters": [],
+    "source": null,
+    "weekStart": "sunday"
+  },
+  "result": {
+    "diagnostics": [],
+    "ok": true,
+    "paneLayout": {
+      "columns": {
+        "algebra": "Region × SUM(Sales)",
+        "axes": [
+          {
+            "pills": [
+              {
+                "caption": "SUM(Sales)",
+                "column": "m0",
+                "includeZero": true,
+                "layer": "l1",
+                "pill": "p2"
+              }
+            ],
+            "synchronized": false
+          }
+        ],
+        "headers": [
+          {
+            "caption": "Region",
+            "column": "d0",
+            "direction": "asc",
+            "join": "nest",
+            "pill": "p1"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "automatic": true,
+          "encodings": {
+            "detail": [],
+            "label": [],
+            "tooltip": []
+          },
+          "id": "l1",
+          "markType": "bar",
+          "stacked": true
+        }
+      ],
+      "pages": [],
+      "rows": {
+        "algebra": "Segment / Category",
+        "axes": [],
+        "headers": [
+          {
+            "caption": "Segment",
+            "column": "d1",
+            "direction": "asc",
+            "join": "nest",
+            "pill": "p3"
+          },
+          {
+            "caption": "Category",
+            "column": "d2",
+            "direction": "asc",
+            "join": "nest",
+            "pill": "p4"
+          }
+        ]
+      }
+    },
+    "plan": {
+      "algebra": {
+        "x": {
+          "op": "cross",
+          "terms": [
+            {
+              "caption": "Region",
+              "op": "field",
+              "pill": "p1",
+              "type": "O"
+            },
+            {
+              "caption": "SUM(Sales)",
+              "op": "field",
+              "pill": "p2",
+              "type": "Q"
+            }
+          ]
+        },
+        "y": {
+          "op": "nest",
+          "terms": [
+            {
+              "caption": "Segment",
+              "op": "field",
+              "pill": "p3",
+              "type": "O"
+            },
+            {
+              "caption": "Category",
+              "op": "field",
+              "pill": "p4",
+              "type": "O"
+            }
+          ]
+        }
+      },
+      "columns": [
+        {
+          "caption": "Region",
+          "dataType": "string",
+          "field": "region",
+          "name": "d0",
+          "pills": [
+            "p1"
+          ],
+          "role": "dimension",
+          "sql": "\"region\""
+        },
+        {
+          "caption": "Segment",
+          "dataType": "string",
+          "field": "segment",
+          "name": "d1",
+          "pills": [
+            "p3"
+          ],
+          "role": "dimension",
+          "sql": "\"segment\""
+        },
+        {
+          "caption": "Category",
+          "dataType": "string",
+          "field": "category",
+          "name": "d2",
+          "pills": [
+            "p4"
+          ],
+          "role": "dimension",
+          "sql": "\"category\""
+        },
+        {
+          "aggregation": "sum",
+          "caption": "SUM(Sales)",
+          "dataType": "float",
+          "field": "sales",
+          "name": "m0",
+          "pills": [
+            "p2"
+          ],
+          "role": "measure",
+          "sql": "SUM(\"sales\")"
+        }
+      ],
+      "lod": [
+        "d0",
+        "d1",
+        "d2"
+      ],
+      "post": []
+    },
+    "sql": "WITH\nmarks AS (\n    SELECT \"region\" AS \"d0\", \"segment\" AS \"d1\", \"category\" AS \"d2\", SUM(\"sales\") AS \"m0\"\n    FROM \"dsv_orders\"\n    GROUP BY ALL\n)\nSELECT * FROM marks\nORDER BY \"d1\" ASC NULLS LAST, \"d2\" ASC NULLS LAST, \"d0\" ASC NULLS LAST"
+  }
+}

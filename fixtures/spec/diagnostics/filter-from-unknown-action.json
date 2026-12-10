@@ -1,0 +1,16 @@
+{
+  "diagnostics": [
+    {
+      "message": "Filter comes from unknown action \"a_filter\"",
+      "path": [
+        "sheets",
+        0,
+        "filters",
+        10,
+        "origin"
+      ],
+      "severity": "warning"
+    }
+  ],
+  "why": "A filter written by an action that is gone (a warning)"
+}

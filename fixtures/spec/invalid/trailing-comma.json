@@ -1,0 +1,6 @@
+{
+  "reason": "A trailing comma is not JSON",
+  "webMessages": [
+    "This file isn't a workbook: it isn't valid JSON (Expected double-quoted property name in JSON at position 14 (line 1 column 15))"
+  ]
+}

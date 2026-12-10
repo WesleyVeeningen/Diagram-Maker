@@ -1,0 +1,149 @@
+{
+  "cases": [
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "[Parameters].[Top N] * 2",
+      "level": "constant",
+      "parameters": [
+        "top_n"
+      ],
+      "refs": [],
+      "sexpr": "(* [Parameters].[Top N] 2)",
+      "sql": "(CAST(3 AS BIGINT) * 2)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "[Parameters].[Minimum sales] + 0.5",
+      "level": "constant",
+      "parameters": [
+        "min_sales"
+      ],
+      "refs": [],
+      "sexpr": "(+ [Parameters].[Minimum sales] 0.5f)",
+      "sql": "(CAST(10.5 AS DOUBLE) + CAST(0.5 AS DOUBLE))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "date",
+      "diagnostics": [],
+      "formula": "[Parameters].[Anchor date]",
+      "level": "constant",
+      "parameters": [
+        "anchor_date"
+      ],
+      "refs": [],
+      "sexpr": "[Parameters].[Anchor date]",
+      "sql": "DATE '2024-06-01'",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "date",
+      "diagnostics": [],
+      "formula": "[Parameters].[Anchor date]",
+      "level": "constant",
+      "parameters": [
+        "anchor_date"
+      ],
+      "refs": [],
+      "sexpr": "[Parameters].[Anchor date]",
+      "sql": "DATE '2024-06-01'",
+      "sqlDiagnostics": [],
+      "weekStart": "monday"
+    },
+    {
+      "dataType": "date",
+      "diagnostics": [],
+      "formula": "DATEADD(\"day\", [Parameters].[Top N], [Parameters].[Anchor date])",
+      "level": "constant",
+      "parameters": [
+        "top_n",
+        "anchor_date"
+      ],
+      "refs": [],
+      "sexpr": "(DATEADD \"day\" [Parameters].[Top N] [Parameters].[Anchor date])",
+      "sql": "CAST(try(DATE '2024-06-01' + to_days(TRY_CAST(3 AS INTEGER))) AS DATE)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "date",
+      "diagnostics": [],
+      "formula": "DATEADD(\"day\", [Parameters].[Top N], [Parameters].[Anchor date])",
+      "level": "constant",
+      "parameters": [
+        "top_n",
+        "anchor_date"
+      ],
+      "refs": [],
+      "sexpr": "(DATEADD \"day\" [Parameters].[Top N] [Parameters].[Anchor date])",
+      "sql": "CAST(try(DATE '2024-06-01' + to_days(TRY_CAST(3 AS INTEGER))) AS DATE)",
+      "sqlDiagnostics": [],
+      "weekStart": "monday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "[Parameters].[Flag] AND TRUE",
+      "level": "constant",
+      "parameters": [
+        "flag"
+      ],
+      "refs": [],
+      "sexpr": "(AND [Parameters].[Flag] TRUE)",
+      "sql": "(TRUE AND TRUE)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "[Region] = [Parameters].[Region]",
+      "level": "row",
+      "parameters": [
+        "pick_region"
+      ],
+      "refs": [
+        "region"
+      ],
+      "sexpr": "(= [Region] [Parameters].[Region])",
+      "sql": "(\"region\" = 'East')",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "IF [Parameters].[Region] = \"East\" THEN 1 ELSE 0 END",
+      "level": "constant",
+      "parameters": [
+        "pick_region"
+      ],
+      "refs": [],
+      "sexpr": "(IF (= [Parameters].[Region] \"East\") 1 ELSE 0)",
+      "sql": "CASE WHEN ('East' = 'East') THEN 1 ELSE 0 END",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "string",
+      "diagnostics": [],
+      "formula": "[Parameters].[Region]",
+      "level": "constant",
+      "parameters": [
+        "pick_region"
+      ],
+      "refs": [],
+      "sexpr": "[Parameters].[Region]",
+      "sql": "'East'",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    }
+  ],
+  "description": "Per formula: S-expression, data type, level, references, diagnostics with positions and the SQL. Scope: the fields and parameters of spec/valid/everything-data.dmw."
+}

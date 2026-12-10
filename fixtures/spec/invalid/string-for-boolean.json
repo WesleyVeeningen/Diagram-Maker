@@ -1,0 +1,6 @@
+{
+  "reason": "Text where a boolean is required",
+  "webMessages": [
+    "The workbook doesn't match the spec: sheets.0.options.showEmptyRows: Invalid input: expected boolean, received string"
+  ]
+}

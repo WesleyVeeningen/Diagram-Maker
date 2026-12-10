@@ -1,0 +1,20 @@
+{
+  "diagnostics": [
+    {
+      "message": "Unknown sheet \"ghost\"",
+      "path": [
+        "dashboards",
+        0,
+        "root",
+        "children",
+        0,
+        "children",
+        0,
+        "item",
+        "sheetId"
+      ],
+      "severity": "error"
+    }
+  ],
+  "why": "A dashboard tile shows a sheet that is not there"
+}

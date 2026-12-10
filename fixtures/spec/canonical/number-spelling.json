@@ -1,0 +1,3 @@
+{
+  "why": "Numbers are rewritten the way String(number) writes them: 1E21 becomes 1e+21"
+}

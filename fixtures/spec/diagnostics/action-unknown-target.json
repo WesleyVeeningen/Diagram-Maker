@@ -1,0 +1,31 @@
+{
+  "diagnostics": [
+    {
+      "message": "Unknown sheet \"ghost\"",
+      "path": [
+        "dashboards",
+        0,
+        "actions",
+        0,
+        "targets",
+        0
+      ],
+      "severity": "error"
+    },
+    {
+      "message": "Unknown field \"region\"",
+      "path": [
+        "dashboards",
+        0,
+        "actions",
+        0,
+        "fields",
+        "pairs",
+        0,
+        "target"
+      ],
+      "severity": "error"
+    }
+  ],
+  "why": "An action targets a sheet that is not there"
+}

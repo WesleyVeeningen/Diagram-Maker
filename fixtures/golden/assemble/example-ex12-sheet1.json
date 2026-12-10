@@ -1,0 +1,382 @@
+{
+  "compile": "golden/compile/example-ex12-sheet1.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "CNT(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          23
+        ],
+        "id": "y:p2",
+        "orientation": "y",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": 0
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": 100
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 2,
+        "value": 200
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 3,
+        "value": 300
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 4,
+        "value": 500
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 5,
+        "value": 700
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 6,
+        "value": 800
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 7,
+        "value": 1000
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 8,
+        "value": 1100
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 9,
+        "value": 1200
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 10,
+        "value": 1700
+      }
+    ],
+    "cols": [
+      {
+        "tuple": [
+          0
+        ]
+      },
+      {
+        "tuple": [
+          100
+        ]
+      },
+      {
+        "tuple": [
+          200
+        ]
+      },
+      {
+        "tuple": [
+          300
+        ]
+      },
+      {
+        "tuple": [
+          500
+        ]
+      },
+      {
+        "tuple": [
+          700
+        ]
+      },
+      {
+        "tuple": [
+          800
+        ]
+      },
+      {
+        "tuple": [
+          1000
+        ]
+      },
+      {
+        "tuple": [
+          1100
+        ]
+      },
+      {
+        "tuple": [
+          1200
+        ]
+      },
+      {
+        "tuple": [
+          1700
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "d0": 0,
+        "m0": 23
+      },
+      {
+        "d0": 100,
+        "m0": 8
+      },
+      {
+        "d0": 200,
+        "m0": 4
+      },
+      {
+        "d0": 300,
+        "m0": 3
+      },
+      {
+        "d0": 500,
+        "m0": 2
+      },
+      {
+        "d0": 700,
+        "m0": 1
+      },
+      {
+        "d0": 800,
+        "m0": 4
+      },
+      {
+        "d0": 1000,
+        "m0": 1
+      },
+      {
+        "d0": 1100,
+        "m0": 1
+      },
+      {
+        "d0": 1200,
+        "m0": 2
+      },
+      {
+        "d0": 1700,
+        "m0": 1
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 1,
+        "marks": [
+          1
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 2,
+        "marks": [
+          2
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 3,
+        "marks": [
+          3
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 4,
+        "marks": [
+          4
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 5,
+        "marks": [
+          5
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 6,
+        "marks": [
+          6
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 7,
+        "marks": [
+          7
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 8,
+        "marks": [
+          8
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 9,
+        "marks": [
+          9
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 10,
+        "marks": [
+          10
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      }
+    ],
+    "rowHeaders": [],
+    "rows": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": 0,
+      "m0": 23
+    },
+    {
+      "d0": 100,
+      "m0": 8
+    },
+    {
+      "d0": 200,
+      "m0": 4
+    },
+    {
+      "d0": 300,
+      "m0": 3
+    },
+    {
+      "d0": 500,
+      "m0": 2
+    },
+    {
+      "d0": 700,
+      "m0": 1
+    },
+    {
+      "d0": 800,
+      "m0": 4
+    },
+    {
+      "d0": 1000,
+      "m0": 1
+    },
+    {
+      "d0": 1100,
+      "m0": 1
+    },
+    {
+      "d0": 1200,
+      "m0": 2
+    },
+    {
+      "d0": 1700,
+      "m0": 1
+    }
+  ]
+}

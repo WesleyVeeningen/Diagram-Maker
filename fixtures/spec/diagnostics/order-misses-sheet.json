@@ -1,0 +1,12 @@
+{
+  "diagnostics": [
+    {
+      "message": "\"sheet1\" is missing from the tab order",
+      "path": [
+        "order"
+      ],
+      "severity": "error"
+    }
+  ],
+  "why": "A sheet that the tab order leaves out"
+}

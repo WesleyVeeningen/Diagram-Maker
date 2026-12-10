@@ -1,0 +1,666 @@
+{
+  "cases": [
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "1 + 2 * 3",
+      "level": "constant",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(+ 1 (* 2 3))",
+      "sql": "(CAST(1 AS BIGINT) + (CAST(2 AS BIGINT) * 3))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "(1 + 2) * 3",
+      "level": "constant",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(* (+ 1 2) 3)",
+      "sql": "(CAST((CAST(1 AS BIGINT) + 2) AS BIGINT) * 3)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "2 ^ 3 ^ 2",
+      "level": "constant",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(^ (^ 2 3) 2)",
+      "sql": "nullif(power(nullif(power(2, 3), CAST('NaN' AS DOUBLE)), 2), CAST('NaN' AS DOUBLE))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "-2 ^ 2",
+      "level": "constant",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(^ (- 2) 2)",
+      "sql": "nullif(power((-2), 2), CAST('NaN' AS DOUBLE))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "10 / 4",
+      "level": "constant",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(/ 10 4)",
+      "sql": "(10 / NULLIF(4, 0))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "10 % 4",
+      "level": "constant",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(% 10 4)",
+      "sql": "(10 % NULLIF(4, 0))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "1 - 2 - 3",
+      "level": "constant",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(- (- 1 2) 3)",
+      "sql": "(CAST((CAST(1 AS BIGINT) - 2) AS BIGINT) - 3)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "1 / 2 / 4",
+      "level": "constant",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(/ (/ 1 2) 4)",
+      "sql": "((1 / NULLIF(2, 0)) / NULLIF(4, 0))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "[Sales] + [Profit]",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales",
+        "profit"
+      ],
+      "sexpr": "(+ [Sales] [Profit])",
+      "sql": "(\"sales\" + \"profit\")",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "[Sales] * [Quantity]",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales",
+        "quantity"
+      ],
+      "sexpr": "(* [Sales] [Quantity])",
+      "sql": "(\"sales\" * \"quantity\")",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "[Sales] / 0",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(/ [Sales] 0)",
+      "sql": "(\"sales\" / NULLIF(0, 0))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "string",
+      "diagnostics": [],
+      "formula": "[Region] + [City]",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "region",
+        "city"
+      ],
+      "sexpr": "(+ [Region] [City])",
+      "sql": "(\"region\" || \"city\")",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "unknown",
+      "diagnostics": [
+        {
+          "from": 0,
+          "message": "Can't use '+' with string and integer values.",
+          "severity": "error",
+          "to": 12
+        }
+      ],
+      "formula": "[Region] + 1",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "region"
+      ],
+      "sexpr": "(+ [Region] 1)",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "Can't use '+' with string and integer values.",
+          "severity": "error",
+          "to": 12
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "string",
+      "diagnostics": [],
+      "formula": "\"a\" + \"b\"",
+      "level": "constant",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(+ \"a\" \"b\")",
+      "sql": "('a' || 'b')",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "[Sales] = 10",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(= [Sales] 10)",
+      "sql": "(\"sales\" = 10)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "[Sales] == 10",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(= [Sales] 10)",
+      "sql": "(\"sales\" = 10)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "[Sales] != 10",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(<> [Sales] 10)",
+      "sql": "(\"sales\" <> 10)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "[Sales] <> 10",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(<> [Sales] 10)",
+      "sql": "(\"sales\" <> 10)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "[Sales] < 10 AND [Sales] > 1",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(AND (< [Sales] 10) (> [Sales] 1))",
+      "sql": "((\"sales\" < 10) AND (\"sales\" > 1))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "[Sales] < 10 OR [Sales] > 100 AND [Profit] > 0",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales",
+        "profit"
+      ],
+      "sexpr": "(OR (< [Sales] 10) (AND (> [Sales] 100) (> [Profit] 0)))",
+      "sql": "((\"sales\" < 10) OR ((\"sales\" > 100) AND (\"profit\" > 0)))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "NOT [Sales] > 10",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(NOT (> [Sales] 10))",
+      "sql": "(NOT (\"sales\" > 10))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "NOT NOT TRUE",
+      "level": "constant",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(NOT (NOT TRUE))",
+      "sql": "(NOT (NOT TRUE))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "TRUE AND NULL",
+      "level": "constant",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(AND TRUE NULL)",
+      "sql": "(TRUE AND NULL)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "NULL OR TRUE",
+      "level": "constant",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(OR NULL TRUE)",
+      "sql": "(NULL OR TRUE)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "[Region] = \"East\"",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "region"
+      ],
+      "sexpr": "(= [Region] \"East\")",
+      "sql": "(\"region\" = 'East')",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "[Order Date] > #2024-01-01#",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "order_date"
+      ],
+      "sexpr": "(> [Order Date] #2024-01-01#)",
+      "sql": "(\"order_date\" > DATE '2024-01-01')",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "[Order Date] > #2024-01-01#",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "order_date"
+      ],
+      "sexpr": "(> [Order Date] #2024-01-01#)",
+      "sql": "(\"order_date\" > DATE '2024-01-01')",
+      "sqlDiagnostics": [],
+      "weekStart": "monday"
+    },
+    {
+      "dataType": "unknown",
+      "diagnostics": [
+        {
+          "from": 0,
+          "message": "Can't compare date and string values.",
+          "severity": "error",
+          "to": 27
+        }
+      ],
+      "formula": "[Order Date] = \"2024-01-01\"",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "order_date"
+      ],
+      "sexpr": "(= [Order Date] \"2024-01-01\")",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "Can't compare date and string values.",
+          "severity": "error",
+          "to": 27
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "unknown",
+      "diagnostics": [
+        {
+          "from": 0,
+          "message": "Can't compare date and string values.",
+          "severity": "error",
+          "to": 27
+        }
+      ],
+      "formula": "[Order Date] = \"2024-01-01\"",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "order_date"
+      ],
+      "sexpr": "(= [Order Date] \"2024-01-01\")",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "Can't compare date and string values.",
+          "severity": "error",
+          "to": 27
+        }
+      ],
+      "weekStart": "monday"
+    },
+    {
+      "dataType": "unknown",
+      "diagnostics": [
+        {
+          "from": 0,
+          "message": "Can't compare float and string values.",
+          "severity": "error",
+          "to": 13
+        }
+      ],
+      "formula": "[Sales] > \"x\"",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(> [Sales] \"x\")",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "Can't compare float and string values.",
+          "severity": "error",
+          "to": 13
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "diagnostics": [
+        {
+          "from": 3,
+          "message": "Expected an expression, found the end of the calculation.",
+          "severity": "error",
+          "to": 3
+        }
+      ],
+      "formula": "1 +",
+      "ok": false,
+      "weekStart": "sunday"
+    },
+    {
+      "diagnostics": [
+        {
+          "from": 6,
+          "message": "Expected ) to close (, found the end of the calculation.",
+          "severity": "error",
+          "to": 6
+        }
+      ],
+      "formula": "(1 + 2",
+      "ok": false,
+      "weekStart": "sunday"
+    },
+    {
+      "diagnostics": [
+        {
+          "from": 4,
+          "message": "Expected an expression, found '+'.",
+          "severity": "error",
+          "to": 5
+        }
+      ],
+      "formula": "1 + + 2",
+      "ok": false,
+      "weekStart": "sunday"
+    },
+    {
+      "diagnostics": [
+        {
+          "from": 0,
+          "message": "Expected an expression, found '*'.",
+          "severity": "error",
+          "to": 1
+        }
+      ],
+      "formula": "* 3",
+      "ok": false,
+      "weekStart": "sunday"
+    },
+    {
+      "diagnostics": [
+        {
+          "from": 2,
+          "message": "Expected an operator or the end of the calculation, found '2'.",
+          "severity": "error",
+          "to": 3
+        }
+      ],
+      "formula": "1 2",
+      "ok": false,
+      "weekStart": "sunday"
+    },
+    {
+      "diagnostics": [
+        {
+          "from": 0,
+          "message": "Unterminated string. Add a closing \".",
+          "severity": "error",
+          "to": 13
+        }
+      ],
+      "formula": "\"unterminated",
+      "ok": false,
+      "weekStart": "sunday"
+    },
+    {
+      "diagnostics": [
+        {
+          "from": 0,
+          "message": "Unterminated field name. Add a closing ].",
+          "severity": "error",
+          "to": 13
+        }
+      ],
+      "formula": "[unterminated",
+      "ok": false,
+      "weekStart": "sunday"
+    },
+    {
+      "diagnostics": [
+        {
+          "from": 0,
+          "message": "Invalid date #bad date#. Write dates as #YYYY-MM-DD# or #YYYY-MM-DD HH:MM:SS#.",
+          "severity": "error",
+          "to": 10
+        }
+      ],
+      "formula": "#bad date#",
+      "ok": false,
+      "weekStart": "sunday"
+    },
+    {
+      "diagnostics": [
+        {
+          "from": 0,
+          "message": "Invalid date #bad date#. Write dates as #YYYY-MM-DD# or #YYYY-MM-DD HH:MM:SS#.",
+          "severity": "error",
+          "to": 10
+        }
+      ],
+      "formula": "#bad date#",
+      "ok": false,
+      "weekStart": "monday"
+    },
+    {
+      "diagnostics": [
+        {
+          "from": 2,
+          "message": "Unexpected character '@'.",
+          "severity": "error",
+          "to": 3
+        }
+      ],
+      "formula": "1 @ 2",
+      "ok": false,
+      "weekStart": "sunday"
+    },
+    {
+      "diagnostics": [
+        {
+          "from": 0,
+          "message": "The calculation is empty.",
+          "severity": "error",
+          "to": 0
+        }
+      ],
+      "formula": "",
+      "ok": false,
+      "weekStart": "sunday"
+    },
+    {
+      "diagnostics": [
+        {
+          "from": 0,
+          "message": "The calculation is empty.",
+          "severity": "error",
+          "to": 3
+        }
+      ],
+      "formula": "   ",
+      "ok": false,
+      "weekStart": "sunday"
+    },
+    {
+      "diagnostics": [
+        {
+          "from": 0,
+          "message": "The calculation is empty.",
+          "severity": "error",
+          "to": 17
+        }
+      ],
+      "formula": "// just a comment",
+      "ok": false,
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "1 + 2 // trailing comment",
+      "level": "constant",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(+ 1 2)",
+      "sql": "(CAST(1 AS BIGINT) + 2)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "1 /* block */ + 2",
+      "level": "constant",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(+ 1 2)",
+      "sql": "(CAST(1 AS BIGINT) + 2)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "\n1 +\n2\n",
+      "level": "constant",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(+ 1 2)",
+      "sql": "(CAST(1 AS BIGINT) + 2)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    }
+  ],
+  "description": "Per formula: S-expression, data type, level, references, diagnostics with positions and the SQL. Scope: the fields and parameters of spec/valid/everything-data.dmw."
+}

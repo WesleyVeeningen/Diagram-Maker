@@ -1,0 +1,6 @@
+{
+  "reason": "The root is a string",
+  "webMessages": [
+    "A workbook must be a JSON object"
+  ]
+}

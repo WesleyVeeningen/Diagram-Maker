@@ -1,0 +1,49 @@
+{
+  "diagnostics": [
+    {
+      "message": "Story point shows \"ghost\", which is gone",
+      "path": [
+        "stories",
+        0,
+        "points",
+        0,
+        "target"
+      ],
+      "severity": "warning"
+    },
+    {
+      "message": "Story point shows \"ghost\", which is gone",
+      "path": [
+        "stories",
+        1,
+        "points",
+        0,
+        "target"
+      ],
+      "severity": "warning"
+    },
+    {
+      "message": "Story point shows \"ghost\", which is gone",
+      "path": [
+        "stories",
+        2,
+        "points",
+        0,
+        "target"
+      ],
+      "severity": "warning"
+    },
+    {
+      "message": "Story point shows \"ghost\", which is gone",
+      "path": [
+        "stories",
+        3,
+        "points",
+        0,
+        "target"
+      ],
+      "severity": "warning"
+    }
+  ],
+  "why": "A story point shows an id that is not there"
+}

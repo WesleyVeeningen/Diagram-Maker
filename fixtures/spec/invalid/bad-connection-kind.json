@@ -1,0 +1,6 @@
+{
+  "reason": "A union with a kind that no branch has",
+  "webMessages": [
+    "The workbook doesn't match the spec: dataSources.0.connection.kind: Invalid discriminator value. Expected 'file' | 'server'"
+  ]
+}

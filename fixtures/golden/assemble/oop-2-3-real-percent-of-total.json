@@ -1,0 +1,114 @@
+{
+  "compile": "golden/compile/oop-2-3-real-percent-of-total.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "% of Total SUM(Sales)",
+        "column": "$tc_p2",
+        "domain": [
+          0,
+          0.24140894813333122
+        ],
+        "id": "x:p2",
+        "orientation": "x",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [],
+    "cols": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "marks": [
+      {
+        "$tc_p2": 0.24140894813333122,
+        "$tct0": 15997.750000000002,
+        "d0": "Furniture",
+        "m0": 3862
+      },
+      {
+        "$tc_p2": 0.054113859761528965,
+        "$tct0": 15997.750000000002,
+        "d0": "Office Supplies",
+        "m0": 865.7
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          1
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      }
+    ],
+    "rowHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": "Furniture"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": "Office Supplies"
+      }
+    ],
+    "rows": [
+      {
+        "tuple": [
+          "Furniture"
+        ]
+      },
+      {
+        "tuple": [
+          "Office Supplies"
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "$tct0": 15997.750000000002,
+      "d0": "Furniture",
+      "m0": 3862
+    },
+    {
+      "$tct0": 15997.750000000002,
+      "d0": "Office Supplies",
+      "m0": 865.7
+    },
+    {
+      "$tct0": 15997.750000000002,
+      "d0": "Technology",
+      "m0": 11270.05
+    }
+  ]
+}

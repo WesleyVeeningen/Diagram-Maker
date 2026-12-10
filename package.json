@@ -19,6 +19,8 @@
         "test:watch": "vitest",
         "e2e": "playwright test",
         "e2e:postgres": "playwright test tests/e2e/postgres.spec.ts",
+        "golden": "node scripts/golden/run.ts",
+        "golden:check": "node scripts/golden/run.ts --check",
         "server": "node server/src/main.ts",
         "e2e:install": "playwright install chromium"
     },

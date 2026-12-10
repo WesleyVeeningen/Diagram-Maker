@@ -1,0 +1,556 @@
+{
+  "assemble": "golden/assemble/view-group.json",
+  "input": {
+    "encoding": {
+      "detail": [],
+      "fields": {
+        "d0": {
+          "label": "Region (group)"
+        },
+        "m0": {
+          "label": "SUM(Sales)"
+        }
+      },
+      "label": [],
+      "markType": "bar",
+      "stack": true,
+      "tooltip": []
+    },
+    "layout": {
+      "axes": [
+        {
+          "domain": [
+            0,
+            10513.350000000002
+          ],
+          "field": "m0",
+          "id": "x:p2",
+          "orientation": "x",
+          "sharedBy": "column"
+        }
+      ],
+      "colHeaders": [],
+      "panes": [
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 0
+          },
+          "row": 0,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 1
+          },
+          "row": 1,
+          "xAxis": "x:p2"
+        }
+      ],
+      "rowHeaders": [
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Coasts"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Inland"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "d0": "Coasts",
+        "m0": 10513.350000000002
+      },
+      {
+        "d0": "Inland",
+        "m0": 5484.4
+      }
+    ]
+  },
+  "scene": {
+    "axes": [
+      {
+        "id": "x:p2",
+        "rect": {
+          "height": 41,
+          "width": 568.09,
+          "x": 63.910000000000004,
+          "y": 351
+        }
+      }
+    ],
+    "background": "#fff",
+    "headers": [
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Coasts"
+          ]
+        },
+        "rect": {
+          "height": 171.5,
+          "width": 55.910000000000004,
+          "x": 8,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Inland"
+          ]
+        },
+        "rect": {
+          "height": 171.5,
+          "width": 55.910000000000004,
+          "x": 8,
+          "y": 179.5
+        }
+      }
+    ],
+    "height": 400,
+    "legends": [],
+    "markType": "bar",
+    "marks": [
+      {
+        "bounds": {
+          "height": 24,
+          "width": 497.71075012500006,
+          "x": 63.910000000000004,
+          "y": 81.75
+        },
+        "color": "#c01",
+        "id": 0,
+        "key": [
+          "Coasts"
+        ],
+        "keyId": "[\"Coasts\"]",
+        "pane": 0,
+        "row": 0,
+        "shape": {
+          "fill": "#c01",
+          "height": 24,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 497.71075012500006,
+          "x": 63.910000000000004,
+          "y": 81.75
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "10,513.35"
+            }
+          ],
+          "title": "Coasts"
+        }
+      },
+      {
+        "bounds": {
+          "height": 24,
+          "width": 259.6360663333333,
+          "x": 63.910000000000004,
+          "y": 253.25
+        },
+        "color": "#c01",
+        "id": 1,
+        "key": [
+          "Inland"
+        ],
+        "keyId": "[\"Inland\"]",
+        "pane": 1,
+        "row": 1,
+        "shape": {
+          "fill": "#c01",
+          "height": 24,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 259.6360663333333,
+          "x": 63.910000000000004,
+          "y": 253.25
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "5,484.4"
+            }
+          ],
+          "title": "Inland"
+        }
+      }
+    ],
+    "over": [
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "0",
+        "type": "text",
+        "x": 63.910000000000004,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "2k",
+        "type": "text",
+        "x": 158.59166666666667,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "4k",
+        "type": "text",
+        "x": 253.27333333333334,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "6k",
+        "type": "text",
+        "x": 347.95500000000004,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "8k",
+        "type": "text",
+        "x": 442.6366666666667,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "10k",
+        "type": "text",
+        "x": 537.3183333333334,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "12k",
+        "type": "text",
+        "x": 628.485,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "bottom",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "text": "SUM(Sales)",
+        "type": "text",
+        "x": 347.95500000000004,
+        "y": 390
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Coasts",
+        "type": "text",
+        "x": 55.910000000000004,
+        "y": 93.75
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Inland",
+        "type": "text",
+        "x": 55.910000000000004,
+        "y": 265.25
+      }
+    ],
+    "panes": [
+      {
+        "clip": false,
+        "index": 0,
+        "rect": {
+          "height": 171.5,
+          "width": 568.09,
+          "x": 63.910000000000004,
+          "y": 8
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            12000
+          ],
+          "field": "m0",
+          "range": [
+            63.910000000000004,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 1,
+        "rect": {
+          "height": 171.5,
+          "width": 568.09,
+          "x": 63.910000000000004,
+          "y": 179.5
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            12000
+          ],
+          "field": "m0",
+          "range": [
+            63.910000000000004,
+            632
+          ],
+          "time": false
+        }
+      }
+    ],
+    "series": [],
+    "style": {
+      "dimOpacity": 0.22,
+      "fonts": {
+        "mono": "monospace",
+        "sans": "sans-serif"
+      },
+      "hover": "#111",
+      "surface": "#fff"
+    },
+    "under": [
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 64.5,
+        "x2": 64.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 159.5,
+        "x2": 159.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 253.5,
+        "x2": 253.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 348.5,
+        "x2": 348.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 443.5,
+        "x2": 443.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 537.5,
+        "x2": 537.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 64.5,
+        "x2": 64.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 159.5,
+        "x2": 159.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 253.5,
+        "x2": 253.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 348.5,
+        "x2": 348.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 443.5,
+        "x2": 443.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 537.5,
+        "x2": 537.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 64.5,
+        "x2": 64.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 64.5,
+        "x2": 64.5,
+        "y1": 179.5,
+        "y2": 351
+      }
+    ],
+    "width": 640
+  },
+  "size": {
+    "height": 400,
+    "width": 640
+  },
+  "theme": "src/render/testing.ts testTheme"
+}

@@ -1,0 +1,3414 @@
+{
+  "input": {
+    "encoding": {
+      "color": {
+        "field": "profit",
+        "type": "continuous"
+      },
+      "fields": {
+        "category": {
+          "label": "Category"
+        },
+        "customer": {
+          "label": "Customer"
+        },
+        "discount": {
+          "format": "percent",
+          "label": "Discount"
+        },
+        "month": {
+          "format": "month",
+          "label": "Month of Order Date"
+        },
+        "profit": {
+          "format": "currency",
+          "label": "Profit"
+        },
+        "quantity": {
+          "format": "number",
+          "label": "Quantity"
+        },
+        "region": {
+          "label": "Region"
+        },
+        "sales": {
+          "format": "currency",
+          "label": "Sales"
+        },
+        "segment": {
+          "label": "Segment"
+        },
+        "sub_category": {
+          "label": "Sub-Category"
+        },
+        "year": {
+          "format": {
+            "d3": "d"
+          },
+          "label": "Year of Order Date"
+        }
+      },
+      "markType": "square"
+    },
+    "layout": {
+      "axes": [],
+      "colHeaders": [
+        {
+          "children": [],
+          "field": "region",
+          "value": "Central"
+        },
+        {
+          "children": [],
+          "field": "region",
+          "value": "East"
+        },
+        {
+          "children": [],
+          "field": "region",
+          "value": "South"
+        },
+        {
+          "children": [],
+          "field": "region",
+          "value": "West"
+        }
+      ],
+      "panes": [
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 44
+          },
+          "row": 0
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 45
+          },
+          "row": 0
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 46
+          },
+          "row": 0
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 47
+          },
+          "row": 0
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 16
+          },
+          "row": 1
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 17
+          },
+          "row": 1
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 18
+          },
+          "row": 1
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 19
+          },
+          "row": 1
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 20
+          },
+          "row": 2
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 21
+          },
+          "row": 2
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 22
+          },
+          "row": 2
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 23
+          },
+          "row": 2
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 24
+          },
+          "row": 3
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 25
+          },
+          "row": 3
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 26
+          },
+          "row": 3
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 27
+          },
+          "row": 3
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 0
+          },
+          "row": 4
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 1
+          },
+          "row": 4
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 2
+          },
+          "row": 4
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 3
+          },
+          "row": 4
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 4
+          },
+          "row": 5
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 5
+          },
+          "row": 5
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 6
+          },
+          "row": 5
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 7
+          },
+          "row": 5
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 28
+          },
+          "row": 6
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 29
+          },
+          "row": 6
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 30
+          },
+          "row": 6
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 31
+          },
+          "row": 6
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 8
+          },
+          "row": 7
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 9
+          },
+          "row": 7
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 10
+          },
+          "row": 7
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 11
+          },
+          "row": 7
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 32
+          },
+          "row": 8
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 33
+          },
+          "row": 8
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 34
+          },
+          "row": 8
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 35
+          },
+          "row": 8
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 36
+          },
+          "row": 9
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 37
+          },
+          "row": 9
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 38
+          },
+          "row": 9
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 39
+          },
+          "row": 9
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 40
+          },
+          "row": 10
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 41
+          },
+          "row": 10
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 42
+          },
+          "row": 10
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 43
+          },
+          "row": 10
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 12
+          },
+          "row": 11
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 13
+          },
+          "row": 11
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 14
+          },
+          "row": 11
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 15
+          },
+          "row": 11
+        }
+      ],
+      "rowHeaders": [
+        {
+          "children": [],
+          "field": "sub_category",
+          "value": "Accessories"
+        },
+        {
+          "children": [],
+          "field": "sub_category",
+          "value": "Appliances"
+        },
+        {
+          "children": [],
+          "field": "sub_category",
+          "value": "Art"
+        },
+        {
+          "children": [],
+          "field": "sub_category",
+          "value": "Binders"
+        },
+        {
+          "children": [],
+          "field": "sub_category",
+          "value": "Bookcases"
+        },
+        {
+          "children": [],
+          "field": "sub_category",
+          "value": "Chairs"
+        },
+        {
+          "children": [],
+          "field": "sub_category",
+          "value": "Envelopes"
+        },
+        {
+          "children": [],
+          "field": "sub_category",
+          "value": "Furnishings"
+        },
+        {
+          "children": [],
+          "field": "sub_category",
+          "value": "Labels"
+        },
+        {
+          "children": [],
+          "field": "sub_category",
+          "value": "Paper"
+        },
+        {
+          "children": [],
+          "field": "sub_category",
+          "value": "Storage"
+        },
+        {
+          "children": [],
+          "field": "sub_category",
+          "value": "Tables"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "profit": -6090,
+        "region": "Central",
+        "sub_category": "Bookcases"
+      },
+      {
+        "profit": -5180,
+        "region": "East",
+        "sub_category": "Bookcases"
+      },
+      {
+        "profit": 11280,
+        "region": "South",
+        "sub_category": "Bookcases"
+      },
+      {
+        "profit": 6280,
+        "region": "West",
+        "sub_category": "Bookcases"
+      },
+      {
+        "profit": 3090,
+        "region": "Central",
+        "sub_category": "Chairs"
+      },
+      {
+        "profit": 1000,
+        "region": "East",
+        "sub_category": "Chairs"
+      },
+      {
+        "profit": 2090,
+        "region": "South",
+        "sub_category": "Chairs"
+      },
+      {
+        "profit": -1980,
+        "region": "West",
+        "sub_category": "Chairs"
+      },
+      {
+        "profit": 3660,
+        "region": "Central",
+        "sub_category": "Furnishings"
+      },
+      {
+        "profit": 6840,
+        "region": "East",
+        "sub_category": "Furnishings"
+      },
+      {
+        "profit": -1660,
+        "region": "South",
+        "sub_category": "Furnishings"
+      },
+      {
+        "profit": -3490,
+        "region": "West",
+        "sub_category": "Furnishings"
+      },
+      {
+        "profit": 7450,
+        "region": "Central",
+        "sub_category": "Tables"
+      },
+      {
+        "profit": 3030,
+        "region": "East",
+        "sub_category": "Tables"
+      },
+      {
+        "profit": -2750,
+        "region": "South",
+        "sub_category": "Tables"
+      },
+      {
+        "profit": 320,
+        "region": "West",
+        "sub_category": "Tables"
+      },
+      {
+        "profit": -1020,
+        "region": "Central",
+        "sub_category": "Appliances"
+      },
+      {
+        "profit": 3330,
+        "region": "East",
+        "sub_category": "Appliances"
+      },
+      {
+        "profit": -970,
+        "region": "South",
+        "sub_category": "Appliances"
+      },
+      {
+        "profit": 11300,
+        "region": "West",
+        "sub_category": "Appliances"
+      },
+      {
+        "profit": -1840,
+        "region": "Central",
+        "sub_category": "Art"
+      },
+      {
+        "profit": 9500,
+        "region": "East",
+        "sub_category": "Art"
+      },
+      {
+        "profit": -2870,
+        "region": "South",
+        "sub_category": "Art"
+      },
+      {
+        "profit": -3710,
+        "region": "West",
+        "sub_category": "Art"
+      },
+      {
+        "profit": -3520,
+        "region": "Central",
+        "sub_category": "Binders"
+      },
+      {
+        "profit": -1060,
+        "region": "East",
+        "sub_category": "Binders"
+      },
+      {
+        "profit": 3560,
+        "region": "South",
+        "sub_category": "Binders"
+      },
+      {
+        "profit": 7410,
+        "region": "West",
+        "sub_category": "Binders"
+      },
+      {
+        "profit": -4960,
+        "region": "Central",
+        "sub_category": "Envelopes"
+      },
+      {
+        "profit": 10130,
+        "region": "East",
+        "sub_category": "Envelopes"
+      },
+      {
+        "profit": 3670,
+        "region": "South",
+        "sub_category": "Envelopes"
+      },
+      {
+        "profit": 4890,
+        "region": "West",
+        "sub_category": "Envelopes"
+      },
+      {
+        "profit": 5940,
+        "region": "Central",
+        "sub_category": "Labels"
+      },
+      {
+        "profit": 11090,
+        "region": "East",
+        "sub_category": "Labels"
+      },
+      {
+        "profit": 4940,
+        "region": "South",
+        "sub_category": "Labels"
+      },
+      {
+        "profit": 10280,
+        "region": "West",
+        "sub_category": "Labels"
+      },
+      {
+        "profit": 8600,
+        "region": "Central",
+        "sub_category": "Paper"
+      },
+      {
+        "profit": -5580,
+        "region": "East",
+        "sub_category": "Paper"
+      },
+      {
+        "profit": -3150,
+        "region": "South",
+        "sub_category": "Paper"
+      },
+      {
+        "profit": 130,
+        "region": "West",
+        "sub_category": "Paper"
+      },
+      {
+        "profit": 1360,
+        "region": "Central",
+        "sub_category": "Storage"
+      },
+      {
+        "profit": -5940,
+        "region": "East",
+        "sub_category": "Storage"
+      },
+      {
+        "profit": -4710,
+        "region": "South",
+        "sub_category": "Storage"
+      },
+      {
+        "profit": 7520,
+        "region": "West",
+        "sub_category": "Storage"
+      },
+      {
+        "profit": 340,
+        "region": "Central",
+        "sub_category": "Accessories"
+      },
+      {
+        "profit": 1380,
+        "region": "East",
+        "sub_category": "Accessories"
+      },
+      {
+        "profit": 2140,
+        "region": "South",
+        "sub_category": "Accessories"
+      },
+      {
+        "profit": 10730,
+        "region": "West",
+        "sub_category": "Accessories"
+      }
+    ]
+  },
+  "scene": {
+    "axes": [],
+    "background": "#fff",
+    "headers": [
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Accessories"
+          ]
+        },
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 34
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Appliances"
+          ]
+        },
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 63.83333333333333
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Art"
+          ]
+        },
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 93.66666666666666
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Binders"
+          ]
+        },
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 123.5
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Bookcases"
+          ]
+        },
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 153.33333333333331
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Chairs"
+          ]
+        },
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 183.16666666666666
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Envelopes"
+          ]
+        },
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 213
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Furnishings"
+          ]
+        },
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 242.83333333333331
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Labels"
+          ]
+        },
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 272.66666666666663
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Paper"
+          ]
+        },
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 302.5
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Storage"
+          ]
+        },
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 332.3333333333333
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Tables"
+          ]
+        },
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 362.16666666666663
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "Central"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "East"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "South"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "West"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 8
+        }
+      }
+    ],
+    "height": 400,
+    "legends": [
+      {
+        "entries": [
+          {
+            "color": "rgb(255, 0, 0)",
+            "label": "-$11,300",
+            "value": -11300
+          },
+          {
+            "color": "rgb(221, 221, 221)",
+            "label": "$0",
+            "value": 0
+          },
+          {
+            "color": "rgb(0, 0, 255)",
+            "label": "$11,300",
+            "value": 11300
+          }
+        ],
+        "kind": "diverging",
+        "stops": [
+          "#f00",
+          "#f88",
+          "#ddd",
+          "#88f",
+          "#00f"
+        ],
+        "title": "Profit"
+      }
+    ],
+    "markType": "square",
+    "marks": [
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 35
+        },
+        "color": "rgb(216, 216, 223)",
+        "id": 0,
+        "key": [
+          "Accessories",
+          "Central"
+        ],
+        "keyId": "[\"Accessories\",\"Central\"]",
+        "pane": 0,
+        "row": 44,
+        "shape": {
+          "fill": "rgb(216, 216, 223)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 35
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$340"
+            }
+          ],
+          "title": "Accessories · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 35
+        },
+        "color": "rgb(200, 200, 229)",
+        "id": 1,
+        "key": [
+          "Accessories",
+          "East"
+        ],
+        "keyId": "[\"Accessories\",\"East\"]",
+        "pane": 1,
+        "row": 45,
+        "shape": {
+          "fill": "rgb(200, 200, 229)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 35
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$1,380"
+            }
+          ],
+          "title": "Accessories · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 35
+        },
+        "color": "rgb(189, 189, 234)",
+        "id": 2,
+        "key": [
+          "Accessories",
+          "South"
+        ],
+        "keyId": "[\"Accessories\",\"South\"]",
+        "pane": 2,
+        "row": 46,
+        "shape": {
+          "fill": "rgb(189, 189, 234)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 35
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$2,140"
+            }
+          ],
+          "title": "Accessories · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 35
+        },
+        "color": "rgb(14, 14, 255)",
+        "id": 3,
+        "key": [
+          "Accessories",
+          "West"
+        ],
+        "keyId": "[\"Accessories\",\"West\"]",
+        "pane": 3,
+        "row": 47,
+        "shape": {
+          "fill": "rgb(14, 14, 255)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 35
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$10,730"
+            }
+          ],
+          "title": "Accessories · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 64.83333333333333
+        },
+        "color": "rgb(227, 206, 206)",
+        "id": 4,
+        "key": [
+          "Appliances",
+          "Central"
+        ],
+        "keyId": "[\"Appliances\",\"Central\"]",
+        "pane": 4,
+        "row": 16,
+        "shape": {
+          "fill": "rgb(227, 206, 206)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 64.83333333333333
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$1,020"
+            }
+          ],
+          "title": "Appliances · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 64.83333333333333
+        },
+        "color": "rgb(171, 171, 241)",
+        "id": 5,
+        "key": [
+          "Appliances",
+          "East"
+        ],
+        "keyId": "[\"Appliances\",\"East\"]",
+        "pane": 5,
+        "row": 17,
+        "shape": {
+          "fill": "rgb(171, 171, 241)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 64.83333333333333
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$3,330"
+            }
+          ],
+          "title": "Appliances · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 64.83333333333333
+        },
+        "color": "rgb(227, 206, 206)",
+        "id": 6,
+        "key": [
+          "Appliances",
+          "South"
+        ],
+        "keyId": "[\"Appliances\",\"South\"]",
+        "pane": 6,
+        "row": 18,
+        "shape": {
+          "fill": "rgb(227, 206, 206)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 64.83333333333333
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$970"
+            }
+          ],
+          "title": "Appliances · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 64.83333333333333
+        },
+        "color": "rgb(0, 0, 255)",
+        "id": 7,
+        "key": [
+          "Appliances",
+          "West"
+        ],
+        "keyId": "[\"Appliances\",\"West\"]",
+        "pane": 7,
+        "row": 19,
+        "shape": {
+          "fill": "rgb(0, 0, 255)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 64.83333333333333
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$11,300"
+            }
+          ],
+          "title": "Appliances · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 94.66666666666666
+        },
+        "color": "rgb(232, 193, 193)",
+        "id": 8,
+        "key": [
+          "Art",
+          "Central"
+        ],
+        "keyId": "[\"Art\",\"Central\"]",
+        "pane": 8,
+        "row": 20,
+        "shape": {
+          "fill": "rgb(232, 193, 193)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 94.66666666666666
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$1,840"
+            }
+          ],
+          "title": "Art · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 94.66666666666666
+        },
+        "color": "rgb(43, 43, 255)",
+        "id": 9,
+        "key": [
+          "Art",
+          "East"
+        ],
+        "keyId": "[\"Art\",\"East\"]",
+        "pane": 9,
+        "row": 21,
+        "shape": {
+          "fill": "rgb(43, 43, 255)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 94.66666666666666
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$9,500"
+            }
+          ],
+          "title": "Art · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 94.66666666666666
+        },
+        "color": "rgb(238, 178, 178)",
+        "id": 10,
+        "key": [
+          "Art",
+          "South"
+        ],
+        "keyId": "[\"Art\",\"South\"]",
+        "pane": 10,
+        "row": 22,
+        "shape": {
+          "fill": "rgb(238, 178, 178)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 94.66666666666666
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$2,870"
+            }
+          ],
+          "title": "Art · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 94.66666666666666
+        },
+        "color": "rgb(243, 165, 165)",
+        "id": 11,
+        "key": [
+          "Art",
+          "West"
+        ],
+        "keyId": "[\"Art\",\"West\"]",
+        "pane": 11,
+        "row": 23,
+        "shape": {
+          "fill": "rgb(243, 165, 165)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 94.66666666666666
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$3,710"
+            }
+          ],
+          "title": "Art · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 124.5
+        },
+        "color": "rgb(242, 168, 168)",
+        "id": 12,
+        "key": [
+          "Binders",
+          "Central"
+        ],
+        "keyId": "[\"Binders\",\"Central\"]",
+        "pane": 12,
+        "row": 24,
+        "shape": {
+          "fill": "rgb(242, 168, 168)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 124.5
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$3,520"
+            }
+          ],
+          "title": "Binders · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 124.5
+        },
+        "color": "rgb(227, 205, 205)",
+        "id": 13,
+        "key": [
+          "Binders",
+          "East"
+        ],
+        "keyId": "[\"Binders\",\"East\"]",
+        "pane": 13,
+        "row": 25,
+        "shape": {
+          "fill": "rgb(227, 205, 205)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 124.5
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$1,060"
+            }
+          ],
+          "title": "Binders · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 124.5
+        },
+        "color": "rgb(167, 167, 242)",
+        "id": 14,
+        "key": [
+          "Binders",
+          "South"
+        ],
+        "keyId": "[\"Binders\",\"South\"]",
+        "pane": 14,
+        "row": 26,
+        "shape": {
+          "fill": "rgb(167, 167, 242)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 124.5
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$3,560"
+            }
+          ],
+          "title": "Binders · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 124.5
+        },
+        "color": "rgb(94, 94, 255)",
+        "id": 15,
+        "key": [
+          "Binders",
+          "West"
+        ],
+        "keyId": "[\"Binders\",\"West\"]",
+        "pane": 15,
+        "row": 27,
+        "shape": {
+          "fill": "rgb(94, 94, 255)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 124.5
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$7,410"
+            }
+          ],
+          "title": "Binders · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 154.33333333333331
+        },
+        "color": "rgb(255, 125, 125)",
+        "id": 16,
+        "key": [
+          "Bookcases",
+          "Central"
+        ],
+        "keyId": "[\"Bookcases\",\"Central\"]",
+        "pane": 16,
+        "row": 0,
+        "shape": {
+          "fill": "rgb(255, 125, 125)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 154.33333333333331
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$6,090"
+            }
+          ],
+          "title": "Bookcases · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 154.33333333333331
+        },
+        "color": "rgb(252, 143, 143)",
+        "id": 17,
+        "key": [
+          "Bookcases",
+          "East"
+        ],
+        "keyId": "[\"Bookcases\",\"East\"]",
+        "pane": 17,
+        "row": 1,
+        "shape": {
+          "fill": "rgb(252, 143, 143)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 154.33333333333331
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$5,180"
+            }
+          ],
+          "title": "Bookcases · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 154.33333333333331
+        },
+        "color": "rgb(0, 0, 255)",
+        "id": 18,
+        "key": [
+          "Bookcases",
+          "South"
+        ],
+        "keyId": "[\"Bookcases\",\"South\"]",
+        "pane": 18,
+        "row": 2,
+        "shape": {
+          "fill": "rgb(0, 0, 255)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 154.33333333333331
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$11,280"
+            }
+          ],
+          "title": "Bookcases · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 154.33333333333331
+        },
+        "color": "rgb(121, 121, 255)",
+        "id": 19,
+        "key": [
+          "Bookcases",
+          "West"
+        ],
+        "keyId": "[\"Bookcases\",\"West\"]",
+        "pane": 19,
+        "row": 3,
+        "shape": {
+          "fill": "rgb(121, 121, 255)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 154.33333333333331
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$6,280"
+            }
+          ],
+          "title": "Bookcases · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 184.16666666666666
+        },
+        "color": "rgb(175, 175, 240)",
+        "id": 20,
+        "key": [
+          "Chairs",
+          "Central"
+        ],
+        "keyId": "[\"Chairs\",\"Central\"]",
+        "pane": 20,
+        "row": 4,
+        "shape": {
+          "fill": "rgb(175, 175, 240)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 184.16666666666666
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$3,090"
+            }
+          ],
+          "title": "Chairs · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 184.16666666666666
+        },
+        "color": "rgb(206, 206, 227)",
+        "id": 21,
+        "key": [
+          "Chairs",
+          "East"
+        ],
+        "keyId": "[\"Chairs\",\"East\"]",
+        "pane": 21,
+        "row": 5,
+        "shape": {
+          "fill": "rgb(206, 206, 227)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 184.16666666666666
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$1,000"
+            }
+          ],
+          "title": "Chairs · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 184.16666666666666
+        },
+        "color": "rgb(190, 190, 234)",
+        "id": 22,
+        "key": [
+          "Chairs",
+          "South"
+        ],
+        "keyId": "[\"Chairs\",\"South\"]",
+        "pane": 22,
+        "row": 6,
+        "shape": {
+          "fill": "rgb(190, 190, 234)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 184.16666666666666
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$2,090"
+            }
+          ],
+          "title": "Chairs · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 184.16666666666666
+        },
+        "color": "rgb(233, 191, 191)",
+        "id": 23,
+        "key": [
+          "Chairs",
+          "West"
+        ],
+        "keyId": "[\"Chairs\",\"West\"]",
+        "pane": 23,
+        "row": 7,
+        "shape": {
+          "fill": "rgb(233, 191, 191)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 184.16666666666666
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$1,980"
+            }
+          ],
+          "title": "Chairs · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 214
+        },
+        "color": "rgb(251, 146, 146)",
+        "id": 24,
+        "key": [
+          "Envelopes",
+          "Central"
+        ],
+        "keyId": "[\"Envelopes\",\"Central\"]",
+        "pane": 24,
+        "row": 28,
+        "shape": {
+          "fill": "rgb(251, 146, 146)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 214
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$4,960"
+            }
+          ],
+          "title": "Envelopes · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 214
+        },
+        "color": "rgb(28, 28, 255)",
+        "id": 25,
+        "key": [
+          "Envelopes",
+          "East"
+        ],
+        "keyId": "[\"Envelopes\",\"East\"]",
+        "pane": 25,
+        "row": 29,
+        "shape": {
+          "fill": "rgb(28, 28, 255)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 214
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$10,130"
+            }
+          ],
+          "title": "Envelopes · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 214
+        },
+        "color": "rgb(166, 166, 243)",
+        "id": 26,
+        "key": [
+          "Envelopes",
+          "South"
+        ],
+        "keyId": "[\"Envelopes\",\"South\"]",
+        "pane": 26,
+        "row": 30,
+        "shape": {
+          "fill": "rgb(166, 166, 243)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 214
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$3,670"
+            }
+          ],
+          "title": "Envelopes · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 214
+        },
+        "color": "rgb(147, 147, 250)",
+        "id": 27,
+        "key": [
+          "Envelopes",
+          "West"
+        ],
+        "keyId": "[\"Envelopes\",\"West\"]",
+        "pane": 27,
+        "row": 31,
+        "shape": {
+          "fill": "rgb(147, 147, 250)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 214
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$4,890"
+            }
+          ],
+          "title": "Envelopes · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 243.83333333333331
+        },
+        "color": "rgb(166, 166, 243)",
+        "id": 28,
+        "key": [
+          "Furnishings",
+          "Central"
+        ],
+        "keyId": "[\"Furnishings\",\"Central\"]",
+        "pane": 28,
+        "row": 8,
+        "shape": {
+          "fill": "rgb(166, 166, 243)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 243.83333333333331
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$3,660"
+            }
+          ],
+          "title": "Furnishings · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 243.83333333333331
+        },
+        "color": "rgb(107, 107, 255)",
+        "id": 29,
+        "key": [
+          "Furnishings",
+          "East"
+        ],
+        "keyId": "[\"Furnishings\",\"East\"]",
+        "pane": 29,
+        "row": 9,
+        "shape": {
+          "fill": "rgb(107, 107, 255)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 243.83333333333331
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$6,840"
+            }
+          ],
+          "title": "Furnishings · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 243.83333333333331
+        },
+        "color": "rgb(231, 196, 196)",
+        "id": 30,
+        "key": [
+          "Furnishings",
+          "South"
+        ],
+        "keyId": "[\"Furnishings\",\"South\"]",
+        "pane": 30,
+        "row": 10,
+        "shape": {
+          "fill": "rgb(231, 196, 196)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 243.83333333333331
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$1,660"
+            }
+          ],
+          "title": "Furnishings · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 243.83333333333331
+        },
+        "color": "rgb(242, 168, 168)",
+        "id": 31,
+        "key": [
+          "Furnishings",
+          "West"
+        ],
+        "keyId": "[\"Furnishings\",\"West\"]",
+        "pane": 31,
+        "row": 11,
+        "shape": {
+          "fill": "rgb(242, 168, 168)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 243.83333333333331
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$3,490"
+            }
+          ],
+          "title": "Furnishings · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 273.66666666666663
+        },
+        "color": "rgb(129, 129, 255)",
+        "id": 32,
+        "key": [
+          "Labels",
+          "Central"
+        ],
+        "keyId": "[\"Labels\",\"Central\"]",
+        "pane": 32,
+        "row": 32,
+        "shape": {
+          "fill": "rgb(129, 129, 255)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 273.66666666666663
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$5,940"
+            }
+          ],
+          "title": "Labels · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 273.66666666666663
+        },
+        "color": "rgb(5, 5, 255)",
+        "id": 33,
+        "key": [
+          "Labels",
+          "East"
+        ],
+        "keyId": "[\"Labels\",\"East\"]",
+        "pane": 33,
+        "row": 33,
+        "shape": {
+          "fill": "rgb(5, 5, 255)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 273.66666666666663
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$11,090"
+            }
+          ],
+          "title": "Labels · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 273.66666666666663
+        },
+        "color": "rgb(147, 147, 251)",
+        "id": 34,
+        "key": [
+          "Labels",
+          "South"
+        ],
+        "keyId": "[\"Labels\",\"South\"]",
+        "pane": 34,
+        "row": 34,
+        "shape": {
+          "fill": "rgb(147, 147, 251)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 273.66666666666663
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$4,940"
+            }
+          ],
+          "title": "Labels · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 273.66666666666663
+        },
+        "color": "rgb(25, 25, 255)",
+        "id": 35,
+        "key": [
+          "Labels",
+          "West"
+        ],
+        "keyId": "[\"Labels\",\"West\"]",
+        "pane": 35,
+        "row": 35,
+        "shape": {
+          "fill": "rgb(25, 25, 255)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 273.66666666666663
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$10,280"
+            }
+          ],
+          "title": "Labels · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 303.5
+        },
+        "color": "rgb(65, 65, 255)",
+        "id": 36,
+        "key": [
+          "Paper",
+          "Central"
+        ],
+        "keyId": "[\"Paper\",\"Central\"]",
+        "pane": 36,
+        "row": 36,
+        "shape": {
+          "fill": "rgb(65, 65, 255)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 303.5
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$8,600"
+            }
+          ],
+          "title": "Paper · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 303.5
+        },
+        "color": "rgb(255, 137, 137)",
+        "id": 37,
+        "key": [
+          "Paper",
+          "East"
+        ],
+        "keyId": "[\"Paper\",\"East\"]",
+        "pane": 37,
+        "row": 37,
+        "shape": {
+          "fill": "rgb(255, 137, 137)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 303.5
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$5,580"
+            }
+          ],
+          "title": "Paper · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 303.5
+        },
+        "color": "rgb(240, 174, 174)",
+        "id": 38,
+        "key": [
+          "Paper",
+          "South"
+        ],
+        "keyId": "[\"Paper\",\"South\"]",
+        "pane": 38,
+        "row": 38,
+        "shape": {
+          "fill": "rgb(240, 174, 174)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 303.5
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$3,150"
+            }
+          ],
+          "title": "Paper · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 303.5
+        },
+        "color": "rgb(219, 219, 222)",
+        "id": 39,
+        "key": [
+          "Paper",
+          "West"
+        ],
+        "keyId": "[\"Paper\",\"West\"]",
+        "pane": 39,
+        "row": 39,
+        "shape": {
+          "fill": "rgb(219, 219, 222)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 303.5
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$130"
+            }
+          ],
+          "title": "Paper · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 333.3333333333333
+        },
+        "color": "rgb(201, 201, 229)",
+        "id": 40,
+        "key": [
+          "Storage",
+          "Central"
+        ],
+        "keyId": "[\"Storage\",\"Central\"]",
+        "pane": 40,
+        "row": 40,
+        "shape": {
+          "fill": "rgb(201, 201, 229)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 333.3333333333333
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$1,360"
+            }
+          ],
+          "title": "Storage · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 333.3333333333333
+        },
+        "color": "rgb(255, 129, 129)",
+        "id": 41,
+        "key": [
+          "Storage",
+          "East"
+        ],
+        "keyId": "[\"Storage\",\"East\"]",
+        "pane": 41,
+        "row": 41,
+        "shape": {
+          "fill": "rgb(255, 129, 129)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 333.3333333333333
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$5,940"
+            }
+          ],
+          "title": "Storage · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 333.3333333333333
+        },
+        "color": "rgb(249, 150, 150)",
+        "id": 42,
+        "key": [
+          "Storage",
+          "South"
+        ],
+        "keyId": "[\"Storage\",\"South\"]",
+        "pane": 42,
+        "row": 42,
+        "shape": {
+          "fill": "rgb(249, 150, 150)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 333.3333333333333
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$4,710"
+            }
+          ],
+          "title": "Storage · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 333.3333333333333
+        },
+        "color": "rgb(91, 91, 255)",
+        "id": 43,
+        "key": [
+          "Storage",
+          "West"
+        ],
+        "keyId": "[\"Storage\",\"West\"]",
+        "pane": 43,
+        "row": 43,
+        "shape": {
+          "fill": "rgb(91, 91, 255)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 333.3333333333333
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$7,520"
+            }
+          ],
+          "title": "Storage · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 363.16666666666663
+        },
+        "color": "rgb(93, 93, 255)",
+        "id": 44,
+        "key": [
+          "Tables",
+          "Central"
+        ],
+        "keyId": "[\"Tables\",\"Central\"]",
+        "pane": 44,
+        "row": 12,
+        "shape": {
+          "fill": "rgb(93, 93, 255)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 363.16666666666663
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$7,450"
+            }
+          ],
+          "title": "Tables · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 363.16666666666663
+        },
+        "color": "rgb(175, 175, 239)",
+        "id": 45,
+        "key": [
+          "Tables",
+          "East"
+        ],
+        "keyId": "[\"Tables\",\"East\"]",
+        "pane": 45,
+        "row": 13,
+        "shape": {
+          "fill": "rgb(175, 175, 239)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 363.16666666666663
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$3,030"
+            }
+          ],
+          "title": "Tables · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 363.16666666666663
+        },
+        "color": "rgb(238, 180, 180)",
+        "id": 46,
+        "key": [
+          "Tables",
+          "South"
+        ],
+        "keyId": "[\"Tables\",\"South\"]",
+        "pane": 46,
+        "row": 14,
+        "shape": {
+          "fill": "rgb(238, 180, 180)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 363.16666666666663
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "-$2,750"
+            }
+          ],
+          "title": "Tables · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.833333333333332,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 363.16666666666663
+        },
+        "color": "rgb(216, 216, 223)",
+        "id": 47,
+        "key": [
+          "Tables",
+          "West"
+        ],
+        "keyId": "[\"Tables\",\"West\"]",
+        "pane": 47,
+        "row": 15,
+        "shape": {
+          "fill": "rgb(216, 216, 223)",
+          "height": 27.833333333333332,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 363.16666666666663
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Profit",
+              "value": "$320"
+            }
+          ],
+          "title": "Tables · West"
+        }
+      }
+    ],
+    "over": [
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Accessories",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 48.916666666666664
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Appliances",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 78.75
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Art",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 108.58333333333333
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Binders",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 138.41666666666666
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Bookcases",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 168.24999999999997
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Chairs",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 198.08333333333331
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Envelopes",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 227.91666666666666
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Furnishings",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 257.75
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Labels",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 287.5833333333333
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Paper",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 317.4166666666667
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Storage",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 347.25
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Tables",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 377.0833333333333
+      },
+      {
+        "align": "left",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 500
+        },
+        "text": "Sub-Category",
+        "type": "text",
+        "x": 16,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Central",
+        "type": "text",
+        "x": 162.44875000000002,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "East",
+        "type": "text",
+        "x": 296.60625000000005,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "South",
+        "type": "text",
+        "x": 430.76375,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "West",
+        "type": "text",
+        "x": 564.92125,
+        "y": 21
+      }
+    ],
+    "panes": [
+      {
+        "clip": false,
+        "index": 0,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 34
+        }
+      },
+      {
+        "clip": false,
+        "index": 1,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 34
+        }
+      },
+      {
+        "clip": false,
+        "index": 2,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 34
+        }
+      },
+      {
+        "clip": false,
+        "index": 3,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 34
+        }
+      },
+      {
+        "clip": false,
+        "index": 4,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 63.83333333333333
+        }
+      },
+      {
+        "clip": false,
+        "index": 5,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 63.83333333333333
+        }
+      },
+      {
+        "clip": false,
+        "index": 6,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 63.83333333333333
+        }
+      },
+      {
+        "clip": false,
+        "index": 7,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 63.83333333333333
+        }
+      },
+      {
+        "clip": false,
+        "index": 8,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 93.66666666666666
+        }
+      },
+      {
+        "clip": false,
+        "index": 9,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 93.66666666666666
+        }
+      },
+      {
+        "clip": false,
+        "index": 10,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 93.66666666666666
+        }
+      },
+      {
+        "clip": false,
+        "index": 11,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 93.66666666666666
+        }
+      },
+      {
+        "clip": false,
+        "index": 12,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 123.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 13,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 123.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 14,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 123.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 15,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 123.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 16,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 153.33333333333331
+        }
+      },
+      {
+        "clip": false,
+        "index": 17,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 153.33333333333331
+        }
+      },
+      {
+        "clip": false,
+        "index": 18,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 153.33333333333331
+        }
+      },
+      {
+        "clip": false,
+        "index": 19,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 153.33333333333331
+        }
+      },
+      {
+        "clip": false,
+        "index": 20,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 183.16666666666666
+        }
+      },
+      {
+        "clip": false,
+        "index": 21,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 183.16666666666666
+        }
+      },
+      {
+        "clip": false,
+        "index": 22,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 183.16666666666666
+        }
+      },
+      {
+        "clip": false,
+        "index": 23,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 183.16666666666666
+        }
+      },
+      {
+        "clip": false,
+        "index": 24,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 213
+        }
+      },
+      {
+        "clip": false,
+        "index": 25,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 213
+        }
+      },
+      {
+        "clip": false,
+        "index": 26,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 213
+        }
+      },
+      {
+        "clip": false,
+        "index": 27,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 213
+        }
+      },
+      {
+        "clip": false,
+        "index": 28,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 242.83333333333331
+        }
+      },
+      {
+        "clip": false,
+        "index": 29,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 242.83333333333331
+        }
+      },
+      {
+        "clip": false,
+        "index": 30,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 242.83333333333331
+        }
+      },
+      {
+        "clip": false,
+        "index": 31,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 242.83333333333331
+        }
+      },
+      {
+        "clip": false,
+        "index": 32,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 272.66666666666663
+        }
+      },
+      {
+        "clip": false,
+        "index": 33,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 272.66666666666663
+        }
+      },
+      {
+        "clip": false,
+        "index": 34,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 272.66666666666663
+        }
+      },
+      {
+        "clip": false,
+        "index": 35,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 272.66666666666663
+        }
+      },
+      {
+        "clip": false,
+        "index": 36,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 302.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 37,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 302.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 38,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 302.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 39,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 302.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 40,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 332.3333333333333
+        }
+      },
+      {
+        "clip": false,
+        "index": 41,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 332.3333333333333
+        }
+      },
+      {
+        "clip": false,
+        "index": 42,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 332.3333333333333
+        }
+      },
+      {
+        "clip": false,
+        "index": 43,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 332.3333333333333
+        }
+      },
+      {
+        "clip": false,
+        "index": 44,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 362.16666666666663
+        }
+      },
+      {
+        "clip": false,
+        "index": 45,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 362.16666666666663
+        }
+      },
+      {
+        "clip": false,
+        "index": 46,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 362.16666666666663
+        }
+      },
+      {
+        "clip": false,
+        "index": 47,
+        "rect": {
+          "height": 29.833333333333332,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 362.16666666666663
+        }
+      }
+    ],
+    "series": [],
+    "style": {
+      "dimOpacity": 0.22,
+      "fonts": {
+        "mono": "monospace",
+        "sans": "sans-serif"
+      },
+      "hover": "#111",
+      "surface": "#fff"
+    },
+    "under": [
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 95.37000000000002,
+        "x2": 632,
+        "y1": 34.5,
+        "y2": 34.5
+      }
+    ],
+    "width": 640
+  },
+  "size": {
+    "height": 400,
+    "width": 640
+  },
+  "theme": "src/render/testing.ts testTheme"
+}

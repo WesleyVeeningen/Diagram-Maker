@@ -1,0 +1,6 @@
+{
+  "reason": "A story navigator that does not exist",
+  "webMessages": [
+    "The workbook doesn't match the spec: stories.0.navigator: Invalid option: expected one of \"captions\"|\"numbers\"|\"dots\"|\"arrows\""
+  ]
+}

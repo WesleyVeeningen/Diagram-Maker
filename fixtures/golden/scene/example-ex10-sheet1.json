@@ -1,0 +1,2660 @@
+{
+  "assemble": "golden/assemble/example-ex10-sheet1.json",
+  "input": {
+    "encoding": {
+      "color": {
+        "field": "m0",
+        "type": "continuous"
+      },
+      "detail": [],
+      "fields": {
+        "d0": {
+          "label": "Region"
+        },
+        "d1": {
+          "label": "Sub-Category"
+        },
+        "m0": {
+          "label": "SUM(Profit)"
+        }
+      },
+      "label": [],
+      "markType": "square",
+      "stack": false,
+      "tooltip": []
+    },
+    "layout": {
+      "axes": [],
+      "colHeaders": [
+        {
+          "children": [],
+          "field": "d0",
+          "value": "East"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "North"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "South"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "West"
+        }
+      ],
+      "panes": [
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 0
+          },
+          "row": 0
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 1
+          },
+          "row": 0
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 2
+          },
+          "row": 0
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 3
+          },
+          "row": 0
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 4
+          },
+          "row": 1
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 5
+          },
+          "row": 1
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 6
+          },
+          "row": 1
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 7
+          },
+          "row": 1
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 8
+          },
+          "row": 2
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {},
+          "row": 2
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 9
+          },
+          "row": 2
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 10
+          },
+          "row": 2
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 11
+          },
+          "row": 3
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 12
+          },
+          "row": 3
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {},
+          "row": 3
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 13
+          },
+          "row": 3
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 14
+          },
+          "row": 4
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 15
+          },
+          "row": 4
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 16
+          },
+          "row": 4
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 17
+          },
+          "row": 4
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 18
+          },
+          "row": 5
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 19
+          },
+          "row": 5
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 20
+          },
+          "row": 5
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 21
+          },
+          "row": 5
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 22
+          },
+          "row": 6
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 23
+          },
+          "row": 6
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 24
+          },
+          "row": 6
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 25
+          },
+          "row": 6
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 26
+          },
+          "row": 7
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 27
+          },
+          "row": 7
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {},
+          "row": 7
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 28
+          },
+          "row": 7
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 29
+          },
+          "row": 8
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 30
+          },
+          "row": 8
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 31
+          },
+          "row": 8
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 32
+          },
+          "row": 8
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {},
+          "row": 9
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {},
+          "row": 9
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 33
+          },
+          "row": 9
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 34
+          },
+          "row": 9
+        }
+      ],
+      "rowHeaders": [
+        {
+          "children": [],
+          "field": "d1",
+          "value": "Accessories"
+        },
+        {
+          "children": [],
+          "field": "d1",
+          "value": "Binders"
+        },
+        {
+          "children": [],
+          "field": "d1",
+          "value": "Bookcases"
+        },
+        {
+          "children": [],
+          "field": "d1",
+          "value": "Chairs"
+        },
+        {
+          "children": [],
+          "field": "d1",
+          "value": "Furnishings"
+        },
+        {
+          "children": [],
+          "field": "d1",
+          "value": "Machines"
+        },
+        {
+          "children": [],
+          "field": "d1",
+          "value": "Paper"
+        },
+        {
+          "children": [],
+          "field": "d1",
+          "value": "Phones"
+        },
+        {
+          "children": [],
+          "field": "d1",
+          "value": "Storage"
+        },
+        {
+          "children": [],
+          "field": "d1",
+          "value": "Tables"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "d0": "East",
+        "d1": "Accessories",
+        "m0": 15.96
+      },
+      {
+        "d0": "North",
+        "d1": "Accessories",
+        "m0": 17.7
+      },
+      {
+        "d0": "South",
+        "d1": "Accessories",
+        "m0": 126.88
+      },
+      {
+        "d0": "West",
+        "d1": "Accessories",
+        "m0": 76.92
+      },
+      {
+        "d0": "East",
+        "d1": "Binders",
+        "m0": 5.85
+      },
+      {
+        "d0": "North",
+        "d1": "Binders",
+        "m0": 14.04
+      },
+      {
+        "d0": "South",
+        "d1": "Binders",
+        "m0": -2.34
+      },
+      {
+        "d0": "West",
+        "d1": "Binders",
+        "m0": 3.51
+      },
+      {
+        "d0": "East",
+        "d1": "Bookcases",
+        "m0": 53.7
+      },
+      {
+        "d0": "South",
+        "d1": "Bookcases",
+        "m0": -12.53
+      },
+      {
+        "d0": "West",
+        "d1": "Bookcases",
+        "m0": -8.95
+      },
+      {
+        "d0": "East",
+        "d1": "Chairs",
+        "m0": 57.3
+      },
+      {
+        "d0": "North",
+        "d1": "Chairs",
+        "m0": 67.9
+      },
+      {
+        "d0": "West",
+        "d1": "Chairs",
+        "m0": -19.799999999999997
+      },
+      {
+        "d0": "East",
+        "d1": "Furnishings",
+        "m0": 40.8
+      },
+      {
+        "d0": "North",
+        "d1": "Furnishings",
+        "m0": 30.6
+      },
+      {
+        "d0": "South",
+        "d1": "Furnishings",
+        "m0": 10.2
+      },
+      {
+        "d0": "West",
+        "d1": "Furnishings",
+        "m0": 20.4
+      },
+      {
+        "d0": "East",
+        "d1": "Machines",
+        "m0": 0
+      },
+      {
+        "d0": "North",
+        "d1": "Machines",
+        "m0": 287.5
+      },
+      {
+        "d0": "South",
+        "d1": "Machines",
+        "m0": -50
+      },
+      {
+        "d0": "West",
+        "d1": "Machines",
+        "m0": 312.5
+      },
+      {
+        "d0": "East",
+        "d1": "Paper",
+        "m0": 2.45
+      },
+      {
+        "d0": "North",
+        "d1": "Paper",
+        "m0": 6.1
+      },
+      {
+        "d0": "South",
+        "d1": "Paper",
+        "m0": 29.4
+      },
+      {
+        "d0": "West",
+        "d1": "Paper",
+        "m0": 40.43
+      },
+      {
+        "d0": "East",
+        "d1": "Phones",
+        "m0": 134.85
+      },
+      {
+        "d0": "North",
+        "d1": "Phones",
+        "m0": null
+      },
+      {
+        "d0": "West",
+        "d1": "Phones",
+        "m0": 355.11
+      },
+      {
+        "d0": "East",
+        "d1": "Storage",
+        "m0": 33.6
+      },
+      {
+        "d0": "North",
+        "d1": "Storage",
+        "m0": 33.6
+      },
+      {
+        "d0": "South",
+        "d1": "Storage",
+        "m0": 16.8
+      },
+      {
+        "d0": "West",
+        "d1": "Storage",
+        "m0": 16.8
+      },
+      {
+        "d0": "South",
+        "d1": "Tables",
+        "m0": -51.2
+      },
+      {
+        "d0": "West",
+        "d1": "Tables",
+        "m0": -25.6
+      }
+    ]
+  },
+  "scene": {
+    "axes": [],
+    "background": "#fff",
+    "headers": [
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Accessories"
+          ]
+        },
+        "rect": {
+          "height": 35.8,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 34
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Binders"
+          ]
+        },
+        "rect": {
+          "height": 35.8,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 69.8
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Bookcases"
+          ]
+        },
+        "rect": {
+          "height": 35.8,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 105.6
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Chairs"
+          ]
+        },
+        "rect": {
+          "height": 35.8,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 141.39999999999998
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Furnishings"
+          ]
+        },
+        "rect": {
+          "height": 35.8,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 177.2
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Machines"
+          ]
+        },
+        "rect": {
+          "height": 35.8,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 213
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Paper"
+          ]
+        },
+        "rect": {
+          "height": 35.8,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 248.79999999999998
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Phones"
+          ]
+        },
+        "rect": {
+          "height": 35.8,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 284.59999999999997
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Storage"
+          ]
+        },
+        "rect": {
+          "height": 35.8,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 320.4
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Tables"
+          ]
+        },
+        "rect": {
+          "height": 35.8,
+          "width": 87.37000000000002,
+          "x": 8,
+          "y": 356.2
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "East"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "North"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "South"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "West"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 8
+        }
+      }
+    ],
+    "height": 400,
+    "legends": [
+      {
+        "entries": [
+          {
+            "color": "rgb(255, 0, 0)",
+            "label": "−355.11",
+            "value": -355.11
+          },
+          {
+            "color": "rgb(221, 221, 221)",
+            "label": "0",
+            "value": 0
+          },
+          {
+            "color": "rgb(0, 0, 255)",
+            "label": "355.11",
+            "value": 355.11
+          }
+        ],
+        "kind": "diverging",
+        "stops": [
+          "#f00",
+          "#f88",
+          "#ddd",
+          "#88f",
+          "#00f"
+        ],
+        "title": "SUM(Profit)"
+      }
+    ],
+    "markType": "square",
+    "marks": [
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 35
+        },
+        "color": "rgb(213, 213, 224)",
+        "id": 0,
+        "key": [
+          "Accessories",
+          "East"
+        ],
+        "keyId": "[\"Accessories\",\"East\"]",
+        "pane": 0,
+        "row": 0,
+        "shape": {
+          "fill": "rgb(213, 213, 224)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 35
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "15.96"
+            }
+          ],
+          "title": "Accessories · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 35
+        },
+        "color": "rgb(213, 213, 224)",
+        "id": 1,
+        "key": [
+          "Accessories",
+          "North"
+        ],
+        "keyId": "[\"Accessories\",\"North\"]",
+        "pane": 1,
+        "row": 1,
+        "shape": {
+          "fill": "rgb(213, 213, 224)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 35
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "17.7"
+            }
+          ],
+          "title": "Accessories · North"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 35
+        },
+        "color": "rgb(160, 160, 245)",
+        "id": 2,
+        "key": [
+          "Accessories",
+          "South"
+        ],
+        "keyId": "[\"Accessories\",\"South\"]",
+        "pane": 2,
+        "row": 2,
+        "shape": {
+          "fill": "rgb(160, 160, 245)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 35
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "126.88"
+            }
+          ],
+          "title": "Accessories · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 35
+        },
+        "color": "rgb(184, 184, 236)",
+        "id": 3,
+        "key": [
+          "Accessories",
+          "West"
+        ],
+        "keyId": "[\"Accessories\",\"West\"]",
+        "pane": 3,
+        "row": 3,
+        "shape": {
+          "fill": "rgb(184, 184, 236)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 35
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "76.92"
+            }
+          ],
+          "title": "Accessories · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 70.8
+        },
+        "color": "rgb(218, 218, 222)",
+        "id": 4,
+        "key": [
+          "Binders",
+          "East"
+        ],
+        "keyId": "[\"Binders\",\"East\"]",
+        "pane": 4,
+        "row": 4,
+        "shape": {
+          "fill": "rgb(218, 218, 222)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 70.8
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "5.85"
+            }
+          ],
+          "title": "Binders · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 70.8
+        },
+        "color": "rgb(214, 214, 224)",
+        "id": 5,
+        "key": [
+          "Binders",
+          "North"
+        ],
+        "keyId": "[\"Binders\",\"North\"]",
+        "pane": 5,
+        "row": 5,
+        "shape": {
+          "fill": "rgb(214, 214, 224)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 70.8
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "14.04"
+            }
+          ],
+          "title": "Binders · North"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 70.8
+        },
+        "color": "rgb(221, 220, 220)",
+        "id": 6,
+        "key": [
+          "Binders",
+          "South"
+        ],
+        "keyId": "[\"Binders\",\"South\"]",
+        "pane": 6,
+        "row": 6,
+        "shape": {
+          "fill": "rgb(221, 220, 220)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 70.8
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "−2.34"
+            }
+          ],
+          "title": "Binders · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 70.8
+        },
+        "color": "rgb(219, 219, 222)",
+        "id": 7,
+        "key": [
+          "Binders",
+          "West"
+        ],
+        "keyId": "[\"Binders\",\"West\"]",
+        "pane": 7,
+        "row": 7,
+        "shape": {
+          "fill": "rgb(219, 219, 222)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 70.8
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "3.51"
+            }
+          ],
+          "title": "Binders · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 106.6
+        },
+        "color": "rgb(195, 195, 231)",
+        "id": 8,
+        "key": [
+          "Bookcases",
+          "East"
+        ],
+        "keyId": "[\"Bookcases\",\"East\"]",
+        "pane": 8,
+        "row": 8,
+        "shape": {
+          "fill": "rgb(195, 195, 231)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 106.6
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "53.7"
+            }
+          ],
+          "title": "Bookcases · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 106.6
+        },
+        "color": "rgb(223, 215, 215)",
+        "id": 9,
+        "key": [
+          "Bookcases",
+          "South"
+        ],
+        "keyId": "[\"Bookcases\",\"South\"]",
+        "pane": 10,
+        "row": 9,
+        "shape": {
+          "fill": "rgb(223, 215, 215)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 106.6
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "−12.53"
+            }
+          ],
+          "title": "Bookcases · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 106.6
+        },
+        "color": "rgb(223, 217, 217)",
+        "id": 10,
+        "key": [
+          "Bookcases",
+          "West"
+        ],
+        "keyId": "[\"Bookcases\",\"West\"]",
+        "pane": 11,
+        "row": 10,
+        "shape": {
+          "fill": "rgb(223, 217, 217)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 106.6
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "−8.95"
+            }
+          ],
+          "title": "Bookcases · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 142.39999999999998
+        },
+        "color": "rgb(194, 194, 232)",
+        "id": 11,
+        "key": [
+          "Chairs",
+          "East"
+        ],
+        "keyId": "[\"Chairs\",\"East\"]",
+        "pane": 12,
+        "row": 11,
+        "shape": {
+          "fill": "rgb(194, 194, 232)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 142.39999999999998
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "57.3"
+            }
+          ],
+          "title": "Chairs · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 142.39999999999998
+        },
+        "color": "rgb(188, 188, 234)",
+        "id": 12,
+        "key": [
+          "Chairs",
+          "North"
+        ],
+        "keyId": "[\"Chairs\",\"North\"]",
+        "pane": 13,
+        "row": 12,
+        "shape": {
+          "fill": "rgb(188, 188, 234)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 142.39999999999998
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "67.9"
+            }
+          ],
+          "title": "Chairs · North"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 142.39999999999998
+        },
+        "color": "rgb(225, 212, 212)",
+        "id": 13,
+        "key": [
+          "Chairs",
+          "West"
+        ],
+        "keyId": "[\"Chairs\",\"West\"]",
+        "pane": 15,
+        "row": 13,
+        "shape": {
+          "fill": "rgb(225, 212, 212)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 142.39999999999998
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "−19.8"
+            }
+          ],
+          "title": "Chairs · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 178.2
+        },
+        "color": "rgb(201, 201, 229)",
+        "id": 14,
+        "key": [
+          "Furnishings",
+          "East"
+        ],
+        "keyId": "[\"Furnishings\",\"East\"]",
+        "pane": 16,
+        "row": 14,
+        "shape": {
+          "fill": "rgb(201, 201, 229)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 178.2
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "40.8"
+            }
+          ],
+          "title": "Furnishings · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 178.2
+        },
+        "color": "rgb(206, 206, 227)",
+        "id": 15,
+        "key": [
+          "Furnishings",
+          "North"
+        ],
+        "keyId": "[\"Furnishings\",\"North\"]",
+        "pane": 17,
+        "row": 15,
+        "shape": {
+          "fill": "rgb(206, 206, 227)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 178.2
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "30.6"
+            }
+          ],
+          "title": "Furnishings · North"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 178.2
+        },
+        "color": "rgb(216, 216, 223)",
+        "id": 16,
+        "key": [
+          "Furnishings",
+          "South"
+        ],
+        "keyId": "[\"Furnishings\",\"South\"]",
+        "pane": 18,
+        "row": 16,
+        "shape": {
+          "fill": "rgb(216, 216, 223)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 178.2
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "10.2"
+            }
+          ],
+          "title": "Furnishings · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 178.2
+        },
+        "color": "rgb(211, 211, 225)",
+        "id": 17,
+        "key": [
+          "Furnishings",
+          "West"
+        ],
+        "keyId": "[\"Furnishings\",\"West\"]",
+        "pane": 19,
+        "row": 17,
+        "shape": {
+          "fill": "rgb(211, 211, 225)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 178.2
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "20.4"
+            }
+          ],
+          "title": "Furnishings · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 214
+        },
+        "color": "rgb(221, 221, 221)",
+        "id": 18,
+        "key": [
+          "Machines",
+          "East"
+        ],
+        "keyId": "[\"Machines\",\"East\"]",
+        "pane": 20,
+        "row": 18,
+        "shape": {
+          "fill": "rgb(221, 221, 221)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 214
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "0"
+            }
+          ],
+          "title": "Machines · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 214
+        },
+        "color": "rgb(52, 52, 255)",
+        "id": 19,
+        "key": [
+          "Machines",
+          "North"
+        ],
+        "keyId": "[\"Machines\",\"North\"]",
+        "pane": 21,
+        "row": 19,
+        "shape": {
+          "fill": "rgb(52, 52, 255)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 214
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "287.5"
+            }
+          ],
+          "title": "Machines · North"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 214
+        },
+        "color": "rgb(231, 197, 197)",
+        "id": 20,
+        "key": [
+          "Machines",
+          "South"
+        ],
+        "keyId": "[\"Machines\",\"South\"]",
+        "pane": 22,
+        "row": 20,
+        "shape": {
+          "fill": "rgb(231, 197, 197)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 214
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "−50"
+            }
+          ],
+          "title": "Machines · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 214
+        },
+        "color": "rgb(33, 33, 255)",
+        "id": 21,
+        "key": [
+          "Machines",
+          "West"
+        ],
+        "keyId": "[\"Machines\",\"West\"]",
+        "pane": 23,
+        "row": 21,
+        "shape": {
+          "fill": "rgb(33, 33, 255)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 214
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "312.5"
+            }
+          ],
+          "title": "Machines · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 249.79999999999998
+        },
+        "color": "rgb(220, 220, 221)",
+        "id": 22,
+        "key": [
+          "Paper",
+          "East"
+        ],
+        "keyId": "[\"Paper\",\"East\"]",
+        "pane": 24,
+        "row": 22,
+        "shape": {
+          "fill": "rgb(220, 220, 221)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 249.79999999999998
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "2.45"
+            }
+          ],
+          "title": "Paper · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 249.79999999999998
+        },
+        "color": "rgb(218, 218, 222)",
+        "id": 23,
+        "key": [
+          "Paper",
+          "North"
+        ],
+        "keyId": "[\"Paper\",\"North\"]",
+        "pane": 25,
+        "row": 23,
+        "shape": {
+          "fill": "rgb(218, 218, 222)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 249.79999999999998
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "6.1"
+            }
+          ],
+          "title": "Paper · North"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 249.79999999999998
+        },
+        "color": "rgb(207, 207, 227)",
+        "id": 24,
+        "key": [
+          "Paper",
+          "South"
+        ],
+        "keyId": "[\"Paper\",\"South\"]",
+        "pane": 26,
+        "row": 24,
+        "shape": {
+          "fill": "rgb(207, 207, 227)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 249.79999999999998
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "29.4"
+            }
+          ],
+          "title": "Paper · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 249.79999999999998
+        },
+        "color": "rgb(202, 202, 229)",
+        "id": 25,
+        "key": [
+          "Paper",
+          "West"
+        ],
+        "keyId": "[\"Paper\",\"West\"]",
+        "pane": 27,
+        "row": 25,
+        "shape": {
+          "fill": "rgb(202, 202, 229)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 249.79999999999998
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "40.43"
+            }
+          ],
+          "title": "Paper · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 285.59999999999997
+        },
+        "color": "rgb(156, 156, 247)",
+        "id": 26,
+        "key": [
+          "Phones",
+          "East"
+        ],
+        "keyId": "[\"Phones\",\"East\"]",
+        "pane": 28,
+        "row": 26,
+        "shape": {
+          "fill": "rgb(156, 156, 247)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 285.59999999999997
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "134.85"
+            }
+          ],
+          "title": "Phones · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 285.59999999999997
+        },
+        "color": "#888",
+        "id": 27,
+        "key": [
+          "Phones",
+          "North"
+        ],
+        "keyId": "[\"Phones\",\"North\"]",
+        "pane": 29,
+        "row": 27,
+        "shape": {
+          "fill": "#888",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 285.59999999999997
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "Null"
+            }
+          ],
+          "title": "Phones · North"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 285.59999999999997
+        },
+        "color": "rgb(0, 0, 255)",
+        "id": 28,
+        "key": [
+          "Phones",
+          "West"
+        ],
+        "keyId": "[\"Phones\",\"West\"]",
+        "pane": 31,
+        "row": 28,
+        "shape": {
+          "fill": "rgb(0, 0, 255)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 285.59999999999997
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "355.11"
+            }
+          ],
+          "title": "Phones · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 321.4
+        },
+        "color": "rgb(205, 205, 227)",
+        "id": 29,
+        "key": [
+          "Storage",
+          "East"
+        ],
+        "keyId": "[\"Storage\",\"East\"]",
+        "pane": 32,
+        "row": 29,
+        "shape": {
+          "fill": "rgb(205, 205, 227)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 96.37000000000002,
+          "y": 321.4
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "33.6"
+            }
+          ],
+          "title": "Storage · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 321.4
+        },
+        "color": "rgb(205, 205, 227)",
+        "id": 30,
+        "key": [
+          "Storage",
+          "North"
+        ],
+        "keyId": "[\"Storage\",\"North\"]",
+        "pane": 33,
+        "row": 30,
+        "shape": {
+          "fill": "rgb(205, 205, 227)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 230.52750000000003,
+          "y": 321.4
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "33.6"
+            }
+          ],
+          "title": "Storage · North"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 321.4
+        },
+        "color": "rgb(213, 213, 224)",
+        "id": 31,
+        "key": [
+          "Storage",
+          "South"
+        ],
+        "keyId": "[\"Storage\",\"South\"]",
+        "pane": 34,
+        "row": 31,
+        "shape": {
+          "fill": "rgb(213, 213, 224)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 321.4
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "16.8"
+            }
+          ],
+          "title": "Storage · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 321.4
+        },
+        "color": "rgb(213, 213, 224)",
+        "id": 32,
+        "key": [
+          "Storage",
+          "West"
+        ],
+        "keyId": "[\"Storage\",\"West\"]",
+        "pane": 35,
+        "row": 32,
+        "shape": {
+          "fill": "rgb(213, 213, 224)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 321.4
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "16.8"
+            }
+          ],
+          "title": "Storage · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 357.2
+        },
+        "color": "rgb(231, 196, 196)",
+        "id": 33,
+        "key": [
+          "Tables",
+          "South"
+        ],
+        "keyId": "[\"Tables\",\"South\"]",
+        "pane": 38,
+        "row": 33,
+        "shape": {
+          "fill": "rgb(231, 196, 196)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 364.685,
+          "y": 357.2
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "−51.2"
+            }
+          ],
+          "title": "Tables · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 33.8,
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 357.2
+        },
+        "color": "rgb(226, 209, 209)",
+        "id": 34,
+        "key": [
+          "Tables",
+          "West"
+        ],
+        "keyId": "[\"Tables\",\"West\"]",
+        "pane": 39,
+        "row": 34,
+        "shape": {
+          "fill": "rgb(226, 209, 209)",
+          "height": 33.8,
+          "type": "rect",
+          "width": 132.1575,
+          "x": 498.8425,
+          "y": 357.2
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Profit)",
+              "value": "−25.6"
+            }
+          ],
+          "title": "Tables · West"
+        }
+      }
+    ],
+    "over": [
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Accessories",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 51.9
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Binders",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 87.69999999999999
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Bookcases",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 123.5
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Chairs",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 159.29999999999998
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Furnishings",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 195.1
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Machines",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 230.9
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Paper",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 266.7
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Phones",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 302.49999999999994
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Storage",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 338.29999999999995
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Tables",
+        "type": "text",
+        "x": 87.37000000000002,
+        "y": 374.09999999999997
+      },
+      {
+        "align": "left",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 500
+        },
+        "text": "Sub-Category",
+        "type": "text",
+        "x": 16,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "East",
+        "type": "text",
+        "x": 162.44875000000002,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "North",
+        "type": "text",
+        "x": 296.60625000000005,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "South",
+        "type": "text",
+        "x": 430.76375,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "West",
+        "type": "text",
+        "x": 564.92125,
+        "y": 21
+      }
+    ],
+    "panes": [
+      {
+        "clip": false,
+        "index": 0,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 34
+        }
+      },
+      {
+        "clip": false,
+        "index": 1,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 34
+        }
+      },
+      {
+        "clip": false,
+        "index": 2,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 34
+        }
+      },
+      {
+        "clip": false,
+        "index": 3,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 34
+        }
+      },
+      {
+        "clip": false,
+        "index": 4,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 69.8
+        }
+      },
+      {
+        "clip": false,
+        "index": 5,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 69.8
+        }
+      },
+      {
+        "clip": false,
+        "index": 6,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 69.8
+        }
+      },
+      {
+        "clip": false,
+        "index": 7,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 69.8
+        }
+      },
+      {
+        "clip": false,
+        "index": 8,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 105.6
+        }
+      },
+      {
+        "clip": false,
+        "index": 9,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 105.6
+        }
+      },
+      {
+        "clip": false,
+        "index": 10,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 105.6
+        }
+      },
+      {
+        "clip": false,
+        "index": 11,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 105.6
+        }
+      },
+      {
+        "clip": false,
+        "index": 12,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 141.39999999999998
+        }
+      },
+      {
+        "clip": false,
+        "index": 13,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 141.39999999999998
+        }
+      },
+      {
+        "clip": false,
+        "index": 14,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 141.39999999999998
+        }
+      },
+      {
+        "clip": false,
+        "index": 15,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 141.39999999999998
+        }
+      },
+      {
+        "clip": false,
+        "index": 16,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 177.2
+        }
+      },
+      {
+        "clip": false,
+        "index": 17,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 177.2
+        }
+      },
+      {
+        "clip": false,
+        "index": 18,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 177.2
+        }
+      },
+      {
+        "clip": false,
+        "index": 19,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 177.2
+        }
+      },
+      {
+        "clip": false,
+        "index": 20,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 213
+        }
+      },
+      {
+        "clip": false,
+        "index": 21,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 213
+        }
+      },
+      {
+        "clip": false,
+        "index": 22,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 213
+        }
+      },
+      {
+        "clip": false,
+        "index": 23,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 213
+        }
+      },
+      {
+        "clip": false,
+        "index": 24,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 248.79999999999998
+        }
+      },
+      {
+        "clip": false,
+        "index": 25,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 248.79999999999998
+        }
+      },
+      {
+        "clip": false,
+        "index": 26,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 248.79999999999998
+        }
+      },
+      {
+        "clip": false,
+        "index": 27,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 248.79999999999998
+        }
+      },
+      {
+        "clip": false,
+        "index": 28,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 284.59999999999997
+        }
+      },
+      {
+        "clip": false,
+        "index": 29,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 284.59999999999997
+        }
+      },
+      {
+        "clip": false,
+        "index": 30,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 284.59999999999997
+        }
+      },
+      {
+        "clip": false,
+        "index": 31,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 284.59999999999997
+        }
+      },
+      {
+        "clip": false,
+        "index": 32,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 320.4
+        }
+      },
+      {
+        "clip": false,
+        "index": 33,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 320.4
+        }
+      },
+      {
+        "clip": false,
+        "index": 34,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 320.4
+        }
+      },
+      {
+        "clip": false,
+        "index": 35,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 320.4
+        }
+      },
+      {
+        "clip": false,
+        "index": 36,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 95.37000000000002,
+          "y": 356.2
+        }
+      },
+      {
+        "clip": false,
+        "index": 37,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 229.52750000000003,
+          "y": 356.2
+        }
+      },
+      {
+        "clip": false,
+        "index": 38,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 363.685,
+          "y": 356.2
+        }
+      },
+      {
+        "clip": false,
+        "index": 39,
+        "rect": {
+          "height": 35.8,
+          "width": 134.1575,
+          "x": 497.8425,
+          "y": 356.2
+        }
+      }
+    ],
+    "series": [],
+    "style": {
+      "dimOpacity": 0.22,
+      "fonts": {
+        "mono": "monospace",
+        "sans": "sans-serif"
+      },
+      "hover": "#111",
+      "surface": "#fff"
+    },
+    "under": [
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 95.37000000000002,
+        "x2": 632,
+        "y1": 34.5,
+        "y2": 34.5
+      }
+    ],
+    "width": 640
+  },
+  "size": {
+    "height": 400,
+    "width": 640
+  },
+  "theme": "src/render/testing.ts testTheme"
+}

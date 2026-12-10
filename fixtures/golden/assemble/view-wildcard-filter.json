@@ -1,0 +1,103 @@
+{
+  "compile": "golden/compile/view-wildcard-filter.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          972.8
+        ],
+        "id": "x:p2",
+        "orientation": "x",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [],
+    "cols": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "marks": [
+      {
+        "d0": "Desk Lamp, Brass",
+        "m0": 340
+      },
+      {
+        "d0": "Fold Desk 120",
+        "m0": 972.8
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          1
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      }
+    ],
+    "rowHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": "Desk Lamp, Brass"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": "Fold Desk 120"
+      }
+    ],
+    "rows": [
+      {
+        "tuple": [
+          "Desk Lamp, Brass"
+        ]
+      },
+      {
+        "tuple": [
+          "Fold Desk 120"
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "Desk Lamp, Brass",
+      "m0": 340
+    },
+    {
+      "d0": "Fold Desk 120",
+      "m0": 972.8
+    }
+  ]
+}

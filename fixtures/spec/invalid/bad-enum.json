@@ -1,0 +1,6 @@
+{
+  "reason": "A mark type that does not exist",
+  "webMessages": [
+    "The workbook doesn't match the spec: sheets.0.layers.0.markType: Invalid option: expected one of \"auto\"|\"bar\"|\"line\"|\"area\"|\"square\"|\"circle\"|\"shape\"|\"text\"|\"map\"|\"pie\"|\"gantt\"|\"polygon\""
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "reason": "A fill weight must be above zero",
+  "webMessages": [
+    "The workbook doesn't match the spec: dashboards.0.root.size.weight: Too small: expected number to be >0"
+  ]
+}

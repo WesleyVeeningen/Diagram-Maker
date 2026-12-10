@@ -1,0 +1,142 @@
+{
+  "compile": "golden/compile/example-ex9-sheet1.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          1798
+        ],
+        "id": "y:p2",
+        "orientation": "y",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": 4
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": 6
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 2,
+        "value": 10
+      }
+    ],
+    "cols": [
+      {
+        "tuple": [
+          4
+        ]
+      },
+      {
+        "tuple": [
+          6
+        ]
+      },
+      {
+        "tuple": [
+          10
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "d0": 4,
+        "d1": 2023,
+        "m0": 1299
+      },
+      {
+        "d0": 6,
+        "d1": 2023,
+        "m0": 1798
+      },
+      {
+        "d0": 10,
+        "d1": 2023,
+        "m0": 1034
+      }
+    ],
+    "page": 0,
+    "pages": [
+      [
+        2023
+      ]
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 1,
+        "marks": [
+          1
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 2,
+        "marks": [
+          2
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      }
+    ],
+    "rowHeaders": [],
+    "rows": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": 4,
+      "d1": 2023,
+      "m0": 1299
+    },
+    {
+      "d0": 6,
+      "d1": 2023,
+      "m0": 1798
+    },
+    {
+      "d0": 10,
+      "d1": 2023,
+      "m0": 1034
+    }
+  ]
+}

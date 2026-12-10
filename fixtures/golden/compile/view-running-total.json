@@ -1,0 +1,513 @@
+{
+  "from": "exporter: views with calculations, parameters and table calcs",
+  "input": {
+    "dataSource": {
+      "connection": {
+        "embedded": false,
+        "fileName": "orders.csv",
+        "format": "csv",
+        "kind": "file"
+      },
+      "dataSourceFilters": [],
+      "extractFilters": [],
+      "fields": [
+        {
+          "column": "order_id",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "order_id",
+          "kind": "discrete",
+          "name": "Order ID",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "order_date",
+          "dataType": "date",
+          "defaultAggregation": "max",
+          "id": "order_date",
+          "kind": "discrete",
+          "name": "Order Date",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "ship_date",
+          "dataType": "date",
+          "defaultAggregation": "max",
+          "id": "ship_date",
+          "kind": "discrete",
+          "name": "Ship Date",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "customer_name",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "customer_name",
+          "kind": "discrete",
+          "name": "Customer Name",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "region",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "region",
+          "kind": "discrete",
+          "name": "Region",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "state",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "state",
+          "kind": "discrete",
+          "name": "State",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "city",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "city",
+          "kind": "discrete",
+          "name": "City",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "category",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "category",
+          "kind": "discrete",
+          "name": "Category",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "sub_category",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "sub_category",
+          "kind": "discrete",
+          "name": "Sub-Category",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "segment",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "segment",
+          "kind": "discrete",
+          "name": "Segment",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "product",
+          "dataType": "string",
+          "defaultAggregation": "countd",
+          "id": "product",
+          "kind": "discrete",
+          "name": "Product",
+          "role": "dimension",
+          "source": "column"
+        },
+        {
+          "column": "sales",
+          "dataType": "float",
+          "defaultAggregation": "sum",
+          "id": "sales",
+          "kind": "continuous",
+          "name": "Sales",
+          "role": "measure",
+          "source": "column"
+        },
+        {
+          "column": "quantity",
+          "dataType": "integer",
+          "defaultAggregation": "sum",
+          "id": "quantity",
+          "kind": "continuous",
+          "name": "Quantity",
+          "role": "measure",
+          "source": "column"
+        },
+        {
+          "column": "discount",
+          "dataType": "float",
+          "defaultAggregation": "avg",
+          "id": "discount",
+          "kind": "continuous",
+          "name": "Discount",
+          "role": "measure",
+          "source": "column"
+        },
+        {
+          "column": "profit",
+          "dataType": "float",
+          "defaultAggregation": "sum",
+          "id": "profit",
+          "kind": "continuous",
+          "name": "Profit",
+          "role": "measure",
+          "source": "column"
+        },
+        {
+          "dataType": "float",
+          "defaultAggregation": "agg",
+          "formula": "SUM([Profit]) / SUM([Sales])",
+          "id": "margin",
+          "kind": "continuous",
+          "name": "Margin",
+          "role": "measure",
+          "source": "calc"
+        },
+        {
+          "dataType": "float",
+          "defaultAggregation": "agg",
+          "formula": "{FIXED [Customer Name] : SUM([Sales])}",
+          "id": "customer_sales",
+          "kind": "continuous",
+          "name": "Customer Sales",
+          "role": "measure",
+          "source": "calc"
+        },
+        {
+          "dataType": "float",
+          "defaultAggregation": "agg",
+          "formula": "{EXCLUDE [Category] : SUM([Sales])}",
+          "id": "region_share",
+          "kind": "continuous",
+          "name": "Region Share",
+          "role": "measure",
+          "source": "calc"
+        },
+        {
+          "dataType": "string",
+          "defaultAggregation": "count",
+          "formula": "IF [Sales] > 100 THEN \"big\" ELSEIF [Sales] > 20 THEN \"mid\" ELSE \"small\" END",
+          "id": "size",
+          "kind": "discrete",
+          "name": "Size",
+          "role": "dimension",
+          "source": "calc"
+        },
+        {
+          "dataType": "float",
+          "defaultAggregation": "agg",
+          "formula": "[Sales] * [Parameters].[Scale]",
+          "id": "scaled",
+          "kind": "continuous",
+          "name": "Scaled",
+          "role": "measure",
+          "source": "calc"
+        },
+        {
+          "dataType": "integer",
+          "defaultAggregation": "count",
+          "formula": "DATEPART(\"weekday\", [Order Date])",
+          "id": "week_day",
+          "kind": "discrete",
+          "name": "Week Day",
+          "role": "dimension",
+          "source": "calc"
+        },
+        {
+          "dataType": "float",
+          "defaultAggregation": "count",
+          "id": "sales_bin",
+          "kind": "discrete",
+          "name": "Sales (bin)",
+          "of": "sales",
+          "role": "dimension",
+          "size": {
+            "parameter": "bin_size"
+          },
+          "source": "bin"
+        },
+        {
+          "dataType": "string",
+          "defaultAggregation": "count",
+          "groups": [
+            {
+              "label": "Coasts",
+              "members": [
+                "East",
+                "West"
+              ]
+            },
+            {
+              "label": "Inland",
+              "members": [
+                "North",
+                "South"
+              ]
+            }
+          ],
+          "id": "region_group",
+          "includeOther": true,
+          "kind": "discrete",
+          "name": "Region (group)",
+          "of": "region",
+          "role": "dimension",
+          "source": "group"
+        },
+        {
+          "dataType": "boolean",
+          "defaultAggregation": "count",
+          "definition": {
+            "aggregation": "sum",
+            "by": "sales",
+            "direction": "top",
+            "kind": "topN",
+            "n": 3
+          },
+          "id": "top_customers",
+          "kind": "discrete",
+          "name": "Top customers",
+          "of": "customer_name",
+          "role": "dimension",
+          "source": "set"
+        }
+      ],
+      "hierarchies": [],
+      "id": "orders",
+      "name": "Orders",
+      "transforms": [],
+      "weekStart": "sunday"
+    },
+    "sheet": {
+      "analytics": [],
+      "columns": [
+        {
+          "date": {
+            "level": "month",
+            "mode": "trunc"
+          },
+          "field": "order_date",
+          "id": "p1",
+          "kind": "continuous"
+        }
+      ],
+      "dataSourceId": "orders",
+      "filters": [],
+      "id": "sheet1",
+      "layers": [
+        {
+          "encodings": {
+            "detail": [],
+            "label": [],
+            "tooltip": []
+          },
+          "id": "l1",
+          "markType": "auto"
+        }
+      ],
+      "measureValues": [],
+      "name": "running-total",
+      "options": {
+        "aggregateMeasures": true,
+        "showEmptyColumns": false,
+        "showEmptyRows": false,
+        "stack": "auto"
+      },
+      "pages": [],
+      "rows": [
+        {
+          "aggregation": "sum",
+          "field": "sales",
+          "id": "p2",
+          "tableCalc": {
+            "compute": {
+              "using": "tableAcross"
+            },
+            "quick": {
+              "aggregation": "sum",
+              "type": "runningTotal"
+            }
+          }
+        }
+      ],
+      "totals": {
+        "columnGrandTotals": false,
+        "columnGrandTotalsAt": "bottom",
+        "rowGrandTotals": false,
+        "rowGrandTotalsAt": "right",
+        "using": "automatic"
+      }
+    }
+  },
+  "options": {
+    "now": "2024-12-31",
+    "parameters": [
+      {
+        "allowed": {
+          "kind": "all"
+        },
+        "dataType": "float",
+        "id": "scale",
+        "name": "Scale",
+        "value": 2.5
+      },
+      {
+        "allowed": {
+          "kind": "all"
+        },
+        "dataType": "integer",
+        "id": "bin_size",
+        "name": "Bin size",
+        "value": 100
+      },
+      {
+        "allowed": {
+          "kind": "all"
+        },
+        "dataType": "float",
+        "id": "min_sales",
+        "name": "Minimum sales",
+        "value": 500
+      }
+    ],
+    "source": null,
+    "weekStart": "sunday"
+  },
+  "result": {
+    "diagnostics": [],
+    "ok": true,
+    "paneLayout": {
+      "columns": {
+        "algebra": "MONTH(Order Date)",
+        "axes": [
+          {
+            "pills": [
+              {
+                "caption": "MONTH(Order Date)",
+                "column": "d0",
+                "includeZero": false,
+                "layer": "l1",
+                "pill": "p1"
+              }
+            ],
+            "synchronized": false
+          }
+        ],
+        "headers": []
+      },
+      "layers": [
+        {
+          "automatic": true,
+          "encodings": {
+            "detail": [],
+            "label": [],
+            "tooltip": []
+          },
+          "id": "l1",
+          "markType": "line",
+          "stacked": false
+        }
+      ],
+      "pages": [],
+      "rows": {
+        "algebra": "Running Sum of SUM(Sales)",
+        "axes": [
+          {
+            "pills": [
+              {
+                "caption": "Running Sum of SUM(Sales)",
+                "column": "$tc_p2",
+                "includeZero": true,
+                "layer": "l1",
+                "pill": "p2"
+              }
+            ],
+            "synchronized": false
+          }
+        ],
+        "headers": []
+      }
+    },
+    "plan": {
+      "algebra": {
+        "x": {
+          "caption": "MONTH(Order Date)",
+          "op": "field",
+          "pill": "p1",
+          "type": "Q"
+        },
+        "y": {
+          "caption": "Running Sum of SUM(Sales)",
+          "op": "field",
+          "pill": "p2",
+          "type": "Q"
+        }
+      },
+      "columns": [
+        {
+          "caption": "MONTH(Order Date)",
+          "dataType": "date",
+          "date": {
+            "level": "month",
+            "mode": "trunc"
+          },
+          "field": "order_date",
+          "name": "d0",
+          "pills": [
+            "p1"
+          ],
+          "role": "dimension",
+          "sql": "CAST(date_trunc('month', \"order_date\") AS DATE)"
+        },
+        {
+          "aggregation": "sum",
+          "caption": "SUM(Sales)",
+          "dataType": "float",
+          "field": "sales",
+          "name": "m0",
+          "pills": [
+            "p2"
+          ],
+          "role": "measure",
+          "sql": "SUM(\"sales\")"
+        }
+      ],
+      "lod": [
+        "d0"
+      ],
+      "post": [
+        {
+          "calc": {
+            "column": "$tc_p2",
+            "expr": {
+              "args": [
+                {
+                  "column": "m0",
+                  "op": "column"
+                }
+              ],
+              "fn": "RUNNING_SUM",
+              "op": "call"
+            },
+            "orderBy": [
+              {
+                "column": "d0",
+                "direction": "asc"
+              }
+            ],
+            "partitionBy": []
+          },
+          "kind": "tableCalc"
+        }
+      ]
+    },
+    "sql": "WITH\nmarks AS (\n    SELECT CAST(date_trunc('month', \"order_date\") AS DATE) AS \"d0\", SUM(\"sales\") AS \"m0\"\n    FROM \"dsv_orders\"\n    GROUP BY ALL\n)\nSELECT * FROM marks\nORDER BY \"d0\" ASC NULLS LAST"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "compile": "golden/compile/view-parameter-calc.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Scaled)",
+        "column": "m0",
+        "domain": [
+          0,
+          16100.875
+        ],
+        "id": "x:p2",
+        "orientation": "x",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [],
+    "cols": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "marks": [
+      {
+        "d0": "East",
+        "m0": 10182.5
+      },
+      {
+        "d0": "North",
+        "m0": 7082
+      },
+      {
+        "d0": "South",
+        "m0": 6629
+      },
+      {
+        "d0": "West",
+        "m0": 16100.875
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          1
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          2
+        ],
+        "row": 2,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          3
+        ],
+        "row": 3,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      }
+    ],
+    "rowHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": "East"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": "North"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 2,
+        "value": "South"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 3,
+        "value": "West"
+      }
+    ],
+    "rows": [
+      {
+        "tuple": [
+          "East"
+        ]
+      },
+      {
+        "tuple": [
+          "North"
+        ]
+      },
+      {
+        "tuple": [
+          "South"
+        ]
+      },
+      {
+        "tuple": [
+          "West"
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "East",
+      "m0": 10182.5
+    },
+    {
+      "d0": "North",
+      "m0": 7082
+    },
+    {
+      "d0": "South",
+      "m0": 6629
+    },
+    {
+      "d0": "West",
+      "m0": 16100.875
+    }
+  ]
+}

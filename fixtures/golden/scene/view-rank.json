@@ -1,0 +1,2246 @@
+{
+  "assemble": "golden/assemble/view-rank.json",
+  "input": {
+    "encoding": {
+      "detail": [],
+      "fields": {
+        "$tc_p2": {
+          "label": "Rank of SUM(Sales)"
+        },
+        "d0": {
+          "label": "Customer Name"
+        }
+      },
+      "label": [],
+      "markType": "bar",
+      "stack": true,
+      "tooltip": []
+    },
+    "layout": {
+      "axes": [
+        {
+          "domain": [
+            0,
+            1
+          ],
+          "field": "$tc_p2",
+          "id": "x:p2",
+          "orientation": "x",
+          "sharedBy": "column"
+        }
+      ],
+      "colHeaders": [],
+      "panes": [
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 0
+          },
+          "row": 0,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 1
+          },
+          "row": 1,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 2
+          },
+          "row": 2,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 3
+          },
+          "row": 3,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 4
+          },
+          "row": 4,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 5
+          },
+          "row": 5,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 6
+          },
+          "row": 6,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 7
+          },
+          "row": 7,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 8
+          },
+          "row": 8,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 9
+          },
+          "row": 9,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 10
+          },
+          "row": 10,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 11
+          },
+          "row": 11,
+          "xAxis": "x:p2"
+        }
+      ],
+      "rowHeaders": [
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Anna de Vries"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Bram Jansen"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Chloé Martin"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Dmitri Volkov"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Eva Lindqvist"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Farah Haddad"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Gustavo Peña"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Hiro Tanaka"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Ines Kowalczyk"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Jonas Müller"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Lucia Russo"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Mateo Alvarez"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "$tc_p2": 1,
+        "d0": "Anna de Vries",
+        "m0": 1447.5
+      },
+      {
+        "$tc_p2": 1,
+        "d0": "Bram Jansen",
+        "m0": 1022
+      },
+      {
+        "$tc_p2": 1,
+        "d0": "Chloé Martin",
+        "m0": 1048.75
+      },
+      {
+        "$tc_p2": 1,
+        "d0": "Dmitri Volkov",
+        "m0": 1801.9
+      },
+      {
+        "$tc_p2": 1,
+        "d0": "Eva Lindqvist",
+        "m0": 363.3
+      },
+      {
+        "$tc_p2": 1,
+        "d0": "Farah Haddad",
+        "m0": 1116
+      },
+      {
+        "$tc_p2": 1,
+        "d0": "Gustavo Peña",
+        "m0": 274
+      },
+      {
+        "$tc_p2": 1,
+        "d0": "Hiro Tanaka",
+        "m0": 1880.3
+      },
+      {
+        "$tc_p2": 1,
+        "d0": "Ines Kowalczyk",
+        "m0": 390.8
+      },
+      {
+        "$tc_p2": 1,
+        "d0": "Jonas Müller",
+        "m0": 3145.7
+      },
+      {
+        "$tc_p2": 1,
+        "d0": "Lucia Russo",
+        "m0": 1261.6
+      },
+      {
+        "$tc_p2": 1,
+        "d0": "Mateo Alvarez",
+        "m0": 2245.9
+      }
+    ]
+  },
+  "scene": {
+    "axes": [
+      {
+        "id": "x:p2",
+        "rect": {
+          "height": 41,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 351
+        }
+      }
+    ],
+    "background": "#fff",
+    "headers": [
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Anna de Vries"
+          ]
+        },
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 109.21000000000001,
+          "x": 8,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Bram Jansen"
+          ]
+        },
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 109.21000000000001,
+          "x": 8,
+          "y": 36.58333333333333
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Chloé Martin"
+          ]
+        },
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 109.21000000000001,
+          "x": 8,
+          "y": 65.16666666666666
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Dmitri Volkov"
+          ]
+        },
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 109.21000000000001,
+          "x": 8,
+          "y": 93.75
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Eva Lindqvist"
+          ]
+        },
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 109.21000000000001,
+          "x": 8,
+          "y": 122.33333333333333
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Farah Haddad"
+          ]
+        },
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 109.21000000000001,
+          "x": 8,
+          "y": 150.91666666666666
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Gustavo Peña"
+          ]
+        },
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 109.21000000000001,
+          "x": 8,
+          "y": 179.5
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Hiro Tanaka"
+          ]
+        },
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 109.21000000000001,
+          "x": 8,
+          "y": 208.08333333333331
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Ines Kowalczyk"
+          ]
+        },
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 109.21000000000001,
+          "x": 8,
+          "y": 236.66666666666666
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Jonas Müller"
+          ]
+        },
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 109.21000000000001,
+          "x": 8,
+          "y": 265.25
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Lucia Russo"
+          ]
+        },
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 109.21000000000001,
+          "x": 8,
+          "y": 293.8333333333333
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Mateo Alvarez"
+          ]
+        },
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 109.21000000000001,
+          "x": 8,
+          "y": 322.41666666666663
+        }
+      }
+    ],
+    "height": 400,
+    "legends": [],
+    "markType": "bar",
+    "marks": [
+      {
+        "bounds": {
+          "height": 17.721666666666668,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 13.43083333333333
+        },
+        "color": "#c01",
+        "id": 0,
+        "key": [
+          "Anna de Vries"
+        ],
+        "keyId": "[\"Anna de Vries\"]",
+        "pane": 0,
+        "row": 0,
+        "shape": {
+          "fill": "#c01",
+          "height": 17.721666666666668,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 13.43083333333333
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Rank of SUM(Sales)",
+              "value": "1"
+            }
+          ],
+          "title": "Anna de Vries"
+        }
+      },
+      {
+        "bounds": {
+          "height": 17.721666666666668,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 42.01416666666666
+        },
+        "color": "#c01",
+        "id": 1,
+        "key": [
+          "Bram Jansen"
+        ],
+        "keyId": "[\"Bram Jansen\"]",
+        "pane": 1,
+        "row": 1,
+        "shape": {
+          "fill": "#c01",
+          "height": 17.721666666666668,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 42.01416666666666
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Rank of SUM(Sales)",
+              "value": "1"
+            }
+          ],
+          "title": "Bram Jansen"
+        }
+      },
+      {
+        "bounds": {
+          "height": 17.721666666666668,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 70.5975
+        },
+        "color": "#c01",
+        "id": 2,
+        "key": [
+          "Chloé Martin"
+        ],
+        "keyId": "[\"Chloé Martin\"]",
+        "pane": 2,
+        "row": 2,
+        "shape": {
+          "fill": "#c01",
+          "height": 17.721666666666668,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 70.5975
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Rank of SUM(Sales)",
+              "value": "1"
+            }
+          ],
+          "title": "Chloé Martin"
+        }
+      },
+      {
+        "bounds": {
+          "height": 17.721666666666668,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 99.18083333333334
+        },
+        "color": "#c01",
+        "id": 3,
+        "key": [
+          "Dmitri Volkov"
+        ],
+        "keyId": "[\"Dmitri Volkov\"]",
+        "pane": 3,
+        "row": 3,
+        "shape": {
+          "fill": "#c01",
+          "height": 17.721666666666668,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 99.18083333333334
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Rank of SUM(Sales)",
+              "value": "1"
+            }
+          ],
+          "title": "Dmitri Volkov"
+        }
+      },
+      {
+        "bounds": {
+          "height": 17.721666666666668,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 127.76416666666667
+        },
+        "color": "#c01",
+        "id": 4,
+        "key": [
+          "Eva Lindqvist"
+        ],
+        "keyId": "[\"Eva Lindqvist\"]",
+        "pane": 4,
+        "row": 4,
+        "shape": {
+          "fill": "#c01",
+          "height": 17.721666666666668,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 127.76416666666667
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Rank of SUM(Sales)",
+              "value": "1"
+            }
+          ],
+          "title": "Eva Lindqvist"
+        }
+      },
+      {
+        "bounds": {
+          "height": 17.721666666666668,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 156.34749999999997
+        },
+        "color": "#c01",
+        "id": 5,
+        "key": [
+          "Farah Haddad"
+        ],
+        "keyId": "[\"Farah Haddad\"]",
+        "pane": 5,
+        "row": 5,
+        "shape": {
+          "fill": "#c01",
+          "height": 17.721666666666668,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 156.34749999999997
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Rank of SUM(Sales)",
+              "value": "1"
+            }
+          ],
+          "title": "Farah Haddad"
+        }
+      },
+      {
+        "bounds": {
+          "height": 17.721666666666668,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 184.9308333333333
+        },
+        "color": "#c01",
+        "id": 6,
+        "key": [
+          "Gustavo Peña"
+        ],
+        "keyId": "[\"Gustavo Peña\"]",
+        "pane": 6,
+        "row": 6,
+        "shape": {
+          "fill": "#c01",
+          "height": 17.721666666666668,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 184.9308333333333
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Rank of SUM(Sales)",
+              "value": "1"
+            }
+          ],
+          "title": "Gustavo Peña"
+        }
+      },
+      {
+        "bounds": {
+          "height": 17.721666666666668,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 213.51416666666663
+        },
+        "color": "#c01",
+        "id": 7,
+        "key": [
+          "Hiro Tanaka"
+        ],
+        "keyId": "[\"Hiro Tanaka\"]",
+        "pane": 7,
+        "row": 7,
+        "shape": {
+          "fill": "#c01",
+          "height": 17.721666666666668,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 213.51416666666663
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Rank of SUM(Sales)",
+              "value": "1"
+            }
+          ],
+          "title": "Hiro Tanaka"
+        }
+      },
+      {
+        "bounds": {
+          "height": 17.721666666666668,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 242.09749999999997
+        },
+        "color": "#c01",
+        "id": 8,
+        "key": [
+          "Ines Kowalczyk"
+        ],
+        "keyId": "[\"Ines Kowalczyk\"]",
+        "pane": 8,
+        "row": 8,
+        "shape": {
+          "fill": "#c01",
+          "height": 17.721666666666668,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 242.09749999999997
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Rank of SUM(Sales)",
+              "value": "1"
+            }
+          ],
+          "title": "Ines Kowalczyk"
+        }
+      },
+      {
+        "bounds": {
+          "height": 17.721666666666668,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 270.68083333333334
+        },
+        "color": "#c01",
+        "id": 9,
+        "key": [
+          "Jonas Müller"
+        ],
+        "keyId": "[\"Jonas Müller\"]",
+        "pane": 9,
+        "row": 9,
+        "shape": {
+          "fill": "#c01",
+          "height": 17.721666666666668,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 270.68083333333334
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Rank of SUM(Sales)",
+              "value": "1"
+            }
+          ],
+          "title": "Jonas Müller"
+        }
+      },
+      {
+        "bounds": {
+          "height": 17.721666666666668,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 299.26416666666665
+        },
+        "color": "#c01",
+        "id": 10,
+        "key": [
+          "Lucia Russo"
+        ],
+        "keyId": "[\"Lucia Russo\"]",
+        "pane": 10,
+        "row": 10,
+        "shape": {
+          "fill": "#c01",
+          "height": 17.721666666666668,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 299.26416666666665
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Rank of SUM(Sales)",
+              "value": "1"
+            }
+          ],
+          "title": "Lucia Russo"
+        }
+      },
+      {
+        "bounds": {
+          "height": 17.721666666666668,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 327.84749999999997
+        },
+        "color": "#c01",
+        "id": 11,
+        "key": [
+          "Mateo Alvarez"
+        ],
+        "keyId": "[\"Mateo Alvarez\"]",
+        "pane": 11,
+        "row": 11,
+        "shape": {
+          "fill": "#c01",
+          "height": 17.721666666666668,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 327.84749999999997
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Rank of SUM(Sales)",
+              "value": "1"
+            }
+          ],
+          "title": "Mateo Alvarez"
+        }
+      }
+    ],
+    "over": [
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "0",
+        "type": "text",
+        "x": 117.21000000000001,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "0.2",
+        "type": "text",
+        "x": 220.168,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "0.4",
+        "type": "text",
+        "x": 323.126,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "0.6",
+        "type": "text",
+        "x": 426.08399999999995,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "0.8",
+        "type": "text",
+        "x": 529.042,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "1",
+        "type": "text",
+        "x": 632,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "bottom",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "text": "Rank of SUM(Sales)",
+        "type": "text",
+        "x": 374.605,
+        "y": 390
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Anna de Vries",
+        "type": "text",
+        "x": 109.21000000000001,
+        "y": 22.291666666666664
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Bram Jansen",
+        "type": "text",
+        "x": 109.21000000000001,
+        "y": 50.87499999999999
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Chloé Martin",
+        "type": "text",
+        "x": 109.21000000000001,
+        "y": 79.45833333333333
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Dmitri Volkov",
+        "type": "text",
+        "x": 109.21000000000001,
+        "y": 108.04166666666667
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Eva Lindqvist",
+        "type": "text",
+        "x": 109.21000000000001,
+        "y": 136.625
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Farah Haddad",
+        "type": "text",
+        "x": 109.21000000000001,
+        "y": 165.20833333333331
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Gustavo Peña",
+        "type": "text",
+        "x": 109.21000000000001,
+        "y": 193.79166666666666
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Hiro Tanaka",
+        "type": "text",
+        "x": 109.21000000000001,
+        "y": 222.37499999999997
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Ines Kowalczyk",
+        "type": "text",
+        "x": 109.21000000000001,
+        "y": 250.95833333333331
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Jonas Müller",
+        "type": "text",
+        "x": 109.21000000000001,
+        "y": 279.5416666666667
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Lucia Russo",
+        "type": "text",
+        "x": 109.21000000000001,
+        "y": 308.125
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Mateo Alvarez",
+        "type": "text",
+        "x": 109.21000000000001,
+        "y": 336.7083333333333
+      }
+    ],
+    "panes": [
+      {
+        "clip": false,
+        "index": 0,
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 8
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            1
+          ],
+          "field": "$tc_p2",
+          "range": [
+            117.21000000000001,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 1,
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 36.58333333333333
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            1
+          ],
+          "field": "$tc_p2",
+          "range": [
+            117.21000000000001,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 2,
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 65.16666666666666
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            1
+          ],
+          "field": "$tc_p2",
+          "range": [
+            117.21000000000001,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 3,
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 93.75
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            1
+          ],
+          "field": "$tc_p2",
+          "range": [
+            117.21000000000001,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 4,
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 122.33333333333333
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            1
+          ],
+          "field": "$tc_p2",
+          "range": [
+            117.21000000000001,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 5,
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 150.91666666666666
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            1
+          ],
+          "field": "$tc_p2",
+          "range": [
+            117.21000000000001,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 6,
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 179.5
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            1
+          ],
+          "field": "$tc_p2",
+          "range": [
+            117.21000000000001,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 7,
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 208.08333333333331
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            1
+          ],
+          "field": "$tc_p2",
+          "range": [
+            117.21000000000001,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 8,
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 236.66666666666666
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            1
+          ],
+          "field": "$tc_p2",
+          "range": [
+            117.21000000000001,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 9,
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 265.25
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            1
+          ],
+          "field": "$tc_p2",
+          "range": [
+            117.21000000000001,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 10,
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 293.8333333333333
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            1
+          ],
+          "field": "$tc_p2",
+          "range": [
+            117.21000000000001,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 11,
+        "rect": {
+          "height": 28.583333333333332,
+          "width": 514.79,
+          "x": 117.21000000000001,
+          "y": 322.41666666666663
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            1
+          ],
+          "field": "$tc_p2",
+          "range": [
+            117.21000000000001,
+            632
+          ],
+          "time": false
+        }
+      }
+    ],
+    "series": [],
+    "style": {
+      "dimOpacity": 0.22,
+      "fonts": {
+        "mono": "monospace",
+        "sans": "sans-serif"
+      },
+      "hover": "#111",
+      "surface": "#fff"
+    },
+    "under": [
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 8,
+        "y2": 36.58333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 220.5,
+        "x2": 220.5,
+        "y1": 8,
+        "y2": 36.58333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 323.5,
+        "x2": 323.5,
+        "y1": 8,
+        "y2": 36.58333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 426.5,
+        "x2": 426.5,
+        "y1": 8,
+        "y2": 36.58333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 529.5,
+        "x2": 529.5,
+        "y1": 8,
+        "y2": 36.58333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 8,
+        "y2": 36.58333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 36.58333333333333,
+        "y2": 65.16666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 220.5,
+        "x2": 220.5,
+        "y1": 36.58333333333333,
+        "y2": 65.16666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 323.5,
+        "x2": 323.5,
+        "y1": 36.58333333333333,
+        "y2": 65.16666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 426.5,
+        "x2": 426.5,
+        "y1": 36.58333333333333,
+        "y2": 65.16666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 529.5,
+        "x2": 529.5,
+        "y1": 36.58333333333333,
+        "y2": 65.16666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 36.58333333333333,
+        "y2": 65.16666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 65.16666666666666,
+        "y2": 93.74999999999999
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 220.5,
+        "x2": 220.5,
+        "y1": 65.16666666666666,
+        "y2": 93.74999999999999
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 323.5,
+        "x2": 323.5,
+        "y1": 65.16666666666666,
+        "y2": 93.74999999999999
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 426.5,
+        "x2": 426.5,
+        "y1": 65.16666666666666,
+        "y2": 93.74999999999999
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 529.5,
+        "x2": 529.5,
+        "y1": 65.16666666666666,
+        "y2": 93.74999999999999
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 65.16666666666666,
+        "y2": 93.74999999999999
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 93.75,
+        "y2": 122.33333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 220.5,
+        "x2": 220.5,
+        "y1": 93.75,
+        "y2": 122.33333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 323.5,
+        "x2": 323.5,
+        "y1": 93.75,
+        "y2": 122.33333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 426.5,
+        "x2": 426.5,
+        "y1": 93.75,
+        "y2": 122.33333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 529.5,
+        "x2": 529.5,
+        "y1": 93.75,
+        "y2": 122.33333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 93.75,
+        "y2": 122.33333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 122.33333333333333,
+        "y2": 150.91666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 220.5,
+        "x2": 220.5,
+        "y1": 122.33333333333333,
+        "y2": 150.91666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 323.5,
+        "x2": 323.5,
+        "y1": 122.33333333333333,
+        "y2": 150.91666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 426.5,
+        "x2": 426.5,
+        "y1": 122.33333333333333,
+        "y2": 150.91666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 529.5,
+        "x2": 529.5,
+        "y1": 122.33333333333333,
+        "y2": 150.91666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 122.33333333333333,
+        "y2": 150.91666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 150.91666666666666,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 220.5,
+        "x2": 220.5,
+        "y1": 150.91666666666666,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 323.5,
+        "x2": 323.5,
+        "y1": 150.91666666666666,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 426.5,
+        "x2": 426.5,
+        "y1": 150.91666666666666,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 529.5,
+        "x2": 529.5,
+        "y1": 150.91666666666666,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 150.91666666666666,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 179.5,
+        "y2": 208.08333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 220.5,
+        "x2": 220.5,
+        "y1": 179.5,
+        "y2": 208.08333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 323.5,
+        "x2": 323.5,
+        "y1": 179.5,
+        "y2": 208.08333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 426.5,
+        "x2": 426.5,
+        "y1": 179.5,
+        "y2": 208.08333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 529.5,
+        "x2": 529.5,
+        "y1": 179.5,
+        "y2": 208.08333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 179.5,
+        "y2": 208.08333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 208.08333333333331,
+        "y2": 236.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 220.5,
+        "x2": 220.5,
+        "y1": 208.08333333333331,
+        "y2": 236.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 323.5,
+        "x2": 323.5,
+        "y1": 208.08333333333331,
+        "y2": 236.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 426.5,
+        "x2": 426.5,
+        "y1": 208.08333333333331,
+        "y2": 236.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 529.5,
+        "x2": 529.5,
+        "y1": 208.08333333333331,
+        "y2": 236.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 208.08333333333331,
+        "y2": 236.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 236.66666666666666,
+        "y2": 265.25
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 220.5,
+        "x2": 220.5,
+        "y1": 236.66666666666666,
+        "y2": 265.25
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 323.5,
+        "x2": 323.5,
+        "y1": 236.66666666666666,
+        "y2": 265.25
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 426.5,
+        "x2": 426.5,
+        "y1": 236.66666666666666,
+        "y2": 265.25
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 529.5,
+        "x2": 529.5,
+        "y1": 236.66666666666666,
+        "y2": 265.25
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 236.66666666666666,
+        "y2": 265.25
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 265.25,
+        "y2": 293.8333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 220.5,
+        "x2": 220.5,
+        "y1": 265.25,
+        "y2": 293.8333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 323.5,
+        "x2": 323.5,
+        "y1": 265.25,
+        "y2": 293.8333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 426.5,
+        "x2": 426.5,
+        "y1": 265.25,
+        "y2": 293.8333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 529.5,
+        "x2": 529.5,
+        "y1": 265.25,
+        "y2": 293.8333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 265.25,
+        "y2": 293.8333333333333
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 293.8333333333333,
+        "y2": 322.41666666666663
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 220.5,
+        "x2": 220.5,
+        "y1": 293.8333333333333,
+        "y2": 322.41666666666663
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 323.5,
+        "x2": 323.5,
+        "y1": 293.8333333333333,
+        "y2": 322.41666666666663
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 426.5,
+        "x2": 426.5,
+        "y1": 293.8333333333333,
+        "y2": 322.41666666666663
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 529.5,
+        "x2": 529.5,
+        "y1": 293.8333333333333,
+        "y2": 322.41666666666663
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 293.8333333333333,
+        "y2": 322.41666666666663
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 322.41666666666663,
+        "y2": 350.99999999999994
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 220.5,
+        "x2": 220.5,
+        "y1": 322.41666666666663,
+        "y2": 350.99999999999994
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 323.5,
+        "x2": 323.5,
+        "y1": 322.41666666666663,
+        "y2": 350.99999999999994
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 426.5,
+        "x2": 426.5,
+        "y1": 322.41666666666663,
+        "y2": 350.99999999999994
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 529.5,
+        "x2": 529.5,
+        "y1": 322.41666666666663,
+        "y2": 350.99999999999994
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 322.41666666666663,
+        "y2": 350.99999999999994
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 8,
+        "y2": 36.58333333333333
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 36.58333333333333,
+        "y2": 65.16666666666666
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 65.16666666666666,
+        "y2": 93.74999999999999
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 93.75,
+        "y2": 122.33333333333333
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 122.33333333333333,
+        "y2": 150.91666666666666
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 150.91666666666666,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 179.5,
+        "y2": 208.08333333333334
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 208.08333333333331,
+        "y2": 236.66666666666666
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 236.66666666666666,
+        "y2": 265.25
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 265.25,
+        "y2": 293.8333333333333
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 293.8333333333333,
+        "y2": 322.41666666666663
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 117.5,
+        "x2": 117.5,
+        "y1": 322.41666666666663,
+        "y2": 350.99999999999994
+      }
+    ],
+    "width": 640
+  },
+  "size": {
+    "height": 400,
+    "width": 640
+  },
+  "theme": "src/render/testing.ts testTheme"
+}

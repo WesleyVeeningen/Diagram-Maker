@@ -1,0 +1,134 @@
+{
+  "compile": "golden/compile/oop-2-1-top-n-in-context.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          1880.3
+        ],
+        "id": "x:p2",
+        "orientation": "x",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [],
+    "cols": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "marks": [
+      {
+        "d0": "Dmitri Volkov",
+        "m0": 1801.9
+      },
+      {
+        "d0": "Hiro Tanaka",
+        "m0": 1880.3
+      },
+      {
+        "d0": "Ines Kowalczyk",
+        "m0": 390.8
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          1
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          2
+        ],
+        "row": 2,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      }
+    ],
+    "rowHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": "Dmitri Volkov"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": "Hiro Tanaka"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 2,
+        "value": "Ines Kowalczyk"
+      }
+    ],
+    "rows": [
+      {
+        "tuple": [
+          "Dmitri Volkov"
+        ]
+      },
+      {
+        "tuple": [
+          "Hiro Tanaka"
+        ]
+      },
+      {
+        "tuple": [
+          "Ines Kowalczyk"
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "Dmitri Volkov",
+      "m0": 1801.9
+    },
+    {
+      "d0": "Hiro Tanaka",
+      "m0": 1880.3
+    },
+    {
+      "d0": "Ines Kowalczyk",
+      "m0": 390.8
+    }
+  ]
+}

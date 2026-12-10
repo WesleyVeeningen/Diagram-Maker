@@ -1,0 +1,351 @@
+{
+  "compile": "golden/compile/oop-2-5-measure-filter-before-totals.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          3145.7
+        ],
+        "id": "x:p2",
+        "orientation": "x",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [],
+    "cols": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "marks": [
+      {
+        "d0": "Anna de Vries",
+        "m0": 1447.5
+      },
+      {
+        "d0": "Bram Jansen",
+        "m0": 1022
+      },
+      {
+        "d0": "Chloé Martin",
+        "m0": 1048.75
+      },
+      {
+        "d0": "Dmitri Volkov",
+        "m0": 1801.9
+      },
+      {
+        "d0": "Eva Lindqvist",
+        "m0": 363.3
+      },
+      {
+        "d0": "Farah Haddad",
+        "m0": 1116
+      },
+      {
+        "d0": "Hiro Tanaka",
+        "m0": 1880.3
+      },
+      {
+        "d0": "Ines Kowalczyk",
+        "m0": 390.8
+      },
+      {
+        "d0": "Jonas Müller",
+        "m0": 3145.7
+      },
+      {
+        "d0": "Mateo Alvarez",
+        "m0": 2245.9
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          1
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          2
+        ],
+        "row": 2,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          3
+        ],
+        "row": 3,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          4
+        ],
+        "row": 4,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          5
+        ],
+        "row": 5,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          6
+        ],
+        "row": 6,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          7
+        ],
+        "row": 7,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          8
+        ],
+        "row": 8,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          9
+        ],
+        "row": 9,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      }
+    ],
+    "rowHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": "Anna de Vries"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": "Bram Jansen"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 2,
+        "value": "Chloé Martin"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 3,
+        "value": "Dmitri Volkov"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 4,
+        "value": "Eva Lindqvist"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 5,
+        "value": "Farah Haddad"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 6,
+        "value": "Hiro Tanaka"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 7,
+        "value": "Ines Kowalczyk"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 8,
+        "value": "Jonas Müller"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 9,
+        "value": "Mateo Alvarez"
+      }
+    ],
+    "rows": [
+      {
+        "tuple": [
+          "Anna de Vries"
+        ]
+      },
+      {
+        "tuple": [
+          "Bram Jansen"
+        ]
+      },
+      {
+        "tuple": [
+          "Chloé Martin"
+        ]
+      },
+      {
+        "tuple": [
+          "Dmitri Volkov"
+        ]
+      },
+      {
+        "tuple": [
+          "Eva Lindqvist"
+        ]
+      },
+      {
+        "tuple": [
+          "Farah Haddad"
+        ]
+      },
+      {
+        "tuple": [
+          "Hiro Tanaka"
+        ]
+      },
+      {
+        "tuple": [
+          "Ines Kowalczyk"
+        ]
+      },
+      {
+        "tuple": [
+          "Jonas Müller"
+        ]
+      },
+      {
+        "tuple": [
+          "Mateo Alvarez"
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "Anna de Vries",
+      "m0": 1447.5
+    },
+    {
+      "d0": "Bram Jansen",
+      "m0": 1022
+    },
+    {
+      "d0": "Chloé Martin",
+      "m0": 1048.75
+    },
+    {
+      "d0": "Dmitri Volkov",
+      "m0": 1801.9
+    },
+    {
+      "d0": "Eva Lindqvist",
+      "m0": 363.3
+    },
+    {
+      "d0": "Farah Haddad",
+      "m0": 1116
+    },
+    {
+      "d0": "Hiro Tanaka",
+      "m0": 1880.3
+    },
+    {
+      "d0": "Ines Kowalczyk",
+      "m0": 390.8
+    },
+    {
+      "d0": "Jonas Müller",
+      "m0": 3145.7
+    },
+    {
+      "d0": "Mateo Alvarez",
+      "m0": 2245.9
+    }
+  ]
+}

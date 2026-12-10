@@ -1,0 +1,6 @@
+{
+  "reason": "An empty file",
+  "webMessages": [
+    "This file isn't a workbook: it isn't valid JSON (Unexpected end of JSON input)"
+  ]
+}

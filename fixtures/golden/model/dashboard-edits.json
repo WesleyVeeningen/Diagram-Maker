@@ -1,0 +1,937 @@
+{
+  "script": [
+    {
+      "args": [
+        {
+          "kind": "text",
+          "text": "Left"
+        },
+        {
+          "edge": "fill",
+          "nodeId": "ROOT"
+        }
+      ],
+      "call": "addTiled"
+    },
+    {
+      "args": [
+        {
+          "kind": "text",
+          "text": "Right"
+        },
+        {
+          "edge": "right",
+          "nodeId": "LAST"
+        }
+      ],
+      "call": "addTiled"
+    },
+    {
+      "args": [
+        {
+          "kind": "blank"
+        },
+        {
+          "edge": "bottom",
+          "nodeId": "LAST"
+        }
+      ],
+      "call": "addTiled"
+    },
+    {
+      "args": [
+        {
+          "kind": "blank"
+        },
+        {
+          "edge": "top",
+          "nodeId": "LAST"
+        }
+      ],
+      "call": "addTiled"
+    },
+    {
+      "args": [
+        {
+          "kind": "text",
+          "text": "Floating"
+        },
+        {
+          "height": 100,
+          "width": 200,
+          "x": 10.4,
+          "y": 20.6
+        }
+      ],
+      "call": "addFloating"
+    },
+    {
+      "args": [
+        "ROOT",
+        true
+      ],
+      "call": "setDistributeEvenly"
+    },
+    {
+      "args": [
+        "LAST",
+        {
+          "mode": "fixed",
+          "px": 240
+        }
+      ],
+      "call": "setTileSize"
+    },
+    {
+      "args": [
+        {
+          "height": 700,
+          "mode": "fixed",
+          "width": 1000
+        }
+      ],
+      "call": "setDashboardSize"
+    },
+    {
+      "args": [
+        "LAST"
+      ],
+      "call": "removeNode"
+    },
+    {
+      "args": [
+        {
+          "mode": "automatic"
+        }
+      ],
+      "call": "setDashboardSize"
+    }
+  ],
+  "steps": [
+    {
+      "args": [
+        {
+          "kind": "text",
+          "text": "Left"
+        },
+        {
+          "edge": "fill",
+          "nodeId": "n1"
+        }
+      ],
+      "call": "addTiled",
+      "dashboard": {
+        "actions": [],
+        "floating": [],
+        "id": "d",
+        "name": "D",
+        "root": {
+          "children": [
+            {
+              "id": "n2",
+              "item": {
+                "kind": "text",
+                "text": "Left"
+              },
+              "type": "item"
+            }
+          ],
+          "direction": "vertical",
+          "distributeEvenly": false,
+          "id": "n1",
+          "type": "container"
+        },
+        "size": {
+          "maxHeight": 900,
+          "maxWidth": 1200,
+          "minHeight": 300,
+          "minWidth": 400,
+          "mode": "range"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "kind": "text",
+          "text": "Right"
+        },
+        {
+          "edge": "right",
+          "nodeId": "n2"
+        }
+      ],
+      "call": "addTiled",
+      "dashboard": {
+        "actions": [],
+        "floating": [],
+        "id": "d",
+        "name": "D",
+        "root": {
+          "children": [
+            {
+              "children": [
+                {
+                  "id": "n2",
+                  "item": {
+                    "kind": "text",
+                    "text": "Left"
+                  },
+                  "type": "item"
+                },
+                {
+                  "id": "n3",
+                  "item": {
+                    "kind": "text",
+                    "text": "Right"
+                  },
+                  "type": "item"
+                }
+              ],
+              "direction": "horizontal",
+              "distributeEvenly": false,
+              "id": "n4",
+              "type": "container"
+            }
+          ],
+          "direction": "vertical",
+          "distributeEvenly": false,
+          "id": "n1",
+          "type": "container"
+        },
+        "size": {
+          "maxHeight": 900,
+          "maxWidth": 1200,
+          "minHeight": 300,
+          "minWidth": 400,
+          "mode": "range"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "kind": "blank"
+        },
+        {
+          "edge": "bottom",
+          "nodeId": "n3"
+        }
+      ],
+      "call": "addTiled",
+      "dashboard": {
+        "actions": [],
+        "floating": [],
+        "id": "d",
+        "name": "D",
+        "root": {
+          "children": [
+            {
+              "children": [
+                {
+                  "id": "n2",
+                  "item": {
+                    "kind": "text",
+                    "text": "Left"
+                  },
+                  "type": "item"
+                },
+                {
+                  "children": [
+                    {
+                      "id": "n3",
+                      "item": {
+                        "kind": "text",
+                        "text": "Right"
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n5",
+                      "item": {
+                        "kind": "blank"
+                      },
+                      "type": "item"
+                    }
+                  ],
+                  "direction": "vertical",
+                  "distributeEvenly": false,
+                  "id": "n6",
+                  "type": "container"
+                }
+              ],
+              "direction": "horizontal",
+              "distributeEvenly": false,
+              "id": "n4",
+              "type": "container"
+            }
+          ],
+          "direction": "vertical",
+          "distributeEvenly": false,
+          "id": "n1",
+          "type": "container"
+        },
+        "size": {
+          "maxHeight": 900,
+          "maxWidth": 1200,
+          "minHeight": 300,
+          "minWidth": 400,
+          "mode": "range"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "kind": "blank"
+        },
+        {
+          "edge": "top",
+          "nodeId": "n5"
+        }
+      ],
+      "call": "addTiled",
+      "dashboard": {
+        "actions": [],
+        "floating": [],
+        "id": "d",
+        "name": "D",
+        "root": {
+          "children": [
+            {
+              "children": [
+                {
+                  "id": "n2",
+                  "item": {
+                    "kind": "text",
+                    "text": "Left"
+                  },
+                  "type": "item"
+                },
+                {
+                  "children": [
+                    {
+                      "id": "n3",
+                      "item": {
+                        "kind": "text",
+                        "text": "Right"
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n7",
+                      "item": {
+                        "kind": "blank"
+                      },
+                      "size": {
+                        "mode": "fill",
+                        "weight": 0.5
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n5",
+                      "item": {
+                        "kind": "blank"
+                      },
+                      "size": {
+                        "mode": "fill",
+                        "weight": 0.5
+                      },
+                      "type": "item"
+                    }
+                  ],
+                  "direction": "vertical",
+                  "distributeEvenly": false,
+                  "id": "n6",
+                  "type": "container"
+                }
+              ],
+              "direction": "horizontal",
+              "distributeEvenly": false,
+              "id": "n4",
+              "type": "container"
+            }
+          ],
+          "direction": "vertical",
+          "distributeEvenly": false,
+          "id": "n1",
+          "type": "container"
+        },
+        "size": {
+          "maxHeight": 900,
+          "maxWidth": 1200,
+          "minHeight": 300,
+          "minWidth": 400,
+          "mode": "range"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "kind": "text",
+          "text": "Floating"
+        },
+        {
+          "height": 100,
+          "width": 200,
+          "x": 10.4,
+          "y": 20.6
+        }
+      ],
+      "call": "addFloating",
+      "dashboard": {
+        "actions": [],
+        "floating": [
+          {
+            "height": 100,
+            "node": {
+              "id": "n8",
+              "item": {
+                "kind": "text",
+                "text": "Floating"
+              },
+              "type": "item"
+            },
+            "width": 200,
+            "x": 10,
+            "y": 21
+          }
+        ],
+        "id": "d",
+        "name": "D",
+        "root": {
+          "children": [
+            {
+              "children": [
+                {
+                  "id": "n2",
+                  "item": {
+                    "kind": "text",
+                    "text": "Left"
+                  },
+                  "type": "item"
+                },
+                {
+                  "children": [
+                    {
+                      "id": "n3",
+                      "item": {
+                        "kind": "text",
+                        "text": "Right"
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n7",
+                      "item": {
+                        "kind": "blank"
+                      },
+                      "size": {
+                        "mode": "fill",
+                        "weight": 0.5
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n5",
+                      "item": {
+                        "kind": "blank"
+                      },
+                      "size": {
+                        "mode": "fill",
+                        "weight": 0.5
+                      },
+                      "type": "item"
+                    }
+                  ],
+                  "direction": "vertical",
+                  "distributeEvenly": false,
+                  "id": "n6",
+                  "type": "container"
+                }
+              ],
+              "direction": "horizontal",
+              "distributeEvenly": false,
+              "id": "n4",
+              "type": "container"
+            }
+          ],
+          "direction": "vertical",
+          "distributeEvenly": false,
+          "id": "n1",
+          "type": "container"
+        },
+        "size": {
+          "maxHeight": 900,
+          "maxWidth": 1200,
+          "minHeight": 300,
+          "minWidth": 400,
+          "mode": "range"
+        }
+      }
+    },
+    {
+      "args": [
+        "n1",
+        true
+      ],
+      "call": "setDistributeEvenly",
+      "dashboard": {
+        "actions": [],
+        "floating": [
+          {
+            "height": 100,
+            "node": {
+              "id": "n8",
+              "item": {
+                "kind": "text",
+                "text": "Floating"
+              },
+              "type": "item"
+            },
+            "width": 200,
+            "x": 10,
+            "y": 21
+          }
+        ],
+        "id": "d",
+        "name": "D",
+        "root": {
+          "children": [
+            {
+              "children": [
+                {
+                  "id": "n2",
+                  "item": {
+                    "kind": "text",
+                    "text": "Left"
+                  },
+                  "type": "item"
+                },
+                {
+                  "children": [
+                    {
+                      "id": "n3",
+                      "item": {
+                        "kind": "text",
+                        "text": "Right"
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n7",
+                      "item": {
+                        "kind": "blank"
+                      },
+                      "size": {
+                        "mode": "fill",
+                        "weight": 0.5
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n5",
+                      "item": {
+                        "kind": "blank"
+                      },
+                      "size": {
+                        "mode": "fill",
+                        "weight": 0.5
+                      },
+                      "type": "item"
+                    }
+                  ],
+                  "direction": "vertical",
+                  "distributeEvenly": false,
+                  "id": "n6",
+                  "type": "container"
+                }
+              ],
+              "direction": "horizontal",
+              "distributeEvenly": false,
+              "id": "n4",
+              "type": "container"
+            }
+          ],
+          "direction": "vertical",
+          "distributeEvenly": true,
+          "id": "n1",
+          "type": "container"
+        },
+        "size": {
+          "maxHeight": 900,
+          "maxWidth": 1200,
+          "minHeight": 300,
+          "minWidth": 400,
+          "mode": "range"
+        }
+      }
+    },
+    {
+      "args": [
+        "n5",
+        {
+          "mode": "fixed",
+          "px": 240
+        }
+      ],
+      "call": "setTileSize",
+      "dashboard": {
+        "actions": [],
+        "floating": [
+          {
+            "height": 100,
+            "node": {
+              "id": "n8",
+              "item": {
+                "kind": "text",
+                "text": "Floating"
+              },
+              "type": "item"
+            },
+            "width": 200,
+            "x": 10,
+            "y": 21
+          }
+        ],
+        "id": "d",
+        "name": "D",
+        "root": {
+          "children": [
+            {
+              "children": [
+                {
+                  "id": "n2",
+                  "item": {
+                    "kind": "text",
+                    "text": "Left"
+                  },
+                  "type": "item"
+                },
+                {
+                  "children": [
+                    {
+                      "id": "n3",
+                      "item": {
+                        "kind": "text",
+                        "text": "Right"
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n7",
+                      "item": {
+                        "kind": "blank"
+                      },
+                      "size": {
+                        "mode": "fill",
+                        "weight": 0.5
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n5",
+                      "item": {
+                        "kind": "blank"
+                      },
+                      "size": {
+                        "mode": "fixed",
+                        "px": 240
+                      },
+                      "type": "item"
+                    }
+                  ],
+                  "direction": "vertical",
+                  "distributeEvenly": false,
+                  "id": "n6",
+                  "type": "container"
+                }
+              ],
+              "direction": "horizontal",
+              "distributeEvenly": false,
+              "id": "n4",
+              "type": "container"
+            }
+          ],
+          "direction": "vertical",
+          "distributeEvenly": true,
+          "id": "n1",
+          "type": "container"
+        },
+        "size": {
+          "maxHeight": 900,
+          "maxWidth": 1200,
+          "minHeight": 300,
+          "minWidth": 400,
+          "mode": "range"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "height": 700,
+          "mode": "fixed",
+          "width": 1000
+        }
+      ],
+      "call": "setDashboardSize",
+      "dashboard": {
+        "actions": [],
+        "floating": [
+          {
+            "height": 100,
+            "node": {
+              "id": "n8",
+              "item": {
+                "kind": "text",
+                "text": "Floating"
+              },
+              "type": "item"
+            },
+            "width": 200,
+            "x": 10,
+            "y": 21
+          }
+        ],
+        "id": "d",
+        "name": "D",
+        "root": {
+          "children": [
+            {
+              "children": [
+                {
+                  "id": "n2",
+                  "item": {
+                    "kind": "text",
+                    "text": "Left"
+                  },
+                  "type": "item"
+                },
+                {
+                  "children": [
+                    {
+                      "id": "n3",
+                      "item": {
+                        "kind": "text",
+                        "text": "Right"
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n7",
+                      "item": {
+                        "kind": "blank"
+                      },
+                      "size": {
+                        "mode": "fill",
+                        "weight": 0.5
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n5",
+                      "item": {
+                        "kind": "blank"
+                      },
+                      "size": {
+                        "mode": "fixed",
+                        "px": 240
+                      },
+                      "type": "item"
+                    }
+                  ],
+                  "direction": "vertical",
+                  "distributeEvenly": false,
+                  "id": "n6",
+                  "type": "container"
+                }
+              ],
+              "direction": "horizontal",
+              "distributeEvenly": false,
+              "id": "n4",
+              "type": "container"
+            }
+          ],
+          "direction": "vertical",
+          "distributeEvenly": true,
+          "id": "n1",
+          "type": "container"
+        },
+        "size": {
+          "height": 700,
+          "mode": "fixed",
+          "width": 1000
+        }
+      }
+    },
+    {
+      "args": [
+        "n5"
+      ],
+      "call": "removeNode",
+      "dashboard": {
+        "actions": [],
+        "floating": [
+          {
+            "height": 100,
+            "node": {
+              "id": "n8",
+              "item": {
+                "kind": "text",
+                "text": "Floating"
+              },
+              "type": "item"
+            },
+            "width": 200,
+            "x": 10,
+            "y": 21
+          }
+        ],
+        "id": "d",
+        "name": "D",
+        "root": {
+          "children": [
+            {
+              "children": [
+                {
+                  "id": "n2",
+                  "item": {
+                    "kind": "text",
+                    "text": "Left"
+                  },
+                  "type": "item"
+                },
+                {
+                  "children": [
+                    {
+                      "id": "n3",
+                      "item": {
+                        "kind": "text",
+                        "text": "Right"
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n7",
+                      "item": {
+                        "kind": "blank"
+                      },
+                      "size": {
+                        "mode": "fill",
+                        "weight": 0.5
+                      },
+                      "type": "item"
+                    }
+                  ],
+                  "direction": "vertical",
+                  "distributeEvenly": false,
+                  "id": "n6",
+                  "type": "container"
+                }
+              ],
+              "direction": "horizontal",
+              "distributeEvenly": false,
+              "id": "n4",
+              "type": "container"
+            }
+          ],
+          "direction": "vertical",
+          "distributeEvenly": true,
+          "id": "n1",
+          "type": "container"
+        },
+        "size": {
+          "height": 700,
+          "mode": "fixed",
+          "width": 1000
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "mode": "automatic"
+        }
+      ],
+      "call": "setDashboardSize",
+      "dashboard": {
+        "actions": [],
+        "floating": [
+          {
+            "height": 100,
+            "node": {
+              "id": "n8",
+              "item": {
+                "kind": "text",
+                "text": "Floating"
+              },
+              "type": "item"
+            },
+            "width": 200,
+            "x": 10,
+            "y": 21
+          }
+        ],
+        "id": "d",
+        "name": "D",
+        "root": {
+          "children": [
+            {
+              "children": [
+                {
+                  "id": "n2",
+                  "item": {
+                    "kind": "text",
+                    "text": "Left"
+                  },
+                  "type": "item"
+                },
+                {
+                  "children": [
+                    {
+                      "id": "n3",
+                      "item": {
+                        "kind": "text",
+                        "text": "Right"
+                      },
+                      "type": "item"
+                    },
+                    {
+                      "id": "n7",
+                      "item": {
+                        "kind": "blank"
+                      },
+                      "size": {
+                        "mode": "fill",
+                        "weight": 0.5
+                      },
+                      "type": "item"
+                    }
+                  ],
+                  "direction": "vertical",
+                  "distributeEvenly": false,
+                  "id": "n6",
+                  "type": "container"
+                }
+              ],
+              "direction": "horizontal",
+              "distributeEvenly": false,
+              "id": "n4",
+              "type": "container"
+            }
+          ],
+          "direction": "vertical",
+          "distributeEvenly": true,
+          "id": "n1",
+          "type": "container"
+        },
+        "size": {
+          "mode": "automatic"
+        }
+      }
+    }
+  ]
+}

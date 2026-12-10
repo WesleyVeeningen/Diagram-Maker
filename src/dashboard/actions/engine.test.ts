@@ -176,6 +176,21 @@ describe('order and triggers', () => {
     });
 });
 
+describe('action order by name', () => {
+    it('sorts names by code point, not by the machine locale', () => {
+        // localeCompare puts "apple" before "Zürich" and "é" before "f"
+        const names = ['é', 'apple', 'Zürich', 'f', 'Berlin'];
+        const actions = names.map((name, i) => ({ ...filter(), id: `x${i}`, name }));
+        expect(sortActions(actions).map((action) => action.name)).toEqual([
+            'Berlin',
+            'Zürich',
+            'apple',
+            'f',
+            'é',
+        ]);
+    });
+});
+
 describe('highlight matching', () => {
     const detailFields: MarkField[] = [
         regionField,

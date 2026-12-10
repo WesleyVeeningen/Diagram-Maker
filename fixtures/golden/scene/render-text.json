@@ -1,0 +1,2749 @@
+{
+  "input": {
+    "encoding": {
+      "fields": {
+        "category": {
+          "label": "Category"
+        },
+        "customer": {
+          "label": "Customer"
+        },
+        "discount": {
+          "format": "percent",
+          "label": "Discount"
+        },
+        "month": {
+          "format": "month",
+          "label": "Month of Order Date"
+        },
+        "profit": {
+          "format": "currency",
+          "label": "Profit"
+        },
+        "quantity": {
+          "format": "number",
+          "label": "Quantity"
+        },
+        "region": {
+          "label": "Region"
+        },
+        "sales": {
+          "format": "currency",
+          "label": "Sales"
+        },
+        "segment": {
+          "label": "Segment"
+        },
+        "sub_category": {
+          "label": "Sub-Category"
+        },
+        "year": {
+          "format": {
+            "d3": "d"
+          },
+          "label": "Year of Order Date"
+        }
+      },
+      "label": [
+        "sales"
+      ],
+      "markType": "text"
+    },
+    "layout": {
+      "axes": [],
+      "colHeaders": [
+        {
+          "children": [],
+          "field": "year",
+          "value": 2023
+        },
+        {
+          "children": [],
+          "field": "year",
+          "value": 2024
+        },
+        {
+          "children": [],
+          "field": "year",
+          "value": 2025
+        },
+        {
+          "children": [],
+          "field": "year",
+          "value": 2026
+        }
+      ],
+      "panes": [
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 0
+          },
+          "row": 0
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 1
+          },
+          "row": 0
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 2
+          },
+          "row": 0
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 3
+          },
+          "row": 0
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 4
+          },
+          "row": 1
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 5
+          },
+          "row": 1
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 6
+          },
+          "row": 1
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 7
+          },
+          "row": 1
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 8
+          },
+          "row": 2
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 9
+          },
+          "row": 2
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 10
+          },
+          "row": 2
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 11
+          },
+          "row": 2
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 12
+          },
+          "row": 3
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 13
+          },
+          "row": 3
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 14
+          },
+          "row": 3
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 15
+          },
+          "row": 3
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 16
+          },
+          "row": 4
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 17
+          },
+          "row": 4
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 18
+          },
+          "row": 4
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 19
+          },
+          "row": 4
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 20
+          },
+          "row": 5
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 21
+          },
+          "row": 5
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 22
+          },
+          "row": 5
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 23
+          },
+          "row": 5
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 24
+          },
+          "row": 6
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 25
+          },
+          "row": 6
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 26
+          },
+          "row": 6
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 27
+          },
+          "row": 6
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 28
+          },
+          "row": 7
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 29
+          },
+          "row": 7
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 30
+          },
+          "row": 7
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 31
+          },
+          "row": 7
+        }
+      ],
+      "rowHeaders": [
+        {
+          "children": [
+            {
+              "children": [],
+              "field": "sub_category",
+              "value": "Bookcases"
+            },
+            {
+              "children": [],
+              "field": "sub_category",
+              "value": "Chairs"
+            },
+            {
+              "children": [],
+              "field": "sub_category",
+              "value": "Furnishings"
+            },
+            {
+              "children": [],
+              "field": "sub_category",
+              "value": "Tables"
+            }
+          ],
+          "field": "category",
+          "value": "Furniture"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "field": "sub_category",
+              "value": "Accessories"
+            },
+            {
+              "children": [],
+              "field": "sub_category",
+              "value": "Copiers"
+            },
+            {
+              "children": [],
+              "field": "sub_category",
+              "value": "Machines"
+            },
+            {
+              "children": [],
+              "field": "sub_category",
+              "value": "Phones"
+            }
+          ],
+          "field": "category",
+          "value": "Technology"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "category": "Furniture",
+        "sales": 34067,
+        "sub_category": "Bookcases",
+        "year": 2023
+      },
+      {
+        "category": "Furniture",
+        "sales": 76267,
+        "sub_category": "Bookcases",
+        "year": 2024
+      },
+      {
+        "category": "Furniture",
+        "sales": 47060,
+        "sub_category": "Bookcases",
+        "year": 2025
+      },
+      {
+        "category": "Furniture",
+        "sales": 82636,
+        "sub_category": "Bookcases",
+        "year": 2026
+      },
+      {
+        "category": "Furniture",
+        "sales": 72651,
+        "sub_category": "Chairs",
+        "year": 2023
+      },
+      {
+        "category": "Furniture",
+        "sales": 60446,
+        "sub_category": "Chairs",
+        "year": 2024
+      },
+      {
+        "category": "Furniture",
+        "sales": 93688,
+        "sub_category": "Chairs",
+        "year": 2025
+      },
+      {
+        "category": "Furniture",
+        "sales": 41493,
+        "sub_category": "Chairs",
+        "year": 2026
+      },
+      {
+        "category": "Furniture",
+        "sales": 65596,
+        "sub_category": "Furnishings",
+        "year": 2023
+      },
+      {
+        "category": "Furniture",
+        "sales": 25412,
+        "sub_category": "Furnishings",
+        "year": 2024
+      },
+      {
+        "category": "Furniture",
+        "sales": 66277,
+        "sub_category": "Furnishings",
+        "year": 2025
+      },
+      {
+        "category": "Furniture",
+        "sales": 26602,
+        "sub_category": "Furnishings",
+        "year": 2026
+      },
+      {
+        "category": "Furniture",
+        "sales": 71251,
+        "sub_category": "Tables",
+        "year": 2023
+      },
+      {
+        "category": "Furniture",
+        "sales": 39832,
+        "sub_category": "Tables",
+        "year": 2024
+      },
+      {
+        "category": "Furniture",
+        "sales": 34449,
+        "sub_category": "Tables",
+        "year": 2025
+      },
+      {
+        "category": "Furniture",
+        "sales": 105926,
+        "sub_category": "Tables",
+        "year": 2026
+      },
+      {
+        "category": "Technology",
+        "sales": 82409,
+        "sub_category": "Accessories",
+        "year": 2023
+      },
+      {
+        "category": "Technology",
+        "sales": 28190,
+        "sub_category": "Accessories",
+        "year": 2024
+      },
+      {
+        "category": "Technology",
+        "sales": 31503,
+        "sub_category": "Accessories",
+        "year": 2025
+      },
+      {
+        "category": "Technology",
+        "sales": 23545,
+        "sub_category": "Accessories",
+        "year": 2026
+      },
+      {
+        "category": "Technology",
+        "sales": 70039,
+        "sub_category": "Copiers",
+        "year": 2023
+      },
+      {
+        "category": "Technology",
+        "sales": 59969,
+        "sub_category": "Copiers",
+        "year": 2024
+      },
+      {
+        "category": "Technology",
+        "sales": 87745,
+        "sub_category": "Copiers",
+        "year": 2025
+      },
+      {
+        "category": "Technology",
+        "sales": 89677,
+        "sub_category": "Copiers",
+        "year": 2026
+      },
+      {
+        "category": "Technology",
+        "sales": 23570,
+        "sub_category": "Machines",
+        "year": 2023
+      },
+      {
+        "category": "Technology",
+        "sales": 60855,
+        "sub_category": "Machines",
+        "year": 2024
+      },
+      {
+        "category": "Technology",
+        "sales": 52275,
+        "sub_category": "Machines",
+        "year": 2025
+      },
+      {
+        "category": "Technology",
+        "sales": 65037,
+        "sub_category": "Machines",
+        "year": 2026
+      },
+      {
+        "category": "Technology",
+        "sales": 48892,
+        "sub_category": "Phones",
+        "year": 2023
+      },
+      {
+        "category": "Technology",
+        "sales": 66670,
+        "sub_category": "Phones",
+        "year": 2024
+      },
+      {
+        "category": "Technology",
+        "sales": 31217,
+        "sub_category": "Phones",
+        "year": 2025
+      },
+      {
+        "category": "Technology",
+        "sales": 97482,
+        "sub_category": "Phones",
+        "year": 2026
+      }
+    ]
+  },
+  "scene": {
+    "axes": [],
+    "background": "#fff",
+    "headers": [
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Furniture"
+          ]
+        },
+        "rect": {
+          "height": 179,
+          "width": 83.47000000000001,
+          "x": 8,
+          "y": 34
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Technology"
+          ]
+        },
+        "rect": {
+          "height": 179,
+          "width": 83.47000000000001,
+          "x": 8,
+          "y": 213
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Furniture",
+            "Bookcases"
+          ]
+        },
+        "rect": {
+          "height": 44.75,
+          "width": 87.37000000000002,
+          "x": 91.47000000000001,
+          "y": 34
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Furniture",
+            "Chairs"
+          ]
+        },
+        "rect": {
+          "height": 44.75,
+          "width": 87.37000000000002,
+          "x": 91.47000000000001,
+          "y": 78.75
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Furniture",
+            "Furnishings"
+          ]
+        },
+        "rect": {
+          "height": 44.75,
+          "width": 87.37000000000002,
+          "x": 91.47000000000001,
+          "y": 123.5
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Furniture",
+            "Tables"
+          ]
+        },
+        "rect": {
+          "height": 44.75,
+          "width": 87.37000000000002,
+          "x": 91.47000000000001,
+          "y": 168.25
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Technology",
+            "Accessories"
+          ]
+        },
+        "rect": {
+          "height": 44.75,
+          "width": 87.37000000000002,
+          "x": 91.47000000000001,
+          "y": 213
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Technology",
+            "Copiers"
+          ]
+        },
+        "rect": {
+          "height": 44.75,
+          "width": 87.37000000000002,
+          "x": 91.47000000000001,
+          "y": 257.75
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Technology",
+            "Machines"
+          ]
+        },
+        "rect": {
+          "height": 44.75,
+          "width": 87.37000000000002,
+          "x": 91.47000000000001,
+          "y": 302.5
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Technology",
+            "Phones"
+          ]
+        },
+        "rect": {
+          "height": 44.75,
+          "width": 87.37000000000002,
+          "x": 91.47000000000001,
+          "y": 347.25
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            2023
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 113.28999999999999,
+          "x": 178.84000000000003,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            2024
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 113.28999999999999,
+          "x": 292.13,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            2025
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 113.28999999999999,
+          "x": 405.42,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            2026
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 113.28999999999999,
+          "x": 518.71,
+          "y": 8
+        }
+      }
+    ],
+    "height": 400,
+    "legends": [],
+    "markType": "text",
+    "marks": [
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 232.17,
+          "y": 47.375
+        },
+        "color": "#c01",
+        "id": 0,
+        "key": [
+          "Furniture",
+          "Bookcases",
+          2023
+        ],
+        "keyId": "[\"Furniture\",\"Bookcases\",2023]",
+        "pane": 0,
+        "row": 0,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$34,067",
+          "type": "text",
+          "x": 280.13,
+          "y": 56.375
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$34,067"
+            }
+          ],
+          "title": "Furniture · Bookcases · 2023"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 345.46,
+          "y": 47.375
+        },
+        "color": "#c01",
+        "id": 1,
+        "key": [
+          "Furniture",
+          "Bookcases",
+          2024
+        ],
+        "keyId": "[\"Furniture\",\"Bookcases\",2024]",
+        "pane": 1,
+        "row": 1,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$76,267",
+          "type": "text",
+          "x": 393.41999999999996,
+          "y": 56.375
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$76,267"
+            }
+          ],
+          "title": "Furniture · Bookcases · 2024"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 458.75000000000006,
+          "y": 47.375
+        },
+        "color": "#c01",
+        "id": 2,
+        "key": [
+          "Furniture",
+          "Bookcases",
+          2025
+        ],
+        "keyId": "[\"Furniture\",\"Bookcases\",2025]",
+        "pane": 2,
+        "row": 2,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$47,060",
+          "type": "text",
+          "x": 506.71000000000004,
+          "y": 56.375
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$47,060"
+            }
+          ],
+          "title": "Furniture · Bookcases · 2025"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 572.04,
+          "y": 47.375
+        },
+        "color": "#c01",
+        "id": 3,
+        "key": [
+          "Furniture",
+          "Bookcases",
+          2026
+        ],
+        "keyId": "[\"Furniture\",\"Bookcases\",2026]",
+        "pane": 3,
+        "row": 3,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$82,636",
+          "type": "text",
+          "x": 620,
+          "y": 56.375
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$82,636"
+            }
+          ],
+          "title": "Furniture · Bookcases · 2026"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 232.17,
+          "y": 92.125
+        },
+        "color": "#c01",
+        "id": 4,
+        "key": [
+          "Furniture",
+          "Chairs",
+          2023
+        ],
+        "keyId": "[\"Furniture\",\"Chairs\",2023]",
+        "pane": 4,
+        "row": 4,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$72,651",
+          "type": "text",
+          "x": 280.13,
+          "y": 101.125
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$72,651"
+            }
+          ],
+          "title": "Furniture · Chairs · 2023"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 345.46,
+          "y": 92.125
+        },
+        "color": "#c01",
+        "id": 5,
+        "key": [
+          "Furniture",
+          "Chairs",
+          2024
+        ],
+        "keyId": "[\"Furniture\",\"Chairs\",2024]",
+        "pane": 5,
+        "row": 5,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$60,446",
+          "type": "text",
+          "x": 393.41999999999996,
+          "y": 101.125
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$60,446"
+            }
+          ],
+          "title": "Furniture · Chairs · 2024"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 458.75000000000006,
+          "y": 92.125
+        },
+        "color": "#c01",
+        "id": 6,
+        "key": [
+          "Furniture",
+          "Chairs",
+          2025
+        ],
+        "keyId": "[\"Furniture\",\"Chairs\",2025]",
+        "pane": 6,
+        "row": 6,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$93,688",
+          "type": "text",
+          "x": 506.71000000000004,
+          "y": 101.125
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$93,688"
+            }
+          ],
+          "title": "Furniture · Chairs · 2025"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 572.04,
+          "y": 92.125
+        },
+        "color": "#c01",
+        "id": 7,
+        "key": [
+          "Furniture",
+          "Chairs",
+          2026
+        ],
+        "keyId": "[\"Furniture\",\"Chairs\",2026]",
+        "pane": 7,
+        "row": 7,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$41,493",
+          "type": "text",
+          "x": 620,
+          "y": 101.125
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$41,493"
+            }
+          ],
+          "title": "Furniture · Chairs · 2026"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 232.17,
+          "y": 136.875
+        },
+        "color": "#c01",
+        "id": 8,
+        "key": [
+          "Furniture",
+          "Furnishings",
+          2023
+        ],
+        "keyId": "[\"Furniture\",\"Furnishings\",2023]",
+        "pane": 8,
+        "row": 8,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$65,596",
+          "type": "text",
+          "x": 280.13,
+          "y": 145.875
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$65,596"
+            }
+          ],
+          "title": "Furniture · Furnishings · 2023"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 345.46,
+          "y": 136.875
+        },
+        "color": "#c01",
+        "id": 9,
+        "key": [
+          "Furniture",
+          "Furnishings",
+          2024
+        ],
+        "keyId": "[\"Furniture\",\"Furnishings\",2024]",
+        "pane": 9,
+        "row": 9,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$25,412",
+          "type": "text",
+          "x": 393.41999999999996,
+          "y": 145.875
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$25,412"
+            }
+          ],
+          "title": "Furniture · Furnishings · 2024"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 458.75000000000006,
+          "y": 136.875
+        },
+        "color": "#c01",
+        "id": 10,
+        "key": [
+          "Furniture",
+          "Furnishings",
+          2025
+        ],
+        "keyId": "[\"Furniture\",\"Furnishings\",2025]",
+        "pane": 10,
+        "row": 10,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$66,277",
+          "type": "text",
+          "x": 506.71000000000004,
+          "y": 145.875
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$66,277"
+            }
+          ],
+          "title": "Furniture · Furnishings · 2025"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 572.04,
+          "y": 136.875
+        },
+        "color": "#c01",
+        "id": 11,
+        "key": [
+          "Furniture",
+          "Furnishings",
+          2026
+        ],
+        "keyId": "[\"Furniture\",\"Furnishings\",2026]",
+        "pane": 11,
+        "row": 11,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$26,602",
+          "type": "text",
+          "x": 620,
+          "y": 145.875
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$26,602"
+            }
+          ],
+          "title": "Furniture · Furnishings · 2026"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 232.17,
+          "y": 181.625
+        },
+        "color": "#c01",
+        "id": 12,
+        "key": [
+          "Furniture",
+          "Tables",
+          2023
+        ],
+        "keyId": "[\"Furniture\",\"Tables\",2023]",
+        "pane": 12,
+        "row": 12,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$71,251",
+          "type": "text",
+          "x": 280.13,
+          "y": 190.625
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$71,251"
+            }
+          ],
+          "title": "Furniture · Tables · 2023"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 345.46,
+          "y": 181.625
+        },
+        "color": "#c01",
+        "id": 13,
+        "key": [
+          "Furniture",
+          "Tables",
+          2024
+        ],
+        "keyId": "[\"Furniture\",\"Tables\",2024]",
+        "pane": 13,
+        "row": 13,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$39,832",
+          "type": "text",
+          "x": 393.41999999999996,
+          "y": 190.625
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$39,832"
+            }
+          ],
+          "title": "Furniture · Tables · 2024"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 458.75000000000006,
+          "y": 181.625
+        },
+        "color": "#c01",
+        "id": 14,
+        "key": [
+          "Furniture",
+          "Tables",
+          2025
+        ],
+        "keyId": "[\"Furniture\",\"Tables\",2025]",
+        "pane": 14,
+        "row": 14,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$34,449",
+          "type": "text",
+          "x": 506.71000000000004,
+          "y": 190.625
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$34,449"
+            }
+          ],
+          "title": "Furniture · Tables · 2025"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 57.16,
+          "x": 564.84,
+          "y": 181.625
+        },
+        "color": "#c01",
+        "id": 15,
+        "key": [
+          "Furniture",
+          "Tables",
+          2026
+        ],
+        "keyId": "[\"Furniture\",\"Tables\",2026]",
+        "pane": 15,
+        "row": 15,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$105,926",
+          "type": "text",
+          "x": 620,
+          "y": 190.625
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$105,926"
+            }
+          ],
+          "title": "Furniture · Tables · 2026"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 232.17,
+          "y": 226.375
+        },
+        "color": "#c01",
+        "id": 16,
+        "key": [
+          "Technology",
+          "Accessories",
+          2023
+        ],
+        "keyId": "[\"Technology\",\"Accessories\",2023]",
+        "pane": 16,
+        "row": 16,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$82,409",
+          "type": "text",
+          "x": 280.13,
+          "y": 235.375
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$82,409"
+            }
+          ],
+          "title": "Technology · Accessories · 2023"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 345.46,
+          "y": 226.375
+        },
+        "color": "#c01",
+        "id": 17,
+        "key": [
+          "Technology",
+          "Accessories",
+          2024
+        ],
+        "keyId": "[\"Technology\",\"Accessories\",2024]",
+        "pane": 17,
+        "row": 17,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$28,190",
+          "type": "text",
+          "x": 393.41999999999996,
+          "y": 235.375
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$28,190"
+            }
+          ],
+          "title": "Technology · Accessories · 2024"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 458.75000000000006,
+          "y": 226.375
+        },
+        "color": "#c01",
+        "id": 18,
+        "key": [
+          "Technology",
+          "Accessories",
+          2025
+        ],
+        "keyId": "[\"Technology\",\"Accessories\",2025]",
+        "pane": 18,
+        "row": 18,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$31,503",
+          "type": "text",
+          "x": 506.71000000000004,
+          "y": 235.375
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$31,503"
+            }
+          ],
+          "title": "Technology · Accessories · 2025"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 572.04,
+          "y": 226.375
+        },
+        "color": "#c01",
+        "id": 19,
+        "key": [
+          "Technology",
+          "Accessories",
+          2026
+        ],
+        "keyId": "[\"Technology\",\"Accessories\",2026]",
+        "pane": 19,
+        "row": 19,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$23,545",
+          "type": "text",
+          "x": 620,
+          "y": 235.375
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$23,545"
+            }
+          ],
+          "title": "Technology · Accessories · 2026"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 232.17,
+          "y": 271.125
+        },
+        "color": "#c01",
+        "id": 20,
+        "key": [
+          "Technology",
+          "Copiers",
+          2023
+        ],
+        "keyId": "[\"Technology\",\"Copiers\",2023]",
+        "pane": 20,
+        "row": 20,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$70,039",
+          "type": "text",
+          "x": 280.13,
+          "y": 280.125
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$70,039"
+            }
+          ],
+          "title": "Technology · Copiers · 2023"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 345.46,
+          "y": 271.125
+        },
+        "color": "#c01",
+        "id": 21,
+        "key": [
+          "Technology",
+          "Copiers",
+          2024
+        ],
+        "keyId": "[\"Technology\",\"Copiers\",2024]",
+        "pane": 21,
+        "row": 21,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$59,969",
+          "type": "text",
+          "x": 393.41999999999996,
+          "y": 280.125
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$59,969"
+            }
+          ],
+          "title": "Technology · Copiers · 2024"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 458.75000000000006,
+          "y": 271.125
+        },
+        "color": "#c01",
+        "id": 22,
+        "key": [
+          "Technology",
+          "Copiers",
+          2025
+        ],
+        "keyId": "[\"Technology\",\"Copiers\",2025]",
+        "pane": 22,
+        "row": 22,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$87,745",
+          "type": "text",
+          "x": 506.71000000000004,
+          "y": 280.125
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$87,745"
+            }
+          ],
+          "title": "Technology · Copiers · 2025"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 572.04,
+          "y": 271.125
+        },
+        "color": "#c01",
+        "id": 23,
+        "key": [
+          "Technology",
+          "Copiers",
+          2026
+        ],
+        "keyId": "[\"Technology\",\"Copiers\",2026]",
+        "pane": 23,
+        "row": 23,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$89,677",
+          "type": "text",
+          "x": 620,
+          "y": 280.125
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$89,677"
+            }
+          ],
+          "title": "Technology · Copiers · 2026"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 232.17,
+          "y": 315.875
+        },
+        "color": "#c01",
+        "id": 24,
+        "key": [
+          "Technology",
+          "Machines",
+          2023
+        ],
+        "keyId": "[\"Technology\",\"Machines\",2023]",
+        "pane": 24,
+        "row": 24,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$23,570",
+          "type": "text",
+          "x": 280.13,
+          "y": 324.875
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$23,570"
+            }
+          ],
+          "title": "Technology · Machines · 2023"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 345.46,
+          "y": 315.875
+        },
+        "color": "#c01",
+        "id": 25,
+        "key": [
+          "Technology",
+          "Machines",
+          2024
+        ],
+        "keyId": "[\"Technology\",\"Machines\",2024]",
+        "pane": 25,
+        "row": 25,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$60,855",
+          "type": "text",
+          "x": 393.41999999999996,
+          "y": 324.875
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$60,855"
+            }
+          ],
+          "title": "Technology · Machines · 2024"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 458.75000000000006,
+          "y": 315.875
+        },
+        "color": "#c01",
+        "id": 26,
+        "key": [
+          "Technology",
+          "Machines",
+          2025
+        ],
+        "keyId": "[\"Technology\",\"Machines\",2025]",
+        "pane": 26,
+        "row": 26,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$52,275",
+          "type": "text",
+          "x": 506.71000000000004,
+          "y": 324.875
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$52,275"
+            }
+          ],
+          "title": "Technology · Machines · 2025"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 572.04,
+          "y": 315.875
+        },
+        "color": "#c01",
+        "id": 27,
+        "key": [
+          "Technology",
+          "Machines",
+          2026
+        ],
+        "keyId": "[\"Technology\",\"Machines\",2026]",
+        "pane": 27,
+        "row": 27,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$65,037",
+          "type": "text",
+          "x": 620,
+          "y": 324.875
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$65,037"
+            }
+          ],
+          "title": "Technology · Machines · 2026"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 232.17,
+          "y": 360.625
+        },
+        "color": "#c01",
+        "id": 28,
+        "key": [
+          "Technology",
+          "Phones",
+          2023
+        ],
+        "keyId": "[\"Technology\",\"Phones\",2023]",
+        "pane": 28,
+        "row": 28,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$48,892",
+          "type": "text",
+          "x": 280.13,
+          "y": 369.625
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$48,892"
+            }
+          ],
+          "title": "Technology · Phones · 2023"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 345.46,
+          "y": 360.625
+        },
+        "color": "#c01",
+        "id": 29,
+        "key": [
+          "Technology",
+          "Phones",
+          2024
+        ],
+        "keyId": "[\"Technology\",\"Phones\",2024]",
+        "pane": 29,
+        "row": 29,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$66,670",
+          "type": "text",
+          "x": 393.41999999999996,
+          "y": 369.625
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$66,670"
+            }
+          ],
+          "title": "Technology · Phones · 2024"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 458.75000000000006,
+          "y": 360.625
+        },
+        "color": "#c01",
+        "id": 30,
+        "key": [
+          "Technology",
+          "Phones",
+          2025
+        ],
+        "keyId": "[\"Technology\",\"Phones\",2025]",
+        "pane": 30,
+        "row": 30,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$31,217",
+          "type": "text",
+          "x": 506.71000000000004,
+          "y": 369.625
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$31,217"
+            }
+          ],
+          "title": "Technology · Phones · 2025"
+        }
+      },
+      {
+        "bounds": {
+          "height": 18,
+          "width": 49.96,
+          "x": 572.04,
+          "y": 360.625
+        },
+        "color": "#c01",
+        "id": 31,
+        "key": [
+          "Technology",
+          "Phones",
+          2026
+        ],
+        "keyId": "[\"Technology\",\"Phones\",2026]",
+        "pane": 31,
+        "row": 31,
+        "shape": {
+          "align": "right",
+          "baseline": "middle",
+          "fill": "#111",
+          "font": {
+            "family": "sans",
+            "size": 12,
+            "weight": 400
+          },
+          "text": "$97,482",
+          "type": "text",
+          "x": 620,
+          "y": 369.625
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$97,482"
+            }
+          ],
+          "title": "Technology · Phones · 2026"
+        }
+      }
+    ],
+    "over": [
+      {
+        "align": "left",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 500
+        },
+        "text": "Furniture",
+        "type": "text",
+        "x": 16,
+        "y": 56.375
+      },
+      {
+        "align": "left",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 500
+        },
+        "text": "Technology",
+        "type": "text",
+        "x": 16,
+        "y": 235.375
+      },
+      {
+        "align": "left",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 500
+        },
+        "text": "Category",
+        "type": "text",
+        "x": 16,
+        "y": 21
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Bookcases",
+        "type": "text",
+        "x": 170.84000000000003,
+        "y": 56.375
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Chairs",
+        "type": "text",
+        "x": 170.84000000000003,
+        "y": 101.125
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Furnishings",
+        "type": "text",
+        "x": 170.84000000000003,
+        "y": 145.875
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Tables",
+        "type": "text",
+        "x": 170.84000000000003,
+        "y": 190.625
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Accessories",
+        "type": "text",
+        "x": 170.84000000000003,
+        "y": 235.375
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Copiers",
+        "type": "text",
+        "x": 170.84000000000003,
+        "y": 280.125
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Machines",
+        "type": "text",
+        "x": 170.84000000000003,
+        "y": 324.875
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Phones",
+        "type": "text",
+        "x": 170.84000000000003,
+        "y": 369.625
+      },
+      {
+        "align": "left",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 500
+        },
+        "text": "Sub-Category",
+        "type": "text",
+        "x": 99.47000000000001,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "2023",
+        "type": "text",
+        "x": 235.485,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "2024",
+        "type": "text",
+        "x": 348.775,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "2025",
+        "type": "text",
+        "x": 462.065,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "2026",
+        "type": "text",
+        "x": 575.355,
+        "y": 21
+      }
+    ],
+    "panes": [
+      {
+        "clip": false,
+        "index": 0,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 178.84000000000003,
+          "y": 34
+        }
+      },
+      {
+        "clip": false,
+        "index": 1,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 292.13,
+          "y": 34
+        }
+      },
+      {
+        "clip": false,
+        "index": 2,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 405.42,
+          "y": 34
+        }
+      },
+      {
+        "clip": false,
+        "index": 3,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 518.71,
+          "y": 34
+        }
+      },
+      {
+        "clip": false,
+        "index": 4,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 178.84000000000003,
+          "y": 78.75
+        }
+      },
+      {
+        "clip": false,
+        "index": 5,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 292.13,
+          "y": 78.75
+        }
+      },
+      {
+        "clip": false,
+        "index": 6,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 405.42,
+          "y": 78.75
+        }
+      },
+      {
+        "clip": false,
+        "index": 7,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 518.71,
+          "y": 78.75
+        }
+      },
+      {
+        "clip": false,
+        "index": 8,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 178.84000000000003,
+          "y": 123.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 9,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 292.13,
+          "y": 123.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 10,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 405.42,
+          "y": 123.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 11,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 518.71,
+          "y": 123.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 12,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 178.84000000000003,
+          "y": 168.25
+        }
+      },
+      {
+        "clip": false,
+        "index": 13,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 292.13,
+          "y": 168.25
+        }
+      },
+      {
+        "clip": false,
+        "index": 14,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 405.42,
+          "y": 168.25
+        }
+      },
+      {
+        "clip": false,
+        "index": 15,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 518.71,
+          "y": 168.25
+        }
+      },
+      {
+        "clip": false,
+        "index": 16,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 178.84000000000003,
+          "y": 213
+        }
+      },
+      {
+        "clip": false,
+        "index": 17,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 292.13,
+          "y": 213
+        }
+      },
+      {
+        "clip": false,
+        "index": 18,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 405.42,
+          "y": 213
+        }
+      },
+      {
+        "clip": false,
+        "index": 19,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 518.71,
+          "y": 213
+        }
+      },
+      {
+        "clip": false,
+        "index": 20,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 178.84000000000003,
+          "y": 257.75
+        }
+      },
+      {
+        "clip": false,
+        "index": 21,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 292.13,
+          "y": 257.75
+        }
+      },
+      {
+        "clip": false,
+        "index": 22,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 405.42,
+          "y": 257.75
+        }
+      },
+      {
+        "clip": false,
+        "index": 23,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 518.71,
+          "y": 257.75
+        }
+      },
+      {
+        "clip": false,
+        "index": 24,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 178.84000000000003,
+          "y": 302.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 25,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 292.13,
+          "y": 302.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 26,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 405.42,
+          "y": 302.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 27,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 518.71,
+          "y": 302.5
+        }
+      },
+      {
+        "clip": false,
+        "index": 28,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 178.84000000000003,
+          "y": 347.25
+        }
+      },
+      {
+        "clip": false,
+        "index": 29,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 292.13,
+          "y": 347.25
+        }
+      },
+      {
+        "clip": false,
+        "index": 30,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 405.42,
+          "y": 347.25
+        }
+      },
+      {
+        "clip": false,
+        "index": 31,
+        "rect": {
+          "height": 44.75,
+          "width": 113.28999999999999,
+          "x": 518.71,
+          "y": 347.25
+        }
+      }
+    ],
+    "series": [],
+    "style": {
+      "dimOpacity": 0.22,
+      "fonts": {
+        "mono": "monospace",
+        "sans": "sans-serif"
+      },
+      "hover": "#111",
+      "surface": "#fff"
+    },
+    "under": [
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 8,
+        "x2": 632,
+        "y1": 79.5,
+        "y2": 79.5
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 8,
+        "x2": 632,
+        "y1": 124.5,
+        "y2": 124.5
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 8,
+        "x2": 632,
+        "y1": 168.5,
+        "y2": 168.5
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 8,
+        "x2": 632,
+        "y1": 213.5,
+        "y2": 213.5
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 8,
+        "x2": 632,
+        "y1": 258.5,
+        "y2": 258.5
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 8,
+        "x2": 632,
+        "y1": 303.5,
+        "y2": 303.5
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 8,
+        "x2": 632,
+        "y1": 347.5,
+        "y2": 347.5
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 178.84000000000003,
+        "x2": 632,
+        "y1": 34.5,
+        "y2": 34.5
+      }
+    ],
+    "width": 640
+  },
+  "size": {
+    "height": 400,
+    "width": 640
+  },
+  "theme": "src/render/testing.ts testTheme"
+}

@@ -1,0 +1,352 @@
+{
+  "cases": [
+    {
+      "dataType": "string",
+      "diagnostics": [],
+      "formula": "IF [Sales] > 100 THEN \"big\" ELSE \"small\" END",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(IF (> [Sales] 100) \"big\" ELSE \"small\")",
+      "sql": "CASE WHEN (\"sales\" > 100) THEN 'big' ELSE 'small' END",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "string",
+      "diagnostics": [],
+      "formula": "IF [Sales] > 100 THEN \"big\" ELSEIF [Sales] > 10 THEN \"mid\" ELSE \"small\" END",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(IF (> [Sales] 100) \"big\" (> [Sales] 10) \"mid\" ELSE \"small\")",
+      "sql": "CASE WHEN (\"sales\" > 100) THEN 'big' WHEN (\"sales\" > 10) THEN 'mid' ELSE 'small' END",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "string",
+      "diagnostics": [],
+      "formula": "IF [Sales] > 100 THEN \"big\" END",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(IF (> [Sales] 100) \"big\")",
+      "sql": "CASE WHEN (\"sales\" > 100) THEN 'big' END",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "unknown",
+      "diagnostics": [
+        {
+          "from": 33,
+          "message": "All results of IF must have the same type, found string and integer.",
+          "severity": "error",
+          "to": 34
+        }
+      ],
+      "formula": "IF [Sales] > 100 THEN \"big\" ELSE 1 END",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(IF (> [Sales] 100) \"big\" ELSE 1)",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 33,
+          "message": "All results of IF must have the same type, found string and integer.",
+          "severity": "error",
+          "to": 34
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [
+        {
+          "from": 3,
+          "message": "The IF condition must be a boolean, found float.",
+          "severity": "error",
+          "to": 10
+        }
+      ],
+      "formula": "IF [Sales] THEN 1 ELSE 2 END",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(IF [Sales] 1 ELSE 2)",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 3,
+          "message": "The IF condition must be a boolean, found float.",
+          "severity": "error",
+          "to": 10
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "diagnostics": [
+        {
+          "from": 40,
+          "message": "Expected ELSEIF, ELSE or END to close IF, found the end of the calculation.",
+          "severity": "error",
+          "to": 40
+        }
+      ],
+      "formula": "IF [Sales] > 100 THEN \"big\" ELSE \"small\"",
+      "ok": false,
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "CASE [Region] WHEN \"East\" THEN 1 WHEN \"West\" THEN 2 ELSE 0 END",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "region"
+      ],
+      "sexpr": "(CASE [Region] \"East\" 1 \"West\" 2 ELSE 0)",
+      "sql": "CASE \"region\" WHEN 'East' THEN 1 WHEN 'West' THEN 2 ELSE 0 END",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [
+        {
+          "from": 38,
+          "message": "Can't compare string and integer values in CASE.",
+          "severity": "error",
+          "to": 39
+        }
+      ],
+      "formula": "CASE [Region] WHEN \"East\" THEN 1 WHEN 2 THEN 2 END",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "region"
+      ],
+      "sexpr": "(CASE [Region] \"East\" 1 2 2)",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 38,
+          "message": "Can't compare string and integer values in CASE.",
+          "severity": "error",
+          "to": 39
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "diagnostics": [
+        {
+          "from": 5,
+          "message": "Expected an expression, found 'WHEN'.",
+          "severity": "error",
+          "to": 9
+        }
+      ],
+      "formula": "CASE WHEN [Sales] > 1 THEN 1 END",
+      "ok": false,
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "string",
+      "diagnostics": [],
+      "formula": "IIF([Sales] > 100, \"big\", \"small\")",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(IIF (> [Sales] 100) \"big\" \"small\")",
+      "sql": "CASE WHEN (\"sales\" > 100) THEN 'big' WHEN NOT (\"sales\" > 100) THEN 'small' END",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "string",
+      "diagnostics": [],
+      "formula": "IIF([Sales] > 100, \"big\", \"small\", \"unknown\")",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(IIF (> [Sales] 100) \"big\" \"small\" \"unknown\")",
+      "sql": "CASE WHEN (\"sales\" > 100) THEN 'big' WHEN NOT (\"sales\" > 100) THEN 'small' ELSE 'unknown' END",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "string",
+      "diagnostics": [],
+      "formula": "IIF([Sales] > 100, \"big\", \"small\", \"unknown\")",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(IIF (> [Sales] 100) \"big\" \"small\" \"unknown\")",
+      "sql": "CASE WHEN (\"sales\" > 100) THEN 'big' WHEN NOT (\"sales\" > 100) THEN 'small' ELSE 'unknown' END",
+      "sqlDiagnostics": [],
+      "weekStart": "monday"
+    },
+    {
+      "dataType": "unknown",
+      "diagnostics": [
+        {
+          "from": 0,
+          "message": "IIF expects 3 or 4 arguments, found 2.",
+          "severity": "error",
+          "to": 25
+        }
+      ],
+      "formula": "IIF([Sales] > 100, \"big\")",
+      "level": "constant",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(IIF (> [Sales] 100) \"big\")",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "IIF expects 3 or 4 arguments, found 2.",
+          "severity": "error",
+          "to": 25
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "IFNULL([Discount], 0)",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "discount"
+      ],
+      "sexpr": "(IFNULL [Discount] 0)",
+      "sql": "coalesce(\"discount\", 0)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "ZN([Profit])",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "profit"
+      ],
+      "sexpr": "(ZN [Profit])",
+      "sql": "coalesce(\"profit\", 0)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "ISNULL([Ship Date])",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "ship_date"
+      ],
+      "sexpr": "(ISNULL [Ship Date])",
+      "sql": "(\"ship_date\" IS NULL)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "ISNULL([Ship Date])",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "ship_date"
+      ],
+      "sexpr": "(ISNULL [Ship Date])",
+      "sql": "(\"ship_date\" IS NULL)",
+      "sqlDiagnostics": [],
+      "weekStart": "monday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "[Region] IN (\"East\", \"West\")",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "region"
+      ],
+      "sexpr": "(IN [Region] \"East\" \"West\")",
+      "sql": "(\"region\" IN ('East', 'West'))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "[Quantity] IN (1, 2, 3)",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "quantity"
+      ],
+      "sexpr": "(IN [Quantity] 1 2 3)",
+      "sql": "(\"quantity\" IN (1, 2, 3))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "diagnostics": [
+        {
+          "from": 13,
+          "message": "Expected an expression, found ')'.",
+          "severity": "error",
+          "to": 14
+        }
+      ],
+      "formula": "[Region] IN ()",
+      "ok": false,
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "IF [Region] IN (\"East\") THEN 1 END",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "region"
+      ],
+      "sexpr": "(IF (IN [Region] \"East\") 1)",
+      "sql": "CASE WHEN (\"region\" IN ('East')) THEN 1 END",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    }
+  ],
+  "description": "Per formula: S-expression, data type, level, references, diagnostics with positions and the SQL. Scope: the fields and parameters of spec/valid/everything-data.dmw."
+}

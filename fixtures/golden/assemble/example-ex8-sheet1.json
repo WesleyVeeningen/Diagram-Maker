@@ -1,0 +1,217 @@
+{
+  "compile": "golden/compile/example-ex8-sheet1.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          11270.050000000001
+        ],
+        "id": "y:p2",
+        "orientation": "y",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": "Furniture"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": "Office Supplies"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 2,
+        "value": "Technology"
+      }
+    ],
+    "cols": [
+      {
+        "tuple": [
+          "Furniture"
+        ]
+      },
+      {
+        "tuple": [
+          "Office Supplies"
+        ]
+      },
+      {
+        "tuple": [
+          "Technology"
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "d0": "Furniture",
+        "d1": "Consumer",
+        "m0": 1471.5
+      },
+      {
+        "d0": "Furniture",
+        "d1": "Corporate",
+        "m0": 2071
+      },
+      {
+        "d0": "Furniture",
+        "d1": "Home Office",
+        "m0": 319.5
+      },
+      {
+        "d0": "Office Supplies",
+        "d1": "Consumer",
+        "m0": 129.70000000000002
+      },
+      {
+        "d0": "Office Supplies",
+        "d1": "Corporate",
+        "m0": 602.5
+      },
+      {
+        "d0": "Office Supplies",
+        "d1": "Home Office",
+        "m0": 121.8
+      },
+      {
+        "d0": "Office Supplies",
+        "d1": null,
+        "m0": 11.7
+      },
+      {
+        "d0": "Technology",
+        "d1": "Consumer",
+        "m0": 3120.3
+      },
+      {
+        "d0": "Technology",
+        "d1": "Corporate",
+        "m0": 4412.1
+      },
+      {
+        "d0": "Technology",
+        "d1": "Home Office",
+        "m0": 3737.65
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0,
+          1,
+          2
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 1,
+        "marks": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 2,
+        "marks": [
+          7,
+          8,
+          9
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      }
+    ],
+    "rowHeaders": [],
+    "rows": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "Furniture",
+      "d1": "Consumer",
+      "m0": 1471.5
+    },
+    {
+      "d0": "Furniture",
+      "d1": "Corporate",
+      "m0": 2071
+    },
+    {
+      "d0": "Furniture",
+      "d1": "Home Office",
+      "m0": 319.5
+    },
+    {
+      "d0": "Office Supplies",
+      "d1": "Consumer",
+      "m0": 129.70000000000002
+    },
+    {
+      "d0": "Office Supplies",
+      "d1": "Corporate",
+      "m0": 602.5
+    },
+    {
+      "d0": "Office Supplies",
+      "d1": "Home Office",
+      "m0": 121.8
+    },
+    {
+      "d0": "Office Supplies",
+      "d1": null,
+      "m0": 11.7
+    },
+    {
+      "d0": "Technology",
+      "d1": "Consumer",
+      "m0": 3120.3
+    },
+    {
+      "d0": "Technology",
+      "d1": "Corporate",
+      "m0": 4412.1
+    },
+    {
+      "d0": "Technology",
+      "d1": "Home Office",
+      "m0": 3737.65
+    }
+  ]
+}

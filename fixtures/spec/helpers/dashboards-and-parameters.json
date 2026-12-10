@@ -1,0 +1,2866 @@
+{
+  "description": "Parameters, a dashboard with an action, and what removing a sheet cleans up",
+  "start": {
+    "dashboards": [],
+    "dataSources": [],
+    "order": [],
+    "parameters": [],
+    "sheets": [],
+    "version": 1
+  },
+  "steps": [
+    {
+      "args": [
+        {
+          "connection": {
+            "embedded": false,
+            "fileName": "orders.csv",
+            "format": "csv",
+            "kind": "file"
+          },
+          "dataSourceFilters": [],
+          "extractFilters": [],
+          "fields": [
+            {
+              "column": "order_id",
+              "dataType": "string",
+              "defaultAggregation": "countd",
+              "id": "order_id",
+              "kind": "discrete",
+              "name": "Order ID",
+              "role": "dimension",
+              "source": "column"
+            },
+            {
+              "column": "order_date",
+              "dataType": "date",
+              "defaultAggregation": "max",
+              "id": "order_date",
+              "kind": "discrete",
+              "name": "Order Date",
+              "role": "dimension",
+              "source": "column"
+            },
+            {
+              "column": "ship_date",
+              "dataType": "date",
+              "defaultAggregation": "max",
+              "id": "ship_date",
+              "kind": "discrete",
+              "name": "Ship Date",
+              "role": "dimension",
+              "source": "column"
+            },
+            {
+              "column": "customer_name",
+              "dataType": "string",
+              "defaultAggregation": "countd",
+              "id": "customer_name",
+              "kind": "discrete",
+              "name": "Customer Name",
+              "role": "dimension",
+              "source": "column"
+            },
+            {
+              "column": "region",
+              "dataType": "string",
+              "defaultAggregation": "countd",
+              "id": "region",
+              "kind": "discrete",
+              "name": "Region",
+              "role": "dimension",
+              "source": "column"
+            },
+            {
+              "column": "state",
+              "dataType": "string",
+              "defaultAggregation": "countd",
+              "id": "state",
+              "kind": "discrete",
+              "name": "State",
+              "role": "dimension",
+              "source": "column"
+            },
+            {
+              "column": "city",
+              "dataType": "string",
+              "defaultAggregation": "countd",
+              "id": "city",
+              "kind": "discrete",
+              "name": "City",
+              "role": "dimension",
+              "source": "column"
+            },
+            {
+              "column": "category",
+              "dataType": "string",
+              "defaultAggregation": "countd",
+              "id": "category",
+              "kind": "discrete",
+              "name": "Category",
+              "role": "dimension",
+              "source": "column"
+            },
+            {
+              "column": "sub_category",
+              "dataType": "string",
+              "defaultAggregation": "countd",
+              "id": "sub_category",
+              "kind": "discrete",
+              "name": "Sub-Category",
+              "role": "dimension",
+              "source": "column"
+            },
+            {
+              "column": "segment",
+              "dataType": "string",
+              "defaultAggregation": "countd",
+              "id": "segment",
+              "kind": "discrete",
+              "name": "Segment",
+              "role": "dimension",
+              "source": "column"
+            },
+            {
+              "column": "product",
+              "dataType": "string",
+              "defaultAggregation": "countd",
+              "id": "product",
+              "kind": "discrete",
+              "name": "Product",
+              "role": "dimension",
+              "source": "column"
+            },
+            {
+              "column": "sales",
+              "dataType": "float",
+              "defaultAggregation": "sum",
+              "id": "sales",
+              "kind": "continuous",
+              "name": "Sales",
+              "role": "measure",
+              "source": "column"
+            },
+            {
+              "column": "quantity",
+              "dataType": "integer",
+              "defaultAggregation": "sum",
+              "id": "quantity",
+              "kind": "continuous",
+              "name": "Quantity",
+              "role": "measure",
+              "source": "column"
+            },
+            {
+              "column": "discount",
+              "dataType": "float",
+              "defaultAggregation": "avg",
+              "id": "discount",
+              "kind": "continuous",
+              "name": "Discount",
+              "role": "measure",
+              "source": "column"
+            },
+            {
+              "column": "profit",
+              "dataType": "float",
+              "defaultAggregation": "sum",
+              "id": "profit",
+              "kind": "continuous",
+              "name": "Profit",
+              "role": "measure",
+              "source": "column"
+            }
+          ],
+          "hierarchies": [],
+          "id": "orders",
+          "name": "Orders",
+          "transforms": [],
+          "weekStart": "sunday"
+        }
+      ],
+      "call": "addDataSource",
+      "workbook": {
+        "dashboards": [],
+        "dataSources": [
+          {
+            "connection": {
+              "embedded": false,
+              "fileName": "orders.csv",
+              "format": "csv",
+              "kind": "file"
+            },
+            "dataSourceFilters": [],
+            "extractFilters": [],
+            "fields": [
+              {
+                "column": "order_id",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "order_id",
+                "kind": "discrete",
+                "name": "Order ID",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "order_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "order_date",
+                "kind": "discrete",
+                "name": "Order Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "ship_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "ship_date",
+                "kind": "discrete",
+                "name": "Ship Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "customer_name",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "customer_name",
+                "kind": "discrete",
+                "name": "Customer Name",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "region",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "region",
+                "kind": "discrete",
+                "name": "Region",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "state",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "state",
+                "kind": "discrete",
+                "name": "State",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "city",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "city",
+                "kind": "discrete",
+                "name": "City",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "category",
+                "kind": "discrete",
+                "name": "Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sub_category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "sub_category",
+                "kind": "discrete",
+                "name": "Sub-Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "segment",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "segment",
+                "kind": "discrete",
+                "name": "Segment",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "product",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "product",
+                "kind": "discrete",
+                "name": "Product",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sales",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "sales",
+                "kind": "continuous",
+                "name": "Sales",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "quantity",
+                "dataType": "integer",
+                "defaultAggregation": "sum",
+                "id": "quantity",
+                "kind": "continuous",
+                "name": "Quantity",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "discount",
+                "dataType": "float",
+                "defaultAggregation": "avg",
+                "id": "discount",
+                "kind": "continuous",
+                "name": "Discount",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "profit",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "profit",
+                "kind": "continuous",
+                "name": "Profit",
+                "role": "measure",
+                "source": "column"
+              }
+            ],
+            "hierarchies": [],
+            "id": "orders",
+            "name": "Orders",
+            "transforms": [],
+            "weekStart": "sunday"
+          }
+        ],
+        "order": [],
+        "parameters": [],
+        "sheets": [],
+        "version": 1
+      }
+    },
+    {
+      "args": [
+        {
+          "dataSourceId": "orders",
+          "id": "sheet1",
+          "name": "One"
+        }
+      ],
+      "call": "addSheet",
+      "workbook": {
+        "dashboards": [],
+        "dataSources": [
+          {
+            "connection": {
+              "embedded": false,
+              "fileName": "orders.csv",
+              "format": "csv",
+              "kind": "file"
+            },
+            "dataSourceFilters": [],
+            "extractFilters": [],
+            "fields": [
+              {
+                "column": "order_id",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "order_id",
+                "kind": "discrete",
+                "name": "Order ID",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "order_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "order_date",
+                "kind": "discrete",
+                "name": "Order Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "ship_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "ship_date",
+                "kind": "discrete",
+                "name": "Ship Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "customer_name",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "customer_name",
+                "kind": "discrete",
+                "name": "Customer Name",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "region",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "region",
+                "kind": "discrete",
+                "name": "Region",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "state",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "state",
+                "kind": "discrete",
+                "name": "State",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "city",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "city",
+                "kind": "discrete",
+                "name": "City",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "category",
+                "kind": "discrete",
+                "name": "Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sub_category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "sub_category",
+                "kind": "discrete",
+                "name": "Sub-Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "segment",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "segment",
+                "kind": "discrete",
+                "name": "Segment",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "product",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "product",
+                "kind": "discrete",
+                "name": "Product",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sales",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "sales",
+                "kind": "continuous",
+                "name": "Sales",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "quantity",
+                "dataType": "integer",
+                "defaultAggregation": "sum",
+                "id": "quantity",
+                "kind": "continuous",
+                "name": "Quantity",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "discount",
+                "dataType": "float",
+                "defaultAggregation": "avg",
+                "id": "discount",
+                "kind": "continuous",
+                "name": "Discount",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "profit",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "profit",
+                "kind": "continuous",
+                "name": "Profit",
+                "role": "measure",
+                "source": "column"
+              }
+            ],
+            "hierarchies": [],
+            "id": "orders",
+            "name": "Orders",
+            "transforms": [],
+            "weekStart": "sunday"
+          }
+        ],
+        "order": [
+          "sheet1"
+        ],
+        "parameters": [],
+        "sheets": [
+          {
+            "analytics": [],
+            "columns": [],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet1",
+            "layers": [
+              {
+                "encodings": {
+                  "detail": [],
+                  "label": [],
+                  "tooltip": []
+                },
+                "id": "l1",
+                "markType": "auto"
+              }
+            ],
+            "measureValues": [],
+            "name": "One",
+            "options": {
+              "aggregateMeasures": true,
+              "showEmptyColumns": false,
+              "showEmptyRows": false,
+              "stack": "auto"
+            },
+            "pages": [],
+            "rows": [],
+            "totals": {
+              "columnGrandTotals": false,
+              "columnGrandTotalsAt": "bottom",
+              "rowGrandTotals": false,
+              "rowGrandTotalsAt": "right",
+              "using": "automatic"
+            }
+          }
+        ],
+        "version": 1
+      }
+    },
+    {
+      "args": [
+        {
+          "dataSourceId": "orders",
+          "id": "sheet2",
+          "name": "Two"
+        }
+      ],
+      "call": "addSheet",
+      "workbook": {
+        "dashboards": [],
+        "dataSources": [
+          {
+            "connection": {
+              "embedded": false,
+              "fileName": "orders.csv",
+              "format": "csv",
+              "kind": "file"
+            },
+            "dataSourceFilters": [],
+            "extractFilters": [],
+            "fields": [
+              {
+                "column": "order_id",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "order_id",
+                "kind": "discrete",
+                "name": "Order ID",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "order_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "order_date",
+                "kind": "discrete",
+                "name": "Order Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "ship_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "ship_date",
+                "kind": "discrete",
+                "name": "Ship Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "customer_name",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "customer_name",
+                "kind": "discrete",
+                "name": "Customer Name",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "region",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "region",
+                "kind": "discrete",
+                "name": "Region",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "state",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "state",
+                "kind": "discrete",
+                "name": "State",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "city",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "city",
+                "kind": "discrete",
+                "name": "City",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "category",
+                "kind": "discrete",
+                "name": "Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sub_category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "sub_category",
+                "kind": "discrete",
+                "name": "Sub-Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "segment",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "segment",
+                "kind": "discrete",
+                "name": "Segment",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "product",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "product",
+                "kind": "discrete",
+                "name": "Product",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sales",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "sales",
+                "kind": "continuous",
+                "name": "Sales",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "quantity",
+                "dataType": "integer",
+                "defaultAggregation": "sum",
+                "id": "quantity",
+                "kind": "continuous",
+                "name": "Quantity",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "discount",
+                "dataType": "float",
+                "defaultAggregation": "avg",
+                "id": "discount",
+                "kind": "continuous",
+                "name": "Discount",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "profit",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "profit",
+                "kind": "continuous",
+                "name": "Profit",
+                "role": "measure",
+                "source": "column"
+              }
+            ],
+            "hierarchies": [],
+            "id": "orders",
+            "name": "Orders",
+            "transforms": [],
+            "weekStart": "sunday"
+          }
+        ],
+        "order": [
+          "sheet1",
+          "sheet2"
+        ],
+        "parameters": [],
+        "sheets": [
+          {
+            "analytics": [],
+            "columns": [],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet1",
+            "layers": [
+              {
+                "encodings": {
+                  "detail": [],
+                  "label": [],
+                  "tooltip": []
+                },
+                "id": "l1",
+                "markType": "auto"
+              }
+            ],
+            "measureValues": [],
+            "name": "One",
+            "options": {
+              "aggregateMeasures": true,
+              "showEmptyColumns": false,
+              "showEmptyRows": false,
+              "stack": "auto"
+            },
+            "pages": [],
+            "rows": [],
+            "totals": {
+              "columnGrandTotals": false,
+              "columnGrandTotalsAt": "bottom",
+              "rowGrandTotals": false,
+              "rowGrandTotalsAt": "right",
+              "using": "automatic"
+            }
+          },
+          {
+            "analytics": [],
+            "columns": [],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet2",
+            "layers": [
+              {
+                "encodings": {
+                  "detail": [],
+                  "label": [],
+                  "tooltip": []
+                },
+                "id": "l1",
+                "markType": "auto"
+              }
+            ],
+            "measureValues": [],
+            "name": "Two",
+            "options": {
+              "aggregateMeasures": true,
+              "showEmptyColumns": false,
+              "showEmptyRows": false,
+              "stack": "auto"
+            },
+            "pages": [],
+            "rows": [],
+            "totals": {
+              "columnGrandTotals": false,
+              "columnGrandTotalsAt": "bottom",
+              "rowGrandTotals": false,
+              "rowGrandTotalsAt": "right",
+              "using": "automatic"
+            }
+          }
+        ],
+        "version": 1
+      }
+    },
+    {
+      "args": [
+        {
+          "allowed": {
+            "kind": "range",
+            "max": 20,
+            "min": 1,
+            "step": 1
+          },
+          "dataType": "integer",
+          "name": "Top N",
+          "value": 5
+        }
+      ],
+      "call": "addParameter",
+      "workbook": {
+        "dashboards": [],
+        "dataSources": [
+          {
+            "connection": {
+              "embedded": false,
+              "fileName": "orders.csv",
+              "format": "csv",
+              "kind": "file"
+            },
+            "dataSourceFilters": [],
+            "extractFilters": [],
+            "fields": [
+              {
+                "column": "order_id",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "order_id",
+                "kind": "discrete",
+                "name": "Order ID",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "order_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "order_date",
+                "kind": "discrete",
+                "name": "Order Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "ship_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "ship_date",
+                "kind": "discrete",
+                "name": "Ship Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "customer_name",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "customer_name",
+                "kind": "discrete",
+                "name": "Customer Name",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "region",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "region",
+                "kind": "discrete",
+                "name": "Region",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "state",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "state",
+                "kind": "discrete",
+                "name": "State",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "city",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "city",
+                "kind": "discrete",
+                "name": "City",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "category",
+                "kind": "discrete",
+                "name": "Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sub_category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "sub_category",
+                "kind": "discrete",
+                "name": "Sub-Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "segment",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "segment",
+                "kind": "discrete",
+                "name": "Segment",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "product",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "product",
+                "kind": "discrete",
+                "name": "Product",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sales",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "sales",
+                "kind": "continuous",
+                "name": "Sales",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "quantity",
+                "dataType": "integer",
+                "defaultAggregation": "sum",
+                "id": "quantity",
+                "kind": "continuous",
+                "name": "Quantity",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "discount",
+                "dataType": "float",
+                "defaultAggregation": "avg",
+                "id": "discount",
+                "kind": "continuous",
+                "name": "Discount",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "profit",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "profit",
+                "kind": "continuous",
+                "name": "Profit",
+                "role": "measure",
+                "source": "column"
+              }
+            ],
+            "hierarchies": [],
+            "id": "orders",
+            "name": "Orders",
+            "transforms": [],
+            "weekStart": "sunday"
+          }
+        ],
+        "order": [
+          "sheet1",
+          "sheet2"
+        ],
+        "parameters": [
+          {
+            "allowed": {
+              "kind": "range",
+              "max": 20,
+              "min": 1,
+              "step": 1
+            },
+            "dataType": "integer",
+            "id": "param1",
+            "name": "Top N",
+            "value": 5
+          }
+        ],
+        "sheets": [
+          {
+            "analytics": [],
+            "columns": [],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet1",
+            "layers": [
+              {
+                "encodings": {
+                  "detail": [],
+                  "label": [],
+                  "tooltip": []
+                },
+                "id": "l1",
+                "markType": "auto"
+              }
+            ],
+            "measureValues": [],
+            "name": "One",
+            "options": {
+              "aggregateMeasures": true,
+              "showEmptyColumns": false,
+              "showEmptyRows": false,
+              "stack": "auto"
+            },
+            "pages": [],
+            "rows": [],
+            "totals": {
+              "columnGrandTotals": false,
+              "columnGrandTotalsAt": "bottom",
+              "rowGrandTotals": false,
+              "rowGrandTotalsAt": "right",
+              "using": "automatic"
+            }
+          },
+          {
+            "analytics": [],
+            "columns": [],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet2",
+            "layers": [
+              {
+                "encodings": {
+                  "detail": [],
+                  "label": [],
+                  "tooltip": []
+                },
+                "id": "l1",
+                "markType": "auto"
+              }
+            ],
+            "measureValues": [],
+            "name": "Two",
+            "options": {
+              "aggregateMeasures": true,
+              "showEmptyColumns": false,
+              "showEmptyRows": false,
+              "stack": "auto"
+            },
+            "pages": [],
+            "rows": [],
+            "totals": {
+              "columnGrandTotals": false,
+              "columnGrandTotalsAt": "bottom",
+              "rowGrandTotals": false,
+              "rowGrandTotalsAt": "right",
+              "using": "automatic"
+            }
+          }
+        ],
+        "version": 1
+      }
+    },
+    {
+      "args": [
+        "param1",
+        7
+      ],
+      "call": "setParameterValue",
+      "workbook": {
+        "dashboards": [],
+        "dataSources": [
+          {
+            "connection": {
+              "embedded": false,
+              "fileName": "orders.csv",
+              "format": "csv",
+              "kind": "file"
+            },
+            "dataSourceFilters": [],
+            "extractFilters": [],
+            "fields": [
+              {
+                "column": "order_id",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "order_id",
+                "kind": "discrete",
+                "name": "Order ID",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "order_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "order_date",
+                "kind": "discrete",
+                "name": "Order Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "ship_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "ship_date",
+                "kind": "discrete",
+                "name": "Ship Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "customer_name",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "customer_name",
+                "kind": "discrete",
+                "name": "Customer Name",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "region",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "region",
+                "kind": "discrete",
+                "name": "Region",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "state",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "state",
+                "kind": "discrete",
+                "name": "State",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "city",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "city",
+                "kind": "discrete",
+                "name": "City",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "category",
+                "kind": "discrete",
+                "name": "Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sub_category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "sub_category",
+                "kind": "discrete",
+                "name": "Sub-Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "segment",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "segment",
+                "kind": "discrete",
+                "name": "Segment",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "product",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "product",
+                "kind": "discrete",
+                "name": "Product",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sales",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "sales",
+                "kind": "continuous",
+                "name": "Sales",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "quantity",
+                "dataType": "integer",
+                "defaultAggregation": "sum",
+                "id": "quantity",
+                "kind": "continuous",
+                "name": "Quantity",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "discount",
+                "dataType": "float",
+                "defaultAggregation": "avg",
+                "id": "discount",
+                "kind": "continuous",
+                "name": "Discount",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "profit",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "profit",
+                "kind": "continuous",
+                "name": "Profit",
+                "role": "measure",
+                "source": "column"
+              }
+            ],
+            "hierarchies": [],
+            "id": "orders",
+            "name": "Orders",
+            "transforms": [],
+            "weekStart": "sunday"
+          }
+        ],
+        "order": [
+          "sheet1",
+          "sheet2"
+        ],
+        "parameters": [
+          {
+            "allowed": {
+              "kind": "range",
+              "max": 20,
+              "min": 1,
+              "step": 1
+            },
+            "dataType": "integer",
+            "id": "param1",
+            "name": "Top N",
+            "value": 7
+          }
+        ],
+        "sheets": [
+          {
+            "analytics": [],
+            "columns": [],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet1",
+            "layers": [
+              {
+                "encodings": {
+                  "detail": [],
+                  "label": [],
+                  "tooltip": []
+                },
+                "id": "l1",
+                "markType": "auto"
+              }
+            ],
+            "measureValues": [],
+            "name": "One",
+            "options": {
+              "aggregateMeasures": true,
+              "showEmptyColumns": false,
+              "showEmptyRows": false,
+              "stack": "auto"
+            },
+            "pages": [],
+            "rows": [],
+            "totals": {
+              "columnGrandTotals": false,
+              "columnGrandTotalsAt": "bottom",
+              "rowGrandTotals": false,
+              "rowGrandTotalsAt": "right",
+              "using": "automatic"
+            }
+          },
+          {
+            "analytics": [],
+            "columns": [],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet2",
+            "layers": [
+              {
+                "encodings": {
+                  "detail": [],
+                  "label": [],
+                  "tooltip": []
+                },
+                "id": "l1",
+                "markType": "auto"
+              }
+            ],
+            "measureValues": [],
+            "name": "Two",
+            "options": {
+              "aggregateMeasures": true,
+              "showEmptyColumns": false,
+              "showEmptyRows": false,
+              "stack": "auto"
+            },
+            "pages": [],
+            "rows": [],
+            "totals": {
+              "columnGrandTotals": false,
+              "columnGrandTotalsAt": "bottom",
+              "rowGrandTotals": false,
+              "rowGrandTotalsAt": "right",
+              "using": "automatic"
+            }
+          }
+        ],
+        "version": 1
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "Overview",
+          "size": {
+            "height": 800,
+            "mode": "fixed",
+            "width": 1000
+          }
+        }
+      ],
+      "call": "addDashboard",
+      "workbook": {
+        "dashboards": [
+          {
+            "actions": [],
+            "floating": [],
+            "id": "dashboard1",
+            "name": "Overview",
+            "root": {
+              "children": [],
+              "direction": "vertical",
+              "distributeEvenly": false,
+              "id": "n1",
+              "type": "container"
+            },
+            "size": {
+              "height": 800,
+              "mode": "fixed",
+              "width": 1000
+            }
+          }
+        ],
+        "dataSources": [
+          {
+            "connection": {
+              "embedded": false,
+              "fileName": "orders.csv",
+              "format": "csv",
+              "kind": "file"
+            },
+            "dataSourceFilters": [],
+            "extractFilters": [],
+            "fields": [
+              {
+                "column": "order_id",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "order_id",
+                "kind": "discrete",
+                "name": "Order ID",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "order_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "order_date",
+                "kind": "discrete",
+                "name": "Order Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "ship_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "ship_date",
+                "kind": "discrete",
+                "name": "Ship Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "customer_name",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "customer_name",
+                "kind": "discrete",
+                "name": "Customer Name",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "region",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "region",
+                "kind": "discrete",
+                "name": "Region",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "state",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "state",
+                "kind": "discrete",
+                "name": "State",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "city",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "city",
+                "kind": "discrete",
+                "name": "City",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "category",
+                "kind": "discrete",
+                "name": "Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sub_category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "sub_category",
+                "kind": "discrete",
+                "name": "Sub-Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "segment",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "segment",
+                "kind": "discrete",
+                "name": "Segment",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "product",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "product",
+                "kind": "discrete",
+                "name": "Product",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sales",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "sales",
+                "kind": "continuous",
+                "name": "Sales",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "quantity",
+                "dataType": "integer",
+                "defaultAggregation": "sum",
+                "id": "quantity",
+                "kind": "continuous",
+                "name": "Quantity",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "discount",
+                "dataType": "float",
+                "defaultAggregation": "avg",
+                "id": "discount",
+                "kind": "continuous",
+                "name": "Discount",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "profit",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "profit",
+                "kind": "continuous",
+                "name": "Profit",
+                "role": "measure",
+                "source": "column"
+              }
+            ],
+            "hierarchies": [],
+            "id": "orders",
+            "name": "Orders",
+            "transforms": [],
+            "weekStart": "sunday"
+          }
+        ],
+        "order": [
+          "sheet1",
+          "sheet2",
+          "dashboard1"
+        ],
+        "parameters": [
+          {
+            "allowed": {
+              "kind": "range",
+              "max": 20,
+              "min": 1,
+              "step": 1
+            },
+            "dataType": "integer",
+            "id": "param1",
+            "name": "Top N",
+            "value": 7
+          }
+        ],
+        "sheets": [
+          {
+            "analytics": [],
+            "columns": [],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet1",
+            "layers": [
+              {
+                "encodings": {
+                  "detail": [],
+                  "label": [],
+                  "tooltip": []
+                },
+                "id": "l1",
+                "markType": "auto"
+              }
+            ],
+            "measureValues": [],
+            "name": "One",
+            "options": {
+              "aggregateMeasures": true,
+              "showEmptyColumns": false,
+              "showEmptyRows": false,
+              "stack": "auto"
+            },
+            "pages": [],
+            "rows": [],
+            "totals": {
+              "columnGrandTotals": false,
+              "columnGrandTotalsAt": "bottom",
+              "rowGrandTotals": false,
+              "rowGrandTotalsAt": "right",
+              "using": "automatic"
+            }
+          },
+          {
+            "analytics": [],
+            "columns": [],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet2",
+            "layers": [
+              {
+                "encodings": {
+                  "detail": [],
+                  "label": [],
+                  "tooltip": []
+                },
+                "id": "l1",
+                "markType": "auto"
+              }
+            ],
+            "measureValues": [],
+            "name": "Two",
+            "options": {
+              "aggregateMeasures": true,
+              "showEmptyColumns": false,
+              "showEmptyRows": false,
+              "stack": "auto"
+            },
+            "pages": [],
+            "rows": [],
+            "totals": {
+              "columnGrandTotals": false,
+              "columnGrandTotalsAt": "bottom",
+              "rowGrandTotals": false,
+              "rowGrandTotalsAt": "right",
+              "using": "automatic"
+            }
+          }
+        ],
+        "version": 1
+      }
+    },
+    {
+      "args": [
+        "dashboard1",
+        {
+          "fields": {
+            "mode": "all"
+          },
+          "kind": "filter",
+          "name": "Filter two",
+          "onClear": "showAll",
+          "runOn": "select",
+          "singleSelectOnly": false,
+          "sources": [
+            "sheet1"
+          ],
+          "targets": [
+            "sheet2"
+          ]
+        }
+      ],
+      "call": "addAction",
+      "workbook": {
+        "dashboards": [
+          {
+            "actions": [
+              {
+                "fields": {
+                  "mode": "all"
+                },
+                "id": "action1",
+                "kind": "filter",
+                "name": "Filter two",
+                "onClear": "showAll",
+                "runOn": "select",
+                "singleSelectOnly": false,
+                "sources": [
+                  "sheet1"
+                ],
+                "targets": [
+                  "sheet2"
+                ]
+              }
+            ],
+            "floating": [],
+            "id": "dashboard1",
+            "name": "Overview",
+            "root": {
+              "children": [],
+              "direction": "vertical",
+              "distributeEvenly": false,
+              "id": "n1",
+              "type": "container"
+            },
+            "size": {
+              "height": 800,
+              "mode": "fixed",
+              "width": 1000
+            }
+          }
+        ],
+        "dataSources": [
+          {
+            "connection": {
+              "embedded": false,
+              "fileName": "orders.csv",
+              "format": "csv",
+              "kind": "file"
+            },
+            "dataSourceFilters": [],
+            "extractFilters": [],
+            "fields": [
+              {
+                "column": "order_id",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "order_id",
+                "kind": "discrete",
+                "name": "Order ID",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "order_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "order_date",
+                "kind": "discrete",
+                "name": "Order Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "ship_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "ship_date",
+                "kind": "discrete",
+                "name": "Ship Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "customer_name",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "customer_name",
+                "kind": "discrete",
+                "name": "Customer Name",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "region",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "region",
+                "kind": "discrete",
+                "name": "Region",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "state",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "state",
+                "kind": "discrete",
+                "name": "State",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "city",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "city",
+                "kind": "discrete",
+                "name": "City",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "category",
+                "kind": "discrete",
+                "name": "Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sub_category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "sub_category",
+                "kind": "discrete",
+                "name": "Sub-Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "segment",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "segment",
+                "kind": "discrete",
+                "name": "Segment",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "product",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "product",
+                "kind": "discrete",
+                "name": "Product",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sales",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "sales",
+                "kind": "continuous",
+                "name": "Sales",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "quantity",
+                "dataType": "integer",
+                "defaultAggregation": "sum",
+                "id": "quantity",
+                "kind": "continuous",
+                "name": "Quantity",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "discount",
+                "dataType": "float",
+                "defaultAggregation": "avg",
+                "id": "discount",
+                "kind": "continuous",
+                "name": "Discount",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "profit",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "profit",
+                "kind": "continuous",
+                "name": "Profit",
+                "role": "measure",
+                "source": "column"
+              }
+            ],
+            "hierarchies": [],
+            "id": "orders",
+            "name": "Orders",
+            "transforms": [],
+            "weekStart": "sunday"
+          }
+        ],
+        "order": [
+          "sheet1",
+          "sheet2",
+          "dashboard1"
+        ],
+        "parameters": [
+          {
+            "allowed": {
+              "kind": "range",
+              "max": 20,
+              "min": 1,
+              "step": 1
+            },
+            "dataType": "integer",
+            "id": "param1",
+            "name": "Top N",
+            "value": 7
+          }
+        ],
+        "sheets": [
+          {
+            "analytics": [],
+            "columns": [],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet1",
+            "layers": [
+              {
+                "encodings": {
+                  "detail": [],
+                  "label": [],
+                  "tooltip": []
+                },
+                "id": "l1",
+                "markType": "auto"
+              }
+            ],
+            "measureValues": [],
+            "name": "One",
+            "options": {
+              "aggregateMeasures": true,
+              "showEmptyColumns": false,
+              "showEmptyRows": false,
+              "stack": "auto"
+            },
+            "pages": [],
+            "rows": [],
+            "totals": {
+              "columnGrandTotals": false,
+              "columnGrandTotalsAt": "bottom",
+              "rowGrandTotals": false,
+              "rowGrandTotalsAt": "right",
+              "using": "automatic"
+            }
+          },
+          {
+            "analytics": [],
+            "columns": [],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet2",
+            "layers": [
+              {
+                "encodings": {
+                  "detail": [],
+                  "label": [],
+                  "tooltip": []
+                },
+                "id": "l1",
+                "markType": "auto"
+              }
+            ],
+            "measureValues": [],
+            "name": "Two",
+            "options": {
+              "aggregateMeasures": true,
+              "showEmptyColumns": false,
+              "showEmptyRows": false,
+              "stack": "auto"
+            },
+            "pages": [],
+            "rows": [],
+            "totals": {
+              "columnGrandTotals": false,
+              "columnGrandTotalsAt": "bottom",
+              "rowGrandTotals": false,
+              "rowGrandTotalsAt": "right",
+              "using": "automatic"
+            }
+          }
+        ],
+        "version": 1
+      }
+    },
+    {
+      "args": [
+        "dashboard1",
+        "action1"
+      ],
+      "call": "removeAction",
+      "workbook": {
+        "dashboards": [
+          {
+            "actions": [],
+            "floating": [],
+            "id": "dashboard1",
+            "name": "Overview",
+            "root": {
+              "children": [],
+              "direction": "vertical",
+              "distributeEvenly": false,
+              "id": "n1",
+              "type": "container"
+            },
+            "size": {
+              "height": 800,
+              "mode": "fixed",
+              "width": 1000
+            }
+          }
+        ],
+        "dataSources": [
+          {
+            "connection": {
+              "embedded": false,
+              "fileName": "orders.csv",
+              "format": "csv",
+              "kind": "file"
+            },
+            "dataSourceFilters": [],
+            "extractFilters": [],
+            "fields": [
+              {
+                "column": "order_id",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "order_id",
+                "kind": "discrete",
+                "name": "Order ID",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "order_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "order_date",
+                "kind": "discrete",
+                "name": "Order Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "ship_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "ship_date",
+                "kind": "discrete",
+                "name": "Ship Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "customer_name",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "customer_name",
+                "kind": "discrete",
+                "name": "Customer Name",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "region",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "region",
+                "kind": "discrete",
+                "name": "Region",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "state",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "state",
+                "kind": "discrete",
+                "name": "State",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "city",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "city",
+                "kind": "discrete",
+                "name": "City",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "category",
+                "kind": "discrete",
+                "name": "Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sub_category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "sub_category",
+                "kind": "discrete",
+                "name": "Sub-Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "segment",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "segment",
+                "kind": "discrete",
+                "name": "Segment",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "product",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "product",
+                "kind": "discrete",
+                "name": "Product",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sales",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "sales",
+                "kind": "continuous",
+                "name": "Sales",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "quantity",
+                "dataType": "integer",
+                "defaultAggregation": "sum",
+                "id": "quantity",
+                "kind": "continuous",
+                "name": "Quantity",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "discount",
+                "dataType": "float",
+                "defaultAggregation": "avg",
+                "id": "discount",
+                "kind": "continuous",
+                "name": "Discount",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "profit",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "profit",
+                "kind": "continuous",
+                "name": "Profit",
+                "role": "measure",
+                "source": "column"
+              }
+            ],
+            "hierarchies": [],
+            "id": "orders",
+            "name": "Orders",
+            "transforms": [],
+            "weekStart": "sunday"
+          }
+        ],
+        "order": [
+          "sheet1",
+          "sheet2",
+          "dashboard1"
+        ],
+        "parameters": [
+          {
+            "allowed": {
+              "kind": "range",
+              "max": 20,
+              "min": 1,
+              "step": 1
+            },
+            "dataType": "integer",
+            "id": "param1",
+            "name": "Top N",
+            "value": 7
+          }
+        ],
+        "sheets": [
+          {
+            "analytics": [],
+            "columns": [],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet1",
+            "layers": [
+              {
+                "encodings": {
+                  "detail": [],
+                  "label": [],
+                  "tooltip": []
+                },
+                "id": "l1",
+                "markType": "auto"
+              }
+            ],
+            "measureValues": [],
+            "name": "One",
+            "options": {
+              "aggregateMeasures": true,
+              "showEmptyColumns": false,
+              "showEmptyRows": false,
+              "stack": "auto"
+            },
+            "pages": [],
+            "rows": [],
+            "totals": {
+              "columnGrandTotals": false,
+              "columnGrandTotalsAt": "bottom",
+              "rowGrandTotals": false,
+              "rowGrandTotalsAt": "right",
+              "using": "automatic"
+            }
+          },
+          {
+            "analytics": [],
+            "columns": [],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet2",
+            "layers": [
+              {
+                "encodings": {
+                  "detail": [],
+                  "label": [],
+                  "tooltip": []
+                },
+                "id": "l1",
+                "markType": "auto"
+              }
+            ],
+            "measureValues": [],
+            "name": "Two",
+            "options": {
+              "aggregateMeasures": true,
+              "showEmptyColumns": false,
+              "showEmptyRows": false,
+              "stack": "auto"
+            },
+            "pages": [],
+            "rows": [],
+            "totals": {
+              "columnGrandTotals": false,
+              "columnGrandTotalsAt": "bottom",
+              "rowGrandTotals": false,
+              "rowGrandTotalsAt": "right",
+              "using": "automatic"
+            }
+          }
+        ],
+        "version": 1
+      }
+    },
+    {
+      "args": [
+        "dashboard1",
+        {
+          "id": "go",
+          "kind": "goToSheet",
+          "name": "Go",
+          "runOn": "menu",
+          "sources": [
+            "sheet1"
+          ],
+          "target": "sheet2"
+        }
+      ],
+      "call": "addAction",
+      "workbook": {
+        "dashboards": [
+          {
+            "actions": [
+              {
+                "id": "go",
+                "kind": "goToSheet",
+                "name": "Go",
+                "runOn": "menu",
+                "sources": [
+                  "sheet1"
+                ],
+                "target": "sheet2"
+              }
+            ],
+            "floating": [],
+            "id": "dashboard1",
+            "name": "Overview",
+            "root": {
+              "children": [],
+              "direction": "vertical",
+              "distributeEvenly": false,
+              "id": "n1",
+              "type": "container"
+            },
+            "size": {
+              "height": 800,
+              "mode": "fixed",
+              "width": 1000
+            }
+          }
+        ],
+        "dataSources": [
+          {
+            "connection": {
+              "embedded": false,
+              "fileName": "orders.csv",
+              "format": "csv",
+              "kind": "file"
+            },
+            "dataSourceFilters": [],
+            "extractFilters": [],
+            "fields": [
+              {
+                "column": "order_id",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "order_id",
+                "kind": "discrete",
+                "name": "Order ID",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "order_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "order_date",
+                "kind": "discrete",
+                "name": "Order Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "ship_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "ship_date",
+                "kind": "discrete",
+                "name": "Ship Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "customer_name",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "customer_name",
+                "kind": "discrete",
+                "name": "Customer Name",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "region",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "region",
+                "kind": "discrete",
+                "name": "Region",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "state",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "state",
+                "kind": "discrete",
+                "name": "State",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "city",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "city",
+                "kind": "discrete",
+                "name": "City",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "category",
+                "kind": "discrete",
+                "name": "Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sub_category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "sub_category",
+                "kind": "discrete",
+                "name": "Sub-Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "segment",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "segment",
+                "kind": "discrete",
+                "name": "Segment",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "product",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "product",
+                "kind": "discrete",
+                "name": "Product",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sales",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "sales",
+                "kind": "continuous",
+                "name": "Sales",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "quantity",
+                "dataType": "integer",
+                "defaultAggregation": "sum",
+                "id": "quantity",
+                "kind": "continuous",
+                "name": "Quantity",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "discount",
+                "dataType": "float",
+                "defaultAggregation": "avg",
+                "id": "discount",
+                "kind": "continuous",
+                "name": "Discount",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "profit",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "profit",
+                "kind": "continuous",
+                "name": "Profit",
+                "role": "measure",
+                "source": "column"
+              }
+            ],
+            "hierarchies": [],
+            "id": "orders",
+            "name": "Orders",
+            "transforms": [],
+            "weekStart": "sunday"
+          }
+        ],
+        "order": [
+          "sheet1",
+          "sheet2",
+          "dashboard1"
+        ],
+        "parameters": [
+          {
+            "allowed": {
+              "kind": "range",
+              "max": 20,
+              "min": 1,
+              "step": 1
+            },
+            "dataType": "integer",
+            "id": "param1",
+            "name": "Top N",
+            "value": 7
+          }
+        ],
+        "sheets": [
+          {
+            "analytics": [],
+            "columns": [],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet1",
+            "layers": [
+              {
+                "encodings": {
+                  "detail": [],
+                  "label": [],
+                  "tooltip": []
+                },
+                "id": "l1",
+                "markType": "auto"
+              }
+            ],
+            "measureValues": [],
+            "name": "One",
+            "options": {
+              "aggregateMeasures": true,
+              "showEmptyColumns": false,
+              "showEmptyRows": false,
+              "stack": "auto"
+            },
+            "pages": [],
+            "rows": [],
+            "totals": {
+              "columnGrandTotals": false,
+              "columnGrandTotalsAt": "bottom",
+              "rowGrandTotals": false,
+              "rowGrandTotalsAt": "right",
+              "using": "automatic"
+            }
+          },
+          {
+            "analytics": [],
+            "columns": [],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet2",
+            "layers": [
+              {
+                "encodings": {
+                  "detail": [],
+                  "label": [],
+                  "tooltip": []
+                },
+                "id": "l1",
+                "markType": "auto"
+              }
+            ],
+            "measureValues": [],
+            "name": "Two",
+            "options": {
+              "aggregateMeasures": true,
+              "showEmptyColumns": false,
+              "showEmptyRows": false,
+              "stack": "auto"
+            },
+            "pages": [],
+            "rows": [],
+            "totals": {
+              "columnGrandTotals": false,
+              "columnGrandTotalsAt": "bottom",
+              "rowGrandTotals": false,
+              "rowGrandTotalsAt": "right",
+              "using": "automatic"
+            }
+          }
+        ],
+        "version": 1
+      }
+    },
+    {
+      "args": [
+        "sheet2"
+      ],
+      "call": "removeSheet",
+      "workbook": {
+        "dashboards": [
+          {
+            "actions": [],
+            "floating": [],
+            "id": "dashboard1",
+            "name": "Overview",
+            "root": {
+              "children": [],
+              "direction": "vertical",
+              "distributeEvenly": false,
+              "id": "n1",
+              "type": "container"
+            },
+            "size": {
+              "height": 800,
+              "mode": "fixed",
+              "width": 1000
+            }
+          }
+        ],
+        "dataSources": [
+          {
+            "connection": {
+              "embedded": false,
+              "fileName": "orders.csv",
+              "format": "csv",
+              "kind": "file"
+            },
+            "dataSourceFilters": [],
+            "extractFilters": [],
+            "fields": [
+              {
+                "column": "order_id",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "order_id",
+                "kind": "discrete",
+                "name": "Order ID",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "order_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "order_date",
+                "kind": "discrete",
+                "name": "Order Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "ship_date",
+                "dataType": "date",
+                "defaultAggregation": "max",
+                "id": "ship_date",
+                "kind": "discrete",
+                "name": "Ship Date",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "customer_name",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "customer_name",
+                "kind": "discrete",
+                "name": "Customer Name",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "region",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "region",
+                "kind": "discrete",
+                "name": "Region",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "state",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "state",
+                "kind": "discrete",
+                "name": "State",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "city",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "city",
+                "kind": "discrete",
+                "name": "City",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "category",
+                "kind": "discrete",
+                "name": "Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sub_category",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "sub_category",
+                "kind": "discrete",
+                "name": "Sub-Category",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "segment",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "segment",
+                "kind": "discrete",
+                "name": "Segment",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "product",
+                "dataType": "string",
+                "defaultAggregation": "countd",
+                "id": "product",
+                "kind": "discrete",
+                "name": "Product",
+                "role": "dimension",
+                "source": "column"
+              },
+              {
+                "column": "sales",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "sales",
+                "kind": "continuous",
+                "name": "Sales",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "quantity",
+                "dataType": "integer",
+                "defaultAggregation": "sum",
+                "id": "quantity",
+                "kind": "continuous",
+                "name": "Quantity",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "discount",
+                "dataType": "float",
+                "defaultAggregation": "avg",
+                "id": "discount",
+                "kind": "continuous",
+                "name": "Discount",
+                "role": "measure",
+                "source": "column"
+              },
+              {
+                "column": "profit",
+                "dataType": "float",
+                "defaultAggregation": "sum",
+                "id": "profit",
+                "kind": "continuous",
+                "name": "Profit",
+                "role": "measure",
+                "source": "column"
+              }
+            ],
+            "hierarchies": [],
+            "id": "orders",
+            "name": "Orders",
+            "transforms": [],
+            "weekStart": "sunday"
+          }
+        ],
+        "order": [
+          "sheet1",
+          "dashboard1"
+        ],
+        "parameters": [
+          {
+            "allowed": {
+              "kind": "range",
+              "max": 20,
+              "min": 1,
+              "step": 1
+            },
+            "dataType": "integer",
+            "id": "param1",
+            "name": "Top N",
+            "value": 7
+          }
+        ],
+        "sheets": [
+          {
+            "analytics": [],
+            "columns": [],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet1",
+            "layers": [
+              {
+                "encodings": {
+                  "detail": [],
+                  "label": [],
+                  "tooltip": []
+                },
+                "id": "l1",
+                "markType": "auto"
+              }
+            ],
+            "measureValues": [],
+            "name": "One",
+            "options": {
+              "aggregateMeasures": true,
+              "showEmptyColumns": false,
+              "showEmptyRows": false,
+              "stack": "auto"
+            },
+            "pages": [],
+            "rows": [],
+            "totals": {
+              "columnGrandTotals": false,
+              "columnGrandTotalsAt": "bottom",
+              "rowGrandTotals": false,
+              "rowGrandTotalsAt": "right",
+              "using": "automatic"
+            }
+          }
+        ],
+        "version": 1
+      }
+    }
+  ]
+}

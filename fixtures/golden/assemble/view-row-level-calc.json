@@ -1,0 +1,134 @@
+{
+  "compile": "golden/compile/view-row-level-calc.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          15092.25
+        ],
+        "id": "x:p2",
+        "orientation": "x",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [],
+    "cols": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "marks": [
+      {
+        "d0": "big",
+        "m0": 15092.25
+      },
+      {
+        "d0": "mid",
+        "m0": 793.5
+      },
+      {
+        "d0": "small",
+        "m0": 112.00000000000001
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          1
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          2
+        ],
+        "row": 2,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      }
+    ],
+    "rowHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": "big"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": "mid"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 2,
+        "value": "small"
+      }
+    ],
+    "rows": [
+      {
+        "tuple": [
+          "big"
+        ]
+      },
+      {
+        "tuple": [
+          "mid"
+        ]
+      },
+      {
+        "tuple": [
+          "small"
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "big",
+      "m0": 15092.25
+    },
+    {
+      "d0": "mid",
+      "m0": 793.5
+    },
+    {
+      "d0": "small",
+      "m0": 112.00000000000001
+    }
+  ]
+}

@@ -1,0 +1,3958 @@
+{
+  "description": "Quick table calcs on fixed marks. `calc` is what compile() plans; evaluateTableCalc writes `out`.",
+  "orderedBy": "month ascending",
+  "results": {
+    "difference-first": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "left": {
+            "args": [
+              {
+                "column": "sales",
+                "op": "column"
+              }
+            ],
+            "fn": "ZN",
+            "op": "call"
+          },
+          "op": "binary",
+          "operator": "-",
+          "right": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "column": "sales",
+                    "op": "column"
+                  }
+                ],
+                "fn": "ZN",
+                "op": "call"
+              },
+              {
+                "args": [],
+                "fn": "FIRST",
+                "op": "call"
+              }
+            ],
+            "fn": "LOOKUP",
+            "op": "call"
+          }
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 0,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 150,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 150,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": -100,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": -60,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": -90,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": -10,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": -39.5,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "relativeTo": "first",
+        "type": "difference"
+      }
+    },
+    "difference-first-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "left": {
+            "args": [
+              {
+                "column": "sales",
+                "op": "column"
+              }
+            ],
+            "fn": "ZN",
+            "op": "call"
+          },
+          "op": "binary",
+          "operator": "-",
+          "right": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "column": "sales",
+                    "op": "column"
+                  }
+                ],
+                "fn": "ZN",
+                "op": "call"
+              },
+              {
+                "args": [],
+                "fn": "FIRST",
+                "op": "call"
+              }
+            ],
+            "fn": "LOOKUP",
+            "op": "call"
+          }
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 0,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 150,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 150,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": -100,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 0,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": -30,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 50,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 20.5,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "relativeTo": "first",
+        "type": "difference"
+      }
+    },
+    "difference-last": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "left": {
+            "args": [
+              {
+                "column": "sales",
+                "op": "column"
+              }
+            ],
+            "fn": "ZN",
+            "op": "call"
+          },
+          "op": "binary",
+          "operator": "-",
+          "right": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "column": "sales",
+                    "op": "column"
+                  }
+                ],
+                "fn": "ZN",
+                "op": "call"
+              },
+              {
+                "args": [],
+                "fn": "LAST",
+                "op": "call"
+              }
+            ],
+            "fn": "LOOKUP",
+            "op": "call"
+          }
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 39.5,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 189.5,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 189.5,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": -60.5,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": -20.5,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": -50.5,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 29.5,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 0,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "relativeTo": "last",
+        "type": "difference"
+      }
+    },
+    "difference-last-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "left": {
+            "args": [
+              {
+                "column": "sales",
+                "op": "column"
+              }
+            ],
+            "fn": "ZN",
+            "op": "call"
+          },
+          "op": "binary",
+          "operator": "-",
+          "right": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "column": "sales",
+                    "op": "column"
+                  }
+                ],
+                "fn": "ZN",
+                "op": "call"
+              },
+              {
+                "args": [],
+                "fn": "LAST",
+                "op": "call"
+              }
+            ],
+            "fn": "LOOKUP",
+            "op": "call"
+          }
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 100,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 250,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 250,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 0,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": -20.5,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": -50.5,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 29.5,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 0,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "relativeTo": "last",
+        "type": "difference"
+      }
+    },
+    "difference-next": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "left": {
+            "args": [
+              {
+                "column": "sales",
+                "op": "column"
+              }
+            ],
+            "fn": "ZN",
+            "op": "call"
+          },
+          "op": "binary",
+          "operator": "-",
+          "right": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "column": "sales",
+                    "op": "column"
+                  }
+                ],
+                "fn": "ZN",
+                "op": "call"
+              },
+              {
+                "op": "value",
+                "value": 1
+              }
+            ],
+            "fn": "LOOKUP",
+            "op": "call"
+          }
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 60,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 240,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 160,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": -60.5,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": -210,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": -240,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 90,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "relativeTo": "next",
+        "type": "difference"
+      }
+    },
+    "difference-next-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "left": {
+            "args": [
+              {
+                "column": "sales",
+                "op": "column"
+              }
+            ],
+            "fn": "ZN",
+            "op": "call"
+          },
+          "op": "binary",
+          "operator": "-",
+          "right": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "column": "sales",
+                    "op": "column"
+                  }
+                ],
+                "fn": "ZN",
+                "op": "call"
+              },
+              {
+                "op": "value",
+                "value": 1
+              }
+            ],
+            "fn": "LOOKUP",
+            "op": "call"
+          }
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": -150,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 0,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 250,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 30,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": -80,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 29.5,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "relativeTo": "next",
+        "type": "difference"
+      }
+    },
+    "difference-previous": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "left": {
+            "args": [
+              {
+                "column": "sales",
+                "op": "column"
+              }
+            ],
+            "fn": "ZN",
+            "op": "call"
+          },
+          "op": "binary",
+          "operator": "-",
+          "right": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "column": "sales",
+                    "op": "column"
+                  }
+                ],
+                "fn": "ZN",
+                "op": "call"
+              },
+              {
+                "op": "value",
+                "value": -1
+              }
+            ],
+            "fn": "LOOKUP",
+            "op": "call"
+          }
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": null,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 210,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 240,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": -90,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": -60,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": -240,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": -160,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 60.5,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "relativeTo": "previous",
+        "type": "difference"
+      }
+    },
+    "difference-previous-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "left": {
+            "args": [
+              {
+                "column": "sales",
+                "op": "column"
+              }
+            ],
+            "fn": "ZN",
+            "op": "call"
+          },
+          "op": "binary",
+          "operator": "-",
+          "right": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "column": "sales",
+                    "op": "column"
+                  }
+                ],
+                "fn": "ZN",
+                "op": "call"
+              },
+              {
+                "op": "value",
+                "value": -1
+              }
+            ],
+            "fn": "LOOKUP",
+            "op": "call"
+          }
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": null,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 150,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 0,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": -250,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": null,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": -30,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 80,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": -29.5,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "relativeTo": "previous",
+        "type": "difference"
+      }
+    },
+    "moving-avg-trailing": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": -2
+            },
+            {
+              "op": "value",
+              "value": 0
+            }
+          ],
+          "fn": "WINDOW_AVG",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 100,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 130,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 170,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 170,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 70,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 100,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 116.66666666666667,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 75.25,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "aggregation": "avg",
+        "includeCurrent": true,
+        "next": 0,
+        "previous": 2,
+        "type": "movingCalc"
+      }
+    },
+    "moving-avg-trailing-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": -2
+            },
+            {
+              "op": "value",
+              "value": 0
+            }
+          ],
+          "fn": "WINDOW_AVG",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 100,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 175,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 200,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 250,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 40,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 25,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 46.666666666666664,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 53.5,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "aggregation": "avg",
+        "includeCurrent": true,
+        "next": 0,
+        "previous": 2,
+        "type": "movingCalc"
+      }
+    },
+    "moving-max-excluding-current": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "column": "sales",
+                      "op": "column"
+                    },
+                    {
+                      "op": "value",
+                      "value": -1
+                    },
+                    {
+                      "op": "value",
+                      "value": -1
+                    }
+                  ],
+                  "fn": "WINDOW_MAX",
+                  "op": "call"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "column": "sales",
+                          "op": "column"
+                        },
+                        {
+                          "op": "value",
+                          "value": 1
+                        },
+                        {
+                          "op": "value",
+                          "value": 1
+                        }
+                      ],
+                      "fn": "WINDOW_MAX",
+                      "op": "call"
+                    },
+                    {
+                      "args": [
+                        {
+                          "column": "sales",
+                          "op": "column"
+                        },
+                        {
+                          "op": "value",
+                          "value": -1
+                        },
+                        {
+                          "op": "value",
+                          "value": -1
+                        }
+                      ],
+                      "fn": "WINDOW_MAX",
+                      "op": "call"
+                    }
+                  ],
+                  "fn": "IFNULL",
+                  "op": "call"
+                }
+              ],
+              "fn": "MAX",
+              "op": "call"
+            },
+            {
+              "args": [
+                {
+                  "column": "sales",
+                  "op": "column"
+                },
+                {
+                  "op": "value",
+                  "value": 1
+                },
+                {
+                  "op": "value",
+                  "value": 1
+                }
+              ],
+              "fn": "WINDOW_MAX",
+              "op": "call"
+            }
+          ],
+          "fn": "IFNULL",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 40,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 40,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 90,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 90,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 250,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 250,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 250,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "aggregation": "max",
+        "includeCurrent": false,
+        "next": 1,
+        "previous": 1,
+        "type": "movingCalc"
+      }
+    },
+    "moving-max-excluding-current-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "column": "sales",
+                      "op": "column"
+                    },
+                    {
+                      "op": "value",
+                      "value": -1
+                    },
+                    {
+                      "op": "value",
+                      "value": -1
+                    }
+                  ],
+                  "fn": "WINDOW_MAX",
+                  "op": "call"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "column": "sales",
+                          "op": "column"
+                        },
+                        {
+                          "op": "value",
+                          "value": 1
+                        },
+                        {
+                          "op": "value",
+                          "value": 1
+                        }
+                      ],
+                      "fn": "WINDOW_MAX",
+                      "op": "call"
+                    },
+                    {
+                      "args": [
+                        {
+                          "column": "sales",
+                          "op": "column"
+                        },
+                        {
+                          "op": "value",
+                          "value": -1
+                        },
+                        {
+                          "op": "value",
+                          "value": -1
+                        }
+                      ],
+                      "fn": "WINDOW_MAX",
+                      "op": "call"
+                    }
+                  ],
+                  "fn": "IFNULL",
+                  "op": "call"
+                }
+              ],
+              "fn": "MAX",
+              "op": "call"
+            },
+            {
+              "args": [
+                {
+                  "column": "sales",
+                  "op": "column"
+                },
+                {
+                  "op": "value",
+                  "value": 1
+                },
+                {
+                  "op": "value",
+                  "value": 1
+                }
+              ],
+              "fn": "WINDOW_MAX",
+              "op": "call"
+            }
+          ],
+          "fn": "IFNULL",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 250,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 250,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 250,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 250,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 10,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 90,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 60.5,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 90,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "aggregation": "max",
+        "includeCurrent": false,
+        "next": 1,
+        "previous": 1,
+        "type": "movingCalc"
+      }
+    },
+    "moving-min": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": -3
+            },
+            {
+              "op": "value",
+              "value": 3
+            }
+          ],
+          "fn": "WINDOW_MIN",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 10,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 10,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 10,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 10,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 10,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 10,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 10,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 60.5,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "aggregation": "min",
+        "includeCurrent": true,
+        "next": 3,
+        "previous": 3,
+        "type": "movingCalc"
+      }
+    },
+    "moving-min-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": -3
+            },
+            {
+              "op": "value",
+              "value": 3
+            }
+          ],
+          "fn": "WINDOW_MIN",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 100,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 100,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 100,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 100,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 10,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 10,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 10,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 10,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "aggregation": "min",
+        "includeCurrent": true,
+        "next": 3,
+        "previous": 3,
+        "type": "movingCalc"
+      }
+    },
+    "moving-sum": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": -1
+            },
+            {
+              "op": "value",
+              "value": 1
+            }
+          ],
+          "fn": "WINDOW_SUM",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 140,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 300,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 350,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 150.5,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 390,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 510,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 340,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 60.5,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "aggregation": "sum",
+        "includeCurrent": true,
+        "next": 1,
+        "previous": 1,
+        "type": "movingCalc"
+      }
+    },
+    "moving-sum-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": -1
+            },
+            {
+              "op": "value",
+              "value": 1
+            }
+          ],
+          "fn": "WINDOW_SUM",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 350,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 600,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 500,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 250,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 50,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 140,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 160.5,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 150.5,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "aggregation": "sum",
+        "includeCurrent": true,
+        "next": 1,
+        "previous": 1,
+        "type": "movingCalc"
+      }
+    },
+    "percent-difference-first": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "left": {
+            "left": {
+              "args": [
+                {
+                  "column": "sales",
+                  "op": "column"
+                }
+              ],
+              "fn": "ZN",
+              "op": "call"
+            },
+            "op": "binary",
+            "operator": "-",
+            "right": {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "column": "sales",
+                      "op": "column"
+                    }
+                  ],
+                  "fn": "ZN",
+                  "op": "call"
+                },
+                {
+                  "args": [],
+                  "fn": "FIRST",
+                  "op": "call"
+                }
+              ],
+              "fn": "LOOKUP",
+              "op": "call"
+            }
+          },
+          "op": "binary",
+          "operator": "/",
+          "right": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "column": "sales",
+                        "op": "column"
+                      }
+                    ],
+                    "fn": "ZN",
+                    "op": "call"
+                  },
+                  {
+                    "args": [],
+                    "fn": "FIRST",
+                    "op": "call"
+                  }
+                ],
+                "fn": "LOOKUP",
+                "op": "call"
+              }
+            ],
+            "fn": "ABS",
+            "op": "call"
+          }
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 0,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 1.5,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 1.5,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": -1,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": -0.6,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": -0.9,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": -0.1,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": -0.395,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "relativeTo": "first",
+        "type": "percentDifference"
+      }
+    },
+    "percent-difference-first-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "left": {
+            "left": {
+              "args": [
+                {
+                  "column": "sales",
+                  "op": "column"
+                }
+              ],
+              "fn": "ZN",
+              "op": "call"
+            },
+            "op": "binary",
+            "operator": "-",
+            "right": {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "column": "sales",
+                      "op": "column"
+                    }
+                  ],
+                  "fn": "ZN",
+                  "op": "call"
+                },
+                {
+                  "args": [],
+                  "fn": "FIRST",
+                  "op": "call"
+                }
+              ],
+              "fn": "LOOKUP",
+              "op": "call"
+            }
+          },
+          "op": "binary",
+          "operator": "/",
+          "right": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "column": "sales",
+                        "op": "column"
+                      }
+                    ],
+                    "fn": "ZN",
+                    "op": "call"
+                  },
+                  {
+                    "args": [],
+                    "fn": "FIRST",
+                    "op": "call"
+                  }
+                ],
+                "fn": "LOOKUP",
+                "op": "call"
+              }
+            ],
+            "fn": "ABS",
+            "op": "call"
+          }
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 0,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 1.5,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 1.5,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": -1,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 0,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": -0.75,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 1.25,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 0.5125,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "relativeTo": "first",
+        "type": "percentDifference"
+      }
+    },
+    "percent-difference-previous": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "left": {
+            "left": {
+              "args": [
+                {
+                  "column": "sales",
+                  "op": "column"
+                }
+              ],
+              "fn": "ZN",
+              "op": "call"
+            },
+            "op": "binary",
+            "operator": "-",
+            "right": {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "column": "sales",
+                      "op": "column"
+                    }
+                  ],
+                  "fn": "ZN",
+                  "op": "call"
+                },
+                {
+                  "op": "value",
+                  "value": -1
+                }
+              ],
+              "fn": "LOOKUP",
+              "op": "call"
+            }
+          },
+          "op": "binary",
+          "operator": "/",
+          "right": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "column": "sales",
+                        "op": "column"
+                      }
+                    ],
+                    "fn": "ZN",
+                    "op": "call"
+                  },
+                  {
+                    "op": "value",
+                    "value": -1
+                  }
+                ],
+                "fn": "LOOKUP",
+                "op": "call"
+              }
+            ],
+            "fn": "ABS",
+            "op": "call"
+          }
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": null,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 5.25,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 24,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": -1,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": -0.6,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": -0.96,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": -0.64,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "relativeTo": "previous",
+        "type": "percentDifference"
+      }
+    },
+    "percent-difference-previous-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "left": {
+            "left": {
+              "args": [
+                {
+                  "column": "sales",
+                  "op": "column"
+                }
+              ],
+              "fn": "ZN",
+              "op": "call"
+            },
+            "op": "binary",
+            "operator": "-",
+            "right": {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "column": "sales",
+                      "op": "column"
+                    }
+                  ],
+                  "fn": "ZN",
+                  "op": "call"
+                },
+                {
+                  "op": "value",
+                  "value": -1
+                }
+              ],
+              "fn": "LOOKUP",
+              "op": "call"
+            }
+          },
+          "op": "binary",
+          "operator": "/",
+          "right": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "column": "sales",
+                        "op": "column"
+                      }
+                    ],
+                    "fn": "ZN",
+                    "op": "call"
+                  },
+                  {
+                    "op": "value",
+                    "value": -1
+                  }
+                ],
+                "fn": "LOOKUP",
+                "op": "call"
+              }
+            ],
+            "fn": "ABS",
+            "op": "call"
+          }
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": null,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 1.5,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 0,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": -1,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": null,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": -0.75,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 8,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": -0.3277777777777778,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "relativeTo": "previous",
+        "type": "percentDifference"
+      }
+    },
+    "percent-of-total": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "left": {
+            "column": "sales",
+            "op": "column"
+          },
+          "op": "binary",
+          "operator": "/",
+          "right": {
+            "args": [
+              {
+                "column": "sales",
+                "op": "column"
+              }
+            ],
+            "fn": "WINDOW_SUM",
+            "op": "call"
+          }
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 0.12492192379762648,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 0.3123048094940662,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 0.3123048094940662,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 0.04996876951905059,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 0.012492192379762648,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 0.11242973141786383,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 0.07557776389756403,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "type": "percentOfTotal"
+      }
+    },
+    "percent-of-total-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "left": {
+            "column": "sales",
+            "op": "column"
+          },
+          "op": "binary",
+          "operator": "/",
+          "right": {
+            "args": [
+              {
+                "column": "sales",
+                "op": "column"
+              }
+            ],
+            "fn": "WINDOW_SUM",
+            "op": "call"
+          }
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 0.16666666666666666,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 0.4166666666666667,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 0.4166666666666667,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 0.19950124688279303,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 0.04987531172069826,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 0.4488778054862843,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 0.30174563591022446,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "type": "percentOfTotal"
+      }
+    },
+    "percentile-asc": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": "asc"
+            }
+          ],
+          "fn": "RANK_PERCENTILE",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 0.6666666666666666,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 1,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 1,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 0.16666666666666666,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 0,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 0.5,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 0.3333333333333333,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "direction": "asc",
+        "type": "percentile"
+      }
+    },
+    "percentile-asc-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": "asc"
+            }
+          ],
+          "fn": "RANK_PERCENTILE",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 0,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 1,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 1,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 0.3333333333333333,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 0,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 1,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 0.6666666666666666,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "direction": "asc",
+        "type": "percentile"
+      }
+    },
+    "percentile-desc": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": "desc"
+            }
+          ],
+          "fn": "RANK_PERCENTILE",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 0.3333333333333333,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 0.16666666666666666,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 0.16666666666666666,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 0.8333333333333334,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 1,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 0.5,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 0.6666666666666666,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "direction": "desc",
+        "type": "percentile"
+      }
+    },
+    "percentile-desc-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": "desc"
+            }
+          ],
+          "fn": "RANK_PERCENTILE",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 1,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 0.5,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 0.5,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 0.6666666666666666,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 1,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 0,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 0.3333333333333333,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "direction": "desc",
+        "type": "percentile"
+      }
+    },
+    "rank-competition-desc": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": "desc"
+            }
+          ],
+          "fn": "RANK",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 3,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 1,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 1,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 6,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 7,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 4,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 5,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "direction": "desc",
+        "type": "rank",
+        "variant": "competition"
+      }
+    },
+    "rank-competition-desc-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": "desc"
+            }
+          ],
+          "fn": "RANK",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 3,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 1,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 1,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 3,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 4,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 1,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 2,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "direction": "desc",
+        "type": "rank",
+        "variant": "competition"
+      }
+    },
+    "rank-dense-asc": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": "asc"
+            }
+          ],
+          "fn": "RANK_DENSE",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 5,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 6,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 6,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 2,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 1,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 4,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 3,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "direction": "asc",
+        "type": "rank",
+        "variant": "dense"
+      }
+    },
+    "rank-dense-asc-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": "asc"
+            }
+          ],
+          "fn": "RANK_DENSE",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 1,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 2,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 2,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 2,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 1,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 4,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 3,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "direction": "asc",
+        "type": "rank",
+        "variant": "dense"
+      }
+    },
+    "rank-modified-desc": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": "desc"
+            }
+          ],
+          "fn": "RANK_MODIFIED",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 3,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 2,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 2,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 6,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 7,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 4,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 5,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "direction": "desc",
+        "type": "rank",
+        "variant": "modified"
+      }
+    },
+    "rank-modified-desc-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": "desc"
+            }
+          ],
+          "fn": "RANK_MODIFIED",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 3,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 2,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 2,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 3,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 4,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 1,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 2,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "direction": "desc",
+        "type": "rank",
+        "variant": "modified"
+      }
+    },
+    "rank-unique-desc": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": "desc"
+            }
+          ],
+          "fn": "RANK_UNIQUE",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 3,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 1,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 2,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 6,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 7,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 4,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 5,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "direction": "desc",
+        "type": "rank",
+        "variant": "unique"
+      }
+    },
+    "rank-unique-desc-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            },
+            {
+              "op": "value",
+              "value": "desc"
+            }
+          ],
+          "fn": "RANK_UNIQUE",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 3,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 1,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 2,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": null,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 3,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 4,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 1,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 2,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "direction": "desc",
+        "type": "rank",
+        "variant": "unique"
+      }
+    },
+    "running-total-avg": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            }
+          ],
+          "fn": "RUNNING_AVG",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 100,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 130,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 130,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 123.33333333333333,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 70,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 100,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 123.33333333333333,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 114.35714285714286,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "aggregation": "avg",
+        "type": "runningTotal"
+      }
+    },
+    "running-total-avg-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            }
+          ],
+          "fn": "RUNNING_AVG",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 100,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 175,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 200,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 200,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 40,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 25,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 46.666666666666664,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 50.125,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "aggregation": "avg",
+        "type": "runningTotal"
+      }
+    },
+    "running-total-max": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            }
+          ],
+          "fn": "RUNNING_MAX",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 100,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 250,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 250,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 250,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 100,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 250,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 250,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 250,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "aggregation": "max",
+        "type": "runningTotal"
+      }
+    },
+    "running-total-max-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            }
+          ],
+          "fn": "RUNNING_MAX",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 100,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 250,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 250,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 250,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 40,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 40,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 90,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 90,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "aggregation": "max",
+        "type": "runningTotal"
+      }
+    },
+    "running-total-min": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            }
+          ],
+          "fn": "RUNNING_MIN",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 100,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 40,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 10,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 10,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 40,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 10,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 10,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 10,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "aggregation": "min",
+        "type": "runningTotal"
+      }
+    },
+    "running-total-min-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            }
+          ],
+          "fn": "RUNNING_MIN",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 100,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 100,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 100,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 100,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 40,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 10,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 10,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 10,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "aggregation": "min",
+        "type": "runningTotal"
+      }
+    },
+    "running-total-sum": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            }
+          ],
+          "fn": "RUNNING_SUM",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": []
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 100,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 390,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 650,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 740,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 140,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 400,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 740,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 800.5,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "aggregation": "sum",
+        "type": "runningTotal"
+      }
+    },
+    "running-total-sum-by-region": {
+      "calc": {
+        "column": "out",
+        "expr": {
+          "args": [
+            {
+              "column": "sales",
+              "op": "column"
+            }
+          ],
+          "fn": "RUNNING_SUM",
+          "op": "call"
+        },
+        "orderBy": [
+          {
+            "column": "month",
+            "direction": "asc"
+          }
+        ],
+        "partitionBy": [
+          "region"
+        ]
+      },
+      "marks": [
+        {
+          "month": "2024-01",
+          "out": 100,
+          "region": "East",
+          "sales": 100
+        },
+        {
+          "month": "2024-02",
+          "out": 350,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-03",
+          "out": 600,
+          "region": "East",
+          "sales": 250
+        },
+        {
+          "month": "2024-04",
+          "out": 600,
+          "region": "East",
+          "sales": null
+        },
+        {
+          "month": "2024-01",
+          "out": 40,
+          "region": "West",
+          "sales": 40
+        },
+        {
+          "month": "2024-02",
+          "out": 50,
+          "region": "West",
+          "sales": 10
+        },
+        {
+          "month": "2024-03",
+          "out": 140,
+          "region": "West",
+          "sales": 90
+        },
+        {
+          "month": "2024-04",
+          "out": 200.5,
+          "region": "West",
+          "sales": 60.5
+        }
+      ],
+      "quick": {
+        "aggregation": "sum",
+        "type": "runningTotal"
+      }
+    }
+  }
+}

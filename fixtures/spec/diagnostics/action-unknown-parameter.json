@@ -1,0 +1,16 @@
+{
+  "diagnostics": [
+    {
+      "message": "Unknown parameter \"ghost\"",
+      "path": [
+        "dashboards",
+        0,
+        "actions",
+        9,
+        "parameterId"
+      ],
+      "severity": "error"
+    }
+  ],
+  "why": "A parameter action names a parameter that is not there"
+}

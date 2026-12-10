@@ -1,0 +1,200 @@
+{
+  "compile": "golden/compile/example-ex6-sheet1.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          3145.7
+        ],
+        "id": "x:p1",
+        "orientation": "x",
+        "pill": "p1",
+        "side": "primary"
+      },
+      {
+        "caption": "SUM(Profit)",
+        "column": "m1",
+        "domain": [
+          -37.75,
+          331
+        ],
+        "id": "y:p2",
+        "orientation": "y",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [],
+    "cols": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "marks": [
+      {
+        "d0": "Anna de Vries",
+        "m0": 1447.5,
+        "m1": 331
+      },
+      {
+        "d0": "Bram Jansen",
+        "m0": 1022,
+        "m1": 36.9
+      },
+      {
+        "d0": "Chloé Martin",
+        "m0": 1048.75,
+        "m1": 143.82
+      },
+      {
+        "d0": "Dmitri Volkov",
+        "m0": 1801.9,
+        "m1": 129.17000000000002
+      },
+      {
+        "d0": "Eva Lindqvist",
+        "m0": 363.3,
+        "m1": 89.53999999999999
+      },
+      {
+        "d0": "Farah Haddad",
+        "m0": 1116,
+        "m1": 105
+      },
+      {
+        "d0": "Gustavo Peña",
+        "m0": 274,
+        "m1": -0.040000000000000924
+      },
+      {
+        "d0": "Hiro Tanaka",
+        "m0": 1880.3,
+        "m1": 151.79999999999998
+      },
+      {
+        "d0": "Ines Kowalczyk",
+        "m0": 390.8,
+        "m1": 63.540000000000006
+      },
+      {
+        "d0": "Jonas Müller",
+        "m0": 3145.7,
+        "m1": 305.07
+      },
+      {
+        "d0": "Lucia Russo",
+        "m0": 1261.6,
+        "m1": -37.75
+      },
+      {
+        "d0": "Mateo Alvarez",
+        "m0": 2245.9,
+        "m1": 322.43
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p1"
+        ],
+        "yAxes": [
+          "y:p2"
+        ]
+      }
+    ],
+    "rowHeaders": [],
+    "rows": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "Anna de Vries",
+      "m0": 1447.5,
+      "m1": 331
+    },
+    {
+      "d0": "Bram Jansen",
+      "m0": 1022,
+      "m1": 36.9
+    },
+    {
+      "d0": "Chloé Martin",
+      "m0": 1048.75,
+      "m1": 143.82
+    },
+    {
+      "d0": "Dmitri Volkov",
+      "m0": 1801.9,
+      "m1": 129.17000000000002
+    },
+    {
+      "d0": "Eva Lindqvist",
+      "m0": 363.3,
+      "m1": 89.53999999999999
+    },
+    {
+      "d0": "Farah Haddad",
+      "m0": 1116,
+      "m1": 105
+    },
+    {
+      "d0": "Gustavo Peña",
+      "m0": 274,
+      "m1": -0.040000000000000924
+    },
+    {
+      "d0": "Hiro Tanaka",
+      "m0": 1880.3,
+      "m1": 151.79999999999998
+    },
+    {
+      "d0": "Ines Kowalczyk",
+      "m0": 390.8,
+      "m1": 63.540000000000006
+    },
+    {
+      "d0": "Jonas Müller",
+      "m0": 3145.7,
+      "m1": 305.07
+    },
+    {
+      "d0": "Lucia Russo",
+      "m0": 1261.6,
+      "m1": -37.75
+    },
+    {
+      "d0": "Mateo Alvarez",
+      "m0": 2245.9,
+      "m1": 322.43
+    }
+  ]
+}

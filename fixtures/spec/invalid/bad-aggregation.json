@@ -1,0 +1,6 @@
+{
+  "reason": "An aggregation that does not exist",
+  "webMessages": [
+    "The workbook doesn't match the spec: sheets.0.rows.0.aggregation: Invalid option: expected one of \"sum\"|\"avg\"|\"median\"|\"count\"|\"countd\"|\"min\"|\"max\"|\"attr\"|\"stdev\"|\"stdevp\"|\"var\"|\"varp\"|\"agg\""
+  ]
+}

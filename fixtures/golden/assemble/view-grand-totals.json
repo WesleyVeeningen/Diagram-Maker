@@ -1,0 +1,481 @@
+{
+  "compile": "golden/compile/view-grand-totals.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          4553.25
+        ],
+        "id": "x:p3",
+        "orientation": "x",
+        "pill": "p3",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [],
+    "cols": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "marks": [
+      {
+        "d0": "East",
+        "d1": "Furniture",
+        "m0": 955.5
+      },
+      {
+        "d0": "East",
+        "d1": "Office Supplies",
+        "m0": 141.3
+      },
+      {
+        "d0": "East",
+        "d1": "Technology",
+        "m0": 2976.2000000000003
+      },
+      {
+        "d0": "North",
+        "d1": "Furniture",
+        "m0": 441.5
+      },
+      {
+        "d0": "North",
+        "d1": "Office Supplies",
+        "m0": 183.3
+      },
+      {
+        "d0": "North",
+        "d1": "Technology",
+        "m0": 2208
+      },
+      {
+        "d0": "South",
+        "d1": "Furniture",
+        "m0": 929.8
+      },
+      {
+        "d0": "South",
+        "d1": "Office Supplies",
+        "m0": 189.2
+      },
+      {
+        "d0": "South",
+        "d1": "Technology",
+        "m0": 1532.6
+      },
+      {
+        "d0": "West",
+        "d1": "Furniture",
+        "m0": 1535.2
+      },
+      {
+        "d0": "West",
+        "d1": "Office Supplies",
+        "m0": 351.9
+      },
+      {
+        "d0": "West",
+        "d1": "Technology",
+        "m0": 4553.25
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          1
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          2
+        ],
+        "row": 2,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          3
+        ],
+        "row": 3,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          4
+        ],
+        "row": 4,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          5
+        ],
+        "row": 5,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          6
+        ],
+        "row": 6,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          7
+        ],
+        "row": 7,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          8
+        ],
+        "row": 8,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          9
+        ],
+        "row": 9,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          10
+        ],
+        "row": 10,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          11
+        ],
+        "row": 11,
+        "xAxes": [
+          "x:p3"
+        ],
+        "yAxes": []
+      }
+    ],
+    "rowHeaders": [
+      {
+        "children": [
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 0,
+            "value": "Furniture"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 1,
+            "value": "Office Supplies"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 2,
+            "value": "Technology"
+          }
+        ],
+        "level": 0,
+        "span": 3,
+        "start": 0,
+        "value": "East"
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 3,
+            "value": "Furniture"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 4,
+            "value": "Office Supplies"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 5,
+            "value": "Technology"
+          }
+        ],
+        "level": 0,
+        "span": 3,
+        "start": 3,
+        "value": "North"
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 6,
+            "value": "Furniture"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 7,
+            "value": "Office Supplies"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 8,
+            "value": "Technology"
+          }
+        ],
+        "level": 0,
+        "span": 3,
+        "start": 6,
+        "value": "South"
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 9,
+            "value": "Furniture"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 10,
+            "value": "Office Supplies"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 11,
+            "value": "Technology"
+          }
+        ],
+        "level": 0,
+        "span": 3,
+        "start": 9,
+        "value": "West"
+      }
+    ],
+    "rows": [
+      {
+        "tuple": [
+          "East",
+          "Furniture"
+        ]
+      },
+      {
+        "tuple": [
+          "East",
+          "Office Supplies"
+        ]
+      },
+      {
+        "tuple": [
+          "East",
+          "Technology"
+        ]
+      },
+      {
+        "tuple": [
+          "North",
+          "Furniture"
+        ]
+      },
+      {
+        "tuple": [
+          "North",
+          "Office Supplies"
+        ]
+      },
+      {
+        "tuple": [
+          "North",
+          "Technology"
+        ]
+      },
+      {
+        "tuple": [
+          "South",
+          "Furniture"
+        ]
+      },
+      {
+        "tuple": [
+          "South",
+          "Office Supplies"
+        ]
+      },
+      {
+        "tuple": [
+          "South",
+          "Technology"
+        ]
+      },
+      {
+        "tuple": [
+          "West",
+          "Furniture"
+        ]
+      },
+      {
+        "tuple": [
+          "West",
+          "Office Supplies"
+        ]
+      },
+      {
+        "tuple": [
+          "West",
+          "Technology"
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "East",
+      "d1": "Furniture",
+      "m0": 955.5
+    },
+    {
+      "d0": "East",
+      "d1": "Office Supplies",
+      "m0": 141.3
+    },
+    {
+      "d0": "East",
+      "d1": "Technology",
+      "m0": 2976.2000000000003
+    },
+    {
+      "d0": "North",
+      "d1": "Furniture",
+      "m0": 441.5
+    },
+    {
+      "d0": "North",
+      "d1": "Office Supplies",
+      "m0": 183.3
+    },
+    {
+      "d0": "North",
+      "d1": "Technology",
+      "m0": 2208
+    },
+    {
+      "d0": "South",
+      "d1": "Furniture",
+      "m0": 929.8
+    },
+    {
+      "d0": "South",
+      "d1": "Office Supplies",
+      "m0": 189.2
+    },
+    {
+      "d0": "South",
+      "d1": "Technology",
+      "m0": 1532.6
+    },
+    {
+      "d0": "West",
+      "d1": "Furniture",
+      "m0": 1535.2
+    },
+    {
+      "d0": "West",
+      "d1": "Office Supplies",
+      "m0": 351.9
+    },
+    {
+      "d0": "West",
+      "d1": "Technology",
+      "m0": 4553.25
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "compile": "golden/compile/example-dashboard-sheet3.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          3145.7
+        ],
+        "id": "x:p2",
+        "orientation": "x",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [],
+    "cols": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "marks": [
+      {
+        "d0": "Jonas Müller",
+        "d1": "West",
+        "m0": 3145.7,
+        "s0": 3145.7
+      },
+      {
+        "d0": "Mateo Alvarez",
+        "d1": "West",
+        "m0": 2245.9,
+        "s0": 2245.9
+      },
+      {
+        "d0": "Hiro Tanaka",
+        "d1": "North & East",
+        "m0": 1880.3,
+        "s0": 1880.3
+      },
+      {
+        "d0": "Dmitri Volkov",
+        "d1": "North & East",
+        "m0": 1801.9,
+        "s0": 1801.9
+      },
+      {
+        "d0": "Anna de Vries",
+        "d1": "North & East",
+        "m0": 1447.5,
+        "s0": 1447.5
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          1
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          2
+        ],
+        "row": 2,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          3
+        ],
+        "row": 3,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          4
+        ],
+        "row": 4,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      }
+    ],
+    "rowHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": "Jonas Müller"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": "Mateo Alvarez"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 2,
+        "value": "Hiro Tanaka"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 3,
+        "value": "Dmitri Volkov"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 4,
+        "value": "Anna de Vries"
+      }
+    ],
+    "rows": [
+      {
+        "tuple": [
+          "Jonas Müller"
+        ]
+      },
+      {
+        "tuple": [
+          "Mateo Alvarez"
+        ]
+      },
+      {
+        "tuple": [
+          "Hiro Tanaka"
+        ]
+      },
+      {
+        "tuple": [
+          "Dmitri Volkov"
+        ]
+      },
+      {
+        "tuple": [
+          "Anna de Vries"
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "Jonas Müller",
+      "d1": "West",
+      "m0": 3145.7,
+      "s0": 3145.7
+    },
+    {
+      "d0": "Mateo Alvarez",
+      "d1": "West",
+      "m0": 2245.9,
+      "s0": 2245.9
+    },
+    {
+      "d0": "Hiro Tanaka",
+      "d1": "North & East",
+      "m0": 1880.3,
+      "s0": 1880.3
+    },
+    {
+      "d0": "Dmitri Volkov",
+      "d1": "North & East",
+      "m0": 1801.9,
+      "s0": 1801.9
+    },
+    {
+      "d0": "Anna de Vries",
+      "d1": "North & East",
+      "m0": 1447.5,
+      "s0": 1447.5
+    }
+  ]
+}
