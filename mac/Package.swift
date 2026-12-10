@@ -26,6 +26,8 @@ struct Module {
     var mainActor = false
     /// Files in the test folder that are data, not sources (SwiftPM warns about them otherwise)
     var testExclude: [String] = []
+    /// Modules only the tests use, beyond the module itself
+    var testDependencies: [String] = []
 }
 
 let modules: [Module] = [
@@ -33,7 +35,10 @@ let modules: [Module] = [
     Module(name: "DMSpec", dependencies: ["DMCore"], testExclude: ["schema.lock"]),
     Module(name: "DMCalc", dependencies: ["DMCore", "DMSpec"]),
     Module(name: "DMShowMe", dependencies: ["DMSpec"]),
-    Module(name: "DMCompiler", dependencies: ["DMCore", "DMSpec", "DMCalc", "DMShowMe"]),
+    Module(
+        name: "DMCompiler", dependencies: ["DMCore", "DMSpec", "DMCalc", "DMShowMe"],
+        // The assemble goldens run the compiler's SQL on the real engine; DMCompiler itself never imports it
+        testDependencies: ["DMQuery"]),
     Module(name: "DMQuery", dependencies: ["DMCore", "DMSpec", "CDuckDB"]),
     // PostgresNIO joins DMPostgres's dependencies when the driver lands.
     Module(name: "DMPostgres", dependencies: ["DMSpec", "DMQuery"]),
@@ -73,7 +78,7 @@ let libraryTargets: [Target] = modules.flatMap { module -> [Target] in
             swiftSettings: settings(mainActor: module.mainActor)),
         .testTarget(
             name: "\(module.name)Tests",
-            dependencies: [.byName(name: module.name)],
+            dependencies: ([module.name] + module.testDependencies).map { .byName(name: $0) },
             exclude: module.testExclude,
             swiftSettings: settings(mainActor: module.mainActor)),
     ]
