@@ -2,10 +2,10 @@
 // SQL needs). Every LOD expression gets a column name made from what it computes, like
 // `"$lod_0f3a…"` for a FIXED and `"$vlod_9c21…"` for an INCLUDE or EXCLUDE. The same expression
 // gets the same name wherever it is written, so the compiler can join the column in once and every
-// calc that reads it agrees. The joins themselves belong to the LOD issue (#107).
+// calc that reads it agrees. The CTEs and joins are planned in LOD/LodPlanner.swift.
 
-private let fixedPrefix = "$lod_"
-private let viewPrefix = "$vlod_"
+let lodFixedPrefix = "$lod_"
+let lodViewPrefix = "$vlod_"
 
 func lodToken(
     _ type: LodType, dims: [Expr], body: Expr, _ translator: any NodeTranslator
@@ -14,7 +14,7 @@ func lodToken(
     for dim in dims { parts.append(try translator.visit(dim)) }
     parts.append(try translator.visit(body))
     let key = lodHash(parts.joined(separator: "\u{1}"))
-    return try quoteIdentifier("\(type == .fixed ? fixedPrefix : viewPrefix)\(key)")
+    return try quoteIdentifier("\(type == .fixed ? lodFixedPrefix : lodViewPrefix)\(key)")
 }
 
 /// Two 32-bit FNV-1a hashes with different seeds, as 16 hex digits. Not for security: it only has

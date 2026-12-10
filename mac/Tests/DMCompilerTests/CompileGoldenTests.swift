@@ -10,7 +10,6 @@ import Testing
 /// right. When an issue lands its stage, its cases leave this list.
 ///
 ///   #106 table calculations
-///   #107 LOD expressions
 ///   #108 parameters, sets, groups, bins and hierarchies
 ///   #109 the analytics pane, with totals
 let deferredCompileGoldens: [String: String] = [
@@ -22,8 +21,6 @@ let deferredCompileGoldens: [String: String] = [
     "oop-2-3-real-percent-of-total": "#106",
     "oop-2-4-real-running-total": "#106",
     "view-difference": "#106",
-    "view-exclude-lod": "#107",
-    "view-fixed-lod": "#107",
     "everything-dashboard-sheet2": "#109 totals",
     "everything-sheet-sheet2": "#109 totals",
     "view-grand-totals": "#109 totals",
