@@ -315,7 +315,8 @@ public func compile(_ sheet: Sheet, _ dataSource: DataSource, options: CompileOp
     // The later stages: filters, LODs, calcs, sorts, table calcs, totals, table calc filters
     var context = StageContext(
         sheet: sheet, dataSource: dataSource, parameters: parameters, options: options,
-        stages: stages, columns: set.columns, post: post, sorts: sorts, report: report)
+        stages: stages, columns: set.columns, post: post, sorts: sorts, report: report,
+        layout: PaneLayout(columns: columns, rows: rows, pages: pages, layers: layers))
     for extension_ in stageExtensions { extension_.run(&context) }
 
     if report.hasErrors { return .failed(diagnostics: report.diagnostics) }

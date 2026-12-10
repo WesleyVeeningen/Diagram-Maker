@@ -56,7 +56,9 @@ public struct Viewport: Hashable, Sendable {
 struct PreparedView: Sendable {
     var compiled: CompiledView
     var grid: DMCompiler.PaneGrid
+    /// Totals placed and axes widened for the analytics (DMRender/Analytics)
     var input: RenderInput
+    var analytics = AnalyticsResult()
 }
 
 /// One sheet's view: the state the chart draws from. Its pipeline lives in `WorkbookSession`,
@@ -72,6 +74,8 @@ public final class SheetView {
     public internal(set) var diagnostics: [Diagnostic] = []
     /// The scene on screen: the last good one while loading or failed
     public internal(set) var scene: DMRender.Scene?
+    /// The reference lines, bands and trend lines drawn in `scene`, for hover (`hitAnnotation`)
+    public internal(set) var annotations: [SceneAnnotation] = []
     /// Goes up when the scene shows other data, not when it was only rebuilt for a new size.
     /// A chart crossfades on this, never on a resize.
     public internal(set) var contentRevision = 0
@@ -102,6 +106,10 @@ public final class SheetView {
 
     /// The query's columns: which field and aggregation each result column holds
     public var columns: [QueryColumn] { prepared?.compiled.plan.columns ?? [] }
+
+    /// What the scene was built from, totals placed and axes widened: the Analytics pane reads
+    /// the view's axes and marks from it
+    public var renderInput: RenderInput? { prepared?.input }
 
     /// Hover is a lookup in this grid, built once per scene
     public var hitIndex: HitIndex? {
@@ -136,8 +144,11 @@ public final class SheetView {
             for i in 0..<batch.count {
                 let row = Int(batch.row[i])
                 var values: [String: Scalar] = [:]
+                // Total rows (analytics) come after the table's own rows
+                let totalRow = row < table.rowCount ? nil : prepared.input.rows[row]
                 for column in table.columns {
-                    values[captions[column.name] ?? column.name] = column.scalar(at: row)
+                    values[captions[column.name] ?? column.name] =
+                        totalRow.map { $0[column.name] ?? .null } ?? column.scalar(at: row)
                 }
                 out.append(
                     DrawnMark(

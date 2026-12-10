@@ -64,10 +64,13 @@ public struct MeasureValuesMember: Hashable, Sendable {
 }
 
 /// Steps that run on the query result, in this order (architecture.md §6 steps 8-9). Table
-/// calcs (#106), totals (#109) and table calc filters (#93) add their own cases when they land.
+/// calcs (#106) add their own case when they land.
 public enum PostStep: Hashable, Sendable {
     /// One row per measure: Measure Names says which, Measure Values holds the value
     case unpivotMeasureValues(measures: [MeasureValuesMember])
+    /// Step 8: grand totals, subtotals and analytics totals (Totals.swift). `assemble` skips it:
+    /// DMRender/Analytics places the total rows in the grid.
+    case totals(TotalsStep)
     /// Step 9: hide the marks whose value in `column` fails the test. Never recomputes step 8.
     case tableCalcFilter(filter: Id, column: String, keep: MarkTest)
 }

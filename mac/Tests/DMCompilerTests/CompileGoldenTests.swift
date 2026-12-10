@@ -12,11 +12,10 @@ import Testing
 ///   #106 table calculations
 ///   #107 LOD expressions
 ///   #108 parameters, sets, groups, bins and hierarchies
-///   #109 the analytics pane, with totals
 let deferredCompileGoldens: [String: String] = [
-    "everything-dashboard-sheet1": "#106; #109",
+    "everything-dashboard-sheet1": "#106",
     "everything-data-sheet1": "#108 group",
-    "everything-sheet-sheet1": "#106; #109",
+    "everything-sheet-sheet1": "#106",
     "example-dashboard-sheet2": "#106",
     "example-dashboard-sheet3": "#108 group",
     "oop-2-3-real-percent-of-total": "#106",
@@ -24,9 +23,6 @@ let deferredCompileGoldens: [String: String] = [
     "view-difference": "#106",
     "view-exclude-lod": "#107",
     "view-fixed-lod": "#107",
-    "everything-dashboard-sheet2": "#109 totals",
-    "everything-sheet-sheet2": "#109 totals",
-    "view-grand-totals": "#109 totals",
     "view-group": "#108 group",
     "view-moving-average": "#106",
     "view-percent-difference": "#106",
@@ -35,7 +31,6 @@ let deferredCompileGoldens: [String: String] = [
     "view-rank": "#106",
     "view-running-total": "#106",
     "view-set": "#108 set",
-    "view-subtotals": "#109 totals",
 ]
 
 /// The web compiler's output on every compile golden (`fixtures/golden/compile`). The SQL is

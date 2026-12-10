@@ -188,19 +188,50 @@ import Testing
         #expect(sql.contains("AS \"s0\""))
     }
 
-    @Test func `grand totals and subtotals are warnings, they change no mark`() throws {
+    @Test func `grand totals add a totals step and leave the marks query alone`() throws {
+        let totals = """
+            {"columnGrandTotals": true, "columnGrandTotalsAt": "bottom", "rowGrandTotals": false, "rowGrandTotalsAt": "right", "using": "automatic"}
+            """
+        let plain = try TestSheets.view(
+            try TestSheets.sheet(rows: [TestSheets.pill("p1", "region")]))
+        // A subtotal on the innermost (only) level would repeat every mark, so only the grand
+        // total is planned
+        let sheet = try TestSheets.sheet(
+            rows: [TestSheets.pill("p1", "region", extra: "\"subtotals\": true")], totals: totals)
+        let view = try TestSheets.view(sheet)
+        #expect(view.diagnostics.isEmpty)
+        #expect(view.sql == plain.sql)
+        let step = try #require(view.plan.totals)
+        #expect(step.dims == ["d0"])
+        #expect(step.rowLevels == [0])
+        #expect(step.colLevels.isEmpty)
+        #expect(step.sql?.hasSuffix("SELECT * FROM dm_totals") == true)
+    }
+
+    @Test func `totals using Sum aggregate the marks, so they need no query`() throws {
+        let totals = """
+            {"columnGrandTotals": true, "columnGrandTotalsAt": "bottom", "rowGrandTotals": false, "rowGrandTotalsAt": "right", "using": "sum"}
+            """
+        let sheet = try TestSheets.sheet(
+            rows: [
+                TestSheets.pill("p1", "region"), TestSheets.pill("p2", "sales", aggregation: "sum"),
+            ],
+            totals: totals)
+        let step = try #require(try TestSheets.view(sheet).plan.totals)
+        #expect(step.sql == nil)
+        #expect(step.rowLevels == [0])
+    }
+
+    @Test func `disaggregated measures can't be totalled`() throws {
         let totals = """
             {"columnGrandTotals": true, "columnGrandTotalsAt": "bottom", "rowGrandTotals": false, "rowGrandTotalsAt": "right", "using": "automatic"}
             """
         let sheet = try TestSheets.sheet(
-            rows: [TestSheets.pill("p1", "region", extra: "\"subtotals\": true")], totals: totals)
+            rows: [TestSheets.pill("p1", "region"), TestSheets.pill("p2", "sales")],
+            aggregate: false, totals: totals)
         let view = try TestSheets.view(sheet)
-        #expect(
-            view.diagnostics.map(\.message) == [
-                "Grand totals are not drawn yet", "Subtotals are not drawn yet",
-            ])
-        #expect(view.diagnostics.allSatisfy { $0.severity == .warning })
-        #expect(view.sql != nil)
+        #expect(view.plan.totals == nil)
+        #expect(view.diagnostics.map(\.message) == ["Totals need aggregated measures"])
     }
 
     @Test func `a field sort that points at nothing is an error at the pill`() throws {
