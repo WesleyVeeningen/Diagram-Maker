@@ -1,13 +1,17 @@
 import AppKit
 import DMCore
 import DMRender
+import DMRenderMetal
 import DMSession
 import DMSpec
 import QuartzCore
 
-/// The chart: an `NSView` with three layers (architecture §9), drawn by the Core Graphics backend.
+/// The chart: an `NSView` with layers (architecture §9), drawn by the Core Graphics backend and,
+/// for dense marks, the Metal one.
 ///
 /// - marks: the background, gridlines and marks. Redrawn when the scene changes.
+/// - dense: above a threshold the discs, squares and bars are drawn by Metal into this layer
+///   (`DenseMarksLayer`), between the marks and the chrome, and the marks layer leaves them out.
 /// - chrome: axes, headers, labels and legends, over the marks. Redrawn with the marks.
 /// - overlay: the selection, a highlight and the hovered mark's 1.5 px ink outline. A hover, a
 ///   selection or a highlight redraws this layer only: no scene, no query.
@@ -29,6 +33,7 @@ public final class ChartView: NSView {
             guard sheetView !== oldValue else { return }
             drawnRevision = nil
             hover = nil
+            hoverRef = nil
             observing += 1
             observeScene(observing)
             observeSelection(observing)
@@ -40,6 +45,7 @@ public final class ChartView: NSView {
     public var onViewport: ((Viewport) -> Void)?
 
     let marksLayer = CALayer()
+    let dense = DenseMarksLayer()
     let chromeLayer = CALayer()
     let overlayLayer = CALayer()
     let tooltip = ChartTooltipView()
@@ -67,6 +73,8 @@ public final class ChartView: NSView {
     }
 
     private var hiddenIDs: Set<String> = []
+    /// Where the hovered mark sits in the scene, for the dense layer's overlay
+    private var hoverRef: MarkRef?
     private var drawnRevision: Int?
     private var observing = 0
     private var trackingArea: NSTrackingArea?
@@ -87,6 +95,8 @@ public final class ChartView: NSView {
             sublayer.contentsGravity = .bottomLeft
             sublayer.isGeometryFlipped = false
             layer?.addSublayer(sublayer)
+            // The dense marks sit between the marks and the chrome
+            if sublayer === marksLayer, let layer { layer.addSublayer(dense.layer) }
         }
         addSubview(tooltip)
         tooltip.isHidden = true
@@ -106,12 +116,19 @@ public final class ChartView: NSView {
     public override func layout() {
         super.layout()
         for sublayer in [marksLayer, chromeLayer, overlayLayer] { sublayer.frame = bounds }
+        dense.resize(to: bounds)
         reportViewport()
     }
 
     public override func viewDidChangeEffectiveAppearance() {
         super.viewDidChangeEffectiveAppearance()
         reportViewport()
+    }
+
+    /// The dense layer was scaled while the window resized; a sharp frame replaces it now
+    public override func viewDidEndLiveResize() {
+        super.viewDidEndLiveResize()
+        drawContent(animated: false)
     }
 
     public override func viewDidChangeBackingProperties() {
@@ -188,6 +205,7 @@ public final class ChartView: NSView {
         marksLayer.contents = nil
         chromeLayer.contents = nil
         overlayLayer.contents = nil
+        dense.clear()
         tooltip.isHidden = true
     }
 
@@ -196,12 +214,17 @@ public final class ChartView: NSView {
         guard let sheetView, let scene = sheetView.scene else {
             marksLayer.contents = nil
             chromeLayer.contents = nil
+            dense.clear()
             drawnRevision = sheetView?.contentRevision
             return
         }
         let scale = scale
+        // The dense backend takes its marks first (Hide's marks are left out of it); Core Graphics
+        // draws what is left
+        let marksScene = dense.update(
+            dense.removing(hiddenMarks, from: scene), scale: scale, liveResize: inLiveResize)
         let marks = layerImage(
-            scene, scale: scale, layers: .marks,
+            marksScene, scale: scale, layers: .marks,
             interaction: hiddenMarks.isEmpty ? nil : InteractionState(hidden: hiddenMarks))
         let chrome = layerImage(scene, scale: scale, layers: .chrome)
         CATransaction.begin()
@@ -244,7 +267,11 @@ public final class ChartView: NSView {
     func drawOverlay(animated: Bool = false) {
         let image: CGImage?
         if let sheetView, let scene = sheetView.scene, hover != nil || hasPicks {
-            image = layerImage(scene, scale: scale, layers: .overlay, interaction: interaction)
+            // Dense batches are cut down to the marks that are hovered, selected or highlighted:
+            // no scan of a million marks, and Core Graphics only draws those
+            let overlay = dense.overlayScene(
+                scene, hover: hoverRef, selection: sheetView.selection, highlight: highlight)
+            image = layerImage(overlay, scale: scale, layers: .overlay, interaction: interaction)
         } else {
             image = nil
         }
@@ -345,6 +372,7 @@ public final class ChartView: NSView {
             setHover(nil)
             return
         }
+        hoverRef = ref
         if key != hover { setHover(key) }
         tooltip.show(scene.tooltip(for: ref), color: scene.color(of: ref), near: point, in: bounds)
     }
@@ -352,7 +380,10 @@ public final class ChartView: NSView {
     private func setHover(_ key: MarkKey?) {
         guard key != hover else { return }
         hover = key
-        if key == nil { hideTooltip() }
+        if key == nil {
+            hoverRef = nil
+            hideTooltip()
+        }
         drawOverlay()
     }
 

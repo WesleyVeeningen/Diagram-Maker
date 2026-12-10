@@ -43,6 +43,11 @@ struct LargeFileTests {
             #expect(rows.rowCount == 1_000_000)
         }
         print("TIMING: fetch 1M rows x 2 columns \(fetch.milliseconds.rounded()) ms")
+        // The dense mark path (#97) reads a million rows this way. Release builds do it in about
+        // 10 ms, query included; a debug build is 20 times slower, so only release is checked.
+        #if !DEBUG
+            #expect(fetch.milliseconds < 100)
+        #endif
 
         let export = try await clock.measure {
             let data = try await engine.exportParquet("orders_1m")

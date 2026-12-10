@@ -1,13 +1,11 @@
+import CoreGraphics
+import DMRender
 import Metal
 import Testing
 
 @testable import DMRenderMetal
 
 @Suite struct DMRenderMetalTests {
-    @Test func `module is wired up`() {
-        #expect(DMRenderMetalModule.name == "DMRenderMetal")
-    }
-
     /// Records whether this machine (a laptop, or a CI runner) exposes a Metal device.
     /// The line is read by a person, and copied into mac/README.md for the hosted runner.
     @Test func `reports the Metal device`() {
@@ -22,5 +20,10 @@ import Testing
         }
         // Parity tests against Core Graphics skip, visibly, when this is empty (risk R7).
         #expect(devices.count >= 0)
+    }
+
+    @Test func `no device means no renderer and a visible notice`() {
+        if metalRenderer == nil { print("METAL: \(noMetalNotice)") }
+        #expect((metalRenderer == nil) == MTLCopyAllDevices().isEmpty)
     }
 }
