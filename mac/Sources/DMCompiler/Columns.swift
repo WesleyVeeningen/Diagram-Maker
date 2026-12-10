@@ -65,26 +65,6 @@ public final class Report {
     public var hasErrors: Bool { diagnostics.contains { $0.severity == .error } }
 }
 
-/// A number typed in the spec, or the current value of the parameter it points at
-/// (port of `resolveNumber`, src/calc/params/parameters.ts)
-func resolveNumber(_ value: ParameterOr<Double>, _ parameters: [Parameter]) -> Result<
-    Double, SqlError
-> {
-    switch value {
-    case .value(let number):
-        return .success(number)
-    case .parameter(let reference):
-        guard let parameter = parameters.first(where: { $0.id == reference.parameter }) else {
-            return .failure(SqlError("Parameter \"\(reference.parameter.string)\" doesn't exist"))
-        }
-        guard case .number(let number) = parameter.value, number.isFinite else {
-            return .failure(
-                SqlError("Parameter \"\(parameter.name.string)\" doesn't hold a number"))
-        }
-        return .success(number)
-    }
-}
-
 /// The SQL expression for one row's value of a field. The data source view `dsv_<id>` exposes
 /// every column field by its id, already cast to the field's data type.
 func fieldSql(
