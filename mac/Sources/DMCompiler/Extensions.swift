@@ -161,7 +161,9 @@ func addTableCalcFilters(_ context: inout StageContext) {
 }
 
 /// Step 4: computed sets (#108). Runs last, so it sees every stage that reads a set.
-func addSetCtes(_ context: inout StageContext) {}
+func addSetCtes(_ context: inout StageContext) {
+    placeSetCtes(&context)
+}
 
 /// The stages in chain order. `compile` runs every one of them.
 let stageExtensions: [(name: String, run: StageHook)] = [

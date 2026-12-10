@@ -15,10 +15,8 @@ import Testing
 ///   #109 the analytics pane, with totals
 let deferredCompileGoldens: [String: String] = [
     "everything-dashboard-sheet1": "#106; #109",
-    "everything-data-sheet1": "#108 group",
     "everything-sheet-sheet1": "#106; #109",
     "example-dashboard-sheet2": "#106",
-    "example-dashboard-sheet3": "#108 group",
     "oop-2-3-real-percent-of-total": "#106",
     "oop-2-4-real-running-total": "#106",
     "view-difference": "#106",
@@ -27,14 +25,12 @@ let deferredCompileGoldens: [String: String] = [
     "everything-dashboard-sheet2": "#109 totals",
     "everything-sheet-sheet2": "#109 totals",
     "view-grand-totals": "#109 totals",
-    "view-group": "#108 group",
     "view-moving-average": "#106",
     "view-percent-difference": "#106",
     "view-percent-of-total": "#106",
     "view-percentile": "#106",
     "view-rank": "#106",
     "view-running-total": "#106",
-    "view-set": "#108 set",
     "view-subtotals": "#109 totals",
 ]
 

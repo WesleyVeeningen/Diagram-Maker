@@ -155,17 +155,29 @@ import Testing
             result.diagnostics.map(\.message).contains("Table calculations are not supported yet"))
     }
 
-    @Test func `groups and sets report where they are read`() throws {
+    @Test func `a group or set on a missing field reports where it is read`() throws {
         for (name, message) in [
-            ("view-group", "Group "),
-            ("view-set", "Set "),
+            ("view-group", "Group \"Region (group)\" points at a missing field"),
+            ("view-set", "Set \"Top customers\": field \"gone\" doesn't exist"),
         ] {
             let golden = try CompileCase(name: name)
-            let result = compile(golden.sheet, golden.dataSource, options: golden.options)
+            var dataSource = golden.dataSource
+            for index in dataSource.fields.indices {
+                switch dataSource.fields[index] {
+                case .group(var group):
+                    group.of = "gone"
+                    dataSource.fields[index] = .group(group)
+                case .set(var set):
+                    set.of = "gone"
+                    dataSource.fields[index] = .set(set)
+                default: break
+                }
+            }
+            let result = compile(golden.sheet, dataSource, options: golden.options)
             #expect(result.view == nil, "\(name)")
             let first = try #require(result.diagnostics.first)
-            #expect(first.message.hasPrefix(message), "\(name): \(first.message)")
-            #expect(first.message.hasSuffix(" is not supported yet"), "\(name): \(first.message)")
+            #expect(first.message == message, "\(name): \(first.message)")
+            #expect(first.path == path("rows", 0) || first.path == path("columns", 0))
         }
     }
 

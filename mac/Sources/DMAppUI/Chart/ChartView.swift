@@ -44,6 +44,9 @@ public final class ChartView: NSView {
     /// Where a new size or appearance goes: the session rebuilds the scene
     public var onViewport: ((Viewport) -> Void)?
 
+    /// The right-click menu of a header, like Drill Down (#108)
+    public var headerMenu: ((HeaderKey) -> NSMenu?)?
+
     let marksLayer = CALayer()
     let dense = DenseMarksLayer()
     let chromeLayer = CALayer()
@@ -338,6 +341,13 @@ public final class ChartView: NSView {
         window?.makeFirstResponder(self)
         let point = convert(event.locationInWindow, from: nil)
         select(at: point, extending: event.modifierFlags.contains(.command))
+    }
+
+    public override func menu(for event: NSEvent) -> NSMenu? {
+        let point = convert(event.locationInWindow, from: nil)
+        guard case .header(let key)? = sheetView?.hitIndex?.hitTest(x: point.x, y: point.y)
+        else { return super.menu(for: event) }
+        return headerMenu?(key) ?? super.menu(for: event)
     }
 
     /// Escape clears the selection, at once

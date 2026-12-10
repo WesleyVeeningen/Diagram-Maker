@@ -25,6 +25,8 @@ public struct ShellView: View {
     @Bindable var layout: ShellLayout
     /// The filter dialog and the quick filter cards of this window
     @State private var filters: FilterEditor
+    /// The data pane's dialogs, the calc editor, the parameter cards and drilling of this window
+    @State private var dataPane: DataPaneEditor
 
     @State private var search = ""
     /// Files from Finder are over the window
@@ -36,6 +38,7 @@ public struct ShellView: View {
         self.controller = controller
         self.layout = layout
         _filters = State(initialValue: FilterEditor(session: controller.session))
+        _dataPane = State(initialValue: DataPaneEditor(session: controller.session))
     }
 
     private var session: any ShellSession { controller.session }
@@ -75,6 +78,7 @@ public struct ShellView: View {
                 get: { filters.dialog },
                 set: { if $0 == nil, filters.dialog != nil { filters.cancelDialog() } })
         ) { _ in FilterDialog(editor: filters) }
+        .dataPaneSheets(dataPane)
         .onAppear { controller.onFilterAdded = { [filters] id in filters.filterAdded(id) } }
         .onChange(of: session.workbook) { filters.workbookChanged() }
         .onChange(of: reduceMotion, initial: true) { _, reduce in controller.reduceMotion = reduce }
@@ -112,6 +116,10 @@ public struct ShellView: View {
                         ChartCanvas(session: session, sheet: sheet)
                         if !sheet.filters.isEmpty {
                             QuickFilterColumn(editor: filters, sheet: sheet, dataSource: dataSource)
+                        }
+                        if !session.workbook.parameters.isEmpty {
+                            ParameterControlColumn(
+                                editor: dataPane, parameters: session.workbook.parameters)
                         }
                     }
                 }

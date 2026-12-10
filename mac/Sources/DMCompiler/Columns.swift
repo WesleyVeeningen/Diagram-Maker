@@ -5,10 +5,8 @@ import DMSpec
 // Turns pills into the columns of the marks query: a SQL expression per field, captions, and one
 // shared column for pills that ask for the same thing (port of src/compiler/columns.ts).
 //
-// Calculated fields go through the calc compiler (DMCalc/SQL, #98). Groups and sets need #108 and
-// are reported as "not supported yet", so a view never shows numbers that were silently left out.
-// Bins with a typed or parameter size are the one other derived kind compiled here: their SQL is
-// a single expression.
+// Calculated fields go through the calc compiler (DMCalc/SQL, #98). Bins, groups and sets come
+// from DMCalc/Params (#108): bins and groups are one expression, sets a TRUE/FALSE test.
 
 /// One step of a diagnostic's path: a key or an index, like `["rows", 0]`
 public enum PathStep: ExpressibleByStringLiteral, ExpressibleByIntegerLiteral {
@@ -65,26 +63,6 @@ public final class Report {
     public var hasErrors: Bool { diagnostics.contains { $0.severity == .error } }
 }
 
-/// A number typed in the spec, or the current value of the parameter it points at
-/// (port of `resolveNumber`, src/calc/params/parameters.ts)
-func resolveNumber(_ value: ParameterOr<Double>, _ parameters: [Parameter]) -> Result<
-    Double, SqlError
-> {
-    switch value {
-    case .value(let number):
-        return .success(number)
-    case .parameter(let reference):
-        guard let parameter = parameters.first(where: { $0.id == reference.parameter }) else {
-            return .failure(SqlError("Parameter \"\(reference.parameter.string)\" doesn't exist"))
-        }
-        guard case .number(let number) = parameter.value, number.isFinite else {
-            return .failure(
-                SqlError("Parameter \"\(parameter.name.string)\" doesn't hold a number"))
-        }
-        return .success(number)
-    }
-}
-
 /// The SQL expression for one row's value of a field. The data source view `dsv_<id>` exposes
 /// every column field by its id, already cast to the field's data type.
 func fieldSql(
@@ -137,12 +115,13 @@ func fieldSql(
             }
             return quoteId(field.id)
         }
-    case .group:
-        report.error(path, "Group \"\(field.name.string)\" is not supported yet")
-        return nil
-    case .set:
-        report.error(path, "Set \"\(field.name.string)\" is not supported yet")
-        return nil
+    // Groups are a CASE, sets a TRUE/FALSE test (SetStage.swift, #108)
+    case .group(let group):
+        return groupFieldSql(
+            group, dataSource, path: path, report: report, seen: seen, parameters: parameters)
+    case .set(let set):
+        return setFieldSql(
+            set, dataSource, path: path, report: report, seen: seen, parameters: parameters)
     }
 }
 
@@ -337,8 +316,11 @@ final class ColumnSet {
             let value = withDate(base, resolved.pill.date, field.dataType, dataSource.weekStart)
             sql = value.sql
             dataType = value.dataType
-            // A set as a dimension draws In and Out headers (#108): sets are not compiled yet,
-            // so `fieldSql` has already reported them.
+            // A set as a dimension draws In and Out headers (#108)
+            if case .set = field, request.role == .dimension, aggregation == nil {
+                sql = inOutSql(sql)
+                dataType = .string
+            }
         }
 
         if let aggregation, aggregation != .agg {
