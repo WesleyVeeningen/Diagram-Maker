@@ -12,11 +12,35 @@ import Foundation
 // Graphics rasterises a path of thousands of subpaths at about 27 µs per mark, against about
 // 1.5 µs when each mark is its own fill.
 
-/// Draws `scene` into `context`.
+/// The parts of a scene a view keeps on separate layers, so a hover or a selection redraws one
+/// layer and never the marks (docs/mac/architecture.md §7.3)
+public struct SceneLayers: OptionSet, Hashable, Sendable {
+    public let rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+
+    /// The background, gridlines, lines and areas, and the marks, undimmed
+    public static let marks = SceneLayers(rawValue: 1 << 0)
+    /// Axes, headers, labels and legends: transparent, drawn over the marks
+    public static let chrome = SceneLayers(rawValue: 1 << 1)
+    /// Transparent, over the chrome: the selection (a veil over the panes with the picked marks
+    /// drawn again on top) and the hover outline
+    public static let overlay = SceneLayers(rawValue: 1 << 2)
+    /// One picture: the selection dims marks in place, as it always has
+    public static let all: SceneLayers = [.marks, .chrome, .overlay]
+}
+
+/// Draws `scene` into `context`. With fewer than `.all` layers only those parts are drawn, and
+/// the three layers stacked in order look the same as drawing them all at once.
 public func drawScene(
-    _ scene: Scene, in context: CGContext, interaction: InteractionState? = nil
+    _ scene: Scene, in context: CGContext, interaction: InteractionState? = nil,
+    layers: SceneLayers = .all
 ) {
-    SceneDrawer(scene: scene, context: context).draw(interaction)
+    let drawer = SceneDrawer(scene: scene, context: context)
+    if layers == .all {
+        drawer.draw(interaction)
+    } else {
+        drawer.draw(layers, interaction)
+    }
 }
 
 /// Renders `scene` into a new bitmap of `scale` pixels per point, headless: no window, no
@@ -87,6 +111,56 @@ private final class SceneDrawer {
         for shape in scene.over { draw(shape) }
         ctx.restoreGState()
         if let hover = state?.hover { drawHover(keyID(hover)) }
+    }
+
+    /// Some of the layers, each with a transparent background except the marks
+    func draw(_ layers: SceneLayers, _ state: InteractionState?) {
+        if layers.contains(.marks) {
+            ctx.saveGState()
+            ctx.setFillColor(color(scene.background))
+            ctx.fill(CGRect(x: 0, y: 0, width: scene.width, height: scene.height))
+            for shape in scene.under { draw(shape) }
+            drawSeries(nil)
+            drawMarks(nil)
+            ctx.restoreGState()
+        }
+        if layers.contains(.chrome) {
+            ctx.saveGState()
+            for shape in scene.over { draw(shape) }
+            ctx.restoreGState()
+        }
+        if layers.contains(.overlay) {
+            drawPicked(state)
+            if let hover = state?.hover { drawHover(keyID(hover)) }
+        }
+    }
+
+    /// The selection over an undimmed marks layer: the panes are veiled in the surface colour,
+    /// which over the surface gives what drawing the other marks at `dimOpacity` gives, and the
+    /// picked marks are drawn again on top
+    private func drawPicked(_ state: InteractionState?) {
+        guard let alpha = targetAlpha(state) else { return }
+        ctx.saveGState()
+        ctx.setFillColor(color(scene.style.surface))
+        ctx.setAlpha(CGFloat(1 - scene.style.dimOpacity))
+        for pane in scene.panes { ctx.fill(cgRect(pane.rect)) }
+        ctx.restoreGState()
+
+        // Picked only: everything else stays under the veil
+        let picked = alpha.map { batch in batch.map { $0 >= 1 ? Float(1) : 0 } }
+        var pickedSeries = Set<Int>()
+        for (b, batch) in scene.marks.enumerated() {
+            if let s = batch.series, picked[b].contains(1) { pickedSeries.insert(s) }
+        }
+        for (index, series) in scene.series.enumerated() where pickedSeries.contains(index) {
+            ctx.saveGState()
+            ctx.clip(to: cgRect(series.clip))
+            for shape in series.shapes { draw(shape) }
+            ctx.restoreGState()
+        }
+        ctx.saveGState()
+        drawMarks(picked)
+        ctx.restoreGState()
     }
 
     /// Opacity per batch-and-index for a selection or highlight: what is not picked dims.

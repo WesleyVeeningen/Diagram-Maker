@@ -103,6 +103,12 @@ let package = Package(
             name: "dmtoolTests",
             dependencies: ["dmtool"],
             swiftSettings: mainActorByDefault),
+        // The slice-1 definition of done (#89), through the real document and session with no
+        // window: it needs the app's UI module, so it is not any one module's test target
+        .testTarget(
+            name: "DMEndToEndTests",
+            dependencies: ["DMAppUI", "DMSession", "DMRender", "DMCompiler", "DMSpec", "DMCore"],
+            swiftSettings: mainActorByDefault),
     ],
     swiftLanguageModes: [.v6]
 )

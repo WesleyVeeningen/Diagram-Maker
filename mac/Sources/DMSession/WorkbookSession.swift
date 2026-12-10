@@ -1,0 +1,397 @@
+import DMCompiler
+import DMCore
+import DMQuery
+import DMRender
+import DMSpec
+import Foundation
+import Observation
+import os
+
+/// Where opening a data file is
+public enum DataStatus: Hashable, Sendable {
+    case idle
+    /// A file is being read into DuckDB
+    case loading(fileName: String)
+    case failed(fileName: String, message: String)
+}
+
+/// One open workbook and everything that is not spec: the DuckDB engine with the files read into
+/// it, the views of the sheets, the result cache and undo. The one owner of the pipeline glue
+/// (docs/mac/architecture.md §3.2): the window, `dmtool` and the end-to-end tests all drive this
+/// object, and none of them compiles, queries or builds a scene on its own.
+///
+/// Port of the dispatch part of src/ui/store, src/ui/canvas/pipeline.ts and session.ts:
+/// - Every change to a sheet is a new revision. The previous query is cancelled, and an answer
+///   that still arrives for an older revision is dropped.
+/// - Queries start `debounce` (30 ms) after the last change, so a burst runs one query.
+/// - A sheet that doesn't compile keeps its last good scene, with the diagnostics.
+/// - A small result cache draws undo-style flips without a query, in the same turn.
+/// - A new viewport rebuilds the scene only. Hover and selection never reach the pipeline.
+@Observable
+public final class WorkbookSession {
+    public private(set) var workbook: Workbook
+    /// The sheet on screen. Switching tabs is not an undo step.
+    public private(set) var activeSheetId: Id?
+    /// The last change, for the status bar: "Add Region to Rows"
+    public private(set) var lastChange: String?
+    public private(set) var dataStatus: DataStatus = .idle
+
+    /// The document's undo manager, so the dirty dot and Undo in the Edit menu work
+    @ObservationIgnored public weak var undoManager: UndoManager?
+    /// How long a query waits after the last change
+    @ObservationIgnored public var debounce: Duration = .milliseconds(30)
+    /// Today, as an ISO date, for relative date filters. Passed in, so tests don't read the clock.
+    @ObservationIgnored public var today: () -> String = { isoToday() }
+    /// The viewport a new view starts with, until its chart reports a size
+    @ObservationIgnored public var defaultViewport = Viewport(width: 800, height: 500)
+
+    @ObservationIgnored private var engineStore: DuckDBEngine?
+    @ObservationIgnored private var views: [Id: SheetView] = [:]
+    @ObservationIgnored private var cache = ResultCache()
+    /// Data sources whose table is in DuckDB, with a generation that goes up on every load
+    @ObservationIgnored private var loaded: [Id: Int] = [:]
+    @ObservationIgnored private var loadCount = 0
+    @ObservationIgnored private let log = Logger(subsystem: "app.diagrammaker", category: "session")
+
+    public init(workbook: Workbook = createWorkbook(), undoManager: UndoManager? = nil) {
+        self.workbook = workbook
+        self.activeSheetId = workbook.order.first { findSheet(workbook, $0) != nil }
+        self.undoManager = undoManager
+    }
+
+    /// Stops every query and removes DuckDB's working folder
+    public func close() async {
+        for view in views.values { view.task?.cancel() }
+        await engineStore?.close()
+        engineStore = nil
+    }
+
+    private func engine() throws -> DuckDBEngine {
+        if let engineStore { return engineStore }
+        let made = try DuckDBEngine()
+        engineStore = made
+        return made
+    }
+
+    // MARK: Workbook edits
+
+    public var activeSheet: Sheet? {
+        activeSheetId.flatMap { findSheet(workbook, $0) }
+    }
+
+    public func selectSheet(_ id: Id) {
+        guard findSheet(workbook, id) != nil else { return }
+        activeSheetId = id
+        _ = view(for: id)
+    }
+
+    /// Runs one edit as one undo step. Returns false when the edit threw; an edit that changes
+    /// nothing adds no step but still counts as done.
+    @discardableResult
+    public func apply(_ label: String, select: Id? = nil, _ edit: (Workbook) throws -> Workbook)
+        -> Bool
+    {
+        guard let after = try? edit(workbook) else { return false }
+        if after != workbook { commit(after, label: label, select: select) }
+        return true
+    }
+
+    /// Pick an aggregation for a pill: the pill menu's SUM, AVG and COUNT
+    @discardableResult
+    public func setAggregation(_ aggregation: Aggregation, pillId: Id) -> Bool {
+        guard let sheetId = activeSheetId else { return false }
+        let name = aggregation.rawValue.uppercased()
+        return apply("Change Aggregation to \(name)") { workbook in
+            try DMSpec.setAggregation(workbook, sheetId, pillId, aggregation)
+        }
+    }
+
+    public func setMarkType(_ markType: MarkType, layerId: Id) {
+        guard let sheetId = activeSheetId else { return }
+        apply("Change Mark Type") { workbook in
+            guard let sheetIndex = workbook.sheets.firstIndex(where: { $0.id == sheetId }),
+                let layerIndex = workbook.sheets[sheetIndex].layers.firstIndex(where: {
+                    $0.id == layerId
+                })
+            else { throw SpecError("Unknown layer \"\(layerId)\"") }
+            var after = workbook
+            after.sheets[sheetIndex].layers[layerIndex].markType = markType
+            return after
+        }
+    }
+
+    private func commit(_ after: Workbook, label: String, select: Id?) {
+        let before = workbook
+        let activeBefore = activeSheetId
+        set(after, active: select ?? activeSheetId, label: label)
+        registerUndo(before, active: activeBefore, label: label)
+    }
+
+    /// Undo and redo: swap the workbook back and register the opposite step
+    private func restore(_ workbook: Workbook, active: Id?, label: String) {
+        let before = self.workbook
+        let activeBefore = activeSheetId
+        set(workbook, active: active, label: label)
+        registerUndo(before, active: activeBefore, label: label)
+    }
+
+    private func registerUndo(_ workbook: Workbook, active: Id?, label: String) {
+        undoManager?.registerUndo(withTarget: self) { session in
+            MainActor.assumeIsolated {
+                session.restore(workbook, active: active, label: label)
+            }
+        }
+        undoManager?.setActionName(label)
+    }
+
+    private func set(_ workbook: Workbook, active: Id?, label: String) {
+        self.workbook = workbook
+        let valid = active.flatMap { findSheet(workbook, $0) } != nil
+        activeSheetId = valid ? active : workbook.order.first { findSheet(workbook, $0) != nil }
+        lastChange = label
+        refreshViews()
+    }
+
+    // MARK: Data
+
+    /// Reads a data file into DuckDB and opens a workbook on it, one undo step (port of
+    /// `useOpenFile` and `openDataSourceCommand`): one data source, one sheet.
+    public func openDataFile(_ url: URL) async throws {
+        let name = url.lastPathComponent
+        // One file at a time: a second one while DuckDB reads the first is ignored
+        if case .loading = dataStatus { return }
+        dataStatus = .loading(fileName: name)
+        do {
+            let dataSource = try await engine().loadDataSource(.url(url))
+            markLoaded(dataSource.id)
+            let workbook = try addSheet(
+                addDataSource(createWorkbook(), dataSource),
+                NewSheet(dataSourceId: dataSource.id, id: "sheet1", name: "Sheet 1"))
+            dataStatus = .idle
+            commit(workbook, label: "Open \(name)", select: "sheet1")
+        } catch {
+            log.error("Could not open \(name, privacy: .public): \(error, privacy: .public)")
+            dataStatus = .failed(fileName: name, message: Self.message(error))
+            throw error
+        }
+    }
+
+    /// Reads the file behind a data source of the open workbook into DuckDB, keeping its id and
+    /// the user's field edits. For a workbook opened from disk, and for `dmtool`. Not an undo
+    /// step: the data isn't spec.
+    public func attachData(_ url: URL, to dataSourceId: Id) async throws {
+        guard let existing = findDataSource(workbook, dataSourceId) else {
+            throw SpecError("Unknown data source \"\(dataSourceId)\"")
+        }
+        dataStatus = .loading(fileName: url.lastPathComponent)
+        do {
+            let dataSource = try await engine().loadDataSource(.url(url), existing: existing)
+            markLoaded(dataSource.id)
+            var after = workbook
+            if let index = after.dataSources.firstIndex(where: { $0.id == dataSourceId }) {
+                after.dataSources[index] = dataSource
+            }
+            dataStatus = .idle
+            workbook = after
+            refreshViews(force: true)
+        } catch {
+            dataStatus = .failed(
+                fileName: url.lastPathComponent, message: Self.message(error))
+            throw error
+        }
+    }
+
+    private func markLoaded(_ id: Id) {
+        loadCount += 1
+        loaded[id] = loadCount
+    }
+
+    static func message(_ error: any Error) -> String {
+        if let error = error as? LocalizedError, let text = error.errorDescription { return text }
+        return String(describing: error)
+    }
+
+    // MARK: Views
+
+    /// The view of a sheet. Asking for it starts its pipeline; from then on every change to the
+    /// sheet, its data source or the parameters updates it.
+    public func view(for sheetId: Id) -> SheetView {
+        if let view = views[sheetId] { return view }
+        let view = SheetView(sheetId: sheetId, viewport: defaultViewport)
+        views[sheetId] = view
+        update(view)
+        return view
+    }
+
+    /// The chart's size or appearance changed: rebuild the scene only
+    public func setViewport(_ viewport: Viewport, for sheetId: Id) {
+        let view = view(for: sheetId)
+        guard view.viewport != viewport else { return }
+        view.viewport = viewport
+        if view.prepared != nil { buildScene(view, data: false) }
+    }
+
+    private func refreshViews(force: Bool = false) {
+        for view in views.values { update(view, force: force) }
+    }
+
+    private func input(for sheetId: Id) -> PipelineInput? {
+        guard let sheet = findSheet(workbook, sheetId) else { return nil }
+        let dataSource = findDataSource(workbook, sheet.dataSourceId)
+        return PipelineInput(
+            sheet: sheet, dataSource: dataSource,
+            generation: dataSource.flatMap { loaded[$0.id] }, parameters: workbook.parameters)
+    }
+
+    /// One pipeline run for one view (port of `update` in pipeline.ts)
+    private func update(_ view: SheetView, force: Bool = false) {
+        let input = input(for: view.sheetId)
+        if !force, input == view.lastInput { return }
+        view.lastInput = input
+
+        view.task?.cancel()
+        view.task = nil
+        view.revision += 1
+        let revision = view.revision
+
+        guard let input else {
+            // The sheet is gone (undo of its creation, say)
+            clear(view, phase: .idle, diagnostics: [])
+            return
+        }
+        guard let dataSource = input.dataSource else {
+            view.phase = .failed("This sheet's data source is missing")
+            return
+        }
+
+        // 1. Compile: pure and fast, so it runs right away
+        let clock = ContinuousClock()
+        let start = clock.now
+        let result = compile(
+            input.sheet, dataSource,
+            options: CompileOptions(now: today(), parameters: input.parameters))
+        let compileTime = clock.now - start
+        guard case .ok(let compiled) = result else {
+            let diagnostics = result.diagnostics
+            let first = diagnostics.first { $0.severity == .error } ?? diagnostics.first
+            view.diagnostics = diagnostics
+            view.phase = .failed(first?.message ?? "This sheet doesn't compile")
+            return
+        }
+        guard let sql = compiled.sql else {
+            clear(view, phase: .idle, diagnostics: compiled.diagnostics)
+            return
+        }
+        guard let generation = input.generation else {
+            view.diagnostics = compiled.diagnostics
+            view.phase = .failed(missingDataMessage(dataSource))
+            return
+        }
+
+        // 2. Query, unless this SQL already ran on this data
+        let key = ResultCache.Key(dataSource: dataSource, generation: generation, sql: sql)
+        if let table = cache.table(for: key) {
+            show(
+                view, compiled, table,
+                timings: StageTimings(
+                    compile: compileTime, query: .zero, assemble: .zero, scene: .zero,
+                    cached: true))
+            return
+        }
+        view.diagnostics = compiled.diagnostics
+        view.phase = .loading
+        let debounce = debounce
+        let engine: DuckDBEngine
+        do { engine = try self.engine() } catch {
+            view.phase = .failed(Self.message(error))
+            return
+        }
+        let tag = "\(view.sheetId.string):marks"
+        let log = log
+        view.task = Task { [weak self, weak view] in
+            do {
+                try await Task.sleep(for: debounce)
+                let queryStart = clock.now
+                let answer = try await engine.run(sql, tag: tag)
+                let table = markTable(answer)
+                let queryTime = clock.now - queryStart
+                guard let self, let view, view.revision == revision else { return }
+                self.cache.insert(table, for: key)
+                self.show(
+                    view, compiled, table,
+                    timings: StageTimings(
+                        compile: compileTime, query: queryTime, assemble: .zero, scene: .zero,
+                        cached: false))
+            } catch {
+                // A newer revision took over: nothing to report
+                guard let view, view.revision == revision, !(error is CancellationError),
+                    !Task.isCancelled
+                else { return }
+                log.error(
+                    "rev \(revision) \(tag, privacy: .public) failed: \(error, privacy: .public)")
+                view.phase = .failed(Self.message(error))
+            }
+            if let view, view.revision == revision { view.task = nil }
+        }
+    }
+
+    private func missingDataMessage(_ dataSource: DataSource) -> String {
+        if case .file(let file) = dataSource.connection {
+            return "Open \(file.fileName.string) to see this sheet"
+        }
+        return "The data of \(dataSource.name.string) isn't loaded"
+    }
+
+    private func clear(_ view: SheetView, phase: ViewPhase, diagnostics: [Diagnostic]) {
+        view.prepared = nil
+        view.scene = nil
+        view.timings = nil
+        view.diagnostics = diagnostics
+        view.phase = phase
+        view.contentRevision += 1
+    }
+
+    /// 3. Assemble and adapt for the renderer, 4. the scene
+    private func show(
+        _ view: SheetView, _ compiled: CompiledView, _ table: MarkTable, timings: StageTimings
+    ) {
+        let clock = ContinuousClock()
+        let start = clock.now
+        let grid = assemble(compiled, table)
+        let input = renderInput(grid: grid, view: compiled)
+        var timings = timings
+        timings.assemble = clock.now - start
+        view.prepared = PreparedView(compiled: compiled, grid: grid, input: input)
+        view.diagnostics = compiled.diagnostics + grid.warnings
+        timings.scene = buildScene(view, data: true)
+        view.timings = timings
+        view.phase = .ready
+        log.debug(
+            "rev \(view.revision) \(view.sheetId.string, privacy: .public): \(timings.summary, privacy: .public)"
+        )
+    }
+
+    @discardableResult
+    private func buildScene(_ view: SheetView, data: Bool) -> Duration {
+        guard let prepared = view.prepared else { return .zero }
+        let clock = ContinuousClock()
+        let start = clock.now
+        let viewport = view.viewport
+        let options = BuildOptions(
+            theme: viewport.dark ? .dark : .light,
+            size: Size(width: viewport.width, height: viewport.height),
+            measureText: coreTextMeasure)
+        view.scene = DMRender.buildScene(
+            layout: prepared.input.layout, rows: prepared.input.rows,
+            encoding: prepared.input.encoding, options: options)
+        view.sceneSerial += 1
+        if data { view.contentRevision += 1 }
+        return clock.now - start
+    }
+}
+
+/// Today in the user's time zone, as `YYYY-MM-DD`
+private func isoToday() -> String {
+    let parts = Calendar.current.dateComponents([.year, .month, .day], from: Date())
+    return String(format: "%04d-%02d-%02d", parts.year ?? 1970, parts.month ?? 1, parts.day ?? 1)
+}

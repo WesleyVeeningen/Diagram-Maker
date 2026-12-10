@@ -30,6 +30,12 @@ public enum Theme {
         Color(nsColor: .token(light: Tokens.light[keyPath: key], dark: Tokens.dark[keyPath: key]))
     }
 
+    /// A token resolved for an appearance, for AppKit views that draw their own text
+    static func color(_ key: KeyPath<Palette, HexColor>, in appearance: NSAppearance) -> NSColor {
+        let dark = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+        return (dark ? Tokens.dark : Tokens.light)[keyPath: key].nsColor
+    }
+
     /// Categorical slot `index` (0-based), never cycled: past the end it is "Other"
     public static func series(_ index: Int) -> Color {
         guard index < Tokens.light.categorical.count else { return Theme.otherSeries }

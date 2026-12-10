@@ -22,6 +22,8 @@ import UniformTypeIdentifiers
 
     @Test func `an edit marks the document as changed, and undo takes it back`() throws {
         let document = WorkbookDocument()
+        try document.read(
+            from: saveWorkbookData(SampleWorkbook.workbook), ofType: UTType.workbook.identifier)
         let undo = try #require(document.undoManager)
         undo.groupsByEvent = false
         undo.beginUndoGrouping()
@@ -34,6 +36,13 @@ import UniformTypeIdentifiers
         undo.undo()
         RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
         #expect(!document.isDocumentEdited)
+    }
+
+    @Test func `a new document is blank until a data file is opened into it`() {
+        let document = WorkbookDocument()
+        #expect(document.session.workbook == createWorkbook())
+        #expect(document.isBlank)
+        #expect(document.session.activeSheetId == nil)
     }
 
     @Test func `a file that isn't a workbook is refused with the reader's message`() {

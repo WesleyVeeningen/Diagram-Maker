@@ -1,11 +1,12 @@
 import DMCore
+import DMSession
 import DMSpec
 import Foundation
 import Observation
 
-/// What the shell needs from a session, and nothing more. The real `WorkbookSession` (DMSession,
-/// #89) conforms to it; until then `FakeSession` stands behind it, so the shell, its drag
-/// gesture and its tests don't wait for the engine.
+/// What the shell needs from a session, and nothing more. The real `WorkbookSession` (DMSession)
+/// conforms to it below; `FakeSession` stands in where there is no engine (view snapshots of the
+/// sample workbook and the drag gesture's tests).
 public protocol ShellSession: AnyObject, Observable {
     var workbook: Workbook { get }
     /// The sheet on screen. Switching tabs is not an undo step.
@@ -20,6 +21,36 @@ public protocol ShellSession: AnyObject, Observable {
     @discardableResult func drop(_ item: DragItem, on target: DropTarget, slot: Int?) -> DropOutcome
 
     func setMarkType(_ markType: MarkType, layerId: Id)
+
+    /// The pill menu's aggregation: SUM, AVG, COUNT
+    @discardableResult func setAggregation(_ aggregation: Aggregation, pillId: Id) -> Bool
+
+    /// Reading a data file into the engine
+    var dataStatus: DataStatus { get }
+
+    /// The chart of a sheet. `nil` where there is no engine to draw it.
+    func chart(for sheetId: Id) -> SheetView?
+
+    /// The chart's size or appearance changed: the scene is rebuilt, nothing else
+    func setViewport(_ viewport: Viewport, for sheetId: Id)
+
+    /// Reads a data file and opens a workbook on it (File › Open, a drop on the window)
+    func openDataFile(_ url: URL) async throws
+}
+
+extension WorkbookSession: ShellSession {
+    @discardableResult
+    public func drop(_ item: DragItem, on target: DropTarget, slot: Int?) -> DropOutcome {
+        guard let sheet = activeSheet,
+            let command = dropCommand(item, target, slot: slot, sheet, workbook),
+            apply(command.label, command.apply)
+        else { return .refused }
+        return .accepted(settle: command.settle)
+    }
+
+    public func chart(for sheetId: Id) -> SheetView? {
+        view(for: sheetId)
+    }
 }
 
 /// How a drop went
@@ -91,6 +122,26 @@ public final class FakeSession: ShellSession {
         var after = workbook
         after.sheets[sheetIndex].layers[layerIndex].markType = markType
         commit(after, label: "Change Mark Type")
+    }
+
+    public func setAggregation(_ aggregation: Aggregation, pillId: Id) -> Bool {
+        guard let sheetId = activeSheetId,
+            let after = try? DMSpec.setAggregation(workbook, sheetId, pillId, aggregation)
+        else { return false }
+        if after != workbook {
+            commit(after, label: "Change Aggregation to \(aggregation.rawValue.uppercased())")
+        }
+        return true
+    }
+
+    public var dataStatus: DataStatus { .idle }
+
+    public func chart(for sheetId: Id) -> SheetView? { nil }
+
+    public func setViewport(_ viewport: Viewport, for sheetId: Id) {}
+
+    public func openDataFile(_ url: URL) async throws {
+        throw WorkbookDocumentError.unreadable("The sample session has no data engine")
     }
 
     private func commit(_ after: Workbook, label: String) {

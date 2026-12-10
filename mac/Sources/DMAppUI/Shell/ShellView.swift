@@ -1,4 +1,6 @@
+import AppKit
 import DMCore
+import DMSession
 import DMSpec
 import SwiftUI
 
@@ -23,6 +25,8 @@ public struct ShellView: View {
     @Bindable var layout: ShellLayout
 
     @State private var search = ""
+    /// Files from Finder are over the window
+    @State private var fileOver = false
     @FocusState private var searchFocused: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -53,6 +57,12 @@ public struct ShellView: View {
             StatusBar(session: session)
         }
         .background(Theme.canvas)
+        .overlay { if fileOver { FileDropHalo() } }
+        .dropDestination(for: URL.self) { urls, _ in
+            DataFiles.drop(urls, on: session)
+        } isTargeted: { over in
+            fileOver = over
+        }
         .coordinateSpace(.shell)
         .overlay { DragLayer(controller: controller) }
         .environment(\.dragController, controller)
@@ -87,13 +97,11 @@ public struct ShellView: View {
                 VStack(spacing: 0) {
                     ShelfRow(shelf: .columns, sheet: sheet, dataSource: dataSource)
                     ShelfRow(shelf: .rows, sheet: sheet, dataSource: dataSource)
-                    SheetCanvas(sheet: sheet)
+                    ChartCanvas(session: session, sheet: sheet)
                 }
             }
         } else {
-            ContentUnavailableView(
-                "No sheet", systemImage: "tablecells",
-                description: Text("Open a workbook to start."))
+            OpenDataPrompt(status: session.dataStatus)
         }
     }
 }
@@ -125,8 +133,62 @@ struct PaneDivider: View {
     }
 }
 
-/// Where the chart goes. The real chart view arrives with the session and renderer (#89);
-/// until then the sheet shows its name and what is on its shelves.
+/// A new, empty workbook: open a data file, from the menu, the button or by dropping it
+struct OpenDataPrompt: View {
+    let status: DataStatus
+
+    var body: some View {
+        VStack(spacing: Tokens.space[5]) {
+            switch status {
+            case .loading(let fileName):
+                ProgressView().controlSize(.small)
+                Text("Opening \(fileName)…")
+                    .font(.ui(Tokens.FontSize.md))
+                    .foregroundStyle(Theme.ink2)
+            case .idle, .failed:
+                Image(systemName: "tablecells")
+                    .font(.system(size: 28, weight: .light))
+                    .foregroundStyle(Theme.ink3)
+                Text("Open a data file to start")
+                    .font(.ui(Tokens.FontSize.lg, weight: .semibold))
+                    .foregroundStyle(Theme.ink1)
+                Text("CSV, Parquet or JSON. Drop it on this window, or choose it.")
+                    .font(.ui(Tokens.FontSize.md))
+                    .foregroundStyle(Theme.ink2)
+                Button("Open…") {
+                    NSApp.sendAction(
+                        #selector(NSDocumentController.openDocument(_:)), to: nil, from: nil)
+                }
+                .controlSize(.large)
+                .keyboardShortcut(.defaultAction)
+                if case .failed(let fileName, let message) = status {
+                    Label("\(fileName): \(message)", systemImage: "exclamationmark.triangle")
+                        .font(.ui(Tokens.FontSize.sm))
+                        .foregroundStyle(Theme.statusCritical)
+                        .frame(maxWidth: 420)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.canvas)
+    }
+}
+
+/// Files from Finder held over the window: the accent hairline round the whole window says a
+/// drop opens them. No motion, it follows the pointer in and out.
+struct FileDropHalo: View {
+    var body: some View {
+        RoundedRectangle(cornerRadius: Tokens.Radius.panel, style: .continuous)
+            .strokeBorder(Theme.accentStrong, lineWidth: 2)
+            .background(Theme.accentWash.opacity(0.35))
+            .padding(Tokens.space[2])
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
+}
+
+/// The sheet without a chart: in a session with no engine (the sample workbook's fake) the
+/// sheet shows its name and what is on its shelves.
 struct SheetCanvas: View {
     let sheet: Sheet
 

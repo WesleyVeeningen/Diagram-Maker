@@ -9,6 +9,59 @@ public final class DocumentController: NSDocumentController {
     }
 
     public override var defaultType: String? { UTType.workbook.identifier }
+
+    /// File › Open offers data files next to workbooks
+    public override func runModalOpenPanel(_ openPanel: NSOpenPanel, forTypes types: [String]?)
+        -> Int
+    {
+        let data = DataFiles.contentTypes.map(\.identifier)
+        return super.runModalOpenPanel(openPanel, forTypes: types.map { $0 + data })
+    }
+
+    /// A data file is never the document: it opens into the front window when that one is still
+    /// blank, or into a new untitled workbook, so saving never writes over the CSV
+    public override func openDocument(
+        withContentsOf url: URL, display displayDocument: Bool,
+        completionHandler: @escaping (NSDocument?, Bool, (any Error)?) -> Void
+    ) {
+        guard DataFiles.isDataFile(url) else {
+            super.openDocument(
+                withContentsOf: url, display: displayDocument,
+                completionHandler: completionHandler)
+            return
+        }
+        openDataFile(url, display: displayDocument, completionHandler: completionHandler)
+    }
+}
+
+extension NSDocumentController {
+    /// File › Open on a data file: into the front window when it is still blank, otherwise into a
+    /// new untitled workbook. The completion handler gets the workbook once the file is read.
+    func openDataFile(
+        _ url: URL, display displayDocument: Bool,
+        completionHandler: @escaping (NSDocument?, Bool, (any Error)?) -> Void
+    ) {
+        let document: WorkbookDocument
+        if let current = currentDocument as? WorkbookDocument, current.isBlank {
+            document = current
+        } else {
+            document = WorkbookDocument()
+            addDocument(document)
+            if displayDocument {
+                document.makeWindowControllers()
+                document.showWindows()
+            }
+        }
+        Task {
+            do {
+                try await document.session.openDataFile(url)
+                noteNewRecentDocumentURL(url)
+                completionHandler(document, false, nil)
+            } catch {
+                completionHandler(document, false, error)
+            }
+        }
+    }
 }
 
 /// The app's lifecycle: the document controller, the menu bar, and a new window when the app

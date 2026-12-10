@@ -1,4 +1,5 @@
 import AppKit
+import DMSession
 import DMSpec
 import DMWorkbook
 import SwiftUI
@@ -30,19 +31,30 @@ public enum WorkbookDocumentError: Error, LocalizedError {
     }
 }
 
-/// One open workbook. A minimal stub until #89: it reads and writes `.dmw` through DMWorkbook
-/// and keeps the workbook in a FakeSession, whose drops register on this document's undo
-/// manager, so the dirty dot and autosave already follow edits.
+/// One open workbook. It reads and writes `.dmw` through DMWorkbook and keeps the workbook in a
+/// `WorkbookSession`, whose edits register on this document's undo manager, so the dirty dot and
+/// autosave follow them. A new document is empty until a data file is opened into it.
 @objc(WorkbookDocument)
 public final class WorkbookDocument: NSDocument {
-    public private(set) var session: FakeSession
+    public private(set) var session: WorkbookSession
     public let layout = ShellLayout()
 
     public override init() {
-        session = FakeSession(workbook: SampleWorkbook.workbook)
+        session = WorkbookSession()
         super.init()
         session.undoManager = undoManager
         hasUndoManager = true
+    }
+
+    /// Nothing in it yet: a data file opened from File › Open goes into this window
+    public var isBlank: Bool {
+        session.workbook.dataSources.isEmpty && fileURL == nil && !isDocumentEdited
+    }
+
+    public override func close() {
+        let session = session
+        super.close()
+        Task { await session.close() }
     }
 
     nonisolated public override class var autosavesInPlace: Bool { true }
@@ -68,7 +80,9 @@ public final class WorkbookDocument: NSDocument {
             throw WorkbookDocumentError.unreadable(message)
         }
         MainActor.assumeIsolated {
-            session = FakeSession(workbook: workbook, undoManager: undoManager)
+            let previous = session
+            session = WorkbookSession(workbook: workbook, undoManager: undoManager)
+            Task { await previous.close() }
         }
     }
 
