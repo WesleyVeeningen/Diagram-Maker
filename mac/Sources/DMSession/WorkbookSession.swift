@@ -72,6 +72,8 @@ public final class WorkbookSession {
     /// Data sources whose table is in DuckDB, with a generation that goes up on every load
     @ObservationIgnored private var loaded: [Id: Int] = [:]
     @ObservationIgnored private var loadCount = 0
+    /// The file each data source was last read from, for the document's bookmarks (#94)
+    @ObservationIgnored private var loadedFiles: [Id: URL] = [:]
     @ObservationIgnored private let log = Logger(subsystem: "app.diagrammaker", category: "session")
     /// Queries sent to DuckDB, for the tests: a burst of changes runs one
     @ObservationIgnored private(set) var queryCount = 0
@@ -211,6 +213,7 @@ public final class WorkbookSession {
         do {
             let dataSource = try await engine().loadDataSource(.url(url))
             markLoaded(dataSource.id)
+            loadedFiles[dataSource.id] = url
             let workbook = try addSheet(
                 addDataSource(createWorkbook(), dataSource),
                 NewSheet(dataSourceId: dataSource.id, id: "sheet1", name: "Sheet 1"))
@@ -235,6 +238,7 @@ public final class WorkbookSession {
         do {
             let dataSource = try await engine().loadDataSource(.url(url), existing: existing)
             markLoaded(dataSource.id)
+            loadedFiles[dataSource.id] = url
             var after = workbook
             if let index = after.dataSources.firstIndex(where: { $0.id == dataSourceId }) {
                 after.dataSources[index] = dataSource
@@ -247,6 +251,53 @@ public final class WorkbookSession {
                 fileName: url.lastPathComponent, message: Self.message(error))
             throw error
         }
+    }
+
+    // MARK: Packaged data (#94)
+
+    /// Goes up every time the data source's table is read again; nil while it isn't loaded. The
+    /// document compares it to know whether a source's data changed since the last save.
+    public func dataGeneration(of id: Id) -> Int? { loaded[id] }
+
+    /// The file the data source was last read from, when it came from a file on disk
+    public func dataFileURL(for id: Id) -> URL? { loadedFiles[id] }
+
+    /// The table of a data source as Parquet bytes, for a `.dmwx`
+    public func exportParquet(_ id: Id) async throws -> Data {
+        try await engine().exportParquet(id)
+    }
+
+    /// Reads the Parquet bytes a `.dmwx` carries into a data source of the open workbook. Unlike
+    /// `attachData`, the source's connection stays as the file says (the name of the CSV it came
+    /// from), so opening and saving gives the same workbook back. Not an undo step.
+    public func attachEmbedded(_ parquet: Data, to dataSourceId: Id) async throws {
+        try checkNotLoading()
+        guard let existing = findDataSource(workbook, dataSourceId) else {
+            throw SpecError("Unknown data source \"\(dataSourceId)\"")
+        }
+        dataStatus = .loading(fileName: existing.name.string)
+        do {
+            var dataSource = try await engine().loadDataSource(
+                .bytes(name: "data.parquet", parquet), existing: existing)
+            dataSource.connection = existing.connection
+            markLoaded(dataSource.id)
+            var after = workbook
+            if let index = after.dataSources.firstIndex(where: { $0.id == dataSourceId }) {
+                after.dataSources[index] = dataSource
+            }
+            dataStatus = .idle
+            workbook = after
+            refreshViews(force: true)
+        } catch {
+            dataStatus = .failed(fileName: existing.name.string, message: Self.message(error))
+            throw error
+        }
+    }
+
+    /// Forgets which data is loaded: after a revert to a file whose data sources are different
+    public func forgetLoadedData(except keep: Set<Id>) {
+        loaded = loaded.filter { keep.contains($0.key) }
+        loadedFiles = loadedFiles.filter { keep.contains($0.key) }
     }
 
     /// One file at a time: a second open or attach while DuckDB reads the first is refused, so

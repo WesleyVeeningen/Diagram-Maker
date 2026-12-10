@@ -5,7 +5,11 @@ import UniformTypeIdentifiers
 /// is the shared controller AppKit uses.
 public final class DocumentController: NSDocumentController {
     public override func documentClass(forType typeName: String) -> AnyClass? {
-        WorkbookDocument.isNativeType(typeName) ? WorkbookDocument.self : nil
+        switch typeName {
+        case UTType.packagedWorkbook.identifier: PackagedWorkbookDocument.self
+        case UTType.workbook.identifier: WorkbookDocument.self
+        default: nil
+        }
     }
 
     public override var defaultType: String? { UTType.workbook.identifier }
