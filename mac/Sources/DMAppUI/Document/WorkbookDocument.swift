@@ -209,8 +209,12 @@ public class WorkbookDocument: NSDocument {
         {
             candidates.append(remembered)
         }
-        if let folder = fileURL?.deletingLastPathComponent() {
-            candidates.append(folder.appending(path: fileName))
+        // The name comes from the workbook, which may be someone else's: only a plain file name
+        // directly inside the workbook's own folder is tried, never a path out of it
+        if let folder = fileURL?.deletingLastPathComponent().standardizedFileURL
+            .resolvingSymlinksInPath(), let sibling = Self.siblingURL(named: fileName, in: folder)
+        {
+            candidates.append(sibling)
         }
         for url in candidates where FileManager.default.isReadableFile(atPath: url.path) {
             let scoped = url.startAccessingSecurityScopedResource()
@@ -221,6 +225,16 @@ public class WorkbookDocument: NSDocument {
             }
         }
         missingDataFiles[source.id] = fileName
+    }
+
+    /// `folder/name` when `name` is a plain file name that stays in `folder` after symlinks are
+    /// resolved; nil for `../x.csv`, `a/b.csv`, an absolute path, or a link that leads out
+    static func siblingURL(named name: String, in folder: URL) -> URL? {
+        guard !name.isEmpty, name != ".", name != "..", !name.contains("/"), !name.contains("\0")
+        else { return nil }
+        let candidate = folder.appending(path: name).resolvingSymlinksInPath()
+        guard candidate.deletingLastPathComponent().path == folder.path else { return nil }
+        return candidate
     }
 
     /// The user picked the file for a data source that was missing ("Locate orders.csv…")

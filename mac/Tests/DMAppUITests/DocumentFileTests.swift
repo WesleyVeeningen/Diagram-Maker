@@ -374,4 +374,21 @@ import UniformTypeIdentifiers
         #expect(committed.workbook == withEmbeddedData(document.session.workbook))
         #expect(committed.data["orders"]?.prefix(4) == Data("PAR1".utf8))
     }
+
+    @Test func `a data file name from the workbook can't point out of its folder`() throws {
+        defer { cleanup() }
+        let inside = folder.appending(path: "book").standardizedFileURL.resolvingSymlinksInPath()
+        try FileManager.default.createDirectory(at: inside, withIntermediateDirectories: true)
+        try Data("a,b\n1,2\n".utf8).write(to: folder.appending(path: "secret.csv"))
+        try Data("a,b\n1,2\n".utf8).write(to: inside.appending(path: "ok.csv"))
+        try FileManager.default.createSymbolicLink(
+            at: inside.appending(path: "link.csv"),
+            withDestinationURL: folder.appending(path: "secret.csv"))
+
+        #expect(
+            WorkbookDocument.siblingURL(named: "ok.csv", in: inside)?.lastPathComponent == "ok.csv")
+        for name in ["../secret.csv", "/etc/hosts", "a/b.csv", "..", ".", "", "link.csv"] {
+            #expect(WorkbookDocument.siblingURL(named: name, in: inside) == nil, "\(name)")
+        }
+    }
 }
