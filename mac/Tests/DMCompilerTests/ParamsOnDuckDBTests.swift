@@ -10,7 +10,8 @@ import Testing
 /// Parameters, bins, groups, sets and drilling end to end (port of src/calc/params/duckdb.test.ts):
 /// build the spec with the same helpers the data pane uses, compile it, run the SQL on native
 /// DuckDB over `fixtures/orders.csv`, and check the marks against the numbers the web's test has.
-@Suite struct ParamsOnDuckDBTests {
+/// Serialized: each query opens its own engine, and many at once starve the thread pool.
+@Suite(.serialized) struct ParamsOnDuckDBTests {
     // MARK: Helpers
 
     private func field(_ id: Id) -> Field { findField(ordersDataSource, id)! }

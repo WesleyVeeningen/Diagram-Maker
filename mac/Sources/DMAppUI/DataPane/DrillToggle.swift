@@ -1,5 +1,9 @@
+import AppKit
 import DMCalc
+import DMCompiler
 import DMCore
+import DMRender
+import DMSession
 import DMSpec
 import SwiftUI
 
@@ -70,4 +74,58 @@ private struct DrillToggleModifier: ViewModifier {
             content
         }
     }
+}
+
+// MARK: Drilling from a chart header
+
+/// The pill whose headers a chart header belongs to. A shelf's header levels are its discrete
+/// pills in order (the compiler's `planShelf`), and a header's path holds one member per level
+/// down to its own, so the header at depth n (0 = outermost) belongs to the n-th discrete pill.
+public func headerPill(_ sheet: Sheet, _ dataSource: DataSource, side: HeaderKey.Side, depth: Int)
+    -> Id?
+{
+    let discrete = sheet.pills(on: side == .row ? .rows : .columns).filter {
+        resolvePill($0, dataSource)?.kind == .discrete
+    }
+    return discrete.indices.contains(depth) ? discrete[depth].id : nil
+}
+
+/// The header's right-click menu: Drill Down or Drill Up, as the pill's + / − would. `nil` when
+/// the header's field has nowhere to drill.
+func headerDrillMenu(_ session: any ShellSession, key: HeaderKey) -> NSMenu? {
+    headerDrillMenu(session, side: key.axis, depth: key.path.count - 1)
+}
+
+func headerDrillMenu(_ session: any ShellSession, side: HeaderKey.Side, depth: Int) -> NSMenu? {
+    guard let sheet = session.activeSheet, let dataSource = session.activeDataSource,
+        let pillId = headerPill(sheet, dataSource, side: side, depth: depth),
+        let pill = sheet.pills(on: side == .row ? .rows : .columns).first(where: {
+            $0.id == pillId
+        }),
+        let resolved = resolvePill(pill, dataSource),
+        let (control, command) = drillCommand(
+            session.workbook, sheetId: sheet.id, pillId: pillId,
+            title: pillCaption(resolved, aggregate: false))
+    else { return nil }
+    let menu = NSMenu()
+    let action = MenuAction { session.dispatch(command) }
+    let item = NSMenuItem(
+        title: control == .down ? "Drill Down" : "Drill Up", action: #selector(MenuAction.run),
+        keyEquivalent: "")
+    item.target = action
+    // The item holds its target, which a menu item doesn't retain on its own
+    item.representedObject = action
+    menu.addItem(item)
+    return menu
+}
+
+/// The target of a menu item that runs a closure
+final class MenuAction: NSObject {
+    private let body: () -> Void
+
+    init(_ body: @escaping () -> Void) {
+        self.body = body
+    }
+
+    @objc func run() { body() }
 }

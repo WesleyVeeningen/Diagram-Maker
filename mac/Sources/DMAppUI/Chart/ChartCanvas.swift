@@ -16,7 +16,10 @@ struct ChartCanvas: View {
             if let view = session.chart(for: sheet.id) {
                 HStack(alignment: .top, spacing: Tokens.space[6]) {
                     ZStack {
-                        ChartRepresentable(sheetView: view, highlight: highlight) { viewport in
+                        ChartRepresentable(
+                            sheetView: view, highlight: highlight,
+                            headerMenu: { [session] in headerDrillMenu(session, key: $0) }
+                        ) { viewport in
                             session.setViewport(viewport, for: sheet.id)
                         }
                         .accessibilityLabel(sheet.name.string)
@@ -44,11 +47,13 @@ struct ChartCanvas: View {
 struct ChartRepresentable: NSViewRepresentable {
     let sheetView: SheetView
     var highlight: [MarkKey] = []
+    var headerMenu: ((HeaderKey) -> NSMenu?)? = nil
     let onViewport: (Viewport) -> Void
 
     func makeNSView(context: Context) -> ChartView {
         let view = ChartView(frame: .zero)
         view.onViewport = onViewport
+        view.headerMenu = headerMenu
         view.sheetView = sheetView
         view.highlight = highlight
         return view
@@ -56,6 +61,7 @@ struct ChartRepresentable: NSViewRepresentable {
 
     func updateNSView(_ view: ChartView, context: Context) {
         view.onViewport = onViewport
+        view.headerMenu = headerMenu
         view.sheetView = sheetView
         view.highlight = highlight
     }
