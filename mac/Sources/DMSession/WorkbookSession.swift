@@ -49,7 +49,15 @@ public final class WorkbookSession {
     public private(set) var dataStatus: DataStatus = .idle
 
     /// The document's undo manager, so the dirty dot and Undo in the Edit menu work
-    @ObservationIgnored public weak var undoManager: UndoManager?
+    @ObservationIgnored public var undoManager: UndoManager? {
+        get { recorder.undoManager }
+        set { recorder.undoManager = newValue }
+    }
+    /// The clock the 500 ms merge window reads. Tests move it instead of waiting.
+    @ObservationIgnored public var now: () -> ContinuousClock.Instant {
+        get { recorder.now }
+        set { recorder.now = newValue }
+    }
     /// How long a query waits after the last change
     @ObservationIgnored public var debounce: Duration = .milliseconds(30)
     /// Today, as an ISO date, for relative date filters. Passed in, so tests don't read the clock.
@@ -57,6 +65,7 @@ public final class WorkbookSession {
     /// The viewport a new view starts with, until its chart reports a size
     @ObservationIgnored public var defaultViewport = Viewport(width: 800, height: 500)
 
+    @ObservationIgnored private let recorder = UndoRecorder()
     @ObservationIgnored private var engineStore: DuckDBEngine?
     @ObservationIgnored private var views: [Id: SheetView] = [:]
     @ObservationIgnored private var cache = ResultCache()
@@ -73,6 +82,9 @@ public final class WorkbookSession {
     public init(workbook: Workbook = createWorkbook(), undoManager: UndoManager? = nil) {
         self.workbook = workbook
         self.activeSheetId = workbook.order.first { findSheet(workbook, $0) != nil }
+        recorder.restore = { [weak self] snapshot, label in
+            self?.restore(snapshot, label: label)
+        }
         self.undoManager = undoManager
     }
 
@@ -90,6 +102,7 @@ public final class WorkbookSession {
         self.workbook = workbook
         activeSheetId = workbook.order.first { findSheet(workbook, $0) != nil }
         lastChange = nil
+        recorder.closeStep()
         refreshViews(force: true)
     }
 
@@ -112,15 +125,23 @@ public final class WorkbookSession {
         _ = view(for: id)
     }
 
+    /// Runs a command as one undo step (port of `dispatch` in editorStore.ts). A command that
+    /// changes nothing adds no step, and the same merge key within 500 ms folds into the step
+    /// before.
+    @discardableResult
+    public func dispatch(_ command: Command) -> DispatchResult {
+        run(command.label, mergeKey: command.mergeKey, select: command.select, command.apply)
+    }
+
     /// Runs one edit as one undo step. Returns false when the edit threw; an edit that changes
     /// nothing adds no step but still counts as done.
     @discardableResult
     public func apply(_ label: String, select: Id? = nil, _ edit: (Workbook) throws -> Workbook)
         -> Bool
     {
-        guard let after = try? edit(workbook) else { return false }
-        if after != workbook { commit(after, label: label, select: select) }
-        return true
+        var choose: (@Sendable (Workbook) -> Id?)?
+        if let select { choose = { _ in select } }
+        return run(label, mergeKey: nil, select: choose, edit).isDone
     }
 
     /// Pick an aggregation for a pill: the pill menu's SUM, AVG and COUNT
@@ -147,28 +168,28 @@ public final class WorkbookSession {
         }
     }
 
-    private func commit(_ after: Workbook, label: String, select: Id?) {
-        let before = workbook
-        let activeBefore = activeSheetId
+    private func run(
+        _ label: String, mergeKey: String?, select: (@Sendable (Workbook) -> Id?)?,
+        _ edit: (Workbook) throws -> Workbook
+    ) -> DispatchResult {
+        guard let after = try? edit(workbook) else { return .failed }
+        guard after != workbook else { return .unchanged }
+        commit(after, label: label, mergeKey: mergeKey, select: select?(after))
+        return .changed
+    }
+
+    private func commit(_ after: Workbook, label: String, mergeKey: String? = nil, select: Id?) {
+        let before = Snapshot(workbook: workbook, activeSheetId: activeSheetId)
         set(after, active: select ?? activeSheetId, label: label)
-        registerUndo(before, active: activeBefore, label: label)
+        if recorder.merge(mergeKey) { return }
+        recorder.register(before: before, label: label, mergeKey: mergeKey)
     }
 
-    /// Undo and redo: swap the workbook back and register the opposite step
-    private func restore(_ workbook: Workbook, active: Id?, label: String) {
-        let before = self.workbook
-        let activeBefore = activeSheetId
-        set(workbook, active: active, label: label)
-        registerUndo(before, active: activeBefore, label: label)
-    }
-
-    private func registerUndo(_ workbook: Workbook, active: Id?, label: String) {
-        undoManager?.registerUndo(withTarget: self) { session in
-            MainActor.assumeIsolated {
-                session.restore(workbook, active: active, label: label)
-            }
-        }
-        undoManager?.setActionName(label)
+    /// Undo and redo: put the snapshot back and register the opposite step
+    private func restore(_ snapshot: Snapshot, label: String) {
+        let current = Snapshot(workbook: workbook, activeSheetId: activeSheetId)
+        set(snapshot.workbook, active: snapshot.activeSheetId, label: label)
+        recorder.register(before: current, label: label, mergeKey: nil)
     }
 
     private func set(_ workbook: Workbook, active: Id?, label: String) {
