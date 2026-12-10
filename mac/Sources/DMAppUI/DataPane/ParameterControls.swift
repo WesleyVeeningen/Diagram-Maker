@@ -243,7 +243,6 @@ struct ParameterSlider: View {
 
     /// While a drag is going on, the state on screen; otherwise it follows the parameter
     @State private var live: ParameterSliderState?
-    @State private var width: CGFloat = 1
     @FocusState private var focused: Bool
 
     private static let thumbSize: CGFloat = 14
@@ -270,31 +269,32 @@ struct ParameterSlider: View {
         }
     }
 
+    // The width is read during layout and never stored: writing it to state from a geometry
+    // callback re-lays the track out, and on a 1x display the rounding can keep that going forever
     private func track(_ state: ParameterSliderState) -> some View {
         let size = Self.thumbSize
-        return ZStack(alignment: .leading) {
-            Capsule().fill(Theme.ruleStrong).frame(height: 3)
-            Capsule().fill(Theme.accentStrong)
-                .frame(width: max(0, state.fraction * width), height: 3)
-            Circle()
-                .fill(Theme.canvas)
-                .overlay(Circle().strokeBorder(Theme.accentStrong, lineWidth: 1.5))
-                .frame(width: size, height: size)
-                // Press feedback on pointer-down; no animation while it tracks the pointer
-                .scaleEffect(state.isDragging ? 0.92 : 1)
-                .animation(.easeOutToken(0.1), value: state.isDragging)
-                .focusRing(focused, radius: size / 2)
-                .offset(x: state.fraction * width - size / 2)
+        return GeometryReader { geometry in
+            let width = max(geometry.size.width - size, 1)
+            ZStack(alignment: .leading) {
+                Capsule().fill(Theme.ruleStrong).frame(height: 3)
+                Capsule().fill(Theme.accentStrong)
+                    .frame(width: max(0, state.fraction * width), height: 3)
+                Circle()
+                    .fill(Theme.canvas)
+                    .overlay(Circle().strokeBorder(Theme.accentStrong, lineWidth: 1.5))
+                    .frame(width: size, height: size)
+                    // Press feedback on pointer-down; no animation while it tracks the pointer
+                    .scaleEffect(state.isDragging ? 0.92 : 1)
+                    .animation(.easeOutToken(0.1), value: state.isDragging)
+                    .focusRing(focused, radius: size / 2)
+                    .offset(x: state.fraction * width - size / 2)
+            }
+            .padding(.horizontal, size / 2)
+            .frame(width: geometry.size.width, height: geometry.size.height)
+            .contentShape(Rectangle())
+            .gesture(drag(state, width: width))
         }
-        .padding(.horizontal, size / 2)
         .frame(height: size + 4)
-        .onGeometryChange(for: CGFloat.self) {
-            $0.size.width - size
-        } action: {
-            width = max($0, 1)
-        }
-        .contentShape(Rectangle())
-        .gesture(drag(state))
         .focusable()
         .focusEffectDisabled()
         .focused($focused)
@@ -308,14 +308,14 @@ struct ParameterSlider: View {
         }
     }
 
-    private func drag(_ state: ParameterSliderState) -> some Gesture {
+    private func drag(_ state: ParameterSliderState, width: CGFloat) -> some Gesture {
         DragGesture(minimumDistance: 0)
             .onChanged { value in
                 var next = live ?? state
                 if !next.isDragging {
-                    next.begin(at: fraction(value.startLocation.x))
+                    next.begin(at: fraction(value.startLocation.x, width))
                 }
-                next.drag(to: fraction(value.location.x))
+                next.drag(to: fraction(value.location.x, width))
                 withoutAnimation { live = next }
             }
             .onEnded { _ in
@@ -326,7 +326,7 @@ struct ParameterSlider: View {
             }
     }
 
-    private func fraction(_ x: CGFloat) -> Double {
+    private func fraction(_ x: CGFloat, _ width: CGFloat) -> Double {
         Double((x - Self.thumbSize / 2) / width)
     }
 
