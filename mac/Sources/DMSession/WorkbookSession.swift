@@ -44,6 +44,8 @@ public final class WorkbookSession {
     public private(set) var workbook: Workbook
     /// The sheet on screen. Switching tabs is not an undo step.
     public private(set) var activeSheetId: Id?
+    /// The dashboard on screen, or nil when the active sheet is. Not an undo step either.
+    public internal(set) var activeDashboardId: Id?
     /// The last change, for the status bar: "Add Region to Rows"
     public private(set) var lastChange: String?
     public private(set) var dataStatus: DataStatus = .idle
@@ -67,8 +69,13 @@ public final class WorkbookSession {
 
     @ObservationIgnored private let recorder = UndoRecorder()
     @ObservationIgnored private var engineStore: DuckDBEngine?
-    @ObservationIgnored private var views: [Id: SheetView] = [:]
-    @ObservationIgnored private var cache = ResultCache()
+    /// A sheet's own view, and one per sheet tile on a dashboard
+    @ObservationIgnored var views: [ViewKey: SheetView] = [:]
+    @ObservationIgnored var cache = ResultCache()
+    /// One DuckDB run per query, however many views wait for it
+    @ObservationIgnored let sharedQueries = SharedQueries()
+    /// What each dashboard's editor shows besides the spec: selection, a drag, a draft
+    @ObservationIgnored var dashboardStates: [Id: DashboardState] = [:]
     /// Filter card members and bounds, and colour domains, apart from the marks so a busy filter
     /// card never pushes a sheet's rows out (FilterDomains.swift)
     @ObservationIgnored var domainCache = ResultCache(capacity: 64)
@@ -80,8 +87,9 @@ public final class WorkbookSession {
     /// The file each data source was last read from, for the document's bookmarks (#94)
     @ObservationIgnored private var loadedFiles: [Id: URL] = [:]
     @ObservationIgnored private let log = Logger(subsystem: "app.diagrammaker", category: "session")
-    /// Queries sent to DuckDB, for the tests: a burst of changes runs one
-    @ObservationIgnored private(set) var queryCount = 0
+    /// Queries sent to DuckDB, for the tests: a burst of changes runs one, and views that ask
+    /// for the same query share one
+    var queryCount: Int { sharedQueries.runs }
     /// Runs after a query answers and before its revision is checked. Tests hold an answer here
     /// to make it arrive late.
     @ObservationIgnored var afterQuery: (() async -> Void)?
@@ -108,6 +116,7 @@ public final class WorkbookSession {
     public func load(_ workbook: Workbook) {
         self.workbook = workbook
         activeSheetId = workbook.order.first { findSheet(workbook, $0) != nil }
+        activeDashboardId = nil
         lastChange = nil
         recorder.closeStep()
         refreshViews(force: true)
@@ -129,6 +138,7 @@ public final class WorkbookSession {
     public func selectSheet(_ id: Id) {
         guard findSheet(workbook, id) != nil else { return }
         activeSheetId = id
+        activeDashboardId = nil
         _ = view(for: id)
     }
 
@@ -187,7 +197,10 @@ public final class WorkbookSession {
 
     private func commit(_ after: Workbook, label: String, mergeKey: String? = nil, select: Id?) {
         let before = Snapshot(workbook: workbook, activeSheetId: activeSheetId)
-        set(after, active: select ?? activeSheetId, label: label)
+        // A command may show a dashboard (New Dashboard, a layout edit) or a sheet
+        let showsDashboard = select.map { id in after.dashboards.contains { $0.id == id } } ?? false
+        if let select { activeDashboardId = showsDashboard ? select : nil }
+        set(after, active: showsDashboard ? activeSheetId : select ?? activeSheetId, label: label)
         if recorder.merge(mergeKey) { return }
         recorder.register(before: before, label: label, mergeKey: mergeKey)
     }
@@ -204,6 +217,9 @@ public final class WorkbookSession {
         let valid = active.flatMap { findSheet(workbook, $0) } != nil
         activeSheetId = valid ? active : workbook.order.first { findSheet(workbook, $0) != nil }
         lastChange = label
+        if let id = activeDashboardId, !workbook.dashboards.contains(where: { $0.id == id }) {
+            activeDashboardId = nil
+        }
         refreshViews()
     }
 
@@ -339,16 +355,21 @@ public final class WorkbookSession {
     /// The view of a sheet. Asking for it starts its pipeline; from then on every change to the
     /// sheet, its data source or the parameters updates it.
     public func view(for sheetId: Id) -> SheetView {
-        if let view = views[sheetId] { return view }
+        let key = ViewKey(sheetId: sheetId, tile: nil)
+        if let view = views[key] { return view }
         let view = SheetView(sheetId: sheetId, viewport: defaultViewport)
-        views[sheetId] = view
+        views[key] = view
         update(view)
         return view
     }
 
     /// The chart's size or appearance changed: rebuild the scene only
     public func setViewport(_ viewport: Viewport, for sheetId: Id) {
-        let view = view(for: sheetId)
+        setViewport(viewport, for: view(for: sheetId))
+    }
+
+    /// A sheet's or a tile's chart changed size or appearance: rebuild its scene only
+    public func setViewport(_ viewport: Viewport, for view: SheetView) {
         guard view.viewport != viewport else { return }
         view.viewport = viewport
         if view.prepared != nil { buildScene(view, data: false) }
@@ -358,8 +379,10 @@ public final class WorkbookSession {
         for view in views.values { update(view, force: force) }
     }
 
-    private func input(for sheetId: Id) -> PipelineInput? {
-        guard let sheet = findSheet(workbook, sheetId) else { return nil }
+    private func input(for view: SheetView) -> PipelineInput? {
+        // A tile whose dashboard or tile is gone (undo of the drop) has nothing to draw
+        if let tile = view.tile, !hasSheetTile(tile, sheetId: view.sheetId) { return nil }
+        guard let sheet = findSheet(workbook, view.sheetId) else { return nil }
         let dataSource = findDataSource(workbook, sheet.dataSourceId)
         return PipelineInput(
             sheet: sheet, dataSource: dataSource,
@@ -367,8 +390,8 @@ public final class WorkbookSession {
     }
 
     /// One pipeline run for one view (port of `update` in pipeline.ts)
-    private func update(_ view: SheetView, force: Bool = false) {
-        let input = input(for: view.sheetId)
+    func update(_ view: SheetView, force: Bool = false) {
+        let input = input(for: view)
         if !force, input == view.lastInput { return }
         view.lastInput = input
 
@@ -439,13 +462,15 @@ public final class WorkbookSession {
         }
         let tag = "\(view.sheetId.string):marks"
         let log = log
+        let shared = sharedQueries
         view.task = Task { [weak self, weak view] in
             do {
                 try await Task.sleep(for: debounce)
-                self?.queryCount += 1
                 let queryStart = clock.now
-                let answer = try await engine.run(sql, tag: tag)
-                let table = markTable(answer)
+                // Joins a run of the same query another view started, or starts one
+                let table = try await shared.table(
+                    for: key, run: { markTable(try await engine.run(sql, tag: tag)) },
+                    remember: { [weak self] table in self?.cache.insert(table, for: key) })
                 var colors: [Scalar]?
                 if let colorKey, let self {
                     colors = colorDomain(try await self.domainTable(colorKey, tag: "\(tag):color"))
@@ -454,7 +479,6 @@ public final class WorkbookSession {
                 await self?.afterQuery?()
                 // An answer for an older revision is dropped, cancelled or not
                 guard let self, let view, view.revision == revision else { return }
-                self.cache.insert(table, for: key)
                 self.show(
                     view, compiled, table, colors: colors,
                     timings: StageTimings(
