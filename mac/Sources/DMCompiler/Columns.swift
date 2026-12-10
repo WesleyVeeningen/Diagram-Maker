@@ -1,13 +1,14 @@
+import DMCalc
 import DMCore
 import DMSpec
 
 // Turns pills into the columns of the marks query: a SQL expression per field, captions, and one
 // shared column for pills that ask for the same thing (port of src/compiler/columns.ts).
 //
-// Calculated fields, groups and sets need the calc language (#98, #108). Until they land they are
-// reported as "not supported yet", so a view never shows numbers that were silently left out.
-// Bins with a typed or parameter size are the one derived kind compiled here: their SQL is a
-// single expression.
+// Calculated fields go through the calc compiler (DMCalc/SQL, #98). Groups and sets need #108 and
+// are reported as "not supported yet", so a view never shows numbers that were silently left out.
+// Bins with a typed or parameter size are the one other derived kind compiled here: their SQL is
+// a single expression.
 
 /// One step of a diagnostic's path: a key or an index, like `["rows", 0]`
 public enum PathStep: ExpressibleByStringLiteral, ExpressibleByIntegerLiteral {
@@ -121,15 +122,85 @@ func fieldSql(
         else { return nil }
         return try? binSql(inner, size: size)
 
-    case .calc:
-        report.error(path, "Calculated field \"\(field.name.string)\" is not supported yet")
-        return nil
+    // Row-level calcs are columns of the `rows` stage, by id (addRowCalcs). Aggregate calcs only
+    // exist per mark, so they are read through ColumnSet's AGG.
+    case .calc(let calc):
+        switch compileCalc(calc, dataSource, parameters) {
+        case .failed(let diagnostics):
+            reportCalc(calc, diagnostics, path, report)
+            return nil
+        case .ok(_, _, let level):
+            if level == .aggregate {
+                report.error(
+                    path, "\"\(field.name.string)\" aggregates itself, so it can only be AGG")
+                return nil
+            }
+            return quoteId(field.id)
+        }
     case .group:
         report.error(path, "Group \"\(field.name.string)\" is not supported yet")
         return nil
     case .set:
         report.error(path, "Set \"\(field.name.string)\" is not supported yet")
         return nil
+    }
+}
+
+/// What a calc can read (DMCalc/SQL, #98). Other fields it reads go through `fieldSql`, so bins
+/// work inside calcs too.
+func calcScope(_ dataSource: DataSource, _ parameters: [Parameter]) -> SqlScope {
+    SqlScope(
+        fields: dataSource.fields, parameters: parameters, weekStart: dataSource.weekStart,
+        dataSourceName: dataSource.name,
+        readField: { inner in
+            // A bin of a calc reads the calc's column from the rows stage, which isn't there yet
+            // while the rows stage itself is being computed
+            var of: Field? = inner
+            var chain: [Id] = []
+            while case .bin(let bin)? = of, !chain.contains(bin.base.id) {
+                chain.append(bin.base.id)
+                of = findField(dataSource, bin.of)
+            }
+            if case .calc? = of {
+                return .failure(
+                    CalcSqlError(
+                        "[\(inner.name.string)] is a bin of a calculation, not supported here yet.")
+                )
+            }
+            let report = Report()
+            guard
+                let sql = fieldSql(
+                    inner, dataSource, path: JSONPath(), report: report, parameters: parameters)
+            else {
+                return .failure(
+                    CalcSqlError(
+                        report.diagnostics.first?.message ?? "Can't read [\(inner.name.string)]."))
+            }
+            return .success(sql)
+        },
+        // The columns an LOD expression reads are joined in by #107. Until then a calc with one
+        // is an error, not a query that names a column nothing makes.
+        translate: { expr, _ in
+            if case .lod = expr.kind {
+                throw CalcSqlError(
+                    "Level of detail expressions are not supported yet", at: expr.span)
+            }
+            return nil
+        })
+}
+
+/// A calculated field as SQL
+func compileCalc(_ field: CalcField, _ dataSource: DataSource, _ parameters: [Parameter])
+    -> SqlResult
+{
+    calcFieldToSql(field, calcScope(dataSource, parameters))
+}
+
+private func reportCalc(
+    _ field: CalcField, _ diagnostics: [CalcDiagnostic], _ path: JSONPath, _ report: Report
+) {
+    for diagnostic in diagnostics {
+        report.error(path, "\"\(field.base.name.string)\": \(diagnostic.message)")
     }
 }
 
@@ -239,14 +310,25 @@ final class ColumnSet {
         var sql: String
         var dataType: DataType
         if aggregation == .agg {
-            // An aggregate calc is compiled inline, at the view's level of detail (#98)
-            guard case .calc = field else {
-                report.error(
-                    path, "\"\(field.name.string)\" can only be aggregated by its own calc")
+            // An aggregate calc is compiled inline, at the view's level of detail
+            let notOwnCalc = "\"\(field.name.string)\" can only be aggregated by its own calc"
+            guard case .calc(let calc) = field else {
+                report.error(path, notOwnCalc)
                 return nil
             }
-            report.error(path, "Calculated field \"\(field.name.string)\" is not supported yet")
-            return nil
+            switch compileCalc(calc, dataSource, parameters) {
+            case .failed(let diagnostics):
+                reportCalc(calc, diagnostics, path, report)
+                return nil
+            case .ok(let calcSql, let calcType, let level):
+                guard level == .aggregate else {
+                    report.error(path, notOwnCalc)
+                    return nil
+                }
+                sql = calcSql
+                // The checker's `null` and `unknown` aren't column types
+                dataType = DataType(rawValue: calcType.rawValue) ?? field.dataType
+            }
         } else {
             guard
                 let base = fieldSql(

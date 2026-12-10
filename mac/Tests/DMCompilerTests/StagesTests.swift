@@ -129,11 +129,21 @@ import Testing
         #expect(try #require(view.sql).contains("dsf AS ("))
     }
 
-    @Test func `a formula filter says it needs the calc compiler`() throws {
+    @Test func `an aggregate formula filter is a HAVING on the marks`() throws {
         let golden = try CompileCase(name: "oop-2-5-measure-filter-before-totals")
         let result = compile(golden.sheet, golden.dataSource, options: golden.options)
+        #expect(result.diagnostics.isEmpty)
+        #expect(try #require(result.view?.sql).contains("HAVING ((SUM(\"profit\") > 0))"))
+    }
+
+    @Test func `a formula filter that is not a condition reports why`() throws {
+        let golden = try CompileCase(name: "oop-2-5-measure-filter-before-totals")
+        var sheet = golden.sheet
+        sheet.filters[0].condition = .formula(FormulaCondition(formula: "SUM([Profit])"))
+        let result = compile(sheet, golden.dataSource, options: golden.options)
         #expect(result.view == nil)
-        #expect(result.diagnostics.first?.message.contains("#98") == true)
+        #expect(
+            result.diagnostics.first?.message == "A filter formula must be true or false")
         #expect(result.diagnostics.first?.path == path("filters", 0))
     }
 
@@ -145,9 +155,8 @@ import Testing
             result.diagnostics.map(\.message).contains("Table calculations are not supported yet"))
     }
 
-    @Test func `calculated fields, groups and sets report where they are read`() throws {
+    @Test func `groups and sets report where they are read`() throws {
         for (name, message) in [
-            ("view-row-level-calc", "Calculated field "),
             ("view-group", "Group "),
             ("view-set", "Set "),
         ] {
@@ -158,6 +167,16 @@ import Testing
             #expect(first.message.hasPrefix(message), "\(name): \(first.message)")
             #expect(first.message.hasSuffix(" is not supported yet"), "\(name): \(first.message)")
         }
+    }
+
+    @Test func `a calc with a level of detail expression is an error until #107`() throws {
+        let golden = try CompileCase(name: "view-fixed-lod")
+        let result = compile(golden.sheet, golden.dataSource, options: golden.options)
+        #expect(result.view == nil)
+        #expect(
+            result.diagnostics.contains {
+                $0.message.hasSuffix("Level of detail expressions are not supported yet")
+            })
     }
 
     @Test func `sorting by a field builds a CTE and a value column`() throws {

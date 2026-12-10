@@ -7,7 +7,7 @@ import Testing
 /// every signature with its parameters, return rule and level.
 @Suite struct CatalogTests {
     private static func web() throws -> [JSONValue] {
-        let parsed = try JSONParser.parse(WebCatalog.json)
+        let parsed = try WebCatalog.load()
         return try #require(parsed.array)
     }
 
