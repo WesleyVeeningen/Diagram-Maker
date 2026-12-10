@@ -113,21 +113,36 @@ func number(_ mark: DrawnMark, _ caption: String) -> Double? {
     @Test func `an answer that arrives for an older revision is dropped`() async throws {
         let (session, view) = try await regionSession()
         let contentBefore = view.contentRevision
-        // Start a query, then move to a revision the cache answers at once
+        // Hold the next answer after DuckDB returns it, until a newer revision is on screen
+        let (arrived, answered) = AsyncStream.makeStream(of: Void.self)
+        let (gate, release) = AsyncStream.makeStream(of: Void.self)
+        session.afterQuery = {
+            answered.yield()
+            for await _ in gate { break }
+        }
         session.addField("sales", to: .columns)
         let stale = try #require(view.task)
+        for await _ in arrived { break }
+        session.afterQuery = nil
+        let queries = session.queryCount
+
+        // A revision the cache answers at once, in this turn: Region only
         session.apply("Back") { workbook in
             var copy = workbook
             copy.sheets[0].columns = []
             return copy
         }
-        // The cache answered Region only, in this turn
         #expect(view.phase == .ready)
         let shown = view.contentRevision
+        #expect(shown == contentBefore + 1)
+
+        // The SUM(Sales) answer arrives now, and is dropped
+        release.finish()
         await stale.value
         #expect(view.contentRevision == shown)
-        #expect(view.contentRevision == contentBefore + 1)
+        #expect(view.phase == .ready)
         #expect(view.drawnMarks().allSatisfy { $0.values["SUM(Sales)"] == nil })
+        #expect(session.queryCount == queries)
         await session.close()
     }
 
@@ -141,6 +156,39 @@ func number(_ mark: DrawnMark, _ caption: String) -> Double? {
         await view.settled()
         #expect(clock.now - start >= .milliseconds(30))
         #expect(session.debounce == .milliseconds(30))
+        await session.close()
+    }
+
+    @Test func `a burst of changes runs one query, for the last of them`() async throws {
+        let (session, view) = try await regionSession()
+        session.debounce = .milliseconds(30)
+        let before = session.queryCount
+        session.addField("sales", to: .columns)
+        let pillId = try #require(session.activeSheet?.columns.first?.id)
+        session.setAggregation(.avg, pillId: pillId)
+        session.setAggregation(.count, pillId: pillId)
+        #expect(await view.settled() == .ready)
+        #expect(session.queryCount == before + 1)
+        #expect(view.drawnMarks().allSatisfy { $0.values["CNT(Sales)"] != nil })
+        await session.close()
+    }
+
+    @Test func `a second file while one is opening is refused, not reported as opened`()
+        async throws
+    {
+        let session = WorkbookSession()
+        let first = Task { try await session.openDataFile(ordersURL) }
+        while session.dataStatus == .idle { await Task.yield() }
+        try #require(session.dataStatus == .loading(fileName: "orders.csv"))
+        await #expect(throws: SessionError.busy(fileName: "orders.csv")) {
+            try await session.openDataFile(ordersURL)
+        }
+        await #expect(throws: SessionError.busy(fileName: "orders.csv")) {
+            try await session.attachData(ordersURL, to: "orders")
+        }
+        try await first.value
+        #expect(session.workbook.dataSources.map(\.id) == ["orders"])
+        #expect(session.dataStatus == .idle)
         await session.close()
     }
 
@@ -247,9 +295,12 @@ func number(_ mark: DrawnMark, _ caption: String) -> Double? {
         #expect(reopened.dataFileNames == ["orders": "orders.csv"])
         let again = reopened.view(for: "sheet1")
         #expect(again.phase == .failed("Open orders.csv to see this sheet"))
+        #expect(reopened.dataSourceWaiting(for: ordersURL) == "orders")
+        #expect(reopened.dataSourceWaiting(for: URL(fileURLWithPath: "/tmp/other.csv")) == nil)
         try await reopened.attachData(ordersURL, to: "orders")
         #expect(await again.settled() == .ready)
         #expect(again.drawnMarks().count == 4)
+        #expect(reopened.dataSourceWaiting(for: ordersURL) == nil)
         await reopened.close()
     }
 }

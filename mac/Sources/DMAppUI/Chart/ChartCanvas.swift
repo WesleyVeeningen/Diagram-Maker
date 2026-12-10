@@ -16,7 +16,7 @@ struct ChartCanvas: View {
                     session.setViewport(viewport, for: sheet.id)
                 }
                 .accessibilityLabel(sheet.name.string)
-                ChartStatus(view: view, sheet: sheet)
+                ChartStatus(view: view, sheet: sheet, dataStatus: session.dataStatus)
             } else {
                 SheetCanvas(sheet: sheet)
             }
@@ -44,19 +44,22 @@ struct ChartRepresentable: NSViewRepresentable {
     }
 }
 
-/// Over the chart: the empty-shelves hint, a failure, or a quiet "Loading" while a query that
-/// takes a while runs. The last good chart stays underneath all of them.
+/// Over the chart: the empty-shelves hint or a failure, the sheet's own or a data file that
+/// didn't open. The last good chart stays underneath both.
 struct ChartStatus: View {
     let view: SheetView
     let sheet: Sheet
+    let dataStatus: DataStatus
+
+    /// A data file that didn't open says so first: it is why the sheet can't draw
+    private var failure: String? {
+        if case .failed(let fileName, let message) = dataStatus { return "\(fileName): \(message)" }
+        if case .failed(let message) = view.phase { return message }
+        return nil
+    }
 
     var body: some View {
-        switch view.phase {
-        case .idle where view.scene == nil:
-            hint(
-                sheet.rows.isEmpty && sheet.columns.isEmpty
-                    ? "Drag fields to Columns and Rows to build a view" : "Nothing to show")
-        case .failed(let message):
+        if let message = failure {
             VStack {
                 Spacer()
                 Label(message, systemImage: "exclamationmark.triangle")
@@ -75,8 +78,10 @@ struct ChartStatus: View {
                     .padding(Tokens.space[6])
             }
             .accessibilityElement(children: .combine)
-        default:
-            EmptyView()
+        } else if view.phase == .idle, view.scene == nil {
+            hint(
+                sheet.rows.isEmpty && sheet.columns.isEmpty
+                    ? "Drag fields to Columns and Rows to build a view" : "Nothing to show")
         }
     }
 

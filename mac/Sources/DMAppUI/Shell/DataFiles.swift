@@ -1,5 +1,6 @@
 import AppKit
 import DMSession
+import DMSpec
 import UniformTypeIdentifiers
 
 /// The data files a workbook opens: what File › Open offers next to workbooks, and what a drop on
@@ -19,21 +20,38 @@ public enum DataFiles {
         url.isFileURL && extensions.contains(url.pathExtension.lowercased())
     }
 
-    /// The data files on a drag pasteboard, in their order. A drop from Finder puts file URLs on
-    /// it; anything else (text, a folder, a workbook) is not ours to open.
-    public static func urls(on pasteboard: NSPasteboard) -> [URL] {
-        let options: [NSPasteboard.ReadingOptionKey: Any] = [.urlReadingFileURLsOnly: true]
-        let urls = pasteboard.readObjects(forClasses: [NSURL.self], options: options) as? [URL]
-        return (urls ?? []).filter(isDataFile)
+    /// Where a data file goes when it is opened on a window's workbook
+    public enum Destination: Hashable, Sendable {
+        /// The workbook waits for this file (it came from disk): read it in, keep the workbook
+        case attach(Id)
+        /// The workbook is empty: open a workbook on the file in this window
+        case open
+        /// The workbook has its own data: a new window, so nothing the user built is replaced
+        case newWindow
     }
 
-    /// A drop on the window: the first data file opens, as on the web. Returns whether the drop
-    /// was taken.
+    public static func destination(of url: URL, in session: any ShellSession) -> Destination {
+        if let id = session.dataSourceWaiting(for: url) { return .attach(id) }
+        return session.workbook.dataSources.isEmpty ? .open : .newWindow
+    }
+
+    /// A drop on the window: the first data file opens, as on the web, but never over a workbook
+    /// with data of its own. Returns whether the drop was taken. A file DuckDB can't read shows
+    /// its message through `dataStatus`.
     @discardableResult
     public static func drop(_ urls: [URL], on session: any ShellSession) -> Bool {
         guard let url = urls.first(where: isDataFile) else { return false }
         if case .loading = session.dataStatus { return false }
-        Task { try? await session.openDataFile(url) }
+        switch destination(of: url, in: session) {
+        case .attach(let id):
+            Task { try? await session.attachData(url, to: id) }
+        case .open:
+            Task { try? await session.openDataFile(url) }
+        case .newWindow:
+            NSDocumentController.shared.openDataFile(url, display: true) { _, _, error in
+                if let error { NSApp.presentError(error) }
+            }
+        }
         return true
     }
 }

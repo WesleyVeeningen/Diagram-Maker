@@ -36,6 +36,12 @@ public protocol ShellSession: AnyObject, Observable {
 
     /// Reads a data file and opens a workbook on it (File › Open, a drop on the window)
     func openDataFile(_ url: URL) async throws
+
+    /// The data source that waits for a file of this name, in a workbook read from disk
+    func dataSourceWaiting(for url: URL) -> Id?
+
+    /// Reads the file behind a data source that waits for it, keeping the workbook
+    func attachData(_ url: URL, to dataSourceId: Id) async throws
 }
 
 extension WorkbookSession: ShellSession {
@@ -141,6 +147,12 @@ public final class FakeSession: ShellSession {
     public func setViewport(_ viewport: Viewport, for sheetId: Id) {}
 
     public func openDataFile(_ url: URL) async throws {
+        throw WorkbookDocumentError.unreadable("The sample session has no data engine")
+    }
+
+    public func dataSourceWaiting(for url: URL) -> Id? { nil }
+
+    public func attachData(_ url: URL, to dataSourceId: Id) async throws {
         throw WorkbookDocumentError.unreadable("The sample session has no data engine")
     }
 

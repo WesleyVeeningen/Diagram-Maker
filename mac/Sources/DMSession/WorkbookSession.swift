@@ -15,6 +15,18 @@ public enum DataStatus: Hashable, Sendable {
     case failed(fileName: String, message: String)
 }
 
+/// Why the session turned a request down
+public enum SessionError: Error, LocalizedError, Hashable {
+    /// One file at a time: another one is still being read
+    case busy(fileName: String)
+
+    public var errorDescription: String? {
+        switch self {
+        case .busy(let fileName): "Still opening \(fileName). Try again once it is open."
+        }
+    }
+}
+
 /// One open workbook and everything that is not spec: the DuckDB engine with the files read into
 /// it, the views of the sheets, the result cache and undo. The one owner of the pipeline glue
 /// (docs/mac/architecture.md §3.2): the window, `dmtool` and the end-to-end tests all drive this
@@ -52,6 +64,11 @@ public final class WorkbookSession {
     @ObservationIgnored private var loaded: [Id: Int] = [:]
     @ObservationIgnored private var loadCount = 0
     @ObservationIgnored private let log = Logger(subsystem: "app.diagrammaker", category: "session")
+    /// Queries sent to DuckDB, for the tests: a burst of changes runs one
+    @ObservationIgnored private(set) var queryCount = 0
+    /// Runs after a query answers and before its revision is checked. Tests hold an answer here
+    /// to make it arrive late.
+    @ObservationIgnored var afterQuery: (() async -> Void)?
 
     public init(workbook: Workbook = createWorkbook(), undoManager: UndoManager? = nil) {
         self.workbook = workbook
@@ -64,6 +81,16 @@ public final class WorkbookSession {
         for view in views.values { view.task?.cancel() }
         await engineStore?.close()
         engineStore = nil
+    }
+
+    /// Puts a workbook read from disk in place of the one open (opening a file, Revert To Saved).
+    /// The window keeps this session; data already read stays, under the same data source ids,
+    /// and every view runs again. Not an undo step: the document clears its undo stack.
+    public func load(_ workbook: Workbook) {
+        self.workbook = workbook
+        activeSheetId = workbook.order.first { findSheet(workbook, $0) != nil }
+        lastChange = nil
+        refreshViews(force: true)
     }
 
     private func engine() throws -> DuckDBEngine {
@@ -158,8 +185,7 @@ public final class WorkbookSession {
     /// `useOpenFile` and `openDataSourceCommand`): one data source, one sheet.
     public func openDataFile(_ url: URL) async throws {
         let name = url.lastPathComponent
-        // One file at a time: a second one while DuckDB reads the first is ignored
-        if case .loading = dataStatus { return }
+        try checkNotLoading()
         dataStatus = .loading(fileName: name)
         do {
             let dataSource = try await engine().loadDataSource(.url(url))
@@ -180,6 +206,7 @@ public final class WorkbookSession {
     /// the user's field edits. For a workbook opened from disk, and for `dmtool`. Not an undo
     /// step: the data isn't spec.
     public func attachData(_ url: URL, to dataSourceId: Id) async throws {
+        try checkNotLoading()
         guard let existing = findDataSource(workbook, dataSourceId) else {
             throw SpecError("Unknown data source \"\(dataSourceId)\"")
         }
@@ -199,6 +226,25 @@ public final class WorkbookSession {
                 fileName: url.lastPathComponent, message: Self.message(error))
             throw error
         }
+    }
+
+    /// One file at a time: a second open or attach while DuckDB reads the first is refused, so
+    /// its caller can say so instead of reporting success
+    private func checkNotLoading() throws {
+        if case .loading(let fileName) = dataStatus { throw SessionError.busy(fileName: fileName) }
+    }
+
+    /// The data source of this workbook that waits for a file of this name: one whose file is
+    /// not read yet (a workbook from disk, an autosaved one after a relaunch). Opening that file
+    /// attaches it, instead of replacing the workbook.
+    public func dataSourceWaiting(for url: URL) -> Id? {
+        let name = url.lastPathComponent
+        return workbook.dataSources.first { dataSource in
+            guard loaded[dataSource.id] == nil,
+                case .file(let file) = dataSource.connection
+            else { return false }
+            return file.fileName.string == name
+        }?.id
     }
 
     private func markLoaded(_ id: Id) {
@@ -311,10 +357,13 @@ public final class WorkbookSession {
         view.task = Task { [weak self, weak view] in
             do {
                 try await Task.sleep(for: debounce)
+                self?.queryCount += 1
                 let queryStart = clock.now
                 let answer = try await engine.run(sql, tag: tag)
                 let table = markTable(answer)
                 let queryTime = clock.now - queryStart
+                await self?.afterQuery?()
+                // An answer for an older revision is dropped, cancelled or not
                 guard let self, let view, view.revision == revision else { return }
                 self.cache.insert(table, for: key)
                 self.show(

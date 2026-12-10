@@ -22,7 +22,9 @@ public final class ChartView: NSView {
             guard sheetView !== oldValue else { return }
             drawnRevision = nil
             hover = nil
-            observe()
+            observing += 1
+            observeScene(observing)
+            observeSelection(observing)
             reportViewport()
         }
     }
@@ -52,7 +54,9 @@ public final class ChartView: NSView {
             sublayer.actions = [
                 "contents": NSNull(), "bounds": NSNull(), "position": NSNull(), "frame": NSNull(),
             ]
-            sublayer.contentsGravity = .topLeft
+            // The view is flipped, so its layer's geometry is: "bottom" here is the top edge.
+            // A bitmap that is briefly smaller than the view (mid-resize) hangs from the top.
+            sublayer.contentsGravity = .bottomLeft
             sublayer.isGeometryFlipped = false
             layer?.addSublayer(sublayer)
         }
@@ -104,10 +108,12 @@ public final class ChartView: NSView {
 
     // MARK: Observation
 
-    /// Watches the view model: the scene for the marks and chrome, the selection for the overlay
-    private func observe() {
-        observing += 1
-        let generation = observing
+    // Two chains, one per sheet view (`observing` names it): the scene for the marks and chrome,
+    // the selection for the overlay. Each re-registers only itself, so a run of new scenes (a
+    // live resize) never piles up selection observers. A chain from an older view stops.
+
+    private func observeScene(_ generation: Int) {
+        guard observing == generation else { return }
         guard let sheetView else {
             clear()
             return
@@ -116,18 +122,7 @@ public final class ChartView: NSView {
             _ = sheetView.scene
             _ = sheetView.contentRevision
         } onChange: { [weak self] in
-            Task { @MainActor [weak self] in
-                guard let self, self.observing == generation else { return }
-                self.observe()
-            }
-        }
-        withObservationTracking {
-            _ = sheetView.selection
-        } onChange: { [weak self] in
-            Task { @MainActor [weak self] in
-                guard let self, self.observing == generation else { return }
-                self.observeSelection(generation)
-            }
+            Task { @MainActor [weak self] in self?.observeScene(generation) }
         }
         let fresh = drawnRevision != nil && drawnRevision != sheetView.contentRevision
         drawContent(animated: fresh && shouldCrossfade)

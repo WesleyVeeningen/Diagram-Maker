@@ -36,7 +36,8 @@ public enum WorkbookDocumentError: Error, LocalizedError {
 /// autosave follow them. A new document is empty until a data file is opened into it.
 @objc(WorkbookDocument)
 public final class WorkbookDocument: NSDocument {
-    public private(set) var session: WorkbookSession
+    /// One session for the document's life: the window holds it, so a revert loads into it
+    public let session: WorkbookSession
     public let layout = ShellLayout()
 
     public override init() {
@@ -79,11 +80,7 @@ public final class WorkbookDocument: NSDocument {
             let message = result.diagnostics.first?.message ?? "This file isn't a workbook"
             throw WorkbookDocumentError.unreadable(message)
         }
-        MainActor.assumeIsolated {
-            let previous = session
-            session = WorkbookSession(workbook: workbook, undoManager: undoManager)
-            Task { await previous.close() }
-        }
+        MainActor.assumeIsolated { session.load(workbook) }
     }
 
     public override func data(ofType typeName: String) throws -> Data {

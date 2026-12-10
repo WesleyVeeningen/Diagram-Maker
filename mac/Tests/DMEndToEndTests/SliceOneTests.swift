@@ -192,28 +192,87 @@ nonisolated let largeOrdersURL: URL? = ProcessInfo.processInfo.environment["DM_O
         headless.check()
     }
 
-    @Test func `orders.csv dropped on the window opens through the drop handler`() async throws {
-        let headless = Headless()
-        let pasteboard = NSPasteboard(name: NSPasteboard.Name("dm-e2e-\(UUID().uuidString)"))
-        defer { pasteboard.releaseGlobally() }
-        pasteboard.clearContents()
-        let notData = URL(fileURLWithPath: "/tmp/notes.txt")
-        pasteboard.writeObjects([notData as NSURL, ordersURL as NSURL])
-
-        let urls = DataFiles.urls(on: pasteboard)
-        #expect(urls == [ordersURL])
-
-        let document = WorkbookDocument()
-        #expect(DataFiles.drop(urls, on: document.session))
+    /// Waits for a drop's file to be read: the drop hands it to a task and returns
+    func waitForData(_ session: WorkbookSession, _ done: (WorkbookSession) -> Bool) async throws {
         let clock = ContinuousClock()
         let deadline = clock.now + .seconds(10)
-        while document.session.workbook.dataSources.isEmpty, clock.now < deadline {
+        while !done(session), clock.now < deadline {
             try await Task.sleep(for: .milliseconds(10))
         }
-        #expect(document.session.workbook.dataSources.map(\.id) == ["orders"])
+        if case .loading = session.dataStatus { try await Task.sleep(for: .milliseconds(10)) }
+    }
+
+    @Test func `orders.csv dropped on a blank window opens a workbook on it`() async throws {
+        let headless = Headless()
+        let notData = URL(fileURLWithPath: "/tmp/notes.txt")
+        let document = WorkbookDocument()
+        #expect(DataFiles.destination(of: ordersURL, in: document.session) == .open)
         #expect(!DataFiles.drop([notData], on: document.session))
+        // The handler ShellView's drop destination calls, with what Finder put on the drag
+        #expect(DataFiles.drop([notData, ordersURL], on: document.session))
+        try await waitForData(document.session) { !$0.workbook.dataSources.isEmpty }
+        #expect(document.session.workbook.dataSources.map(\.id) == ["orders"])
+        #expect(document.session.activeSheetId == "sheet1")
         headless.check()
         await document.session.close()
+    }
+
+    @Test func `orders.csv dropped on a workbook from disk attaches it, and keeps the workbook`()
+        async throws
+    {
+        let headless = Headless()
+        let (built, builtView) = try await regionOnRows(ordersURL)
+        built.session.drop(.field("sales"), on: .shelf(.columns), slot: nil)
+        await builtView.settled()
+        let data = try built.data(ofType: "app.diagrammaker.workbook")
+        await built.session.close()
+
+        let reopened = WorkbookDocument()
+        try reopened.read(from: data, ofType: "app.diagrammaker.workbook")
+        let session = reopened.session
+        let saved = session.workbook
+        let view = session.view(for: "sheet1")
+        #expect(view.phase == .failed("Open orders.csv to see this sheet"))
+        #expect(DataFiles.destination(of: ordersURL, in: session) == .attach("orders"))
+
+        #expect(DataFiles.drop([ordersURL], on: session))
+        try await waitForData(session) { $0.dataSourceWaiting(for: ordersURL) == nil }
+        #expect(await view.settled() == .ready)
+        #expect(session.workbook.sheets == saved.sheets, "the drop never replaces the sheets")
+        #expect(view.drawnMarks().count == 4)
+        #expect(!reopened.isDocumentEdited)
+
+        // Now it has data of its own: another file goes to a new window, never over this one
+        let other = URL(fileURLWithPath: "/tmp/other.csv")
+        #expect(DataFiles.destination(of: other, in: session) == .newWindow)
+        #expect(DataFiles.destination(of: ordersURL, in: session) == .newWindow)
+        headless.check()
+        await session.close()
+    }
+
+    @Test func `Revert To Saved loads into the window's session, which keeps working`()
+        async throws
+    {
+        let (document, view) = try await regionOnRows(ordersURL)
+        let session = document.session
+        let saved = try document.data(ofType: "app.diagrammaker.workbook")
+        session.drop(.field("sales"), on: .shelf(.columns), slot: nil)
+        await view.settled()
+        #expect(view.drawnMarks().allSatisfy { $0.values["SUM(Sales)"] != nil })
+
+        try document.read(from: saved, ofType: "app.diagrammaker.workbook")
+        #expect(document.session === session, "the window still holds the document's session")
+        #expect(session.activeSheet?.columns.isEmpty == true)
+        #expect(await view.settled() == .ready)
+        #expect(view.drawnMarks().allSatisfy { $0.values["SUM(Sales)"] == nil })
+
+        // An edit after the revert queries the data already read, and is what gets saved
+        session.drop(.field("sales"), on: .shelf(.columns), slot: nil)
+        #expect(await view.settled() == .ready)
+        #expect(view.drawnMarks().count == 4)
+        let after = try document.data(ofType: "app.diagrammaker.workbook")
+        #expect(after != saved)
+        await session.close()
     }
 
     @Test func `dmtool's pipeline renders a saved workbook with no window`() async throws {
@@ -270,6 +329,8 @@ nonisolated let largeOrdersURL: URL? = ProcessInfo.processInfo.environment["DM_O
         chart.hover(at: CGPoint(x: bar.bounds.x + 4, y: bar.bounds.y + bar.bounds.height / 2))
         #expect(chart.hover == bar.key)
         #expect(chart.overlayLayer.contents != nil)
+        #expect(marksBefore != nil)
+        #expect(chart.chromeLayer.contents != nil)
         #expect((chart.marksLayer.contents as AnyObject?) === marksBefore)
         #expect(view.contentRevision == sceneSerial)
 

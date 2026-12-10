@@ -35,12 +35,27 @@ public final class DocumentController: NSDocumentController {
 }
 
 extension NSDocumentController {
-    /// File › Open on a data file: into the front window when it is still blank, otherwise into a
-    /// new untitled workbook. The completion handler gets the workbook once the file is read.
+    /// File › Open on a data file: into the front workbook when it waits for that file or is still
+    /// blank, otherwise into a new untitled workbook. The completion handler gets the workbook
+    /// once the file is read.
     func openDataFile(
         _ url: URL, display displayDocument: Bool,
         completionHandler: @escaping (NSDocument?, Bool, (any Error)?) -> Void
     ) {
+        if let current = currentDocument as? WorkbookDocument,
+            let id = current.session.dataSourceWaiting(for: url)
+        {
+            Task {
+                do {
+                    try await current.session.attachData(url, to: id)
+                    noteNewRecentDocumentURL(url)
+                    completionHandler(current, false, nil)
+                } catch {
+                    completionHandler(current, false, error)
+                }
+            }
+            return
+        }
         let document: WorkbookDocument
         if let current = currentDocument as? WorkbookDocument, current.isBlank {
             document = current
