@@ -19,15 +19,19 @@ struct CSVTruth {
         var description: String
     }
 
-    /// Reads `url`, grouping `measure` by `dimension` (column names from the header)
-    static func read(_ url: URL, dimension: String = "region", measure: String = "sales") throws
-        -> CSVTruth
-    {
+    /// Reads `url`, grouping `measure` by `dimension` (column names from the header). Rows whose
+    /// `excluding.column` holds `excluding.value` are left out, as an exclude filter would.
+    static func read(
+        _ url: URL, dimension: String = "region", measure: String = "sales",
+        excluding: (column: String, value: String)? = nil
+    ) throws -> CSVTruth {
         let data = try Data(contentsOf: url, options: .alwaysMapped)
         var truth = CSVTruth()
         var header: [String]?
         var dimensionIndex = -1
         var measureIndex = -1
+        var excludedIndex = -1
+        var currentExcluded = ""
 
         var field: [UInt8] = []
         field.reserveCapacity(64)
@@ -46,6 +50,7 @@ struct CSVTruth {
             } else if column == measureIndex {
                 currentMeasure = text.isEmpty ? nil : text
             }
+            if header != nil && column == excludedIndex { currentExcluded = text }
             field.removeAll(keepingCapacity: true)
             column += 1
         }
@@ -58,7 +63,13 @@ struct CSVTruth {
                 else { throw Failure(description: "no \(dimension) or \(measure) column") }
                 dimensionIndex = d
                 measureIndex = m
-            } else if column > 1 {
+                if let excluding {
+                    guard let e = headerFields.firstIndex(of: excluding.column) else {
+                        throw Failure(description: "no \(excluding.column) column")
+                    }
+                    excludedIndex = e
+                }
+            } else if column > 1 && (excluding == nil || currentExcluded != excluding?.value) {
                 truth.rows[currentDimension, default: 0] += 1
                 if let text = currentMeasure {
                     guard let cents = Self.cents(text) else {
@@ -71,6 +82,7 @@ struct CSVTruth {
             column = 0
             currentDimension = ""
             currentMeasure = nil
+            currentExcluded = ""
         }
 
         let quote = UInt8(ascii: "\"")
