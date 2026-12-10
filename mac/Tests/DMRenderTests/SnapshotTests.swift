@@ -20,9 +20,37 @@ import Testing
                 measureText: coreTextMeasure))
     }
 
-    @Test(arguments: ["bar", "bar-nested", "text"], Mode.allCases)
+    /// The web's ten cases (tests/e2e/render.spec.ts), one per mark type and layout
+    static let cases = [
+        "bar", "bar-nested", "line", "line-discrete", "area", "circle", "square", "text", "shape",
+        "small-multiples",
+    ]
+
+    @Test func `the cases are the fixtures`() {
+        #expect(Set(Self.cases) == Set(renderCases().map(\.id)))
+    }
+
+    @Test(arguments: cases, Mode.allCases)
     func `chart snapshot`(id: String, mode: Mode) throws {
         try Snapshot.verify(try Self.scene(id, mode), named: "\(id)-\(mode.rawValue)")
+    }
+
+    /// bar-hover-light: the first bar hovered (the web's shot also has the tooltip, which is a
+    /// view of its own here: ChartTooltipView)
+    @Test func `hover snapshot`() throws {
+        let scene = try Self.scene("bar", .light)
+        try Snapshot.verify(
+            scene, named: "bar-hover-light",
+            interaction: InteractionState(hover: scene.key(of: scene.markRefs[0])))
+    }
+
+    /// line-highlight-light: pointing at Consumer in the legend highlights its marks
+    @Test func `legend highlight snapshot`() throws {
+        let scene = try Self.scene("line", .light)
+        let entry = try #require(scene.legends[0].entries.firstIndex { $0.label == "Consumer" })
+        try Snapshot.verify(
+            scene, named: "line-highlight-light",
+            interaction: InteractionState(highlight: scene.markKeys(legend: 0, entry: entry)))
     }
 
     @Test func `the snapshot comparison catches a changed chart`() throws {

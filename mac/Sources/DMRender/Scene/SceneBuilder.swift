@@ -403,6 +403,7 @@ private struct SceneBuilder {
                     legend.entries[i].symbol = sh.shape(of: legend.entries[i].value)
                 }
             }
+            if legend.kind == .categorical { legend.field = enc.color?.field }
             legends.append(legend)
         }
         let sameField = enc.shape != nil && enc.shape?.field == enc.color?.field
@@ -415,7 +416,7 @@ private struct SceneBuilder {
                         LegendEntry(
                             label: fmt(shape.field, $0), color: theme.ink2, value: $0,
                             symbol: sh.shape(of: $0), size: nil)
-                    }, stops: nil))
+                    }, stops: nil, field: shape.field))
         }
 
         // Size: only marks drawn as glyphs scale with it (not bars, lines, areas or text).

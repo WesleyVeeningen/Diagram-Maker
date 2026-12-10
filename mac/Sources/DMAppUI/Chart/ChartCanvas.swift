@@ -4,19 +4,33 @@ import DMSession
 import DMSpec
 import SwiftUI
 
-/// The sheet area: the chart, or what to do next when there is nothing to draw yet
+/// The sheet area: the chart and its legends, or what to do next when there is nothing to draw
 struct ChartCanvas: View {
     let session: any ShellSession
     let sheet: Sheet
+    /// Marks a legend entry points at
+    @State private var highlight: [MarkKey] = []
 
     var body: some View {
         ZStack {
             if let view = session.chart(for: sheet.id) {
-                ChartRepresentable(sheetView: view) { viewport in
-                    session.setViewport(viewport, for: sheet.id)
+                HStack(alignment: .top, spacing: Tokens.space[6]) {
+                    ZStack {
+                        ChartRepresentable(sheetView: view, highlight: highlight) { viewport in
+                            session.setViewport(viewport, for: sheet.id)
+                        }
+                        .accessibilityLabel(sheet.name.string)
+                        ChartStatus(view: view, sheet: sheet, dataStatus: session.dataStatus)
+                    }
+                    if let scene = view.scene, !scene.legends.isEmpty {
+                        ChartLegendView(scene: scene) { highlight = $0 }
+                            .padding(.vertical, Tokens.space[6])
+                            .padding(.trailing, Tokens.space[6])
+                            // Arrives with the chart's crossfade after a shelf change
+                            .transition(.opacity.animation(.easeOutToken()))
+                    }
                 }
-                .accessibilityLabel(sheet.name.string)
-                ChartStatus(view: view, sheet: sheet, dataStatus: session.dataStatus)
+                .onChange(of: view.contentRevision) { highlight = [] }
             } else {
                 SheetCanvas(sheet: sheet)
             }
@@ -29,18 +43,21 @@ struct ChartCanvas: View {
 /// Hosts the AppKit chart in the SwiftUI shell
 struct ChartRepresentable: NSViewRepresentable {
     let sheetView: SheetView
+    var highlight: [MarkKey] = []
     let onViewport: (Viewport) -> Void
 
     func makeNSView(context: Context) -> ChartView {
         let view = ChartView(frame: .zero)
         view.onViewport = onViewport
         view.sheetView = sheetView
+        view.highlight = highlight
         return view
     }
 
     func updateNSView(_ view: ChartView, context: Context) {
         view.onViewport = onViewport
         view.sheetView = sheetView
+        view.highlight = highlight
     }
 }
 
