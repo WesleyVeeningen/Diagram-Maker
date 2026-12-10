@@ -9,6 +9,7 @@ public final class WorkbookWindowController: NSWindowController, NSToolbarDelega
 {
     let controller: DragController
     let layout: ShellLayout
+    let showMe = ShowMePopover()
 
     public init(document: WorkbookDocument) {
         controller = DragController(session: document.session)
@@ -47,6 +48,14 @@ public final class WorkbookWindowController: NSWindowController, NSToolbarDelega
         animatedUnlessKeyboard { layout.cards.toggle() }
     }
 
+    /// The Show Me popover, under its toolbar button
+    @objc public func toggleShowMe(_ sender: Any?) {
+        guard
+            let item = window?.toolbar?.items.first(where: { $0.itemIdentifier == Self.showMeItem })
+        else { return }
+        showMe.toggle(from: item, session: controller.session)
+    }
+
     @objc public func findField(_ sender: Any?) {
         layout.searchFocusRequest += 1
     }
@@ -76,9 +85,13 @@ public final class WorkbookWindowController: NSWindowController, NSToolbarDelega
 
     static let dataPaneItem = NSToolbarItem.Identifier("dataPane")
     static let cardsItem = NSToolbarItem.Identifier("cards")
+    static let showMeItem = NSToolbarItem.Identifier("showMe")
 
     public func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
-        [Self.dataPaneItem, .sidebarTrackingSeparator, Self.cardsItem, .flexibleSpace]
+        [
+            Self.dataPaneItem, .sidebarTrackingSeparator, Self.cardsItem, .flexibleSpace,
+            Self.showMeItem,
+        ]
     }
 
     public func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
@@ -102,6 +115,12 @@ public final class WorkbookWindowController: NSWindowController, NSToolbarDelega
                 systemSymbolName: "rectangle.leadingthird.inset.filled",
                 accessibilityDescription: "Pages, filters and marks")
             item.action = #selector(toggleCards(_:))
+        case Self.showMeItem:
+            item.label = "Show Me"
+            item.image = NSImage(
+                systemSymbolName: "chart.bar.doc.horizontal",
+                accessibilityDescription: "Show Me: chart types for the fields in the view")
+            item.action = #selector(toggleShowMe(_:))
         default:
             return nil
         }
