@@ -35,6 +35,7 @@ struct SheetPill: View {
             .dragSource(.pill(pill.id), text: text) {
                 controller?.session.drop(.pill(pill.id), on: .remove, slot: nil)
             }
+            .contextMenu { PillMenu(pill: pill, dataSource: dataSource) }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(title) on \(place)")
             .accessibilityHint("Space to move, Delete to remove")
@@ -54,10 +55,55 @@ struct SheetPill: View {
                     }
                 }
             }
+            if resolvePill(pill, dataSource)?.role == .measure {
+                ForEach(PillMenu.aggregations, id: \.0) { aggregation, name in
+                    Button("Change to \(name)") {
+                        controller.session.setAggregation(aggregation, pillId: pill.id)
+                    }
+                }
+            }
             Button("Remove \(title)") {
                 controller.session.drop(.pill(pill.id), on: .remove, slot: nil)
             }
         }
+    }
+}
+
+/// The pill menu (a right-click on the pill): its aggregation, and taking it off the view. Only
+/// SUM, AVG and COUNT for now; the full list comes with the pill menu's own issue.
+struct PillMenu: View {
+    let pill: Pill
+    let dataSource: DataSource
+
+    @Environment(\.dragController) private var controller
+
+    static let aggregations: [(Aggregation, String)] = [
+        (.sum, "Sum"), (.avg, "Average"), (.count, "Count"),
+    ]
+
+    var body: some View {
+        if let controller, let resolved = resolvePill(pill, dataSource) {
+            if resolved.role == .measure {
+                Picker("Measure", selection: aggregation(resolved, controller)) {
+                    ForEach(Self.aggregations, id: \.0) { aggregation, name in
+                        Text(name).tag(aggregation)
+                    }
+                }
+                .pickerStyle(.inline)
+                Divider()
+            }
+            Button("Remove") {
+                controller.session.drop(.pill(pill.id), on: .remove, slot: nil)
+            }
+        }
+    }
+
+    private func aggregation(_ resolved: ResolvedPill, _ controller: DragController)
+        -> Binding<Aggregation>
+    {
+        Binding(
+            get: { resolved.aggregation ?? .sum },
+            set: { controller.session.setAggregation($0, pillId: pill.id) })
     }
 }
 

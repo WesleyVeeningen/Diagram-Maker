@@ -31,9 +31,21 @@ targets:
     dependencies:
       - package: DiagramMakerPackage
         product: DMAppUI
+    # DuckDB (#85) is a dynamic library: Xcode copies it into Contents/Frameworks, the rpath below
+    # finds it there, and Scripts/embed-duckdb.sh signs the bundle ad hoc so it verifies (#89)
+    postBuildScripts:
+      - name: Embed and sign DuckDB
+        basedOnDependencyAnalysis: false
+        # Xcode copies the package's library late; this input orders the phase after that copy
+        inputFiles:
+          - $(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/libduckdb.dylib
+        script: '"${SRCROOT}/Scripts/embed-duckdb.sh"'
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.diagrammaker.DiagramMaker
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+        # The phase above signs inside the app bundle, which a sandboxed script may not write
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
         INFOPLIST_FILE: App/Info.plist
         CODE_SIGN_ENTITLEMENTS: App/DiagramMaker.entitlements
         GENERATE_INFOPLIST_FILE: NO

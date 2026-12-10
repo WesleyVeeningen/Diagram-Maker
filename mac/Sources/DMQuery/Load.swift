@@ -163,7 +163,7 @@ extension DuckDBEngine {
         let format = try formatOfFile(file.name)
         let id = existing?.id ?? options.id ?? idFromFileName(file.name)
 
-        let staged = try stage(file)
+        let staged = try await stage(file)
         defer { try? FileManager.default.removeItem(at: staged) }
 
         let whereClause = options.extractWhere.map { " WHERE \($0)" } ?? ""
@@ -268,8 +268,9 @@ extension DuckDBEngine {
     }
 
     /// Puts the file in the working folder. An APFS clone costs no time and no space; a copy is
-    /// the fallback (another volume, another file system).
-    private func stage(_ file: DataFile) throws -> URL {
+    /// the fallback (another volume, another file system), so this runs off the caller's actor:
+    /// copying a large file must never hold up the main thread.
+    @concurrent private func stage(_ file: DataFile) async throws -> URL {
         let target = filesFolder.appendingPathComponent(
             "\(UUID().uuidString).\(extensionOf(file.name))")
         do {

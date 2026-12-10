@@ -34,3 +34,6 @@ xcodebuild build \
     -derivedDataPath .build/xcode \
     CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
     -quiet
+
+echo "== app bundle: DuckDB embedded, rpath, signature (static, the app is never started)"
+Scripts/check-app-bundle.sh .build/xcode/Build/Products/Debug/DiagramMaker.app

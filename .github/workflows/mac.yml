@@ -56,6 +56,7 @@ jobs:
         run: |
           node fixtures/scripts/generate-orders.js 1000000 "$RUNNER_TEMP/orders-1m.csv"
           echo "DM_ORDERS_1M=$RUNNER_TEMP/orders-1m.csv" >> "$GITHUB_ENV"
+          echo "DM_E2E_OUT=$RUNNER_TEMP/e2e" >> "$GITHUB_ENV"
 
       - name: Format lint
         working-directory: mac
@@ -94,3 +95,18 @@ jobs:
             -derivedDataPath .build/xcode \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             -quiet
+
+      # Static: DuckDB resolves to Contents/Frameworks and the ad hoc signature verifies. The app
+      # is never started.
+      - name: Check the app bundle
+        working-directory: mac
+        run: Scripts/check-app-bundle.sh .build/xcode/Build/Products/Debug/DiagramMaker.app
+
+      # The end-to-end run's PNGs and timings (DM_E2E_OUT), to look at as images in the PR
+      - name: Upload end-to-end images and timings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-output
+          path: ${{ runner.temp }}/e2e
+          if-no-files-found: ignore
