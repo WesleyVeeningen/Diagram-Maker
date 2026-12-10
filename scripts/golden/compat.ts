@@ -2,6 +2,7 @@
 // The workbook is the one tests/e2e/definition-of-done.spec.ts builds through the UI, built
 // here with the same helpers the UI calls, on the data source src/data infers from
 // fixtures/orders.csv. The Mac app writes fixtures/compat/mac, which a web test opens.
+import './env.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import {

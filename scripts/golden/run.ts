@@ -1,6 +1,7 @@
 // `pnpm golden` writes fixtures/spec, fixtures/golden and fixtures/compat/web.
 // `pnpm golden:check` builds the same files in memory and fails when the disk differs.
 // Both run on Node directly (it strips the types), so nothing here needs a build step.
+import './env.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import { Files, GENERATED_FOLDERS } from './io.ts';
