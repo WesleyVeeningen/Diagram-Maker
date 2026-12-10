@@ -1,0 +1,79 @@
+name: Mac
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mac/**'
+      - 'fixtures/**'
+      - 'src/spec/**'
+      - '.github/workflows/mac.yml'
+  pull_request:
+    paths:
+      - 'mac/**'
+      - 'fixtures/**'
+      - 'src/spec/**'
+      - '.github/workflows/mac.yml'
+
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Pinned on purpose: bump the image, Xcode and XcodeGen in their own PR, then update mac/README.md.
+  XCODE_VERSION: '27.1'
+  XCODEGEN_VERSION: '2.46.0'
+
+jobs:
+  mac:
+    name: Format, build, test, app build
+    # Hosted macOS arm64 image with Xcode 27 (actions/runner-images, "xcode-27").
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
+          xcodebuild -version
+          swift --version
+          sw_vers
+
+      - name: Format lint
+        working-directory: mac
+        run: swift format lint --strict --recursive Package.swift Sources Tests
+
+      - name: Build
+        working-directory: mac
+        run: swift build
+
+      - name: Test
+        working-directory: mac
+        run: swift test 2>&1 | tee "$RUNNER_TEMP/swift-test.log"
+
+      - name: Metal device on this runner
+        working-directory: mac
+        run: swift Scripts/metal-probe.swift
+
+      - name: Install XcodeGen
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/xcodegen.zip" \
+            "https://github.com/yonaskolb/XcodeGen/releases/download/${XCODEGEN_VERSION}/xcodegen.zip"
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen"
+          echo "$RUNNER_TEMP/xcodegen/xcodegen/bin" >> "$GITHUB_PATH"
+
+      - name: Generate the Xcode project
+        working-directory: mac
+        run: Scripts/make-project.sh
+
+      - name: Build the app with signing off
+        working-directory: mac
+        run: |
+          xcodebuild build \
+            -project DiagramMaker.xcodeproj \
+            -scheme DiagramMaker \
+            -destination 'platform=macOS,arch=arm64' \
+            -derivedDataPath .build/xcode \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            -quiet

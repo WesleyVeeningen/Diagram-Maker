@@ -10,3 +10,4 @@ fixtures/*.csv
 fixtures/spec
 fixtures/golden
 fixtures/compat/web
+mac
