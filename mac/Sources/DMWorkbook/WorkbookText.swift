@@ -38,14 +38,15 @@ private func failure(_ message: String, path: JSONPath = .root) -> OpenResult {
     .failed(diagnostics: [Diagnostic(severity: .error, message: message, path: path)])
 }
 
-/// `.dmw` text to the current workbook, or why it can't be opened. The text is read the way the
-/// web reads it: a byte order mark in front is ignored, a duplicate key keeps its last value.
+/// `.dmw` text to the current workbook, or why it can't be opened: parse, then `migrate`, then
+/// `validate`, as `openWorkbook` does on the web. The text is read the way the web reads it: a
+/// byte order mark in front is ignored, a duplicate key keeps its last value.
 ///
-/// Opening a file from another version fails with a clear message: migrations come with the
-/// issue that ports `migrate.ts`, and until then version 1 is the only version there is. Problems
-/// that only `validate()` finds are not reported yet either, so `diagnostics` is empty when the
-/// file opens.
-public func openWorkbook(_ text: String) -> OpenResult {
+/// A file that can't be parsed, is from a newer version, has no migration, or doesn't match the
+/// spec fails. A file that reads fine opens even when `validate()` finds problems: they come back
+/// as `diagnostics`. `registry` is only swapped out by tests, to try a migration that doesn't
+/// exist yet.
+public func openWorkbook(_ text: String, registry: [Migration] = migrations) -> OpenResult {
     var body = text
     if body.unicodeScalars.first == "\u{FEFF}" {
         body = String(String.UnicodeScalarView(body.unicodeScalars.dropFirst()))
@@ -58,58 +59,20 @@ public func openWorkbook(_ text: String) -> OpenResult {
         return failure("This file isn't a workbook: it isn't valid JSON (\(error.message))")
     }
 
-    if let message = versionProblem(in: raw) { return failure(message) }
-
+    // A migration step that trips over a malformed old file throws its own error, so catch all
+    let workbook: Workbook
     do {
-        return .opened(try Workbook(json: raw), diagnostics: [])
-    } catch let error as SpecDecodingError {
-        return failure(
-            "The workbook doesn't match the spec: \(error.path): \(error.message)", path: error.path
-        )
+        workbook = try migrate(raw, registry: registry)
+    } catch let error as MigrationError {
+        return failure(error.message, path: error.path)
     } catch {
-        return failure("The workbook doesn't match the spec: \(error)")
+        return failure("\(error)")
     }
+    return .opened(workbook, diagnostics: validate(workbook))
 }
 
 /// `.dmw` bytes. Text that isn't UTF-8 is read with U+FFFD in place of what can't be decoded, as a
 /// browser's `TextDecoder` does.
-public func openWorkbook(data: Data) -> OpenResult {
-    openWorkbook(String(decoding: data, as: UTF8.self))
-}
-
-/// The part of `migrate()` that decides whether a file is at the current version. A newer file,
-/// a file with no version (version 0) and an older one each get the message the web gives.
-private func versionProblem(in raw: JSONValue) -> String? {
-    guard case .object(let record) = raw else { return "A workbook must be a JSON object" }
-    var version = 0.0
-    if let value = record["version"] {
-        guard case .number(let number) = value, number == number.rounded(), number >= 0,
-            number.isFinite
-        else {
-            return "\"\(javaScriptText(of: value))\" is not a valid workbook version"
-        }
-        version = number
-    }
-    if version > Double(currentVersion) {
-        return
-            "This workbook was saved by a newer version (file version \(jsString(version)), this app reads up to \(currentVersion))"
-    }
-    if version < Double(currentVersion) { return "No migration from version \(jsString(version))" }
-    return nil
-}
-
-/// `String(value)` for the values a version field can hold, for the message
-private func javaScriptText(of value: JSONValue) -> String {
-    switch value {
-    case .null: "null"
-    case .bool(let flag): flag ? "true" : "false"
-    case .number(let number): jsString(number)
-    case .string(let text): text.string
-    case .array(let items):
-        items.map { item in
-            if case .null = item { return "" }
-            return javaScriptText(of: item)
-        }.joined(separator: ",")
-    case .object: "[object Object]"
-    }
+public func openWorkbook(data: Data, registry: [Migration] = migrations) -> OpenResult {
+    openWorkbook(String(decoding: data, as: UTF8.self), registry: registry)
 }

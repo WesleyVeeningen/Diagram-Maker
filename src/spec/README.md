@@ -85,6 +85,12 @@ The spec is the contract for seven parallel modules, so changes go through a PR 
 5. Regenerate the JSON Schema: `UPDATE_SPEC_SCHEMA=1 pnpm vitest run src/spec/jsonSchema.test.ts`. The test fails while the committed file is stale.
 6. Keep the examples passing, and add one when the change adds a new kind of chart.
 
+The Mac app (`mac/`) reads the same files, so a spec change also has these three steps (docs/mac/architecture.md §5.5):
+
+7. Change the Swift model in the same PR (`mac/Sources/DMSpec`), and port the new rule, helper or example to its Swift twin (`Validate`, `Migrate`, `Helpers`, `Examples`).
+8. Add or extend a corpus file that uses the change, run `pnpm golden`, and bump `mac/Tests/DMSpecTests/schema.lock`.
+9. A breaking change adds its migration to both registries (`migrate.ts` and `mac/Sources/DMSpec/Migrate`), and an old file to `fixtures/spec/migrations/`.
+
 ## Left out on purpose (for now)
 
 - **Logical tables and relationships**: v1 has one table per data source. Column fields already carry an optional `table`, so relationships can be added without a breaking change.

@@ -89,3 +89,34 @@ extension Pill {
 enum PillKey {
     case role, kind, aggregation, date, tableCalc, sort, hiddenValues, subtotals, dualAxis
 }
+
+func getDashboard(_ workbook: Workbook, _ dashboardId: Id) throws -> Dashboard {
+    guard let dashboard = workbook.dashboards.first(where: { $0.id == dashboardId }) else {
+        throw SpecError("Unknown dashboard \"\(quoted(dashboardId))\"")
+    }
+    return dashboard
+}
+
+/// Change the data source with this id. Throws when there is none.
+func updateDataSource(
+    _ workbook: Workbook, _ dataSourceId: Id, _ update: (DataSource) throws -> DataSource
+) throws -> Workbook {
+    _ = try getDataSource(workbook, dataSourceId)
+    var copy = workbook
+    if let index = copy.dataSources.firstIndex(where: { $0.id == dataSourceId }) {
+        copy.dataSources[index] = try update(copy.dataSources[index])
+    }
+    return copy
+}
+
+/// Change the dashboard with this id. Throws when there is none.
+func updateDashboard(
+    _ workbook: Workbook, _ dashboardId: Id, _ update: (Dashboard) throws -> Dashboard
+) throws -> Workbook {
+    _ = try getDashboard(workbook, dashboardId)
+    var copy = workbook
+    if let index = copy.dashboards.firstIndex(where: { $0.id == dashboardId }) {
+        copy.dashboards[index] = try update(copy.dashboards[index])
+    }
+    return copy
+}
