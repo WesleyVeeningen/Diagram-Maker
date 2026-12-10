@@ -1,3 +1,4 @@
+import DMCalc
 import DMSpec
 
 // Extension points: one function per stage that later issues own (port of
@@ -54,7 +55,38 @@ func addFixedStage(_ context: inout StageContext) {
 }
 
 /// Row-level calcs (#98) and joined FIXED results (#107) → rows
-func addRowCalcs(_ context: inout StageContext) {}
+/// Every row-level calc a query column reads, directly or through a bin, group or set, becomes a
+/// column of the rows stage named by its id. Errors were reported when the column was made.
+func addRowCalcs(_ context: inout StageContext) {
+    var added = Set<Id>()
+    for column in context.columns {
+        var field = findField(context.dataSource, column.field)
+        // Bins, groups and sets of a calc read its column too
+        while let current = field, let source = derivedFrom(current), !added.contains(current.id) {
+            added.insert(current.id)
+            field = findField(context.dataSource, source)
+        }
+        guard case .calc(let calc)? = field, !added.contains(calc.base.id) else { continue }
+        added.insert(calc.base.id)
+        // INCLUDE and EXCLUDE only exist after the dimension filters (addViewLod)
+        if case .ok(let sql, _, let level) = compileCalc(
+            calc, context.dataSource, context.parameters), level != .aggregate,
+            level != .viewLod
+        {
+            context.stages.rowColumns.append("\(sql) AS \(quoteId(calc.base.id))")
+        }
+    }
+}
+
+/// The field a bin, group or set is made from
+private func derivedFrom(_ field: Field) -> Id? {
+    switch field {
+    case .bin(let bin): bin.of
+    case .group(let group): group.of
+    case .set(let set): set.of
+    case .column, .calc: nil
+    }
+}
 
 /// Step 6: INCLUDE / EXCLUDE LODs (#107) → CTEs over dimf, looked up into the marks
 func addViewLod(_ context: inout StageContext) {}
@@ -90,6 +122,29 @@ func addTotals(_ context: inout StageContext) {
     let totals = context.sheet.totals
     if totals.rowGrandTotals || totals.columnGrandTotals {
         context.report.warning(path("totals"), "Grand totals are not drawn yet")
+    }
+    // A reference line, band or distribution whose value is the Total of a measure
+    func wantsTotal(_ value: AnalyticsValue) -> Bool {
+        if case .measure(let measure) = value { return measure.computation == .total }
+        return false
+    }
+    for (index, item) in context.sheet.analytics.enumerated() {
+        let values: [AnalyticsValue]
+        switch item {
+        case .referenceLine(let line): values = [line.value]
+        case .referenceBand(let band): values = [band.from, band.to]
+        case .distributionBand(let band):
+            if case .percentages(_, let of) = band.distribution {
+                values = [of]
+            } else {
+                values = []
+            }
+        default: values = []
+        }
+        if values.contains(where: wantsTotal) {
+            context.report.warning(
+                path("analytics", .index(index)), "Totals for analytics are not drawn yet")
+        }
     }
     for shelf in [ShelfName.columns, .rows] {
         for (index, pill) in context.sheet.pills(on: shelf).enumerated()

@@ -23,7 +23,7 @@ enum DuckDB {
         }
     }
 
-    private static func objects(_ result: QueryResult) -> [JSONValue] {
+    static func objects(_ result: QueryResult) -> [JSONValue] {
         (0..<result.rowCount).map { row in
             var record = OrderedRecord<JSONValue>()
             for column in result.columns { record[column.name] = value(column, row) }

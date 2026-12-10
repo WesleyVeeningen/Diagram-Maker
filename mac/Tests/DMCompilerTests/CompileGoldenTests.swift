@@ -9,43 +9,33 @@ import Testing
 /// carries a warning), so a view never shows unfiltered or uncalculated numbers as if they were
 /// right. When an issue lands its stage, its cases leave this list.
 ///
-///   #98  calculated fields: calculations to SQL
 ///   #106 table calculations
 ///   #107 LOD expressions
 ///   #108 parameters, sets, groups, bins and hierarchies
 ///   #109 the analytics pane, with totals
 let deferredCompileGoldens: [String: String] = [
-    "everything-dashboard-sheet1": "#106; #109; #98 formula filter",
-    "everything-dashboard-sheet2": "#109 totals; #98 formula filter",
-    "everything-data-sheet1": "#98 calc; #108 group; #98 formula filter",
-    "everything-sheet-sheet1": "#106; #109; #98 formula filter",
-    "everything-sheet-sheet2": "#109 totals; #98 formula filter",
-    "everything-dashboard-sheet3": "#98 formula filter",
-    "everything-sheet-sheet3": "#98 formula filter",
-    "oop-2-5-measure-filter-before-totals": "#98 formula filter",
-    "oop-2-5-region-category-measure-filter": "#98 formula filter",
-    "example-dashboard-sheet1": "#98 calc",
+    "everything-dashboard-sheet1": "#106; #109",
+    "everything-data-sheet1": "#108 group",
+    "everything-sheet-sheet1": "#106; #109",
     "example-dashboard-sheet2": "#106",
     "example-dashboard-sheet3": "#108 group",
     "oop-2-3-real-percent-of-total": "#106",
     "oop-2-4-real-running-total": "#106",
-    "view-aggregate-calc": "#98 calc",
     "view-difference": "#106",
     "view-exclude-lod": "#107",
     "view-fixed-lod": "#107",
+    "everything-dashboard-sheet2": "#109 totals",
+    "everything-sheet-sheet2": "#109 totals",
     "view-grand-totals": "#109 totals",
     "view-group": "#108 group",
     "view-moving-average": "#106",
-    "view-parameter-calc": "#98 calc",
     "view-percent-difference": "#106",
     "view-percent-of-total": "#106",
     "view-percentile": "#106",
     "view-rank": "#106",
-    "view-row-level-calc": "#98 calc",
     "view-running-total": "#106",
     "view-set": "#108 set",
     "view-subtotals": "#109 totals",
-    "view-week-day-calc": "#98 calc",
 ]
 
 /// The web compiler's output on every compile golden (`fixtures/golden/compile`). The SQL is

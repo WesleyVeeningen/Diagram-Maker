@@ -1,0 +1,2919 @@
+[
+  {
+    "category": "number",
+    "description": "Absolute value of a number.",
+    "example": "ABS(-7) = 7",
+    "name": "ABS",
+    "signatures": [
+      {
+        "label": "ABS(number: N) -> N",
+        "level": "row",
+        "params": [
+          {
+            "name": "number",
+            "optional": false,
+            "type": "N"
+          }
+        ],
+        "returns": "N"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Arc cosine, in radians.",
+    "example": "ACOS(1) = 0",
+    "name": "ACOS",
+    "signatures": [
+      {
+        "label": "ACOS(number: number) -> float",
+        "level": "row",
+        "params": [
+          {
+            "name": "number",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Arc sine, in radians.",
+    "example": "ASIN(0) = 0",
+    "name": "ASIN",
+    "signatures": [
+      {
+        "label": "ASIN(number: number) -> float",
+        "level": "row",
+        "params": [
+          {
+            "name": "number",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Arc tangent, in radians.",
+    "example": "ATAN(0) = 0",
+    "name": "ATAN",
+    "signatures": [
+      {
+        "label": "ATAN(number: number) -> float",
+        "level": "row",
+        "params": [
+          {
+            "name": "number",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Angle in radians between the x axis and the point (x, y).",
+    "example": "ROUND(ATAN2(1, 1), 3) = 0.785",
+    "name": "ATAN2",
+    "signatures": [
+      {
+        "label": "ATAN2(y: number, x: number) -> float",
+        "level": "row",
+        "params": [
+          {
+            "name": "y",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "x",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Rounds up to the nearest integer.",
+    "example": "CEILING(2.1) = 3",
+    "name": "CEILING",
+    "signatures": [
+      {
+        "label": "CEILING(number: number) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "number",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Cosine of an angle in radians.",
+    "example": "COS(0) = 1",
+    "name": "COS",
+    "signatures": [
+      {
+        "label": "COS(angle: number) -> float",
+        "level": "row",
+        "params": [
+          {
+            "name": "angle",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Cotangent of an angle in radians.",
+    "example": "COT(PI()/4) = 1",
+    "name": "COT",
+    "signatures": [
+      {
+        "label": "COT(angle: number) -> float",
+        "level": "row",
+        "params": [
+          {
+            "name": "angle",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Converts radians to degrees.",
+    "example": "DEGREES(PI()) = 180",
+    "name": "DEGREES",
+    "signatures": [
+      {
+        "label": "DEGREES(angle: number) -> float",
+        "level": "row",
+        "params": [
+          {
+            "name": "angle",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Integer division: the whole part of dividend / divisor.",
+    "example": "DIV(7, 2) = 3",
+    "name": "DIV",
+    "signatures": [
+      {
+        "label": "DIV(dividend: number, divisor: number) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "dividend",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "divisor",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "e raised to the given power.",
+    "example": "ROUND(EXP(1), 3) = 2.718",
+    "name": "EXP",
+    "signatures": [
+      {
+        "label": "EXP(number: number) -> float",
+        "level": "row",
+        "params": [
+          {
+            "name": "number",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Rounds down to the nearest integer.",
+    "example": "FLOOR(2.9) = 2",
+    "name": "FLOOR",
+    "signatures": [
+      {
+        "label": "FLOOR(number: number) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "number",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Natural logarithm.",
+    "example": "LN(EXP(2)) = 2",
+    "name": "LN",
+    "signatures": [
+      {
+        "label": "LN(number: number) -> float",
+        "level": "row",
+        "params": [
+          {
+            "name": "number",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Logarithm, base 10 unless a base is given.",
+    "example": "LOG(1000) = 3",
+    "name": "LOG",
+    "signatures": [
+      {
+        "label": "LOG(number: number, base?: number) -> float",
+        "level": "row",
+        "params": [
+          {
+            "name": "number",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "base",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "The constant pi.",
+    "example": "ROUND(PI(), 5) = 3.14159",
+    "name": "PI",
+    "signatures": [
+      {
+        "label": "PI() -> float",
+        "level": "row",
+        "params": [],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Raises a number to a power. Same as number ^ power.",
+    "example": "POWER(2, 10) = 1024",
+    "name": "POWER",
+    "signatures": [
+      {
+        "label": "POWER(number: number, power: number) -> float",
+        "level": "row",
+        "params": [
+          {
+            "name": "number",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "power",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Converts degrees to radians.",
+    "example": "RADIANS(180) = PI()",
+    "name": "RADIANS",
+    "signatures": [
+      {
+        "label": "RADIANS(angle: number) -> float",
+        "level": "row",
+        "params": [
+          {
+            "name": "angle",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Rounds to the given number of decimals (0 by default).",
+    "example": "ROUND(3.14159, 2) = 3.14",
+    "name": "ROUND",
+    "signatures": [
+      {
+        "label": "ROUND(number: N, decimals?: number) -> N",
+        "level": "row",
+        "params": [
+          {
+            "name": "number",
+            "optional": false,
+            "type": "N"
+          },
+          {
+            "name": "decimals",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "N"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Returns -1, 0 or 1.",
+    "example": "SIGN(-4) = -1",
+    "name": "SIGN",
+    "signatures": [
+      {
+        "label": "SIGN(number: number) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "number",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Sine of an angle in radians.",
+    "example": "SIN(0) = 0",
+    "name": "SIN",
+    "signatures": [
+      {
+        "label": "SIN(angle: number) -> float",
+        "level": "row",
+        "params": [
+          {
+            "name": "angle",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Square root.",
+    "example": "SQRT(16) = 4",
+    "name": "SQRT",
+    "signatures": [
+      {
+        "label": "SQRT(number: number) -> float",
+        "level": "row",
+        "params": [
+          {
+            "name": "number",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "A number times itself.",
+    "example": "SQUARE(5) = 25",
+    "name": "SQUARE",
+    "signatures": [
+      {
+        "label": "SQUARE(number: N) -> N",
+        "level": "row",
+        "params": [
+          {
+            "name": "number",
+            "optional": false,
+            "type": "N"
+          }
+        ],
+        "returns": "N"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Tangent of an angle in radians.",
+    "example": "TAN(0) = 0",
+    "name": "TAN",
+    "signatures": [
+      {
+        "label": "TAN(angle: number) -> float",
+        "level": "row",
+        "params": [
+          {
+            "name": "angle",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "number",
+    "description": "Returns the value, or 0 when it is NULL.",
+    "example": "ZN([Profit])",
+    "name": "ZN",
+    "signatures": [
+      {
+        "label": "ZN(expression: N) -> N",
+        "level": "row",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "N"
+          }
+        ],
+        "returns": "N"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "Code of the first character.",
+    "example": "ASCII('A') = 65",
+    "name": "ASCII",
+    "signatures": [
+      {
+        "label": "ASCII(string: string) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "The character with the given code.",
+    "example": "CHAR(65) = 'A'",
+    "name": "CHAR",
+    "signatures": [
+      {
+        "label": "CHAR(code: number) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "code",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "True when the string contains the substring.",
+    "example": "CONTAINS([Product], 'Chair')",
+    "name": "CONTAINS",
+    "signatures": [
+      {
+        "label": "CONTAINS(string: string, substring: string) -> boolean",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "substring",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "boolean"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "True when the string ends with the substring.",
+    "example": "ENDSWITH([City], 'ville')",
+    "name": "ENDSWITH",
+    "signatures": [
+      {
+        "label": "ENDSWITH(string: string, substring: string) -> boolean",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "substring",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "boolean"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "Position (1-based) of the substring, or 0 when it is not found.",
+    "example": "FIND('Calculation', 'cul') = 4",
+    "name": "FIND",
+    "signatures": [
+      {
+        "label": "FIND(string: string, substring: string, start?: number) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "substring",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "start",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "Position of the nth occurrence of the substring.",
+    "example": "FINDNTH('a-b-c', '-', 2) = 4",
+    "name": "FINDNTH",
+    "signatures": [
+      {
+        "label": "FINDNTH(string: string, substring: string, occurrence: number) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "substring",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "occurrence",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "The first count characters.",
+    "example": "LEFT('Furniture', 3) = 'Fur'",
+    "name": "LEFT",
+    "signatures": [
+      {
+        "label": "LEFT(string: string, count: number) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "count",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "Number of characters.",
+    "example": "LEN('East') = 4",
+    "name": "LEN",
+    "signatures": [
+      {
+        "label": "LEN(string: string) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "Lower-case copy.",
+    "example": "LOWER('East') = 'east'",
+    "name": "LOWER",
+    "signatures": [
+      {
+        "label": "LOWER(string: string) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "Removes leading spaces.",
+    "example": "LTRIM('  a') = 'a'",
+    "name": "LTRIM",
+    "signatures": [
+      {
+        "label": "LTRIM(string: string) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "Characters from a 1-based start position, optionally limited to a length.",
+    "example": "MID('Furniture', 4, 3) = 'nit'",
+    "name": "MID",
+    "signatures": [
+      {
+        "label": "MID(string: string, start: number, length?: number) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "start",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "length",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "Capitalizes the first letter of every word.",
+    "example": "PROPER('new york') = 'New York'",
+    "name": "PROPER",
+    "signatures": [
+      {
+        "label": "PROPER(string: string) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "Replaces every occurrence of the substring.",
+    "example": "REPLACE('a-b', '-', '+') = 'a+b'",
+    "name": "REPLACE",
+    "signatures": [
+      {
+        "label": "REPLACE(string: string, substring: string, replacement: string) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "substring",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "replacement",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "The last count characters.",
+    "example": "RIGHT('Furniture', 3) = 'ure'",
+    "name": "RIGHT",
+    "signatures": [
+      {
+        "label": "RIGHT(string: string, count: number) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "count",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "Removes trailing spaces.",
+    "example": "RTRIM('a  ') = 'a'",
+    "name": "RTRIM",
+    "signatures": [
+      {
+        "label": "RTRIM(string: string) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "A string of count spaces.",
+    "example": "SPACE(2) = '  '",
+    "name": "SPACE",
+    "signatures": [
+      {
+        "label": "SPACE(count: number) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "count",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "The nth piece between delimiters. A negative token counts from the end.",
+    "example": "SPLIT('a-b-c', '-', 2) = 'b'",
+    "name": "SPLIT",
+    "signatures": [
+      {
+        "label": "SPLIT(string: string, delimiter: string, token: number) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "delimiter",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "token",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "True when the string starts with the substring.",
+    "example": "STARTSWITH([State], 'New')",
+    "name": "STARTSWITH",
+    "signatures": [
+      {
+        "label": "STARTSWITH(string: string, substring: string) -> boolean",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "substring",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "boolean"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "Removes leading and trailing spaces.",
+    "example": "TRIM('  a  ') = 'a'",
+    "name": "TRIM",
+    "signatures": [
+      {
+        "label": "TRIM(string: string) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "Upper-case copy.",
+    "example": "UPPER('East') = 'EAST'",
+    "name": "UPPER",
+    "signatures": [
+      {
+        "label": "UPPER(string: string) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "The part of the string matched by the first capture group.",
+    "example": "REGEXP_EXTRACT('abc 123', '(\\d+)') = '123'",
+    "name": "REGEXP_EXTRACT",
+    "signatures": [
+      {
+        "label": "REGEXP_EXTRACT(string: string, pattern: string) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "pattern",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "The part of the string matched by the nth capture group.",
+    "example": "REGEXP_EXTRACT_NTH('ab12', '([a-z]+)(\\d+)', 2) = '12'",
+    "name": "REGEXP_EXTRACT_NTH",
+    "signatures": [
+      {
+        "label": "REGEXP_EXTRACT_NTH(string: string, pattern: string, index: number) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "pattern",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "index",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "True when the pattern matches part of the string.",
+    "example": "REGEXP_MATCH([Product], '^Chair')",
+    "name": "REGEXP_MATCH",
+    "signatures": [
+      {
+        "label": "REGEXP_MATCH(string: string, pattern: string) -> boolean",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "pattern",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "boolean"
+      }
+    ]
+  },
+  {
+    "category": "string",
+    "description": "Replaces every match of the pattern.",
+    "example": "REGEXP_REPLACE('a1b2', '\\d', '') = 'ab'",
+    "name": "REGEXP_REPLACE",
+    "signatures": [
+      {
+        "label": "REGEXP_REPLACE(string: string, pattern: string, replacement: string) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "pattern",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "replacement",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "Adds a number of date parts to a date.",
+    "example": "DATEADD('month', 3, #2024-01-31#)",
+    "name": "DATEADD",
+    "signatures": [
+      {
+        "label": "DATEADD(date_part: datepart, interval: number, date: D) -> D",
+        "level": "row",
+        "params": [
+          {
+            "name": "date_part",
+            "optional": false,
+            "type": "datepart"
+          },
+          {
+            "name": "interval",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "date",
+            "optional": false,
+            "type": "D"
+          }
+        ],
+        "returns": "D"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "Number of date part boundaries between two dates.",
+    "example": "DATEDIFF('year', #2023-12-31#, #2024-01-01#) = 1",
+    "name": "DATEDIFF",
+    "signatures": [
+      {
+        "label": "DATEDIFF(date_part: datepart, start: date, end: date, week_start?: string) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "date_part",
+            "optional": false,
+            "type": "datepart"
+          },
+          {
+            "name": "start",
+            "optional": false,
+            "type": "date"
+          },
+          {
+            "name": "end",
+            "optional": false,
+            "type": "date"
+          },
+          {
+            "name": "week_start",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "Name of the date part, as a string.",
+    "example": "DATENAME('month', #2024-03-01#) = 'March'",
+    "name": "DATENAME",
+    "signatures": [
+      {
+        "label": "DATENAME(date_part: datepart, date: date, week_start?: string) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "date_part",
+            "optional": false,
+            "type": "datepart"
+          },
+          {
+            "name": "date",
+            "optional": false,
+            "type": "date"
+          },
+          {
+            "name": "week_start",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "Reads a string as a date using a format.",
+    "example": "DATEPARSE('dd.MM.yyyy', '31.01.2024')",
+    "name": "DATEPARSE",
+    "signatures": [
+      {
+        "label": "DATEPARSE(format: string, string: string) -> datetime",
+        "level": "row",
+        "params": [
+          {
+            "name": "format",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "datetime"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "Value of the date part, as an integer.",
+    "example": "DATEPART('quarter', #2024-05-01#) = 2",
+    "name": "DATEPART",
+    "signatures": [
+      {
+        "label": "DATEPART(date_part: datepart, date: date, week_start?: string) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "date_part",
+            "optional": false,
+            "type": "datepart"
+          },
+          {
+            "name": "date",
+            "optional": false,
+            "type": "date"
+          },
+          {
+            "name": "week_start",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "Truncates the date to the start of the date part.",
+    "example": "DATETRUNC('month', #2024-05-17#) = #2024-05-01#",
+    "name": "DATETRUNC",
+    "signatures": [
+      {
+        "label": "DATETRUNC(date_part: datepart, date: D, week_start?: string) -> D",
+        "level": "row",
+        "params": [
+          {
+            "name": "date_part",
+            "optional": false,
+            "type": "datepart"
+          },
+          {
+            "name": "date",
+            "optional": false,
+            "type": "D"
+          },
+          {
+            "name": "week_start",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "returns": "D"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "Day of the month.",
+    "example": "DAY(#2024-05-17#) = 17",
+    "name": "DAY",
+    "signatures": [
+      {
+        "label": "DAY(date: date) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "date",
+            "optional": false,
+            "type": "date"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "True when the string is a valid date.",
+    "example": "ISDATE('2024-02-30') = FALSE",
+    "name": "ISDATE",
+    "signatures": [
+      {
+        "label": "ISDATE(string: string) -> boolean",
+        "level": "row",
+        "params": [
+          {
+            "name": "string",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "boolean"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "Builds a date from its parts.",
+    "example": "MAKEDATE(2024, 1, 31)",
+    "name": "MAKEDATE",
+    "signatures": [
+      {
+        "label": "MAKEDATE(year: number, month: number, day: number) -> date",
+        "level": "row",
+        "params": [
+          {
+            "name": "year",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "month",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "day",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "date"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "Combines a date and a time.",
+    "example": "MAKEDATETIME(#2024-01-31#, #2024-01-01 13:45:00#)",
+    "name": "MAKEDATETIME",
+    "signatures": [
+      {
+        "label": "MAKEDATETIME(date: date, time: date) -> datetime",
+        "level": "row",
+        "params": [
+          {
+            "name": "date",
+            "optional": false,
+            "type": "date"
+          },
+          {
+            "name": "time",
+            "optional": false,
+            "type": "date"
+          }
+        ],
+        "returns": "datetime"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "Builds a time from its parts.",
+    "example": "MAKETIME(13, 45, 0)",
+    "name": "MAKETIME",
+    "signatures": [
+      {
+        "label": "MAKETIME(hour: number, minute: number, second: number) -> datetime",
+        "level": "row",
+        "params": [
+          {
+            "name": "hour",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "minute",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "second",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "datetime"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "Month number, 1 to 12.",
+    "example": "MONTH(#2024-05-17#) = 5",
+    "name": "MONTH",
+    "signatures": [
+      {
+        "label": "MONTH(date: date) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "date",
+            "optional": false,
+            "type": "date"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "The current date and time.",
+    "example": "NOW()",
+    "name": "NOW",
+    "signatures": [
+      {
+        "label": "NOW() -> datetime",
+        "level": "row",
+        "params": [],
+        "returns": "datetime"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "Quarter number, 1 to 4.",
+    "example": "QUARTER(#2024-05-17#) = 2",
+    "name": "QUARTER",
+    "signatures": [
+      {
+        "label": "QUARTER(date: date) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "date",
+            "optional": false,
+            "type": "date"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "The current date.",
+    "example": "TODAY()",
+    "name": "TODAY",
+    "signatures": [
+      {
+        "label": "TODAY() -> date",
+        "level": "row",
+        "params": [],
+        "returns": "date"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "Week number of the year.",
+    "example": "WEEK(#2024-01-10#) = 2",
+    "name": "WEEK",
+    "signatures": [
+      {
+        "label": "WEEK(date: date) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "date",
+            "optional": false,
+            "type": "date"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "The year.",
+    "example": "YEAR(#2024-05-17#) = 2024",
+    "name": "YEAR",
+    "signatures": [
+      {
+        "label": "YEAR(date: date) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "date",
+            "optional": false,
+            "type": "date"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "ISO 8601 week-numbering year.",
+    "example": "ISOYEAR(#2024-12-30#) = 2025",
+    "name": "ISOYEAR",
+    "signatures": [
+      {
+        "label": "ISOYEAR(date: date) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "date",
+            "optional": false,
+            "type": "date"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "ISO 8601 quarter.",
+    "example": "ISOQUARTER(#2024-05-17#) = 2",
+    "name": "ISOQUARTER",
+    "signatures": [
+      {
+        "label": "ISOQUARTER(date: date) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "date",
+            "optional": false,
+            "type": "date"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "ISO 8601 week number.",
+    "example": "ISOWEEK(#2024-12-30#) = 1",
+    "name": "ISOWEEK",
+    "signatures": [
+      {
+        "label": "ISOWEEK(date: date) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "date",
+            "optional": false,
+            "type": "date"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "date",
+    "description": "ISO 8601 weekday, Monday = 1.",
+    "example": "ISOWEEKDAY(#2024-05-17#) = 5",
+    "name": "ISOWEEKDAY",
+    "signatures": [
+      {
+        "label": "ISOWEEKDAY(date: date) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "date",
+            "optional": false,
+            "type": "date"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "conversion",
+    "description": "Converts a value to a string.",
+    "example": "STR(42) = \"42\"",
+    "name": "STR",
+    "signatures": [
+      {
+        "label": "STR(expression: any) -> string",
+        "level": "row",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "any"
+          }
+        ],
+        "returns": "string"
+      }
+    ]
+  },
+  {
+    "category": "conversion",
+    "description": "Converts a value to an integer, truncating toward zero.",
+    "example": "INT(-2.7) = -2",
+    "name": "INT",
+    "signatures": [
+      {
+        "label": "INT(expression: any) -> integer",
+        "level": "row",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "any"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "conversion",
+    "description": "Converts a value to a float.",
+    "example": "FLOAT('3.5') = 3.5",
+    "name": "FLOAT",
+    "signatures": [
+      {
+        "label": "FLOAT(expression: any) -> float",
+        "level": "row",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "any"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "conversion",
+    "description": "Converts a value to a date.",
+    "example": "DATE('2024-01-31')",
+    "name": "DATE",
+    "signatures": [
+      {
+        "label": "DATE(expression: any) -> date",
+        "level": "row",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "any"
+          }
+        ],
+        "returns": "date"
+      }
+    ]
+  },
+  {
+    "category": "conversion",
+    "description": "Converts a value to a datetime.",
+    "example": "DATETIME('2024-01-31 13:45:00')",
+    "name": "DATETIME",
+    "signatures": [
+      {
+        "label": "DATETIME(expression: any) -> datetime",
+        "level": "row",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "any"
+          }
+        ],
+        "returns": "datetime"
+      }
+    ]
+  },
+  {
+    "category": "logical",
+    "description": "Returns then when the test is true, else when false, and unknown (or NULL) when the test is NULL.",
+    "example": "IIF([Profit] > 0, 'Profit', 'Loss')",
+    "name": "IIF",
+    "signatures": [
+      {
+        "label": "IIF(test: boolean, then: T, else: T, unknown?: T) -> T",
+        "level": "row",
+        "params": [
+          {
+            "name": "test",
+            "optional": false,
+            "type": "boolean"
+          },
+          {
+            "name": "then",
+            "optional": false,
+            "type": "T"
+          },
+          {
+            "name": "else",
+            "optional": false,
+            "type": "T"
+          },
+          {
+            "name": "unknown",
+            "optional": true,
+            "type": "T"
+          }
+        ],
+        "returns": "T"
+      }
+    ]
+  },
+  {
+    "category": "logical",
+    "description": "Returns the value, or the fallback when it is NULL.",
+    "example": "IFNULL([Discount], 0)",
+    "name": "IFNULL",
+    "signatures": [
+      {
+        "label": "IFNULL(expression: T, fallback: T) -> T",
+        "level": "row",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "T"
+          },
+          {
+            "name": "fallback",
+            "optional": false,
+            "type": "T"
+          }
+        ],
+        "returns": "T"
+      }
+    ]
+  },
+  {
+    "category": "logical",
+    "description": "True when the value is NULL.",
+    "example": "ISNULL([Ship Date])",
+    "name": "ISNULL",
+    "signatures": [
+      {
+        "label": "ISNULL(expression: any) -> boolean",
+        "level": "row",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "any"
+          }
+        ],
+        "returns": "boolean"
+      }
+    ]
+  },
+  {
+    "category": "aggregate",
+    "description": "Smallest value over the rows of a mark, or the smaller of two values.",
+    "example": "MIN([Order Date])",
+    "name": "MIN",
+    "signatures": [
+      {
+        "label": "MIN(expression: T) -> T",
+        "level": "aggregate",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "T"
+          }
+        ],
+        "returns": "T"
+      },
+      {
+        "label": "MIN(a: T, b: T) -> T",
+        "level": "row",
+        "params": [
+          {
+            "name": "a",
+            "optional": false,
+            "type": "T"
+          },
+          {
+            "name": "b",
+            "optional": false,
+            "type": "T"
+          }
+        ],
+        "returns": "T"
+      }
+    ]
+  },
+  {
+    "category": "aggregate",
+    "description": "Largest value over the rows of a mark, or the larger of two values.",
+    "example": "MAX([Order Date])",
+    "name": "MAX",
+    "signatures": [
+      {
+        "label": "MAX(expression: T) -> T",
+        "level": "aggregate",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "T"
+          }
+        ],
+        "returns": "T"
+      },
+      {
+        "label": "MAX(a: T, b: T) -> T",
+        "level": "row",
+        "params": [
+          {
+            "name": "a",
+            "optional": false,
+            "type": "T"
+          },
+          {
+            "name": "b",
+            "optional": false,
+            "type": "T"
+          }
+        ],
+        "returns": "T"
+      }
+    ]
+  },
+  {
+    "category": "aggregate",
+    "description": "Sum of the values. NULLs are skipped.",
+    "example": "SUM([Sales])",
+    "name": "SUM",
+    "signatures": [
+      {
+        "label": "SUM(expression: N) -> N",
+        "level": "aggregate",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "N"
+          }
+        ],
+        "returns": "N"
+      }
+    ]
+  },
+  {
+    "category": "aggregate",
+    "description": "Average of the values. NULLs are skipped.",
+    "example": "AVG([Discount])",
+    "name": "AVG",
+    "signatures": [
+      {
+        "label": "AVG(expression: number) -> float",
+        "level": "aggregate",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "aggregate",
+    "description": "Number of non-NULL values.",
+    "example": "COUNT([Order ID])",
+    "name": "COUNT",
+    "signatures": [
+      {
+        "label": "COUNT(expression: any) -> integer",
+        "level": "aggregate",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "any"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "aggregate",
+    "description": "Number of distinct non-NULL values.",
+    "example": "COUNTD([Customer Name])",
+    "name": "COUNTD",
+    "signatures": [
+      {
+        "label": "COUNTD(expression: any) -> integer",
+        "level": "aggregate",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "any"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "aggregate",
+    "description": "The value when every row of the mark has the same one, otherwise * (mixed).",
+    "example": "ATTR([Region])",
+    "name": "ATTR",
+    "signatures": [
+      {
+        "label": "ATTR(expression: T) -> T",
+        "level": "aggregate",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "T"
+          }
+        ],
+        "returns": "T"
+      }
+    ]
+  },
+  {
+    "category": "aggregate",
+    "description": "Median of the values.",
+    "example": "MEDIAN([Sales])",
+    "name": "MEDIAN",
+    "signatures": [
+      {
+        "label": "MEDIAN(expression: number) -> float",
+        "level": "aggregate",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "aggregate",
+    "description": "The value at a percentile between 0 and 1.",
+    "example": "PERCENTILE([Sales], 0.9)",
+    "name": "PERCENTILE",
+    "signatures": [
+      {
+        "label": "PERCENTILE(expression: number, percentile: number) -> float",
+        "level": "aggregate",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "percentile",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "aggregate",
+    "description": "Sample standard deviation.",
+    "example": "STDEV([Sales])",
+    "name": "STDEV",
+    "signatures": [
+      {
+        "label": "STDEV(expression: number) -> float",
+        "level": "aggregate",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "aggregate",
+    "description": "Population standard deviation.",
+    "example": "STDEVP([Sales])",
+    "name": "STDEVP",
+    "signatures": [
+      {
+        "label": "STDEVP(expression: number) -> float",
+        "level": "aggregate",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "aggregate",
+    "description": "Sample variance.",
+    "example": "VAR([Sales])",
+    "name": "VAR",
+    "signatures": [
+      {
+        "label": "VAR(expression: number) -> float",
+        "level": "aggregate",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "aggregate",
+    "description": "Population variance.",
+    "example": "VARP([Sales])",
+    "name": "VARP",
+    "signatures": [
+      {
+        "label": "VARP(expression: number) -> float",
+        "level": "aggregate",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "aggregate",
+    "description": "Pearson correlation of two expressions.",
+    "example": "CORR([Sales], [Profit])",
+    "name": "CORR",
+    "signatures": [
+      {
+        "label": "CORR(a: number, b: number) -> float",
+        "level": "aggregate",
+        "params": [
+          {
+            "name": "a",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "aggregate",
+    "description": "Sample covariance.",
+    "example": "COVAR([Sales], [Profit])",
+    "name": "COVAR",
+    "signatures": [
+      {
+        "label": "COVAR(a: number, b: number) -> float",
+        "level": "aggregate",
+        "params": [
+          {
+            "name": "a",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "aggregate",
+    "description": "Population covariance.",
+    "example": "COVARP([Sales], [Profit])",
+    "name": "COVARP",
+    "signatures": [
+      {
+        "label": "COVARP(a: number, b: number) -> float",
+        "level": "aggregate",
+        "params": [
+          {
+            "name": "a",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Running total from the first mark of the partition.",
+    "example": "RUNNING_SUM(SUM([Sales]))",
+    "name": "RUNNING_SUM",
+    "signatures": [
+      {
+        "label": "RUNNING_SUM(expression: N) -> N",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "N"
+          }
+        ],
+        "returns": "N"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Running average.",
+    "example": "RUNNING_AVG(SUM([Sales]))",
+    "name": "RUNNING_AVG",
+    "signatures": [
+      {
+        "label": "RUNNING_AVG(expression: number) -> float",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Running count of non-NULL values.",
+    "example": "RUNNING_COUNT(SUM([Sales]))",
+    "name": "RUNNING_COUNT",
+    "signatures": [
+      {
+        "label": "RUNNING_COUNT(expression: any) -> integer",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "any"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Running minimum.",
+    "example": "RUNNING_MIN(SUM([Sales]))",
+    "name": "RUNNING_MIN",
+    "signatures": [
+      {
+        "label": "RUNNING_MIN(expression: T) -> T",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "T"
+          }
+        ],
+        "returns": "T"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Running maximum.",
+    "example": "RUNNING_MAX(SUM([Sales]))",
+    "name": "RUNNING_MAX",
+    "signatures": [
+      {
+        "label": "RUNNING_MAX(expression: T) -> T",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "T"
+          }
+        ],
+        "returns": "T"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Sum over a window of marks. Offsets are relative to the current mark; the default is the whole partition.",
+    "example": "WINDOW_SUM(SUM([Sales]), -2, 0)",
+    "name": "WINDOW_SUM",
+    "signatures": [
+      {
+        "label": "WINDOW_SUM(expression: N, start?: number, end?: number) -> N",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "N"
+          },
+          {
+            "name": "start",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "name": "end",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "N"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Average over a window of marks.",
+    "example": "WINDOW_AVG(SUM([Sales]), -2, 0)",
+    "name": "WINDOW_AVG",
+    "signatures": [
+      {
+        "label": "WINDOW_AVG(expression: number, start?: number, end?: number) -> float",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "start",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "name": "end",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Minimum over a window of marks.",
+    "example": "WINDOW_MIN(SUM([Sales]))",
+    "name": "WINDOW_MIN",
+    "signatures": [
+      {
+        "label": "WINDOW_MIN(expression: T, start?: number, end?: number) -> T",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "T"
+          },
+          {
+            "name": "start",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "name": "end",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "T"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Maximum over a window of marks.",
+    "example": "WINDOW_MAX(SUM([Sales]))",
+    "name": "WINDOW_MAX",
+    "signatures": [
+      {
+        "label": "WINDOW_MAX(expression: T, start?: number, end?: number) -> T",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "T"
+          },
+          {
+            "name": "start",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "name": "end",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "T"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Count of non-NULL values over a window of marks.",
+    "example": "WINDOW_COUNT(SUM([Sales]))",
+    "name": "WINDOW_COUNT",
+    "signatures": [
+      {
+        "label": "WINDOW_COUNT(expression: any, start?: number, end?: number) -> integer",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "any"
+          },
+          {
+            "name": "start",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "name": "end",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Median over a window of marks.",
+    "example": "WINDOW_MEDIAN(SUM([Sales]))",
+    "name": "WINDOW_MEDIAN",
+    "signatures": [
+      {
+        "label": "WINDOW_MEDIAN(expression: number, start?: number, end?: number) -> float",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "start",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "name": "end",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Percentile over a window of marks.",
+    "example": "WINDOW_PERCENTILE(SUM([Sales]), 0.9)",
+    "name": "WINDOW_PERCENTILE",
+    "signatures": [
+      {
+        "label": "WINDOW_PERCENTILE(expression: number, percentile: number, start?: number, end?: number) -> float",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "percentile",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "start",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "name": "end",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Sample standard deviation over a window.",
+    "example": "WINDOW_STDEV(SUM([Sales]))",
+    "name": "WINDOW_STDEV",
+    "signatures": [
+      {
+        "label": "WINDOW_STDEV(expression: number, start?: number, end?: number) -> float",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "start",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "name": "end",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Population standard deviation over a window.",
+    "example": "WINDOW_STDEVP(SUM([Sales]))",
+    "name": "WINDOW_STDEVP",
+    "signatures": [
+      {
+        "label": "WINDOW_STDEVP(expression: number, start?: number, end?: number) -> float",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "start",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "name": "end",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Sample variance over a window.",
+    "example": "WINDOW_VAR(SUM([Sales]))",
+    "name": "WINDOW_VAR",
+    "signatures": [
+      {
+        "label": "WINDOW_VAR(expression: number, start?: number, end?: number) -> float",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "start",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "name": "end",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Population variance over a window.",
+    "example": "WINDOW_VARP(SUM([Sales]))",
+    "name": "WINDOW_VARP",
+    "signatures": [
+      {
+        "label": "WINDOW_VARP(expression: number, start?: number, end?: number) -> float",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "start",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "name": "end",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Correlation over a window of marks.",
+    "example": "WINDOW_CORR(SUM([Sales]), SUM([Profit]))",
+    "name": "WINDOW_CORR",
+    "signatures": [
+      {
+        "label": "WINDOW_CORR(a: number, b: number, start?: number, end?: number) -> float",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "a",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "start",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "name": "end",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Sample covariance over a window of marks.",
+    "example": "WINDOW_COVAR(SUM([Sales]), SUM([Profit]))",
+    "name": "WINDOW_COVAR",
+    "signatures": [
+      {
+        "label": "WINDOW_COVAR(a: number, b: number, start?: number, end?: number) -> float",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "a",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "start",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "name": "end",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Population covariance over a window of marks.",
+    "example": "WINDOW_COVARP(SUM([Sales]), SUM([Profit]))",
+    "name": "WINDOW_COVARP",
+    "signatures": [
+      {
+        "label": "WINDOW_COVARP(a: number, b: number, start?: number, end?: number) -> float",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "a",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "start",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "name": "end",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "The value of the mark at an offset from the current one, or NULL past the edge.",
+    "example": "LOOKUP(SUM([Sales]), -1)",
+    "name": "LOOKUP",
+    "signatures": [
+      {
+        "label": "LOOKUP(expression: T, offset: number) -> T",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "T"
+          },
+          {
+            "name": "offset",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "T"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "The result of this calculation for the previous mark, or the seed for the first.",
+    "example": "PREVIOUS_VALUE(0) + SUM([Sales])",
+    "name": "PREVIOUS_VALUE",
+    "signatures": [
+      {
+        "label": "PREVIOUS_VALUE(seed: T) -> T",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "seed",
+            "optional": false,
+            "type": "T"
+          }
+        ],
+        "returns": "T"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Position of the mark in the partition, starting at 1.",
+    "example": "INDEX()",
+    "name": "INDEX",
+    "signatures": [
+      {
+        "label": "INDEX() -> integer",
+        "level": "tableCalc",
+        "params": [],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Offset from the current mark to the first one (0 or less).",
+    "example": "FIRST()",
+    "name": "FIRST",
+    "signatures": [
+      {
+        "label": "FIRST() -> integer",
+        "level": "tableCalc",
+        "params": [],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Offset from the current mark to the last one (0 or more).",
+    "example": "LAST()",
+    "name": "LAST",
+    "signatures": [
+      {
+        "label": "LAST() -> integer",
+        "level": "tableCalc",
+        "params": [],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Number of marks in the partition.",
+    "example": "SIZE()",
+    "name": "SIZE",
+    "signatures": [
+      {
+        "label": "SIZE() -> integer",
+        "level": "tableCalc",
+        "params": [],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "The aggregate recomputed over all underlying rows of the partition.",
+    "example": "SUM([Sales]) / TOTAL(SUM([Sales]))",
+    "name": "TOTAL",
+    "signatures": [
+      {
+        "label": "TOTAL(expression: T) -> T",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "T"
+          }
+        ],
+        "returns": "T"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Competition rank (1, 2, 2, 4). Descending unless order is 'asc'.",
+    "example": "RANK(SUM([Sales]))",
+    "name": "RANK",
+    "signatures": [
+      {
+        "label": "RANK(expression: number, order?: order) -> integer",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "order",
+            "optional": true,
+            "type": "order"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Dense rank (1, 2, 2, 3).",
+    "example": "RANK_DENSE(SUM([Sales]))",
+    "name": "RANK_DENSE",
+    "signatures": [
+      {
+        "label": "RANK_DENSE(expression: number, order?: order) -> integer",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "order",
+            "optional": true,
+            "type": "order"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Modified competition rank (1, 3, 3, 4).",
+    "example": "RANK_MODIFIED(SUM([Sales]))",
+    "name": "RANK_MODIFIED",
+    "signatures": [
+      {
+        "label": "RANK_MODIFIED(expression: number, order?: order) -> integer",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "order",
+            "optional": true,
+            "type": "order"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Unique rank (1, 2, 3, 4).",
+    "example": "RANK_UNIQUE(SUM([Sales]))",
+    "name": "RANK_UNIQUE",
+    "signatures": [
+      {
+        "label": "RANK_UNIQUE(expression: number, order?: order) -> integer",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "order",
+            "optional": true,
+            "type": "order"
+          }
+        ],
+        "returns": "integer"
+      }
+    ]
+  },
+  {
+    "category": "tableCalc",
+    "description": "Percentile rank between 0 and 1. Ascending unless order is given.",
+    "example": "RANK_PERCENTILE(SUM([Sales]))",
+    "name": "RANK_PERCENTILE",
+    "signatures": [
+      {
+        "label": "RANK_PERCENTILE(expression: number, order?: order) -> float",
+        "level": "tableCalc",
+        "params": [
+          {
+            "name": "expression",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "order",
+            "optional": true,
+            "type": "order"
+          }
+        ],
+        "returns": "float"
+      }
+    ]
+  }
+]

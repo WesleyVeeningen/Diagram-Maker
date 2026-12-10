@@ -5,7 +5,7 @@ import Testing
 @testable import DMCalc
 
 /// Every case of `fixtures/golden/calc`: the S-expression, data type, level, references, and the
-/// diagnostics with their positions. The SQL half of each case belongs to the SQL port.
+/// diagnostics with their positions, and the SQL (or the diagnostics the SQL compiler gave).
 @Suite struct CalcGoldenTests {
     static let groups = [
         "aggregates", "function-examples", "literals", "lod", "logic", "operators", "parameters",
@@ -53,7 +53,11 @@ import Testing
         }
         if entry["ok"] == .bool(false) { problems.append("parsed, but the golden did not") }
 
-        let checked = check(ast, Fixtures.everything)
+        let weekStart = WeekStart(rawValue: entry["weekStart"]?.text ?? "sunday") ?? .sunday
+        let scope = SqlScope(
+            fields: Fixtures.everything.fields, parameters: Fixtures.everything.parameters,
+            weekStart: weekStart)
+        let checked = check(ast, checkEnv(scope))
         if toSExpr(ast) != entry["sexpr"]?.text { problems.append("sexpr \(toSExpr(ast))") }
         if checked.dataType.rawValue != entry["dataType"]?.text {
             problems.append("dataType \(checked.dataType.rawValue)")
@@ -70,6 +74,18 @@ import Testing
         if checked.diagnostics.map(GoldenDiagnostic.init) != expectedDiagnostics {
             problems.append(
                 "diagnostics \(checked.diagnostics.map(GoldenDiagnostic.init)) != \(expectedDiagnostics)"
+            )
+        }
+        let result = toSql(checked, scope)
+        let expectedSql = entry["sql"]?.text
+        if result.sql != expectedSql {
+            problems.append("sql \(result.sql ?? "nil") != \(expectedSql ?? "nil")")
+        }
+        let expectedSqlDiagnostics = (entry["sqlDiagnostics"]?.array ?? []).map(
+            GoldenDiagnostic.init)
+        if result.diagnostics.map(GoldenDiagnostic.init) != expectedSqlDiagnostics {
+            problems.append(
+                "sqlDiagnostics \(result.diagnostics.map(GoldenDiagnostic.init)) != \(expectedSqlDiagnostics)"
             )
         }
         return problems

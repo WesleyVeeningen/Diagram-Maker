@@ -11,7 +11,8 @@ import DMSpec
 //   7 measure filters      → HAVING on the marks
 //   9 table calc filters   → a post step that hides marks in assemble
 //
-// Formula conditions need the calc compiler (#98) and report that until it lands.
+// A formula condition is row level (a WHERE predicate) or aggregate (members picked at step 4,
+// or HAVING on a measure filter), by the level of the formula (Formula.swift).
 
 private func envOf(_ context: StageContext) -> FilterEnv {
     FilterEnv(dataSource: context.dataSource, options: context.options, report: context.report)
@@ -21,19 +22,28 @@ private func envOf(_ context: StageContext) -> FilterEnv {
 private enum MemberCondition {
     case topN(TopN)
     case compare(CompareCondition)
+    case formula(FormulaCondition)
 }
 
-private func memberCondition(_ condition: FilterCondition) -> MemberCondition? {
+/// An aggregate formula picks members, a row-level one filters rows. Checked quietly here; the
+/// real placement reports any problem.
+private func memberCondition(_ condition: FilterCondition, _ env: FilterEnv) -> MemberCondition? {
     switch condition {
-    case .topN(let topN): .topN(topN)
-    case .compare(let compare): .compare(compare)
-    default: nil
+    case .topN(let topN): return .topN(topN)
+    case .compare(let compare): return .compare(compare)
+    case .formula(let formula):
+        let quiet = formulaSql(
+            formula.formula, env.dataSource, env.options.parameters, JSONPath(), Report())
+        return quiet?.level == .aggregate ? .formula(formula) : nil
+    default: return nil
     }
 }
 
-private func formulaNeedsCalc(_ env: FilterEnv, _ path: JSONPath) {
-    env.report.error(
-        path, "Formula filters need the calc compiler, which is not built yet (#98)")
+private func formulaOf(_ condition: FormulaCondition, _ env: FilterEnv, _ path: JSONPath)
+    -> FormulaSql?
+{
+    formulaSql(
+        condition.formula, env.dataSource, env.options.parameters, path, env.report)
 }
 
 // MARK: - Row-level predicates (steps 1, 2, 3 and 5)
@@ -64,9 +74,13 @@ private func rowPredicate(
     switch condition {
     case .tuples(let tuples):
         return try tuplesSql(tuples, env, path)
-    case .formula:
-        formulaNeedsCalc(env, path)
-        return nil
+    case .formula(let formula):
+        guard let result = formulaOf(formula, env, path) else { return nil }
+        if result.level == .aggregate {
+            env.report.error(path, "This filter only takes a row-level formula")
+            return nil
+        }
+        return result.sql
     default:
         guard let expression = fieldExpression(field, date, env, path) else { return nil }
         return try valueConditionSql(expression, condition, env, path)
@@ -145,6 +159,9 @@ private func memberQuery(
     let by: Id
     let aggregation: Aggregation
     switch condition {
+    case .formula(let formula):
+        guard let result = formulaOf(formula, env, path) else { return nil }
+        return "\(select)\nHAVING \(result.sql)"
     case .topN(let topN): (by, aggregation) = (topN.by, topN.aggregation)
     case .compare(let compare): (by, aggregation) = (compare.by, compare.aggregation)
     }
@@ -161,6 +178,8 @@ private func memberQuery(
         return "\(select)\nHAVING \(aggregate) \(compare.op.rawValue) \(try literal(value))"
 
     // Top N: ties go to the member that sorts first, so the answer is always the same
+    case .formula:
+        return nil
     case .topN(let topN):
         guard let n = resolve(topN.n, env, path) else { return nil }
         guard case .number(let count) = n, count == count.rounded(), count >= 0,
@@ -187,7 +206,8 @@ func placeMemberFilters(_ context: inout StageContext) {
     let input = relationBefore(context.stages, .fixed)
 
     for (index, filter) in context.sheet.filters.enumerated() {
-        guard filter.stage == .dimension, let condition = memberCondition(filter.condition)
+        guard filter.stage == .dimension,
+            let condition = memberCondition(filter.condition, env)
         else { continue }
         let filterPath = path("filters", .index(index))
         guarded(context.report, filterPath) {
@@ -229,7 +249,7 @@ private func placeContextFilter(_ filter: Filter, _ context: inout StageContext,
 {
     let env = envOf(context)
 
-    if let condition = memberCondition(filter.condition) {
+    if let condition = memberCondition(filter.condition, env) {
         // A Top N in context is computed over the data source filters' output, and the other
         // context filters apply next to it, not before it
         guard let key = fieldExpression(filter.field, filter.date, env, path) else { return }
@@ -253,8 +273,14 @@ private func placeMeasureFilter(_ filter: Filter, _ context: inout StageContext,
     let aggregate = context.sheet.options.aggregateMeasures
 
     switch filter.condition {
-    case .formula:
-        formulaNeedsCalc(env, path)
+    case .formula(let formula):
+        if let result = formulaOf(formula, env, path) {
+            if aggregate {
+                context.stages.marks.having.append(result.sql)
+            } else {
+                context.stages.dimensionFilters.append(result.sql)
+            }
+        }
         return
     case .topN, .compare, .tuples:
         env.report.error(
@@ -285,7 +311,7 @@ func placeSheetFilters(_ context: inout StageContext) {
             case .context:
                 try placeContextFilter(filter, &context, filterPath)
             case .dimension:
-                if memberCondition(filter.condition) != nil { return }
+                if memberCondition(filter.condition, env) != nil { return }
                 if let predicate = try rowPredicate(
                     field: filter.field, date: filter.date, condition: filter.condition, env,
                     filterPath)

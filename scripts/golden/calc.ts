@@ -220,6 +220,10 @@ const groups: Record<string, string[]> = {
 const DATE_FORMULA = /DATE|WEEK|DAY|MONTH|NOW|TODAY|YEAR|QUARTER/i;
 
 export function writeCalc(files: Files) {
+    // The whole function catalog, for the Mac app's catalog test: names, categories, docs,
+    // examples and every signature
+    files.json('golden/calc/catalog.json', functionCatalog);
+
     const catalog = [...functionCatalog]
         .sort((a, b) => (a.name < b.name ? -1 : 1))
         .map((def) => def.example)
