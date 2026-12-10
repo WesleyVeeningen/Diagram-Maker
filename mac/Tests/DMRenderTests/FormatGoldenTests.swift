@@ -67,7 +67,7 @@ import Testing
             default: value = .null
             }
             for r in c["results"]?.array ?? [] {
-                let format = r["format"].flatMap(RenderInput.format)
+                let format = r["format"].flatMap(GoldenInput.format)
                 #expect(
                     formatValue(value, format) == r["text"]?.text,
                     "\(value) as \(String(describing: r["format"]))")
@@ -80,7 +80,7 @@ import Testing
     @Test func `tick formatters match the web`() throws {
         var checked = 0
         for c in Self.cases("tick-formatter") {
-            let format = c["format"].flatMap(RenderInput.format)
+            let format = c["format"].flatMap(GoldenInput.format)
             let ticks = TickFormat(maxAbs: c["maxAbs"]?.number ?? 0, format: format)
             for t in c["ticks"]?.array ?? [] {
                 #expect(

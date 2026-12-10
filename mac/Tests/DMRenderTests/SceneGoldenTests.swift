@@ -16,7 +16,7 @@ import Testing
     @Test(arguments: names)
     func `buildScene matches the web scene`(name: String) throws {
         let golden = try Fixtures.json("fixtures/golden/scene/\(name)")
-        let input = try RenderInput(json: try #require(golden["input"]))
+        let input = try GoldenInput(json: try #require(golden["input"]))
         let size = try #require(golden["size"])
         let scene = buildScene(
             layout: input.layout, rows: input.rows, encoding: input.encoding,

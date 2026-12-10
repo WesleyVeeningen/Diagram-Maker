@@ -4,7 +4,7 @@ import DMSpec
 import Foundation
 
 /// The render input a scene golden records (`input`), decoded from its JSON
-struct RenderInput {
+struct GoldenInput {
     var layout: PaneLayout
     var rows: [Row]
     var encoding: RenderEncoding
