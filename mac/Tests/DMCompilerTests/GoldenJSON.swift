@@ -127,6 +127,33 @@ func paneLayoutJSON(_ layout: PaneLayout) -> JSONValue {
     ])
 }
 
+private func markBoundJSON(_ bound: MarkBound?) -> JSONValue? {
+    switch bound {
+    case nil: nil
+    case .number(let value)?: .number(value)
+    case .text(let text)?: str(text)
+    }
+}
+
+private func markTestJSON(_ test: MarkTest) -> JSONValue {
+    switch test {
+    case .list(let values, let exclude):
+        obj(["kind": str("list"), "values": .array(values.map(\.json)), "exclude": .bool(exclude)])
+    case .range(let min, let max, let before, let includeNull):
+        obj([
+            "kind": str("range"), "min": markBoundJSON(min), "max": markBoundJSON(max),
+            "before": before.map(str), "includeNull": .bool(includeNull),
+        ])
+    case .special(let keep):
+        obj(["kind": str("special"), "keep": keep.json])
+    case .wildcard(let mode, let pattern, let exclude):
+        obj([
+            "kind": str("wildcard"), "mode": mode.json, "pattern": .string(pattern),
+            "exclude": .bool(exclude),
+        ])
+    }
+}
+
 func planJSON(_ plan: QueryPlan) -> JSONValue {
     obj([
         "algebra": obj(["x": algebraJSON(plan.x), "y": algebraJSON(plan.y)]),
@@ -135,6 +162,11 @@ func planJSON(_ plan: QueryPlan) -> JSONValue {
             switch step {
             case .unpivotMeasureValues(let measures):
                 obj(["kind": str("unpivotMeasureValues"), "measures": list(measures, memberJSON)])
+            case .tableCalcFilter(let filter, let column, let keep):
+                obj([
+                    "kind": str("tableCalcFilter"), "filter": .string(filter),
+                    "column": str(column), "keep": markTestJSON(keep),
+                ])
             }
         },
     ])

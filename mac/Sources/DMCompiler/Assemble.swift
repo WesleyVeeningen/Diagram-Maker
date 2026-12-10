@@ -4,8 +4,8 @@ import DMSpec
 // assemble(): the rows the marks query returned, laid out as a pane grid (vizql.md §4, "From
 // expression to pane grid"; port of src/compiler/assemble.ts). Pure, like `compile`.
 //
-// 1. Run the post steps: the Measure Values unpivot. (Table calcs, totals and table calc filters
-//    join them in #106, #109 and #93.)
+// 1. Run the post steps: the Measure Values unpivot and the table calc filters that hide marks.
+//    (Table calcs and totals join them in #106 and #109.)
 // 2. Split the marks by page and keep the page being shown.
 // 3. Evaluate the Rows and Columns headers: distinct tuples (nest) or every combination (cross,
 //    Show Empty), sorted per level.
@@ -205,6 +205,9 @@ public func runPostSteps(_ post: [PostStep], _ rows: MarkTable) -> MarkTable {
         switch step {
         case .unpivotMeasureValues(let measures):
             marks = marks.unpivoted(measures)
+        // Step 9: hide marks. Whatever step 8 computed stays as it was.
+        case .tableCalcFilter(_, let column, let keep):
+            marks = marks.masked(column: column, test: keep)
         }
     }
     return marks

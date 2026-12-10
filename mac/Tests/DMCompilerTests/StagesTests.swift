@@ -118,24 +118,22 @@ import Testing
         compile(sheet, dataSource).diagnostics.map(\.message)
     }
 
-    @Test func `data source filters report that they are not supported yet`() throws {
+    @Test func `data source filters become the dsf stage`() throws {
         var dataSource = TestSheets.orders
         let filters = try #require(
             try Fixtures.json("golden/compile/oop-2-7-data-source-filter.json")["input"]?[
                 "dataSource"]?["dataSourceFilters"]?.array)
         dataSource.dataSourceFilters = try filters.map { try SourceFilter(json: $0) }
-        let result = compile(
-            try TestSheets.sheet(rows: [TestSheets.pill("p1", "region")]), dataSource)
-        #expect(result.view == nil)
-        #expect(result.diagnostics.map(\.message) == ["Data source filters are not supported yet"])
-        #expect(result.diagnostics.first?.path == path("dataSource", "dataSourceFilters", 0))
+        let view = try #require(
+            compile(try TestSheets.sheet(rows: [TestSheets.pill("p1", "region")]), dataSource).view)
+        #expect(try #require(view.sql).contains("dsf AS ("))
     }
 
-    @Test func `sheet filters report their stage`() throws {
-        let golden = try CompileCase(name: "oop-2-3-dimension-filter")
+    @Test func `a formula filter says it needs the calc compiler`() throws {
+        let golden = try CompileCase(name: "oop-2-5-measure-filter-before-totals")
         let result = compile(golden.sheet, golden.dataSource, options: golden.options)
         #expect(result.view == nil)
-        #expect(result.diagnostics.first?.message == "Filters are not supported yet (dimension)")
+        #expect(result.diagnostics.first?.message.contains("#98") == true)
         #expect(result.diagnostics.first?.path == path("filters", 0))
     }
 
@@ -162,11 +160,13 @@ import Testing
         }
     }
 
-    @Test func `sorting by a field reports that it is not supported yet`() throws {
+    @Test func `sorting by a field builds a CTE and a value column`() throws {
         let golden = try CompileCase(name: "view-sorted-by-field")
-        let result = compile(golden.sheet, golden.dataSource, options: golden.options)
-        #expect(result.view == nil)
-        #expect(result.diagnostics.map(\.message) == ["Sorting by a field is not supported yet"])
+        let view = try #require(
+            compile(golden.sheet, golden.dataSource, options: golden.options).view)
+        let sql = try #require(view.sql)
+        #expect(sql.contains("sort_0 AS ("))
+        #expect(sql.contains("AS \"s0\""))
     }
 
     @Test func `grand totals and subtotals are warnings, they change no mark`() throws {
