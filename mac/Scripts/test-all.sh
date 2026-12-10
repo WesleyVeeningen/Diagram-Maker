@@ -3,6 +3,19 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+echo "== DuckDB (pinned release, checked against its SHA-256)"
+Scripts/fetch-duckdb.sh
+
+# The 1M-row file the DMQuery timing test reads. Generated, never committed (fixtures/.gitignore)
+orders_1m="$(cd .. && pwd)/fixtures/orders-1m.csv"
+if command -v node > /dev/null; then
+    echo "== generate $orders_1m"
+    node ../fixtures/scripts/generate-orders.js 1000000 "$orders_1m"
+    export DM_ORDERS_1M="$orders_1m"
+else
+    echo "warning: node not found, the 1M-row tests are skipped" >&2
+fi
+
 echo "== swift format lint"
 swift format lint --strict --recursive Package.swift Sources Tests
 

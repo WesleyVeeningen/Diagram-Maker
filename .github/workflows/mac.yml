@@ -40,6 +40,23 @@ jobs:
           swift --version
           sw_vers
 
+      # The pinned DuckDB release (mac/Scripts/fetch-duckdb.sh), cached by the script's hash: the
+      # version and its SHA-256 live in that file, so a bump changes the key.
+      - name: Cache DuckDB
+        uses: actions/cache@v4
+        with:
+          path: mac/Vendor
+          key: duckdb-${{ runner.os }}-${{ hashFiles('mac/Scripts/fetch-duckdb.sh') }}
+
+      - name: Fetch DuckDB
+        working-directory: mac
+        run: Scripts/fetch-duckdb.sh
+
+      - name: Generate the 1M-row orders file
+        run: |
+          node fixtures/scripts/generate-orders.js 1000000 "$RUNNER_TEMP/orders-1m.csv"
+          echo "DM_ORDERS_1M=$RUNNER_TEMP/orders-1m.csv" >> "$GITHUB_ENV"
+
       - name: Format lint
         working-directory: mac
         run: swift format lint --strict --recursive Package.swift Sources Tests
