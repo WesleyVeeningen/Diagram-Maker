@@ -112,7 +112,8 @@ final class AnalyticsModel {
         if let target = target(at: location) {
             drop(on: target)
         } else {
-            cancel()
+            // The gesture is over: end the drag without marking the next one cancelled
+            end()
         }
     }
 
@@ -148,7 +149,7 @@ final class AnalyticsModel {
         return true
     }
 
-    /// Escape, or a release away from the targets: nothing changes
+    /// Escape: nothing changes, and the rest of this pointer gesture is ignored
     func cancel() {
         guard drag != nil else { return }
         if drag?.mode == .pointer { gestureCancelled = true }

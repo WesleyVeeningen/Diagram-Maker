@@ -458,9 +458,17 @@ public final class WorkbookSession {
                 if let colorKey, let self {
                     colors = colorDomain(try await self.domainTable(colorKey, tag: "\(tag):color"))
                 }
+                // A failed totals query loses the totals, not the view (pipeline.ts)
                 var totals: MarkTable?
+                var totalsFailure: String?
                 if let totalsKey, let self {
-                    totals = try await self.domainTable(totalsKey, tag: "\(tag):totals")
+                    do {
+                        totals = try await self.domainTable(totalsKey, tag: "\(tag):totals")
+                    } catch let error as CancellationError {
+                        throw error
+                    } catch {
+                        totalsFailure = "Totals failed: \(Self.message(error))"
+                    }
                 }
                 let queryTime = clock.now - queryStart
                 await self?.afterQuery?()
@@ -472,6 +480,9 @@ public final class WorkbookSession {
                     timings: StageTimings(
                         compile: compileTime, query: queryTime, assemble: .zero, scene: .zero,
                         cached: false))
+                if let totalsFailure {
+                    view.diagnostics.append(Diagnostic(severity: .warning, message: totalsFailure))
+                }
             } catch {
                 // A newer revision took over: nothing to report
                 guard let view, view.revision == revision, !(error is CancellationError),

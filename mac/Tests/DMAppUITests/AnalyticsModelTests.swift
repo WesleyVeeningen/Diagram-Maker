@@ -107,6 +107,13 @@ final class CountingSession: ShellSession {
         model.pointerEnded(at: CGPoint(x: 20, y: 20))
         #expect(model.drag == nil)
         #expect(session.dispatched.isEmpty)
+        // The next drag starts and drops as usual
+        model.pointerMoved(.named(.average), to: CGPoint(x: 10, y: 10))
+        #expect(model.drag != nil)
+        model.setFrame(paneFrame, for: .axis(pillId: "p3", scope: .pane))
+        model.pointerMoved(.named(.average), to: CGPoint(x: 350, y: 120))
+        model.pointerEnded(at: CGPoint(x: 350, y: 120))
+        #expect(session.dispatched.count == 1)
     }
 
     @Test func `a disabled target is never under the pointer`() {

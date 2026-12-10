@@ -330,6 +330,8 @@ public final class ChartView: NSView {
 
     public override func mouseExited(with event: NSEvent) {
         setHover(nil)
+        // An analytics line's tooltip shows with no mark hovered, so setHover leaves it up
+        hideTooltip()
     }
 
     public override var acceptsFirstResponder: Bool { true }
