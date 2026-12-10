@@ -22,6 +22,10 @@ public protocol ShellSession: AnyObject, Observable {
 
     func setMarkType(_ markType: MarkType, layerId: Id)
 
+    /// Run one command as one undo step: the Marks card, the pill menu and Show Me. A command
+    /// that changes nothing adds no step.
+    @discardableResult func dispatch(_ command: Command) -> DispatchResult
+
     /// The pill menu's aggregation: SUM, AVG, COUNT
     @discardableResult func setAggregation(_ aggregation: Aggregation, pillId: Id) -> Bool
 
@@ -138,6 +142,14 @@ public final class FakeSession: ShellSession {
             commit(after, label: "Change Aggregation to \(aggregation.rawValue.uppercased())")
         }
         return true
+    }
+
+    @discardableResult
+    public func dispatch(_ command: Command) -> DispatchResult {
+        guard let after = try? command.apply(workbook) else { return .failed }
+        guard after != workbook else { return .unchanged }
+        commit(after, label: command.label)
+        return .changed
     }
 
     public var dataStatus: DataStatus { .idle }

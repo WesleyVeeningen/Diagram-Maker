@@ -2,8 +2,8 @@ import DMCore
 import DMSpec
 import SwiftUI
 
-// The Columns and Rows shelves, and the Pages, Filters and Marks cards (port of
-// src/ui/shell/Shelves.tsx and the Marks card). Every shelf and encoding is a drop target; every
+// The Columns and Rows shelves, and the Pages and Filters cards (port of src/ui/shell/Shelves.tsx;
+// the Marks card is in Marks/). Every shelf and encoding is a drop target; every
 // pill on them is a drag source.
 
 /// Keyboard order of the targets, like the web: Columns, Rows, Pages, Filters, the Marks card,
@@ -55,55 +55,15 @@ struct SheetPill: View {
                     }
                 }
             }
-            if resolvePill(pill, dataSource)?.role == .measure {
-                ForEach(PillMenu.aggregations, id: \.0) { aggregation, name in
-                    Button("Change to \(name)") {
-                        controller.session.setAggregation(aggregation, pillId: pill.id)
+            // The pill menu's choices that would change something, by their undo labels
+            if let sheetId = controller.session.activeSheetId {
+                ForEach(pillMenuGroups(sheetId, pill, dataSource).flatMap(\.items)) { item in
+                    if item.checked != true && !item.disabled {
+                        Button(item.command.label) { controller.session.dispatch(item.command) }
                     }
                 }
             }
-            Button("Remove \(title)") {
-                controller.session.drop(.pill(pill.id), on: .remove, slot: nil)
-            }
         }
-    }
-}
-
-/// The pill menu (a right-click on the pill): its aggregation, and taking it off the view. Only
-/// SUM, AVG and COUNT for now; the full list comes with the pill menu's own issue.
-struct PillMenu: View {
-    let pill: Pill
-    let dataSource: DataSource
-
-    @Environment(\.dragController) private var controller
-
-    static let aggregations: [(Aggregation, String)] = [
-        (.sum, "Sum"), (.avg, "Average"), (.count, "Count"),
-    ]
-
-    var body: some View {
-        if let controller, let resolved = resolvePill(pill, dataSource) {
-            if resolved.role == .measure {
-                Picker("Measure", selection: aggregation(resolved, controller)) {
-                    ForEach(Self.aggregations, id: \.0) { aggregation, name in
-                        Text(name).tag(aggregation)
-                    }
-                }
-                .pickerStyle(.inline)
-                Divider()
-            }
-            Button("Remove") {
-                controller.session.drop(.pill(pill.id), on: .remove, slot: nil)
-            }
-        }
-    }
-
-    private func aggregation(_ resolved: ResolvedPill, _ controller: DragController)
-        -> Binding<Aggregation>
-    {
-        Binding(
-            get: { resolved.aggregation ?? .sum },
-            set: { controller.session.setAggregation($0, pillId: pill.id) })
     }
 }
 
@@ -282,149 +242,5 @@ struct FiltersCard: View {
             case .exact, nil: nil
             }
         return PillText(prefix: prefix, name: name, kind: .discrete, field: field)
-    }
-}
-
-// MARK: Marks
-
-extension MarkType {
-    var label: String {
-        switch self {
-        case .auto: "Automatic"
-        case .bar: "Bar"
-        case .line: "Line"
-        case .area: "Area"
-        case .square: "Square"
-        case .circle: "Circle"
-        case .shape: "Shape"
-        case .text: "Text"
-        case .map: "Map"
-        case .pie: "Pie"
-        case .gantt: "Gantt Bar"
-        case .polygon: "Polygon"
-        }
-    }
-}
-
-extension EncodingName {
-    var symbol: String {
-        switch self {
-        case .single(.color): "paintpalette"
-        case .single(.size): "circle.circle"
-        case .single(.shape): "star.square.on.square"
-        case .single(.path): "point.topleft.down.to.point.bottomright.curvepath"
-        case .single(.angle): "chart.pie"
-        case .list(.label): "textformat"
-        case .list(.detail): "circle.grid.2x2"
-        case .list(.tooltip): "text.bubble"
-        }
-    }
-
-    func pills(_ layer: MarksLayer) -> [Pill] {
-        switch self {
-        case .single(let single): layer.encodings[single: single].map { [$0] } ?? []
-        case .list(let list): layer.encodings[list: list]
-        }
-    }
-}
-
-struct MarksCard: View {
-    let sheet: Sheet
-    let dataSource: DataSource
-
-    @Environment(\.dragController) private var controller
-
-    var body: some View {
-        let layer = sheet.layers[0]
-        let resolved =
-            layer.markType == .auto
-            ? autoMarkType(sheet, dataSource, layerId: layer.id) : layer.markType
-        let offered = encodings(for: resolved)
-        Card(title: "Marks") {
-            Picker("Mark type", selection: markTypeBinding(layer)) {
-                Text("Automatic (\(resolved.label))").tag(MarkType.auto)
-                Divider()
-                ForEach(MarkType.menuOrder.filter { $0 != .auto }, id: \.self) { type in
-                    Text(type.label).tag(type)
-                }
-            }
-            .labelsHidden()
-            .pickerStyle(.menu)
-            .controlSize(.regular)
-
-            LazyVGrid(
-                columns: Array(
-                    repeating: GridItem(.flexible(), spacing: Tokens.space[2]), count: 3),
-                spacing: Tokens.space[2]
-            ) {
-                ForEach(Array(offered.enumerated()), id: \.element) { index, encoding in
-                    EncodingTile(
-                        encoding: encoding, layerId: layer.id, order: TargetOrder.marks + index)
-                }
-            }
-
-            VStack(alignment: .leading, spacing: Tokens.space[3]) {
-                ForEach(offered, id: \.self) { encoding in
-                    ForEach(encoding.pills(layer), id: \.id) { pill in
-                        HStack(spacing: Tokens.space[3]) {
-                            Image(systemName: encoding.symbol)
-                                .font(.system(size: 11))
-                                .foregroundStyle(Theme.ink3)
-                                .frame(width: 16)
-                                .accessibilityHidden(true)
-                            SheetPill(pill: pill, dataSource: dataSource, place: encoding.label)
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private func markTypeBinding(_ layer: MarksLayer) -> Binding<MarkType> {
-        Binding {
-            layer.markType
-        } set: { type in
-            controller?.session.setMarkType(type, layerId: layer.id)
-        }
-    }
-}
-
-extension MarkType {
-    /// The choices of the Marks card's menu, in its order
-    static let menuOrder: [MarkType] = [
-        .auto, .bar, .line, .area, .square, .circle, .shape, .text, .map, .pie, .gantt, .polygon,
-    ]
-}
-
-/// One encoding on the Marks card, and its drop target
-struct EncodingTile: View {
-    let encoding: EncodingName
-    let layerId: Id
-    let order: Int
-
-    @State private var isHovered = false
-
-    var body: some View {
-        VStack(spacing: Tokens.space[1]) {
-            Image(systemName: encoding.symbol)
-                .font(.system(size: 13))
-                .foregroundStyle(Theme.ink2)
-            Text(encoding.label)
-                .font(.ui(Tokens.FontSize.xs))
-                .foregroundStyle(Theme.ink2)
-        }
-        .frame(maxWidth: .infinity, minHeight: 44)
-        .background(
-            RoundedRectangle(cornerRadius: Tokens.Radius.control, style: .continuous)
-                .fill(isHovered ? Theme.hover : .clear)
-        )
-        .contentShape(Rectangle())
-        .onHover { isHovered = $0 }
-        .dropTarget(
-            .encoding(encoding, layerId: layerId), layout: .single, order: order,
-            radius: Tokens.Radius.control
-        )
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(encoding.label)
     }
 }
