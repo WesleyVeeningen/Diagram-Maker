@@ -31,6 +31,9 @@ targets:
     dependencies:
       - package: DiagramMakerPackage
         product: DMAppUI
+      # The Quick Look extensions (#105), embedded in Contents/PlugIns
+      - target: DiagramMakerPreview
+      - target: DiagramMakerThumbnail
     # DuckDB (#85) is a dynamic library: Xcode copies it into Contents/Frameworks, the rpath below
     # finds it there, and Scripts/embed-duckdb.sh signs the bundle ad hoc so it verifies (#89)
     postBuildScripts:
@@ -49,3 +52,55 @@ targets:
         INFOPLIST_FILE: App/Info.plist
         CODE_SIGN_ENTITLEMENTS: App/DiagramMaker.entitlements
         GENERATE_INFOPLIST_FILE: NO
+
+  # Quick Look (docs/mac/architecture.md §8.5, #105): a data-based preview and a thumbnail, both
+  # thin shells around DMPreview. They load the app's copy of DuckDB from
+  # DiagramMaker.app/Contents/Frameworks, four levels up from their executable, and sign
+  # themselves ad hoc so the app around them verifies.
+  DiagramMakerPreview:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: QuickLook/Preview
+        excludes:
+          - Info.plist
+          - Preview.entitlements
+    dependencies:
+      - package: DiagramMakerPackage
+        product: DMPreview
+      - sdk: QuickLookUI.framework
+    postBuildScripts:
+      - name: Sign the extension
+        basedOnDependencyAnalysis: false
+        script: '"${SRCROOT}/QuickLook/sign-extension.sh"'
+    settings:
+      base: &quickLookSettings
+        PRODUCT_BUNDLE_IDENTIFIER: app.diagrammaker.DiagramMaker.Preview
+        INFOPLIST_FILE: QuickLook/Preview/Info.plist
+        CODE_SIGN_ENTITLEMENTS: QuickLook/Preview/Preview.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks"
+        SKIP_INSTALL: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+  DiagramMakerThumbnail:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: QuickLook/Thumbnail
+        excludes:
+          - Info.plist
+          - Thumbnail.entitlements
+    dependencies:
+      - package: DiagramMakerPackage
+        product: DMPreview
+      - sdk: QuickLookThumbnailing.framework
+    postBuildScripts:
+      - name: Sign the extension
+        basedOnDependencyAnalysis: false
+        script: '"${SRCROOT}/QuickLook/sign-extension.sh"'
+    settings:
+      base:
+        <<: *quickLookSettings
+        PRODUCT_BUNDLE_IDENTIFIER: app.diagrammaker.DiagramMaker.Thumbnail
+        INFOPLIST_FILE: QuickLook/Thumbnail/Info.plist
+        CODE_SIGN_ENTITLEMENTS: QuickLook/Thumbnail/Thumbnail.entitlements

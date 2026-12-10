@@ -62,7 +62,8 @@ public struct ShellView: View {
         .background(Theme.canvas)
         .overlay { if fileOver { FileDropHalo() } }
         .dropDestination(for: URL.self) { urls, _ in
-            DataFiles.drop(urls, on: session)
+            // FileDrop/: workbooks open, a data file joins this workbook (#105)
+            FileDrop.drop(urls, on: session)
         } isTargeted: { over in
             fileOver = over
         }
