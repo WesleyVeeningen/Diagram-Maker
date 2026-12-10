@@ -55,7 +55,8 @@ private func message(_ body: () throws -> Void) -> String? {
         #expect(message { _ = try migrate(.array([])) } == "A workbook must be a JSON object")
         let bad: [(JSONValue, String)] = [
             (.string("one"), "\"one\""), (.number(1.5), "\"1.5\""), (.number(-1), "\"-1\""),
-            (.null, "\"null\""), (.bool(true), "\"true\""), (.array([.number(1), .number(2)]), "\"1,2\""),
+            (.null, "\"null\""), (.bool(true), "\"true\""),
+            (.array([.number(1), .number(2)]), "\"1,2\""),
             (.object(OrderedRecord()), "\"[object Object]\""),
         ]
         for (version, shown) in bad {

@@ -1,5 +1,5 @@
-import Foundation
 import DMCore
+import Foundation
 
 // Rules the schema can't express: references between ids, and view rules such as "strings can't
 // be continuous" (port of src/spec/validate.ts). Returns diagnostics and never throws, so a file
@@ -49,8 +49,11 @@ private func checkUnique(_ ids: [Id], _ path: JSONPath, _ what: String, _ report
 }
 
 private func checkWorkbookIds(_ workbook: Workbook, _ report: Report) {
-    checkUnique(workbook.dataSources.map(\.id), JSONPath.root.appending("dataSources"), "data source", report)
-    checkUnique(workbook.parameters.map(\.id), JSONPath.root.appending("parameters"), "parameter", report)
+    checkUnique(
+        workbook.dataSources.map(\.id), JSONPath.root.appending("dataSources"), "data source",
+        report)
+    checkUnique(
+        workbook.parameters.map(\.id), JSONPath.root.appending("parameters"), "parameter", report)
     // Sheets, dashboards and stories share the tab order, so they share one namespace
     let tabs =
         workbook.sheets.map(\.id) + workbook.dashboards.map(\.id)
@@ -704,7 +707,8 @@ private func checkDashboard(
     let nodes =
         layoutItems(dashboard.root, path.appending("root"))
         + dashboard.floating.enumerated().flatMap { index, floating in
-            layoutItems(floating.node, path.appending("floating").appending(index).appending("node"))
+            layoutItems(
+                floating.node, path.appending("floating").appending(index).appending("node"))
         }
     checkUnique(
         nodes.map(\.node.id) + dashboard.actions.map(\.id), path, "layout node or action", report)
