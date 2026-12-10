@@ -8,9 +8,10 @@ import DMSpec
 // - field: by an aggregate over the whole view (#93)
 // - nested: by that aggregate inside each outer header, so every pane sorts on its own (#93)
 //
-// A field sort needs each member's value from a CTE over dimf, which is built by the filters and
-// sorting issue (#93). Here a field sort is planned like the web code plans it and then reported
-// as not supported yet by the `addSorts` stage.
+// A field sort needs each member's value. It is a CTE over dimf (so it sees the context and
+// dimension filters), read back into the marks as a column "s0", "s1", ... that `assemble` sorts
+// the headers by. `planSort` collects the requests while the shelves are laid out and `addSorts`
+// builds their CTEs once every filter is in place.
 
 struct SortRequest {
     var level: HeaderLevel
@@ -71,6 +72,51 @@ func planSort(
         SortRequest(
             level: level, outer: outer, field: fieldSort.field,
             aggregation: fieldSort.aggregation, path: path.appending("sort")))
+}
+
+/// The CTEs behind field sorts, and their value columns in the marks
+func addSorts(_ context: inout StageContext) {
+    let input = relationBefore(context.stages, .viewLod)
+
+    for (index, request) in context.sorts.enumerated() {
+        let level = request.level
+        // The header columns the value is keyed on. Only dimensions key the CTE (`planSort`
+        // makes sure this level is one); Measure Names isn't in the query.
+        let keyLevels = level.sortNested == true ? request.outer + [level] : [level]
+        let keys = keyLevels.compactMap { keyLevel in
+            context.columns.first { $0.name == keyLevel.column && $0.role == .dimension }
+        }
+
+        guard let field = findField(context.dataSource, request.field),
+            let value = fieldSql(
+                field, context.dataSource, path: request.path, report: context.report,
+                parameters: context.parameters),
+            !keys.isEmpty
+        else { continue }
+        let aggregation = request.aggregation
+        guard aggregationFits(aggregation, field.dataType) else {
+            context.report.error(
+                request.path, "Can't sort by \(aggregation.rawValue) of \"\(field.name.string)\"")
+            continue
+        }
+
+        let name = "sort_\(index)"
+        let keySelect = keys.enumerated().map { "\($1.sql) AS \"$key\($0)\"" }.joined(
+            separator: ", ")
+        let total = aggregateSql(aggregation, value, dataType: field.dataType)
+        context.stages.viewLod.append(
+            Cte(
+                name: name,
+                sql: "SELECT \(keySelect), \(total) AS \"$value\"\nFROM \(input)\nGROUP BY ALL"))
+
+        // Looked up per mark. The value only depends on the header, so grouping by it is safe.
+        let match = keys.enumerated().map {
+            "\(name).\"$key\($0)\" IS NOT DISTINCT FROM \($1.sql)"
+        }.joined(separator: " AND ")
+        let column = quoteId(level.sortColumn ?? "s\(index)")
+        context.stages.marks.select.append(
+            "(SELECT \(name).\"$value\" FROM \(name) WHERE \(match)) AS \(column)")
+    }
 }
 
 /// A manual sort member as a literal. One that isn't a valid date just never matches.

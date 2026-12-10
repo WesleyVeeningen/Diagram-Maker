@@ -68,6 +68,8 @@ public struct MeasureValuesMember: Hashable, Sendable {
 public enum PostStep: Hashable, Sendable {
     /// One row per measure: Measure Names says which, Measure Values holds the value
     case unpivotMeasureValues(measures: [MeasureValuesMember])
+    /// Step 9: hide the marks whose value in `column` fails the test. Never recomputes step 8.
+    case tableCalcFilter(filter: Id, column: String, keep: MarkTest)
 }
 
 public struct QueryPlan: Hashable, Sendable {

@@ -8,7 +8,7 @@ import DMSpec
 //
 //   hook                  step              owner
 //   addDataSourceFilters  2 dsf             #93
-//   addSheetFilters       3, 5, 7           #93 (context, dimension and measure filters, Top N)
+//   addSheetFilters       3, 5, 7           #93 (context, dimension and measure filters)
 //   addFixedStage         4 fixed           #93 (Top N, conditions), #107 (FIXED), #108 (sets)
 //   addRowCalcs           rows              #98 (row-level calcs), #107 (joined FIXED results)
 //   addViewLod            6 viewLod         #107 (INCLUDE and EXCLUDE)
@@ -34,31 +34,24 @@ struct StageContext {
 
 typealias StageHook = @Sendable (inout StageContext) -> Void
 
-/// Step 2: data source filters → dsf (#93)
+/// Step 2: data source filters → dsf (Filters/Place.swift)
 func addDataSourceFilters(_ context: inout StageContext) {
-    for index in context.dataSource.dataSourceFilters.indices {
-        context.report.error(
-            path("dataSource", "dataSourceFilters", .index(index)),
-            "Data source filters are not supported yet")
-    }
+    placeDataSourceFilters(&context)
 }
 
-/// Step 3: context filters → ctx (#93)
-/// Step 5: dimension filters → dimf (#93)
-/// Step 7: measure filters → HAVING on marks (#93)
-/// One function for all sheet filters, because #93 places each filter by its stage.
+/// Step 3: context filters → ctx
+/// Step 5: dimension filters → dimf
+/// Step 7: measure filters → HAVING on marks
+/// One function for all sheet filters, because each filter is placed by its stage.
 func addSheetFilters(_ context: inout StageContext) {
-    for (index, filter) in context.sheet.filters.enumerated() {
-        context.report.error(
-            path("filters", .index(index)),
-            "Filters are not supported yet (\(filter.stage.rawValue))")
-    }
+    placeSheetFilters(&context)
 }
 
-/// Step 4: FIXED LODs (#107), computed sets (#108), Top N and conditions (#93) → CTEs over ctx.
-/// Calc fields and sets are reported where their fields are read (Columns.swift), and Top N by
-/// `addSheetFilters`, so there is nothing left to check here yet.
-func addFixedStage(_ context: inout StageContext) {}
+/// Step 4: FIXED LODs (#107), computed sets (#108), Top N and conditions → CTEs over ctx.
+/// Calc fields and sets are reported where their fields are read (Columns.swift).
+func addFixedStage(_ context: inout StageContext) {
+    placeMemberFilters(&context)
+}
 
 /// Row-level calcs (#98) and joined FIXED results (#107) → rows
 func addRowCalcs(_ context: inout StageContext) {}
@@ -66,12 +59,7 @@ func addRowCalcs(_ context: inout StageContext) {}
 /// Step 6: INCLUDE / EXCLUDE LODs (#107) → CTEs over dimf, looked up into the marks
 func addViewLod(_ context: inout StageContext) {}
 
-/// Sort by field (#93): CTEs over dimf, looked up into the marks
-func addSorts(_ context: inout StageContext) {
-    for request in context.sorts {
-        context.report.error(request.path, "Sorting by a field is not supported yet")
-    }
-}
+// Sort by field: `addSorts` in Filters/Sorting.swift builds CTEs over dimf, looked up into the marks
 
 /// Step 8: table calcs (#106) → post steps on the marks, plus TOTAL() joins after marks
 func addTableCalcs(_ context: inout StageContext) {
@@ -112,9 +100,10 @@ func addTotals(_ context: inout StageContext) {
     }
 }
 
-/// Step 9: table calc filters (#93) → post steps that hide marks, after the table calcs. They
-/// are reported with the other filters by `addSheetFilters`.
-func addTableCalcFilters(_ context: inout StageContext) {}
+/// Step 9: table calc filters → post steps that hide marks, after the table calcs
+func addTableCalcFilters(_ context: inout StageContext) {
+    placeTableCalcFilters(&context)
+}
 
 /// Step 4: computed sets (#108). Runs last, so it sees every stage that reads a set.
 func addSetCtes(_ context: inout StageContext) {}
