@@ -19,7 +19,7 @@ import SwiftUI
 @Observable
 public final class DragController {
     /// The coordinate space every frame and pointer location is in: the shell's root view
-    public static let space = "dm.shell"
+    nonisolated public static let space = "dm.shell"
 
     public let session: any ShellSession
 

@@ -9,7 +9,7 @@ extension EnvironmentValues {
 }
 
 extension CoordinateSpaceProtocol where Self == NamedCoordinateSpace {
-    static var shell: NamedCoordinateSpace { .named(DragController.space) }
+    nonisolated static var shell: NamedCoordinateSpace { .named(DragController.space) }
 }
 
 // MARK: Sources
