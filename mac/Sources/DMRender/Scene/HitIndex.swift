@@ -100,6 +100,12 @@ public struct HitIndex: Sendable {
 
     /// What is under a point: a mark, else a header, else an axis.
     public func hitTest(x: Double, y: Double) -> Hit? {
+        hitTest(x: x, y: y, skipping: nil)
+    }
+
+    /// What is under a point, passing over the marks `skipping` says are not there (hidden
+    /// ones): a hidden mark never catches the pointer from a visible one under it.
+    public func hitTest(x: Double, y: Double, skipping: ((MarkRef) -> Bool)?) -> Hit? {
         let reach = Self.pointReach
         var best: Item?
         var bestScore = Double.infinity
@@ -109,6 +115,7 @@ public struct HitIndex: Sendable {
             if c < columns, r < rows {
                 for n in cells[r * columns + c] {
                     let item = items[Int(n)]
+                    if let skipping, skipping(item.ref) { continue }
                     let b = item.bounds
                     // Candidates are marks whose bounds, grown by the reach, hold the point
                     guard

@@ -9,8 +9,15 @@ import QuartzCore
 ///
 /// - marks: the background, gridlines and marks. Redrawn when the scene changes.
 /// - chrome: axes, headers, labels and legends, over the marks. Redrawn with the marks.
-/// - overlay: the selection and the hovered mark's 1.5 px ink outline. A hover or a selection
-///   redraws this layer only: no scene, no query.
+/// - overlay: the selection, a highlight and the hovered mark's 1.5 px ink outline. A hover, a
+///   selection or a highlight redraws this layer only: no scene, no query.
+///
+/// Hide is a mask on the marks layer: the hidden marks are left out of the drawing and out of hit
+/// testing, and the scene stays as it is.
+///
+/// A selection or highlight made with the pointer fades the overlay in 150 ms (opacity only); a
+/// hover swaps at once, since it happens hundreds of times a session, and Escape clears at once:
+/// keyboard actions never animate.
 ///
 /// A new scene that shows other data crossfades in 150 ms (opacity only: marks never fly). A
 /// resize, a change the keyboard made (undo draws from the cache in the same turn) and the first
@@ -39,6 +46,27 @@ public final class ChartView: NSView {
 
     /// The hovered mark, by key
     public private(set) var hover: MarkKey?
+
+    /// Marks another sheet or the legend points at: the rest dim on the overlay
+    public var highlight: [MarkKey] = [] {
+        didSet {
+            guard highlight != oldValue else { return }
+            drawOverlay(animated: shouldFade)
+        }
+    }
+
+    /// Marks Hide took away: not drawn, not hit. Never a requery.
+    public var hiddenMarks: [MarkKey] = [] {
+        didSet {
+            guard hiddenMarks != oldValue else { return }
+            hiddenIDs = Set(hiddenMarks.map(keyID))
+            if let hover, hiddenIDs.contains(keyID(hover)) { setHover(nil) }
+            drawContent(animated: false)
+            drawOverlay()
+        }
+    }
+
+    private var hiddenIDs: Set<String> = []
     private var drawnRevision: Int?
     private var observing = 0
     private var trackingArea: NSTrackingArea?
@@ -136,7 +164,17 @@ public final class ChartView: NSView {
         } onChange: { [weak self] in
             Task { @MainActor [weak self] in self?.observeSelection(generation) }
         }
-        drawOverlay()
+        drawOverlay(animated: shouldFade)
+    }
+
+    /// A pointer-made change fades; a key press or the first draw lands at once
+    private var shouldFade: Bool {
+        guard overlayLayer.contents != nil || hasPicks else { return false }
+        return NSApp?.currentEvent?.type != .keyDown
+    }
+
+    private var hasPicks: Bool {
+        !(sheetView?.selection.isEmpty ?? true) || !highlight.isEmpty
     }
 
     /// No crossfade while resizing, or for a change the keyboard made
@@ -162,7 +200,9 @@ public final class ChartView: NSView {
             return
         }
         let scale = scale
-        let marks = layerImage(scene, scale: scale, layers: .marks)
+        let marks = layerImage(
+            scene, scale: scale, layers: .marks,
+            interaction: hiddenMarks.isEmpty ? nil : InteractionState(hidden: hiddenMarks))
         let chrome = layerImage(scene, scale: scale, layers: .chrome)
         CATransaction.begin()
         CATransaction.setDisableActions(true)
@@ -193,19 +233,28 @@ public final class ChartView: NSView {
         return transition
     }
 
-    /// The overlay layer: selection and hover. Never touches the other two.
-    func drawOverlay() {
-        guard let sheetView, let scene = sheetView.scene,
-            hover != nil || !sheetView.selection.isEmpty
-        else {
-            overlayLayer.contents = nil
-            return
+    /// What the overlay shows now
+    var interaction: InteractionState {
+        InteractionState(
+            hover: hover, selection: sheetView?.selection ?? [], highlight: highlight,
+            hidden: hiddenMarks)
+    }
+
+    /// The overlay layer: selection, highlight and hover. Never touches the other two.
+    func drawOverlay(animated: Bool = false) {
+        let image: CGImage?
+        if let sheetView, let scene = sheetView.scene, hover != nil || hasPicks {
+            image = layerImage(scene, scale: scale, layers: .overlay, interaction: interaction)
+        } else {
+            image = nil
         }
-        let scale = scale
+        if image == nil, overlayLayer.contents == nil { return }
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        if animated { overlayLayer.add(Self.fade(), forKey: "dim") }
         overlayLayer.contentsScale = CGFloat(scale)
-        overlayLayer.contents = layerImage(
-            scene, scale: scale, layers: .overlay,
-            interaction: InteractionState(hover: hover, selection: sheetView.selection))
+        overlayLayer.contents = image
+        CATransaction.commit()
     }
 
     private func layerImage(
@@ -232,9 +281,7 @@ public final class ChartView: NSView {
         guard let sheetView, let scene = sheetView.scene,
             let context = NSGraphicsContext.current?.cgContext
         else { return }
-        drawScene(
-            scene, in: context,
-            interaction: InteractionState(hover: hover, selection: sheetView.selection))
+        drawScene(scene, in: context, interaction: interaction)
     }
 
     // MARK: Hover and selection
@@ -258,15 +305,36 @@ public final class ChartView: NSView {
         setHover(nil)
     }
 
+    public override var acceptsFirstResponder: Bool { true }
+
     public override func mouseDown(with event: NSEvent) {
+        window?.makeFirstResponder(self)
         let point = convert(event.locationInWindow, from: nil)
         select(at: point, extending: event.modifierFlags.contains(.command))
     }
 
-    /// The mark under a point, by its key
+    /// Escape clears the selection, at once
+    public override func cancelOperation(_ sender: Any?) {
+        guard let sheetView, !sheetView.selection.isEmpty else { return }
+        clearSelection()
+    }
+
+    /// Takes the selection away with no fade, as a key press does
+    public func clearSelection() {
+        guard let sheetView else { return }
+        sheetView.selection = []
+        drawOverlay(animated: false)
+    }
+
+    /// The visible mark under a point, by its key: a hidden mark never catches the pointer
     func mark(at point: CGPoint) -> (ref: MarkRef, key: MarkKey)? {
-        guard let sheetView, let scene = sheetView.scene,
-            case .mark(let ref)? = sheetView.hitIndex?.hitTest(x: point.x, y: point.y)
+        guard let sheetView, let scene = sheetView.scene else { return nil }
+        let hiddenIDs = hiddenIDs
+        let skip: ((MarkRef) -> Bool)? =
+            hiddenIDs.isEmpty ? nil : { hiddenIDs.contains(keyID(scene.key(of: $0))) }
+        guard
+            case .mark(let ref)? = sheetView.hitIndex?.hitTest(
+                x: point.x, y: point.y, skipping: skip)
         else { return nil }
         return (ref, scene.key(of: ref))
     }

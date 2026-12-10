@@ -138,10 +138,11 @@ enum Snapshot {
     /// Checks `scene` against the committed snapshot `name`, or records it.
     static func verify(
         _ scene: Scene, named name: String, scale: Double = 2,
-        sourceLocation: SourceLocation = #_sourceLocation
+        interaction: InteractionState? = nil, sourceLocation: SourceLocation = #_sourceLocation
     ) throws {
         let image = try #require(
-            renderImage(scene, scale: scale), "the bitmap context could not be made",
+            renderImage(scene, scale: scale, interaction: interaction),
+            "the bitmap context could not be made",
             sourceLocation: sourceLocation)
         let actual = try #require(png(image), sourceLocation: sourceLocation)
         if recording {

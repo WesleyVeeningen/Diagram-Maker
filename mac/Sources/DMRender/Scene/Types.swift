@@ -715,6 +715,9 @@ public struct SceneLegend: Hashable, Sendable {
     public var entries: [LegendEntry]
     /// Sequential and diverging only: the ramp from the first entry to the last, evenly spaced
     public var stops: [String]?
+    /// Categorical only: the field whose members the entries are, so pointing at an entry can
+    /// find its marks. Not part of the web's scene JSON.
+    public var field: String? = nil
 }
 
 /// Hover outline and dimming colours, so the backends need no theme
@@ -765,14 +768,29 @@ public struct MarkRef: Hashable, Sendable {
 }
 
 /// Ephemeral interaction state. Never stored in the spec.
+///
+/// Hover, selection and highlight only change the overlay. `hidden` is a visibility mask: the
+/// marks with those keys are not drawn and can't be hovered, and nothing is rebuilt or requeried.
 public struct InteractionState: Sendable {
     public var hover: MarkKey?
     public var selection: [MarkKey]
+    /// Marks another sheet or a legend points at: everything else dims, as for a selection
     public var highlight: [MarkKey]
+    /// Marks Hide took away
+    public var hidden: [MarkKey]
 
-    public init(hover: MarkKey? = nil, selection: [MarkKey] = [], highlight: [MarkKey] = []) {
+    public init(
+        hover: MarkKey? = nil, selection: [MarkKey] = [], highlight: [MarkKey] = [],
+        hidden: [MarkKey] = []
+    ) {
         self.hover = hover
         self.selection = selection
         self.highlight = highlight
+        self.hidden = hidden
+    }
+
+    /// Nothing hovered, picked, highlighted or hidden
+    public var isEmpty: Bool {
+        hover == nil && selection.isEmpty && highlight.isEmpty && hidden.isEmpty
     }
 }

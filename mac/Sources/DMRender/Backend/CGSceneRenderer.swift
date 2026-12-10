@@ -18,7 +18,8 @@ public struct SceneLayers: OptionSet, Hashable, Sendable {
     public let rawValue: Int
     public init(rawValue: Int) { self.rawValue = rawValue }
 
-    /// The background, gridlines, lines and areas, and the marks, undimmed
+    /// The background, gridlines, lines and areas, and the marks, undimmed. Hidden marks are
+    /// left out: Hide is the one state that reaches this layer.
     public static let marks = SceneLayers(rawValue: 1 << 0)
     /// Axes, headers, labels and legends: transparent, drawn over the marks
     public static let chrome = SceneLayers(rawValue: 1 << 1)
@@ -110,7 +111,7 @@ private final class SceneDrawer {
         drawMarks(alpha)
         for shape in scene.over { draw(shape) }
         ctx.restoreGState()
-        if let hover = state?.hover { drawHover(keyID(hover)) }
+        drawHover(state)
     }
 
     /// Some of the layers, each with a transparent background except the marks
@@ -120,8 +121,9 @@ private final class SceneDrawer {
             ctx.setFillColor(color(scene.background))
             ctx.fill(CGRect(x: 0, y: 0, width: scene.width, height: scene.height))
             for shape in scene.under { draw(shape) }
-            drawSeries(nil)
-            drawMarks(nil)
+            let visible = targetAlpha(state, dims: false)
+            drawSeries(visible)
+            drawMarks(visible)
             ctx.restoreGState()
         }
         if layers.contains(.chrome) {
@@ -131,7 +133,7 @@ private final class SceneDrawer {
         }
         if layers.contains(.overlay) {
             drawPicked(state)
-            if let hover = state?.hover { drawHover(keyID(hover)) }
+            drawHover(state)
         }
     }
 
@@ -139,7 +141,9 @@ private final class SceneDrawer {
     /// which over the surface gives what drawing the other marks at `dimOpacity` gives, and the
     /// picked marks are drawn again on top
     private func drawPicked(_ state: InteractionState?) {
-        guard let alpha = targetAlpha(state) else { return }
+        guard let state, !(state.selection.isEmpty && state.highlight.isEmpty),
+            let alpha = targetAlpha(state)
+        else { return }
         ctx.saveGState()
         ctx.setFillColor(color(scene.style.surface))
         ctx.setAlpha(CGFloat(1 - scene.style.dimOpacity))
@@ -163,16 +167,24 @@ private final class SceneDrawer {
         ctx.restoreGState()
     }
 
-    /// Opacity per batch-and-index for a selection or highlight: what is not picked dims.
-    private func targetAlpha(_ state: InteractionState?) -> [[Float]]? {
+    /// Opacity per batch-and-index: 0 for a hidden mark and, with `dims`, the dim opacity for
+    /// what a selection or highlight did not pick. Nil when every mark draws as it is.
+    private func targetAlpha(_ state: InteractionState?, dims: Bool = true) -> [[Float]]? {
         guard let state else { return nil }
         var picked = Set<String>()
-        for k in state.selection { picked.insert(keyID(k)) }
-        for k in state.highlight { picked.insert(keyID(k)) }
-        if picked.isEmpty { return nil }
-        let dim = Float(scene.style.dimOpacity)
+        if dims {
+            for k in state.selection { picked.insert(keyID(k)) }
+            for k in state.highlight { picked.insert(keyID(k)) }
+        }
+        let hidden = Set(state.hidden.map(keyID))
+        if picked.isEmpty && hidden.isEmpty { return nil }
+        let dim: Float = picked.isEmpty ? 1 : Float(scene.style.dimOpacity)
         return scene.marks.map { batch in
-            batch.key.map { picked.contains(keyID($0)) ? 1 : dim }
+            batch.key.map { key in
+                let id = keyID(key)
+                if hidden.contains(id) { return 0 }
+                return picked.isEmpty || picked.contains(id) ? 1 : dim
+            }
         }
     }
 
@@ -190,7 +202,13 @@ private final class SceneDrawer {
             ctx.saveGState()
             ctx.clip(to: cgRect(series.clip))
             if alpha != nil, series.marks.isEmpty == false {
-                ctx.setAlpha(CGFloat(best[index] ?? 1))
+                let a = best[index] ?? 1
+                // Every point of it hidden: the line goes with them
+                if a == 0 {
+                    ctx.restoreGState()
+                    continue
+                }
+                ctx.setAlpha(CGFloat(a))
             }
             for shape in series.shapes { draw(shape) }
             ctx.restoreGState()
@@ -232,6 +250,7 @@ private final class SceneDrawer {
         let hasRadii = !batch.radii.isEmpty
         var current = -1
         for i in 0..<batch.count {
+            if let alpha, alpha[i] == 0 { continue }
             let c = Int(batch.color[i])
             if c != current {
                 ctx.setFillColor(palette[c])
@@ -268,6 +287,7 @@ private final class SceneDrawer {
         let outline = batch.outline.map { color($0) }
         var current = -1
         for i in 0..<batch.count {
+            if let alpha, alpha[i] == 0 { continue }
             let c = Int(batch.color[i])
             if c != current {
                 ctx.setFillColor(palette[c])
@@ -289,6 +309,7 @@ private final class SceneDrawer {
     private func drawSymbols(_ batch: MarkBatch, _ alpha: [Float]?) {
         let outline = batch.outline.map { color($0) }
         for i in 0..<batch.count {
+            if let alpha, alpha[i] == 0 { continue }
             let paint = palette[Int(batch.color[i])]
             let cx = Double(batch.bx[i] + batch.bw[i] / 2)
             let cy = Double(batch.by[i] + batch.bh[i] / 2)
@@ -318,6 +339,7 @@ private final class SceneDrawer {
         ctx.setFillColor(color(ink))
         let font = font(spec)
         for i in 0..<batch.count {
+            if let alpha, alpha[i] == 0 { continue }
             if let alpha { ctx.setAlpha(CGFloat(alpha[i])) }
             drawText(
                 batch.text[i], x: Double(batch.px[i]), y: Double(batch.py[i]), font: font,
@@ -495,6 +517,14 @@ private final class SceneDrawer {
     }
 
     // MARK: Hover
+
+    /// The hovered mark's outline, unless Hide took it away
+    private func drawHover(_ state: InteractionState?) {
+        guard let hover = state?.hover else { return }
+        let id = keyID(hover)
+        if state?.hidden.contains(where: { keyID($0) == id }) == true { return }
+        drawHover(id)
+    }
 
     /// The hover layer: a 1.5 px outline around the hovered marks, or a ringed dot on a line
     /// vertex.
