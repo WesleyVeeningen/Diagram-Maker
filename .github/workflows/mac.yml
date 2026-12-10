@@ -53,7 +53,8 @@ jobs:
         run: swift test 2>&1 | tee "$RUNNER_TEMP/swift-test.log"
 
       - name: Metal device on this runner
-        run: grep -E '^METAL:' "$RUNNER_TEMP/swift-test.log" || true
+        working-directory: mac
+        run: swift Scripts/metal-probe.swift
 
       - name: Install XcodeGen
         run: |
