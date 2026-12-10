@@ -34,8 +34,7 @@ let modules: [Module] = [
     Module(name: "DMCalc", dependencies: ["DMCore", "DMSpec"]),
     Module(name: "DMShowMe", dependencies: ["DMSpec"]),
     Module(name: "DMCompiler", dependencies: ["DMCore", "DMSpec", "DMCalc", "DMShowMe"]),
-    // CDuckDB joins DMQuery's dependencies when the engine lands.
-    Module(name: "DMQuery", dependencies: ["DMCore", "DMSpec"]),
+    Module(name: "DMQuery", dependencies: ["DMCore", "DMSpec", "CDuckDB"]),
     // PostgresNIO joins DMPostgres's dependencies when the driver lands.
     Module(name: "DMPostgres", dependencies: ["DMSpec", "DMQuery"]),
     Module(name: "DMRender", dependencies: ["DMCore", "DMSpec", "DMCompiler"]),
@@ -86,6 +85,9 @@ let package = Package(
     products: modules.map { .library(name: $0.name, targets: [$0.name]) }
         + [.executable(name: "dmtool", targets: ["dmtool"])],
     targets: libraryTargets + [
+        // The official DuckDB library, wrapped by Scripts/fetch-duckdb.sh (run it once before
+        // building). No DuckDB source is compiled (docs/mac/architecture.md §6.1).
+        .binaryTarget(name: "CDuckDB", path: "Vendor/DuckDB.xcframework"),
         .executableTarget(
             name: "dmtool",
             dependencies: ["DMSession", "DMExport"],
