@@ -18,5 +18,81 @@
     <string>$(CURRENT_PROJECT_VERSION)</string>
     <key>LSMinimumSystemVersion</key>
     <string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.productivity</string>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <key>NSHumanReadableCopyright</key>
+    <string></string>
+    <!-- File types (docs/mac/architecture.md §8.3). The app.diagrammaker prefix is a placeholder until Q1 is settled. -->
+    <key>UTExportedTypeDeclarations</key>
+    <array>
+        <dict>
+            <key>UTTypeIdentifier</key>
+            <string>app.diagrammaker.workbook</string>
+            <key>UTTypeDescription</key>
+            <string>Diagram Maker Workbook</string>
+            <key>UTTypeConformsTo</key>
+            <array>
+                <string>public.json</string>
+            </array>
+            <key>UTTypeTagSpecification</key>
+            <dict>
+                <key>public.filename-extension</key>
+                <array>
+                    <string>dmw</string>
+                </array>
+            </dict>
+        </dict>
+        <dict>
+            <key>UTTypeIdentifier</key>
+            <string>app.diagrammaker.packaged-workbook</string>
+            <key>UTTypeDescription</key>
+            <string>Diagram Maker Packaged Workbook</string>
+            <!-- Not public.zip-archive, so Archive Utility never claims it -->
+            <key>UTTypeConformsTo</key>
+            <array>
+                <string>public.data</string>
+            </array>
+            <key>UTTypeTagSpecification</key>
+            <dict>
+                <key>public.filename-extension</key>
+                <array>
+                    <string>dmwx</string>
+                </array>
+            </dict>
+        </dict>
+    </array>
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Diagram Maker Workbook</string>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>LSHandlerRank</key>
+            <string>Owner</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>app.diagrammaker.workbook</string>
+            </array>
+            <key>NSDocumentClass</key>
+            <string>WorkbookDocument</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Diagram Maker Packaged Workbook</string>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>LSHandlerRank</key>
+            <string>Owner</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>app.diagrammaker.packaged-workbook</string>
+            </array>
+            <key>NSDocumentClass</key>
+            <string>WorkbookDocument</string>
+        </dict>
+    </array>
 </dict>
 </plist>
