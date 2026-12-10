@@ -31,6 +31,8 @@ struct StageContext {
     /// Header levels sorted by a field (Sorting.swift)
     var sorts: [SortRequest]
     var report: Report
+    /// The laid out sheet: its headers, axes and pages (totals read it)
+    var layout: PaneLayout? = nil
 }
 
 typealias StageHook = @Sendable (inout StageContext) -> Void
@@ -116,43 +118,10 @@ func addTableCalcs(_ context: inout StageContext) {
     }
 }
 
-/// Step 8: grand totals and subtotals, from a separate totals query (architecture.md §7.5).
-/// Leaving them out doesn't change any mark, so it's a warning (#109).
+/// Step 8: grand totals, subtotals and analytics totals, from a separate totals query
+/// (architecture.md §7.5, Totals.swift). DMRender/Analytics places them.
 func addTotals(_ context: inout StageContext) {
-    let totals = context.sheet.totals
-    if totals.rowGrandTotals || totals.columnGrandTotals {
-        context.report.warning(path("totals"), "Grand totals are not drawn yet")
-    }
-    // A reference line, band or distribution whose value is the Total of a measure
-    func wantsTotal(_ value: AnalyticsValue) -> Bool {
-        if case .measure(let measure) = value { return measure.computation == .total }
-        return false
-    }
-    for (index, item) in context.sheet.analytics.enumerated() {
-        let values: [AnalyticsValue]
-        switch item {
-        case .referenceLine(let line): values = [line.value]
-        case .referenceBand(let band): values = [band.from, band.to]
-        case .distributionBand(let band):
-            if case .percentages(_, let of) = band.distribution {
-                values = [of]
-            } else {
-                values = []
-            }
-        default: values = []
-        }
-        if values.contains(where: wantsTotal) {
-            context.report.warning(
-                path("analytics", .index(index)), "Totals for analytics are not drawn yet")
-        }
-    }
-    for shelf in [ShelfName.columns, .rows] {
-        for (index, pill) in context.sheet.pills(on: shelf).enumerated()
-        where pill.subtotals == true {
-            context.report.warning(
-                path(.key(shelf.rawValue), .index(index)), "Subtotals are not drawn yet")
-        }
-    }
+    if let step = planTotals(context) { context.post.append(.totals(step)) }
 }
 
 /// Step 9: table calc filters → post steps that hide marks, after the table calcs

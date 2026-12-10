@@ -421,9 +421,17 @@ public final class WorkbookSession {
         ).map { ResultCache.Key(dataSource: dataSource, generation: generation, sql: $0.sql) }
         var cachedColors: MarkTable?
         if let colorKey { cachedColors = domainCache.table(for: colorKey) }
-        if let table = cache.table(for: key), colorKey == nil || cachedColors != nil {
+        // Totals re-aggregate the rows of the surviving marks in a query of their own (#109)
+        let totalsKey = compiled.plan.totals?.sql.map {
+            ResultCache.Key(dataSource: dataSource, generation: generation, sql: $0)
+        }
+        let cachedTotals = totalsKey.flatMap { domainCache.table(for: $0) }
+        if let table = cache.table(for: key), colorKey == nil || cachedColors != nil,
+            totalsKey == nil || cachedTotals != nil
+        {
             show(
                 view, compiled, table, colors: cachedColors.flatMap(colorDomain),
+                totals: cachedTotals, pipeline: input,
                 timings: StageTimings(
                     compile: compileTime, query: .zero, assemble: .zero, scene: .zero,
                     cached: true))
@@ -450,13 +458,17 @@ public final class WorkbookSession {
                 if let colorKey, let self {
                     colors = colorDomain(try await self.domainTable(colorKey, tag: "\(tag):color"))
                 }
+                var totals: MarkTable?
+                if let totalsKey, let self {
+                    totals = try await self.domainTable(totalsKey, tag: "\(tag):totals")
+                }
                 let queryTime = clock.now - queryStart
                 await self?.afterQuery?()
                 // An answer for an older revision is dropped, cancelled or not
                 guard let self, let view, view.revision == revision else { return }
                 self.cache.insert(table, for: key)
                 self.show(
-                    view, compiled, table, colors: colors,
+                    view, compiled, table, colors: colors, totals: totals, pipeline: input,
                     timings: StageTimings(
                         compile: compileTime, query: queryTime, assemble: .zero, scene: .zero,
                         cached: false))
@@ -483,6 +495,7 @@ public final class WorkbookSession {
     private func clear(_ view: SheetView, phase: ViewPhase, diagnostics: [Diagnostic]) {
         view.prepared = nil
         view.scene = nil
+        view.annotations = []
         view.timings = nil
         view.diagnostics = diagnostics
         view.phase = phase
@@ -492,17 +505,24 @@ public final class WorkbookSession {
     /// 3. Assemble and adapt for the renderer, 4. the scene
     private func show(
         _ view: SheetView, _ compiled: CompiledView, _ table: MarkTable, colors: [Scalar]?,
-        timings: StageTimings
+        totals: MarkTable?, pipeline: PipelineInput, timings: StageTimings
     ) {
         let clock = ContinuousClock()
         let start = clock.now
         let grid = assemble(compiled, table)
         var input = renderInput(grid: grid, view: compiled)
         input.encoding.color?.domain = colors
+        // Totals placed, reference lines and trend lines computed from the marks (#109)
+        let analysed = prepareAnalytics(
+            sheet: pipeline.sheet, input: input, compiled: compiled, pages: grid.pages,
+            page: grid.page, totalRows: totals.map(renderRows), parameters: pipeline.parameters)
         var timings = timings
         timings.assemble = clock.now - start
-        view.prepared = PreparedView(compiled: compiled, grid: grid, input: input)
-        view.diagnostics = compiled.diagnostics + grid.warnings
+        view.prepared = PreparedView(
+            compiled: compiled, grid: grid, input: analysed.input, analytics: analysed.analytics)
+        view.diagnostics =
+            compiled.diagnostics + grid.warnings
+            + analysed.analytics.warnings.map { Diagnostic(severity: .warning, message: $0) }
         timings.scene = buildScene(view, data: true)
         view.timings = timings
         view.phase = .ready
@@ -521,9 +541,13 @@ public final class WorkbookSession {
             theme: viewport.dark ? .dark : .light,
             size: Size(width: viewport.width, height: viewport.height),
             measureText: coreTextMeasure)
-        view.scene = DMRender.buildScene(
-            layout: prepared.input.layout, rows: prepared.input.rows,
-            encoding: prepared.input.encoding, options: options)
+        let drawn = drawAnalytics(
+            DMRender.buildScene(
+                layout: prepared.input.layout, rows: prepared.input.rows,
+                encoding: prepared.input.encoding, options: options),
+            prepared.analytics, theme: options.theme)
+        view.scene = drawn.scene
+        view.annotations = drawn.annotations
         view.sceneSerial += 1
         if data { view.contentRevision += 1 }
         return clock.now - start

@@ -370,6 +370,14 @@ public final class ChartView: NSView {
     public func hover(at point: CGPoint) {
         guard let (ref, key) = mark(at: point), let scene = sheetView?.scene else {
             setHover(nil)
+            // Off the marks, a reference line, band or trend line shows its own tooltip
+            if let sheetView,
+                let annotation = hitAnnotation(sheetView.annotations, x: point.x, y: point.y)
+            {
+                tooltip.show(annotation.tooltip, color: annotation.color, near: point, in: bounds)
+            } else {
+                hideTooltip()
+            }
             return
         }
         hoverRef = ref
