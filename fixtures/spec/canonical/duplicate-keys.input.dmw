@@ -1,0 +1,395 @@
+{
+    "version": 7,
+    "version": 1,
+    "parameters": [],
+    "dashboards": [],
+    "order": [
+        "sheet1"
+    ],
+    "dataSources": [
+        {
+            "id": "warehouse",
+            "name": "Warehouse",
+            "connection": {
+                "kind": "server",
+                "server": "warehouse",
+                "database": "sales",
+                "table": "public.orders",
+                "mode": "live"
+            },
+            "extractFilters": [],
+            "dataSourceFilters": [],
+            "transforms": [],
+            "fields": [
+                {
+                    "id": "order_id",
+                    "name": "Order ID",
+                    "source": "column",
+                    "column": "order_id",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "order_date",
+                    "name": "Order Date",
+                    "source": "column",
+                    "column": "order_date",
+                    "dataType": "date",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "max"
+                },
+                {
+                    "id": "ship_date",
+                    "name": "Ship Date",
+                    "source": "column",
+                    "column": "ship_date",
+                    "dataType": "date",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "max"
+                },
+                {
+                    "id": "customer_name",
+                    "name": "Customer Name",
+                    "source": "column",
+                    "column": "customer_name",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "region",
+                    "name": "Region",
+                    "source": "column",
+                    "column": "region",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "state",
+                    "name": "State",
+                    "source": "column",
+                    "column": "state",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "city",
+                    "name": "City",
+                    "source": "column",
+                    "column": "city",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "category",
+                    "name": "Category",
+                    "source": "column",
+                    "column": "category",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "sub_category",
+                    "name": "Sub-Category",
+                    "source": "column",
+                    "column": "sub_category",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "segment",
+                    "name": "Segment",
+                    "source": "column",
+                    "column": "segment",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "product",
+                    "name": "Product",
+                    "source": "column",
+                    "column": "product",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "sales",
+                    "name": "Sales",
+                    "source": "column",
+                    "column": "sales",
+                    "dataType": "float",
+                    "role": "measure",
+                    "kind": "continuous",
+                    "defaultAggregation": "sum"
+                },
+                {
+                    "id": "quantity",
+                    "name": "Quantity",
+                    "source": "column",
+                    "column": "quantity",
+                    "dataType": "integer",
+                    "role": "measure",
+                    "kind": "continuous",
+                    "defaultAggregation": "sum"
+                },
+                {
+                    "id": "discount",
+                    "name": "Discount",
+                    "source": "column",
+                    "column": "discount",
+                    "dataType": "float",
+                    "role": "measure",
+                    "kind": "continuous",
+                    "defaultAggregation": "avg"
+                },
+                {
+                    "id": "profit",
+                    "name": "Profit",
+                    "source": "column",
+                    "column": "profit",
+                    "dataType": "float",
+                    "role": "measure",
+                    "kind": "continuous",
+                    "defaultAggregation": "sum"
+                }
+            ],
+            "hierarchies": [],
+            "weekStart": "sunday"
+        },
+        {
+            "id": "extract",
+            "name": "Extract",
+            "connection": {
+                "kind": "server",
+                "server": "warehouse",
+                "database": "sales",
+                "table": "public.orders",
+                "mode": "extract"
+            },
+            "extractFilters": [],
+            "dataSourceFilters": [],
+            "transforms": [],
+            "fields": [
+                {
+                    "id": "order_id",
+                    "name": "Order ID",
+                    "source": "column",
+                    "column": "order_id",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "order_date",
+                    "name": "Order Date",
+                    "source": "column",
+                    "column": "order_date",
+                    "dataType": "date",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "max"
+                },
+                {
+                    "id": "ship_date",
+                    "name": "Ship Date",
+                    "source": "column",
+                    "column": "ship_date",
+                    "dataType": "date",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "max"
+                },
+                {
+                    "id": "customer_name",
+                    "name": "Customer Name",
+                    "source": "column",
+                    "column": "customer_name",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "region",
+                    "name": "Region",
+                    "source": "column",
+                    "column": "region",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "state",
+                    "name": "State",
+                    "source": "column",
+                    "column": "state",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "city",
+                    "name": "City",
+                    "source": "column",
+                    "column": "city",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "category",
+                    "name": "Category",
+                    "source": "column",
+                    "column": "category",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "sub_category",
+                    "name": "Sub-Category",
+                    "source": "column",
+                    "column": "sub_category",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "segment",
+                    "name": "Segment",
+                    "source": "column",
+                    "column": "segment",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "product",
+                    "name": "Product",
+                    "source": "column",
+                    "column": "product",
+                    "dataType": "string",
+                    "role": "dimension",
+                    "kind": "discrete",
+                    "defaultAggregation": "countd"
+                },
+                {
+                    "id": "sales",
+                    "name": "Sales",
+                    "source": "column",
+                    "column": "sales",
+                    "dataType": "float",
+                    "role": "measure",
+                    "kind": "continuous",
+                    "defaultAggregation": "sum"
+                },
+                {
+                    "id": "quantity",
+                    "name": "Quantity",
+                    "source": "column",
+                    "column": "quantity",
+                    "dataType": "integer",
+                    "role": "measure",
+                    "kind": "continuous",
+                    "defaultAggregation": "sum"
+                },
+                {
+                    "id": "discount",
+                    "name": "Discount",
+                    "source": "column",
+                    "column": "discount",
+                    "dataType": "float",
+                    "role": "measure",
+                    "kind": "continuous",
+                    "defaultAggregation": "avg"
+                },
+                {
+                    "id": "profit",
+                    "name": "Profit",
+                    "source": "column",
+                    "column": "profit",
+                    "dataType": "float",
+                    "role": "measure",
+                    "kind": "continuous",
+                    "defaultAggregation": "sum"
+                }
+            ],
+            "hierarchies": [],
+            "weekStart": "sunday"
+        }
+    ],
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Warehouse sales",
+            "dataSourceId": "warehouse",
+            "columns": [
+                {
+                    "id": "p2",
+                    "field": "sales",
+                    "aggregation": "sum"
+                }
+            ],
+            "rows": [
+                {
+                    "id": "p1",
+                    "field": "region"
+                }
+            ],
+            "pages": [],
+            "filters": [],
+            "measureValues": [],
+            "layers": [
+                {
+                    "id": "l1",
+                    "markType": "auto",
+                    "encodings": {
+                        "label": [],
+                        "detail": [],
+                        "tooltip": []
+                    }
+                }
+            ],
+            "options": {
+                "showEmptyRows": false,
+                "showEmptyColumns": false,
+                "stack": "auto",
+                "aggregateMeasures": true
+            },
+            "totals": {
+                "rowGrandTotals": false,
+                "columnGrandTotals": false,
+                "rowGrandTotalsAt": "right",
+                "columnGrandTotalsAt": "bottom",
+                "using": "automatic"
+            },
+            "analytics": []
+        }
+    ]
+}

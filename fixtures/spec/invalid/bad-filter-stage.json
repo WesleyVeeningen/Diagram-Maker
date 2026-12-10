@@ -1,0 +1,6 @@
+{
+  "reason": "A filter stage that does not exist",
+  "webMessages": [
+    "The workbook doesn't match the spec: sheets.0.filters.0.stage: Invalid option: expected one of \"context\"|\"dimension\"|\"measure\"|\"tableCalc\""
+  ]
+}

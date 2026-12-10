@@ -1,0 +1,750 @@
+{
+  "assemble": "golden/assemble/oop-2-4-real-running-total.json",
+  "input": {
+    "encoding": {
+      "detail": [],
+      "fields": {
+        "$tc_p2": {
+          "label": "Running Sum of SUM(Sales)"
+        },
+        "d0": {
+          "label": "MONTH(Order Date)"
+        }
+      },
+      "label": [],
+      "markType": "line",
+      "stack": false,
+      "tooltip": []
+    },
+    "layout": {
+      "axes": [
+        {
+          "domain": [
+            "2024-07-01",
+            "2024-12-01"
+          ],
+          "field": "d0",
+          "id": "x:p1",
+          "orientation": "x",
+          "sharedBy": "column"
+        },
+        {
+          "domain": [
+            0,
+            15997.750000000002
+          ],
+          "field": "$tc_p2",
+          "id": "y:p2",
+          "orientation": "y",
+          "sharedBy": "row"
+        }
+      ],
+      "colHeaders": [],
+      "panes": [
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 0,
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 4,
+            "5": 5
+          },
+          "row": 0,
+          "xAxis": "x:p1",
+          "yAxis": "y:p2"
+        }
+      ],
+      "rowHeaders": []
+    },
+    "rows": [
+      {
+        "$tc_p2": 14892.45,
+        "d0": "2024-07-01",
+        "m0": 927
+      },
+      {
+        "$tc_p2": 15048.050000000001,
+        "d0": "2024-08-01",
+        "m0": 155.6
+      },
+      {
+        "$tc_p2": 15059.750000000002,
+        "d0": "2024-09-01",
+        "m0": 11.7
+      },
+      {
+        "$tc_p2": 15236.750000000002,
+        "d0": "2024-10-01",
+        "m0": 177
+      },
+      {
+        "$tc_p2": 15651.750000000002,
+        "d0": "2024-11-01",
+        "m0": 415
+      },
+      {
+        "$tc_p2": 15997.750000000002,
+        "d0": "2024-12-01",
+        "m0": 346
+      }
+    ]
+  },
+  "scene": {
+    "axes": [
+      {
+        "id": "y:p2",
+        "rect": {
+          "height": 343,
+          "width": 48,
+          "x": 8,
+          "y": 8
+        }
+      },
+      {
+        "id": "x:p1",
+        "rect": {
+          "height": 41,
+          "width": 576,
+          "x": 56,
+          "y": 351
+        }
+      }
+    ],
+    "background": "#fff",
+    "headers": [],
+    "height": 400,
+    "legends": [],
+    "markType": "line",
+    "marks": [
+      {
+        "bounds": {
+          "height": 8,
+          "width": 8,
+          "x": 60,
+          "y": 34.635553125
+        },
+        "color": "#c01",
+        "id": 0,
+        "key": [],
+        "keyId": "[]",
+        "pane": 0,
+        "row": 0,
+        "series": 0,
+        "tooltip": {
+          "rows": [
+            {
+              "label": "MONTH(Order Date)",
+              "value": "2024-07-01"
+            },
+            {
+              "label": "Running Sum of SUM(Sales)",
+              "value": "14,892.45"
+            }
+          ],
+          "title": "line"
+        }
+      },
+      {
+        "bounds": {
+          "height": 8,
+          "width": 8,
+          "x": 173.4640522875817,
+          "y": 31.455478124999956
+        },
+        "color": "#c01",
+        "id": 1,
+        "key": [],
+        "keyId": "[]",
+        "pane": 0,
+        "row": 1,
+        "series": 0,
+        "tooltip": {
+          "rows": [
+            {
+              "label": "MONTH(Order Date)",
+              "value": "2024-08-01"
+            },
+            {
+              "label": "Running Sum of SUM(Sales)",
+              "value": "15,048.05"
+            }
+          ],
+          "title": "line"
+        }
+      },
+      {
+        "bounds": {
+          "height": 8,
+          "width": 8,
+          "x": 286.9281045751634,
+          "y": 31.216359374999968
+        },
+        "color": "#c01",
+        "id": 2,
+        "key": [],
+        "keyId": "[]",
+        "pane": 0,
+        "row": 2,
+        "series": 0,
+        "tooltip": {
+          "rows": [
+            {
+              "label": "MONTH(Order Date)",
+              "value": "2024-09-01"
+            },
+            {
+              "label": "Running Sum of SUM(Sales)",
+              "value": "15,059.75"
+            }
+          ],
+          "title": "line"
+        }
+      },
+      {
+        "bounds": {
+          "height": 8,
+          "width": 8,
+          "x": 396.73202614379085,
+          "y": 27.598921874999974
+        },
+        "color": "#c01",
+        "id": 3,
+        "key": [],
+        "keyId": "[]",
+        "pane": 0,
+        "row": 3,
+        "series": 0,
+        "tooltip": {
+          "rows": [
+            {
+              "label": "MONTH(Order Date)",
+              "value": "2024-10-01"
+            },
+            {
+              "label": "Running Sum of SUM(Sales)",
+              "value": "15,236.75"
+            }
+          ],
+          "title": "line"
+        }
+      },
+      {
+        "bounds": {
+          "height": 8,
+          "width": 8,
+          "x": 510.1960784313726,
+          "y": 19.117359374999978
+        },
+        "color": "#c01",
+        "id": 4,
+        "key": [],
+        "keyId": "[]",
+        "pane": 0,
+        "row": 4,
+        "series": 0,
+        "tooltip": {
+          "rows": [
+            {
+              "label": "MONTH(Order Date)",
+              "value": "2024-11-01"
+            },
+            {
+              "label": "Running Sum of SUM(Sales)",
+              "value": "15,651.75"
+            }
+          ],
+          "title": "line"
+        }
+      },
+      {
+        "bounds": {
+          "height": 8,
+          "width": 8,
+          "x": 620,
+          "y": 12.045984374999989
+        },
+        "color": "#c01",
+        "id": 5,
+        "key": [],
+        "keyId": "[]",
+        "pane": 0,
+        "row": 5,
+        "series": 0,
+        "tooltip": {
+          "rows": [
+            {
+              "label": "MONTH(Order Date)",
+              "value": "2024-12-01"
+            },
+            {
+              "label": "Running Sum of SUM(Sales)",
+              "value": "15,997.75"
+            }
+          ],
+          "title": "line"
+        }
+      }
+    ],
+    "over": [
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "0",
+        "type": "text",
+        "x": 50,
+        "y": 343
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "2k",
+        "type": "text",
+        "x": 50,
+        "y": 302.125
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "4k",
+        "type": "text",
+        "x": 50,
+        "y": 261.25
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "6k",
+        "type": "text",
+        "x": 50,
+        "y": 220.375
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "8k",
+        "type": "text",
+        "x": 50,
+        "y": 179.5
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "10k",
+        "type": "text",
+        "x": 50,
+        "y": 138.625
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "12k",
+        "type": "text",
+        "x": 50,
+        "y": 97.75
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "14k",
+        "type": "text",
+        "x": 50,
+        "y": 56.875
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "16k",
+        "type": "text",
+        "x": 50,
+        "y": 16
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "rotate": -90,
+        "text": "Running Sum of SUM(Sales)",
+        "type": "text",
+        "x": 17,
+        "y": 179.5
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "July",
+        "type": "text",
+        "x": 64,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "August",
+        "type": "text",
+        "x": 177.4640522875817,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "September",
+        "type": "text",
+        "x": 290.9281045751634,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "October",
+        "type": "text",
+        "x": 400.73202614379085,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "November",
+        "type": "text",
+        "x": 514.1960784313726,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "December",
+        "type": "text",
+        "x": 613.525,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "bottom",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "text": "MONTH(Order Date)",
+        "type": "text",
+        "x": 344,
+        "y": 390
+      }
+    ],
+    "panes": [
+      {
+        "clip": false,
+        "index": 0,
+        "rect": {
+          "height": 343,
+          "width": 576,
+          "x": 56,
+          "y": 8
+        },
+        "x": {
+          "axis": "x:p1",
+          "domain": [
+            1719792000000,
+            1733011200000
+          ],
+          "field": "d0",
+          "range": [
+            64,
+            624
+          ],
+          "time": true
+        },
+        "y": {
+          "axis": "y:p2",
+          "domain": [
+            0,
+            16000
+          ],
+          "field": "$tc_p2",
+          "range": [
+            343,
+            16
+          ],
+          "time": false
+        }
+      }
+    ],
+    "series": [
+      {
+        "clip": {
+          "height": 343,
+          "width": 576,
+          "x": 56,
+          "y": 8
+        },
+        "marks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pane": 0,
+        "shapes": [
+          {
+            "d": "M64,38.636L177.464,35.455L290.928,35.216L400.732,31.599L514.196,23.117L624,16.046",
+            "stroke": "#c01",
+            "strokeWidth": 2,
+            "type": "path"
+          }
+        ]
+      }
+    ],
+    "style": {
+      "dimOpacity": 0.22,
+      "fonts": {
+        "mono": "monospace",
+        "sans": "sans-serif"
+      },
+      "hover": "#111",
+      "surface": "#fff"
+    },
+    "under": [
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 343.5,
+        "y2": 343.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 302.5,
+        "y2": 302.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 261.5,
+        "y2": 261.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 220.5,
+        "y2": 220.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 180.5,
+        "y2": 180.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 139.5,
+        "y2": 139.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 98.5,
+        "y2": 98.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 57.5,
+        "y2": 57.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 16.5,
+        "y2": 16.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 64.5,
+        "x2": 64.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 177.5,
+        "x2": 177.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 291.5,
+        "x2": 291.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 401.5,
+        "x2": 401.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 514.5,
+        "x2": 514.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 624.5,
+        "x2": 624.5,
+        "y1": 8,
+        "y2": 351
+      }
+    ],
+    "width": 640
+  },
+  "size": {
+    "height": 400,
+    "width": 640
+  },
+  "theme": "src/render/testing.ts testTheme"
+}

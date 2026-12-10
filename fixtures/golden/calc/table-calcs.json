@@ -1,0 +1,431 @@
+{
+  "cases": [
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "RUNNING_SUM(SUM([Sales]))",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(RUNNING_SUM (SUM [Sales]))",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "RUNNING_SUM is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 11
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "RUNNING_AVG(SUM([Sales]))",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(RUNNING_AVG (SUM [Sales]))",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "RUNNING_AVG is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 11
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "WINDOW_SUM(SUM([Sales]), -2, 0)",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(WINDOW_SUM (SUM [Sales]) (- 2) 0)",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "WINDOW_SUM is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 10
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "WINDOW_AVG(SUM([Sales]), FIRST(), LAST())",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(WINDOW_AVG (SUM [Sales]) (FIRST) (LAST))",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "WINDOW_AVG is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 10
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "LOOKUP(SUM([Sales]), -1)",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(LOOKUP (SUM [Sales]) (- 1))",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "LOOKUP is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 6
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "LOOKUP(SUM([Sales]), 1)",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(LOOKUP (SUM [Sales]) 1)",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "LOOKUP is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 6
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "INDEX()",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(INDEX)",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "INDEX is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 5
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "SIZE()",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(SIZE)",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "SIZE is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 4
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "FIRST()",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(FIRST)",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "FIRST is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 5
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "LAST()",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [],
+      "sexpr": "(LAST)",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "LAST is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 4
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "RANK(SUM([Sales]))",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(RANK (SUM [Sales]))",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "RANK is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 4
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "RANK(SUM([Sales]), \"asc\")",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(RANK (SUM [Sales]) \"asc\")",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "RANK is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 4
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "RANK_DENSE(SUM([Sales]))",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(RANK_DENSE (SUM [Sales]))",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "RANK_DENSE is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 10
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "RANK_PERCENTILE(SUM([Sales]))",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(RANK_PERCENTILE (SUM [Sales]))",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "RANK_PERCENTILE is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 15
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "TOTAL(SUM([Sales]))",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(TOTAL (SUM [Sales]))",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "TOTAL is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 5
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "SUM([Sales]) / TOTAL(SUM([Sales]))",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(/ (SUM [Sales]) (TOTAL (SUM [Sales])))",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 15,
+          "message": "TOTAL is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 20
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "PREVIOUS_VALUE(0) + SUM([Sales])",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(+ (PREVIOUS_VALUE 0) (SUM [Sales]))",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "PREVIOUS_VALUE is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 14
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [
+        {
+          "from": 12,
+          "message": "RUNNING_SUM is a table calculation, so its arguments must be aggregated, like SUM([Sales]).",
+          "severity": "error",
+          "to": 19
+        }
+      ],
+      "formula": "RUNNING_SUM([Sales])",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(RUNNING_SUM [Sales])",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 12,
+          "message": "RUNNING_SUM is a table calculation, so its arguments must be aggregated, like SUM([Sales]).",
+          "severity": "error",
+          "to": 19
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "RUNNING_SUM(RUNNING_SUM(SUM([Sales])))",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(RUNNING_SUM (RUNNING_SUM (SUM [Sales])))",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "RUNNING_SUM is a table calculation: it runs on the marks, not in SQL.",
+          "severity": "error",
+          "to": 11
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [
+        {
+          "from": 19,
+          "message": "Unknown sort order 'sideways'. Use 'asc' or 'desc'.",
+          "severity": "error",
+          "to": 29
+        }
+      ],
+      "formula": "RANK(SUM([Sales]), \"sideways\")",
+      "level": "tableCalc",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(RANK (SUM [Sales]) \"sideways\")",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 19,
+          "message": "Unknown sort order 'sideways'. Use 'asc' or 'desc'.",
+          "severity": "error",
+          "to": 29
+        }
+      ],
+      "weekStart": "sunday"
+    }
+  ],
+  "description": "Per formula: S-expression, data type, level, references, diagnostics with positions and the SQL. Scope: the fields and parameters of spec/valid/everything-data.dmw."
+}

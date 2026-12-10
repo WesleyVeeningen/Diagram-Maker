@@ -1,0 +1,17 @@
+{
+  "diagnostics": [
+    {
+      "message": "Unknown field \"nope\"",
+      "path": [
+        "dataSources",
+        0,
+        "hierarchies",
+        0,
+        "levels",
+        1
+      ],
+      "severity": "error"
+    }
+  ],
+  "why": "A hierarchy level that is not a field"
+}

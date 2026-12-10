@@ -1,0 +1,6 @@
+{
+  "reason": "The root is an array, not an object",
+  "webMessages": [
+    "A workbook must be a JSON object"
+  ]
+}

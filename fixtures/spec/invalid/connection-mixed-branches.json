@@ -1,0 +1,6 @@
+{
+  "reason": "A file connection with a server key",
+  "webMessages": [
+    "The workbook doesn't match the spec: dataSources.0.connection: Unrecognized key: \"server\""
+  ]
+}

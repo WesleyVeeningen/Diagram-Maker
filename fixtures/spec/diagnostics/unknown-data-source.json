@@ -1,0 +1,14 @@
+{
+  "diagnostics": [
+    {
+      "message": "Unknown data source \"missing\"",
+      "path": [
+        "sheets",
+        0,
+        "dataSourceId"
+      ],
+      "severity": "error"
+    }
+  ],
+  "why": "A sheet points at a data source that is not there"
+}

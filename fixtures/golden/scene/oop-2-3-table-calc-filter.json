@@ -1,0 +1,620 @@
+{
+  "assemble": "golden/assemble/oop-2-3-table-calc-filter.json",
+  "input": {
+    "encoding": {
+      "detail": [],
+      "fields": {
+        "d0": {
+          "label": "Category"
+        },
+        "m0": {
+          "label": "SUM(Sales)"
+        }
+      },
+      "label": [],
+      "markType": "bar",
+      "stack": true,
+      "tooltip": []
+    },
+    "layout": {
+      "axes": [
+        {
+          "domain": [
+            0,
+            3862
+          ],
+          "field": "m0",
+          "id": "x:p2",
+          "orientation": "x",
+          "sharedBy": "column"
+        }
+      ],
+      "colHeaders": [],
+      "panes": [
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 0
+          },
+          "row": 0,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 1
+          },
+          "row": 1,
+          "xAxis": "x:p2"
+        }
+      ],
+      "rowHeaders": [
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Furniture"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Office Supplies"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "d0": "Furniture",
+        "m0": 3862
+      },
+      {
+        "d0": "Office Supplies",
+        "m0": 865.7
+      }
+    ]
+  },
+  "scene": {
+    "axes": [
+      {
+        "id": "x:p2",
+        "rect": {
+          "height": 41,
+          "width": 519.47,
+          "x": 112.53,
+          "y": 351
+        }
+      }
+    ],
+    "background": "#fff",
+    "headers": [
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Furniture"
+          ]
+        },
+        "rect": {
+          "height": 171.5,
+          "width": 104.53,
+          "x": 8,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Office Supplies"
+          ]
+        },
+        "rect": {
+          "height": 171.5,
+          "width": 104.53,
+          "x": 8,
+          "y": 179.5
+        }
+      }
+    ],
+    "height": 400,
+    "legends": [],
+    "markType": "bar",
+    "marks": [
+      {
+        "bounds": {
+          "height": 24,
+          "width": 501.5482850000001,
+          "x": 112.53,
+          "y": 81.75
+        },
+        "color": "#c01",
+        "id": 0,
+        "key": [
+          "Furniture"
+        ],
+        "keyId": "[\"Furniture\"]",
+        "pane": 0,
+        "row": 0,
+        "shape": {
+          "fill": "#c01",
+          "height": 24,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 501.5482850000001,
+          "x": 112.53,
+          "y": 81.75
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "3,862"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 24,
+          "width": 112.42629475000001,
+          "x": 112.53,
+          "y": 253.25
+        },
+        "color": "#c01",
+        "id": 1,
+        "key": [
+          "Office Supplies"
+        ],
+        "keyId": "[\"Office Supplies\"]",
+        "pane": 1,
+        "row": 1,
+        "shape": {
+          "fill": "#c01",
+          "height": 24,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 112.42629475000001,
+          "x": 112.53,
+          "y": 253.25
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "865.7"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      }
+    ],
+    "over": [
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "0",
+        "type": "text",
+        "x": 112.53,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "500",
+        "type": "text",
+        "x": 177.46375,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "1,000",
+        "type": "text",
+        "x": 242.3975,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "1,500",
+        "type": "text",
+        "x": 307.33125,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "2,000",
+        "type": "text",
+        "x": 372.265,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "2,500",
+        "type": "text",
+        "x": 437.19875,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "3,000",
+        "type": "text",
+        "x": 502.13250000000005,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "3,500",
+        "type": "text",
+        "x": 567.06625,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "4,000",
+        "type": "text",
+        "x": 623.15,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "bottom",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "text": "SUM(Sales)",
+        "type": "text",
+        "x": 372.265,
+        "y": 390
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Furniture",
+        "type": "text",
+        "x": 104.53,
+        "y": 93.75
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Office Supplies",
+        "type": "text",
+        "x": 104.53,
+        "y": 265.25
+      }
+    ],
+    "panes": [
+      {
+        "clip": false,
+        "index": 0,
+        "rect": {
+          "height": 171.5,
+          "width": 519.47,
+          "x": 112.53,
+          "y": 8
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            4000
+          ],
+          "field": "m0",
+          "range": [
+            112.53,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 1,
+        "rect": {
+          "height": 171.5,
+          "width": 519.47,
+          "x": 112.53,
+          "y": 179.5
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            4000
+          ],
+          "field": "m0",
+          "range": [
+            112.53,
+            632
+          ],
+          "time": false
+        }
+      }
+    ],
+    "series": [],
+    "style": {
+      "dimOpacity": 0.22,
+      "fonts": {
+        "mono": "monospace",
+        "sans": "sans-serif"
+      },
+      "hover": "#111",
+      "surface": "#fff"
+    },
+    "under": [
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 113.5,
+        "x2": 113.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 177.5,
+        "x2": 177.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 242.5,
+        "x2": 242.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 307.5,
+        "x2": 307.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 372.5,
+        "x2": 372.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 437.5,
+        "x2": 437.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 502.5,
+        "x2": 502.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 567.5,
+        "x2": 567.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 113.5,
+        "x2": 113.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 177.5,
+        "x2": 177.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 242.5,
+        "x2": 242.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 307.5,
+        "x2": 307.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 372.5,
+        "x2": 372.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 437.5,
+        "x2": 437.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 502.5,
+        "x2": 502.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 567.5,
+        "x2": 567.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 113.5,
+        "x2": 113.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 113.5,
+        "x2": 113.5,
+        "y1": 179.5,
+        "y2": 351
+      }
+    ],
+    "width": 640
+  },
+  "size": {
+    "height": 400,
+    "width": 640
+  },
+  "theme": "src/render/testing.ts testTheme"
+}

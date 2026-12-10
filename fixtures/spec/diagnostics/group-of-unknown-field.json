@@ -1,0 +1,16 @@
+{
+  "diagnostics": [
+    {
+      "message": "Unknown field \"nope\"",
+      "path": [
+        "dataSources",
+        0,
+        "fields",
+        15,
+        "of"
+      ],
+      "severity": "error"
+    }
+  ],
+  "why": "A group over a field that is not there"
+}

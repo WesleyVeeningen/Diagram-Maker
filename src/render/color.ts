@@ -2,6 +2,7 @@
 
 import { extent } from 'd3-array';
 import { scaleLinear } from 'd3-scale';
+import { compareText } from '../compiler/assemble.ts';
 import type { Scalar } from '../spec/index.ts';
 import { formatValue } from './format.ts';
 import type {
@@ -31,7 +32,8 @@ function cmp(a: Scalar, b: Scalar): number {
     if (a === null) return 1;
     if (b === null) return -1;
     if (typeof a === 'number' && typeof b === 'number') return a - b;
-    return String(a).localeCompare(String(b));
+    // Code-point order, not localeCompare: that follows the machine's locale
+    return compareText(String(a), String(b));
 }
 
 export function discreteDomain(rows: readonly Row[], field: string, given?: Scalar[]): Scalar[] {

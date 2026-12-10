@@ -1,0 +1,13 @@
+{
+  "diagnostics": [
+    {
+      "message": "Duplicate pill id \"p2\"",
+      "path": [
+        "sheets",
+        0
+      ],
+      "severity": "error"
+    }
+  ],
+  "why": "Two pills with one id on a sheet"
+}

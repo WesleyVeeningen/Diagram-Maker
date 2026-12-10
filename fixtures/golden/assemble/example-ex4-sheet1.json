@@ -1,0 +1,329 @@
+{
+  "compile": "golden/compile/example-ex4-sheet1.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          4269.7
+        ],
+        "id": "y:p3",
+        "orientation": "y",
+        "pill": "p3",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [
+      {
+        "children": [
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 0,
+            "value": "East"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 1,
+            "value": "North"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 2,
+            "value": "South"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 3,
+            "value": "West"
+          }
+        ],
+        "level": 0,
+        "span": 4,
+        "start": 0,
+        "value": 2023
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 4,
+            "value": "East"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 5,
+            "value": "North"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 6,
+            "value": "South"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 7,
+            "value": "West"
+          }
+        ],
+        "level": 0,
+        "span": 4,
+        "start": 4,
+        "value": 2024
+      }
+    ],
+    "cols": [
+      {
+        "tuple": [
+          2023,
+          "East"
+        ]
+      },
+      {
+        "tuple": [
+          2023,
+          "North"
+        ]
+      },
+      {
+        "tuple": [
+          2023,
+          "South"
+        ]
+      },
+      {
+        "tuple": [
+          2023,
+          "West"
+        ]
+      },
+      {
+        "tuple": [
+          2024,
+          "East"
+        ]
+      },
+      {
+        "tuple": [
+          2024,
+          "North"
+        ]
+      },
+      {
+        "tuple": [
+          2024,
+          "South"
+        ]
+      },
+      {
+        "tuple": [
+          2024,
+          "West"
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "d0": 2023,
+        "d1": "East",
+        "m0": 2840.2000000000003
+      },
+      {
+        "d0": 2023,
+        "d1": "North",
+        "m0": 1219.3
+      },
+      {
+        "d0": 2023,
+        "d1": "South",
+        "m0": 1096.1999999999998
+      },
+      {
+        "d0": 2023,
+        "d1": "West",
+        "m0": 4269.7
+      },
+      {
+        "d0": 2024,
+        "d1": "East",
+        "m0": 1232.8
+      },
+      {
+        "d0": 2024,
+        "d1": "North",
+        "m0": 1613.5
+      },
+      {
+        "d0": 2024,
+        "d1": "South",
+        "m0": 1555.3999999999999
+      },
+      {
+        "d0": 2024,
+        "d1": "West",
+        "m0": 2170.65
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p3"
+        ]
+      },
+      {
+        "col": 1,
+        "marks": [
+          1
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p3"
+        ]
+      },
+      {
+        "col": 2,
+        "marks": [
+          2
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p3"
+        ]
+      },
+      {
+        "col": 3,
+        "marks": [
+          3
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p3"
+        ]
+      },
+      {
+        "col": 4,
+        "marks": [
+          4
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p3"
+        ]
+      },
+      {
+        "col": 5,
+        "marks": [
+          5
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p3"
+        ]
+      },
+      {
+        "col": 6,
+        "marks": [
+          6
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p3"
+        ]
+      },
+      {
+        "col": 7,
+        "marks": [
+          7
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p3"
+        ]
+      }
+    ],
+    "rowHeaders": [],
+    "rows": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": 2023,
+      "d1": "East",
+      "m0": 2840.2000000000003
+    },
+    {
+      "d0": 2023,
+      "d1": "North",
+      "m0": 1219.3
+    },
+    {
+      "d0": 2023,
+      "d1": "South",
+      "m0": 1096.1999999999998
+    },
+    {
+      "d0": 2023,
+      "d1": "West",
+      "m0": 4269.7
+    },
+    {
+      "d0": 2024,
+      "d1": "East",
+      "m0": 1232.8
+    },
+    {
+      "d0": 2024,
+      "d1": "North",
+      "m0": 1613.5
+    },
+    {
+      "d0": 2024,
+      "d1": "South",
+      "m0": 1555.3999999999999
+    },
+    {
+      "d0": 2024,
+      "d1": "West",
+      "m0": 2170.65
+    }
+  ]
+}

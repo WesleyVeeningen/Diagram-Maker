@@ -1,0 +1,6 @@
+{
+  "reason": "sheets is an object",
+  "webMessages": [
+    "The workbook doesn't match the spec: sheets: Invalid input: expected array, received object"
+  ]
+}

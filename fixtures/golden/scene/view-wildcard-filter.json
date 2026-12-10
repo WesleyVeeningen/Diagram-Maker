@@ -1,0 +1,524 @@
+{
+  "assemble": "golden/assemble/view-wildcard-filter.json",
+  "input": {
+    "encoding": {
+      "detail": [],
+      "fields": {
+        "d0": {
+          "label": "Product"
+        },
+        "m0": {
+          "label": "SUM(Sales)"
+        }
+      },
+      "label": [],
+      "markType": "bar",
+      "stack": true,
+      "tooltip": []
+    },
+    "layout": {
+      "axes": [
+        {
+          "domain": [
+            0,
+            972.8
+          ],
+          "field": "m0",
+          "id": "x:p2",
+          "orientation": "x",
+          "sharedBy": "column"
+        }
+      ],
+      "colHeaders": [],
+      "panes": [
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 0
+          },
+          "row": 0,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 1
+          },
+          "row": 1,
+          "xAxis": "x:p2"
+        }
+      ],
+      "rowHeaders": [
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Desk Lamp, Brass"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Fold Desk 120"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "d0": "Desk Lamp, Brass",
+        "m0": 340
+      },
+      {
+        "d0": "Fold Desk 120",
+        "m0": 972.8
+      }
+    ]
+  },
+  "scene": {
+    "axes": [
+      {
+        "id": "x:p2",
+        "rect": {
+          "height": 41,
+          "width": 500.88,
+          "x": 131.12,
+          "y": 351
+        }
+      }
+    ],
+    "background": "#fff",
+    "headers": [
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Desk Lamp, Brass"
+          ]
+        },
+        "rect": {
+          "height": 171.5,
+          "width": 123.12,
+          "x": 8,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Fold Desk 120"
+          ]
+        },
+        "rect": {
+          "height": 171.5,
+          "width": 123.12,
+          "x": 8,
+          "y": 179.5
+        }
+      }
+    ],
+    "height": 400,
+    "legends": [],
+    "markType": "bar",
+    "marks": [
+      {
+        "bounds": {
+          "height": 24,
+          "width": 170.29920000000004,
+          "x": 131.12,
+          "y": 81.75
+        },
+        "color": "#c01",
+        "id": 0,
+        "key": [
+          "Desk Lamp, Brass"
+        ],
+        "keyId": "[\"Desk Lamp, Brass\"]",
+        "pane": 0,
+        "row": 0,
+        "shape": {
+          "fill": "#c01",
+          "height": 24,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 170.29920000000004,
+          "x": 131.12,
+          "y": 81.75
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "340"
+            }
+          ],
+          "title": "Desk Lamp, Brass"
+        }
+      },
+      {
+        "bounds": {
+          "height": 24,
+          "width": 487.25606400000004,
+          "x": 131.12,
+          "y": 253.25
+        },
+        "color": "#c01",
+        "id": 1,
+        "key": [
+          "Fold Desk 120"
+        ],
+        "keyId": "[\"Fold Desk 120\"]",
+        "pane": 1,
+        "row": 1,
+        "shape": {
+          "fill": "#c01",
+          "height": 24,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 487.25606400000004,
+          "x": 131.12,
+          "y": 253.25
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "972.8"
+            }
+          ],
+          "title": "Fold Desk 120"
+        }
+      }
+    ],
+    "over": [
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "0",
+        "type": "text",
+        "x": 131.12,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "200",
+        "type": "text",
+        "x": 231.296,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "400",
+        "type": "text",
+        "x": 331.472,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "600",
+        "type": "text",
+        "x": 431.64799999999997,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "800",
+        "type": "text",
+        "x": 531.8240000000001,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "1,000",
+        "type": "text",
+        "x": 623.15,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "bottom",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "text": "SUM(Sales)",
+        "type": "text",
+        "x": 381.56,
+        "y": 390
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Desk Lamp, Brass",
+        "type": "text",
+        "x": 123.12,
+        "y": 93.75
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Fold Desk 120",
+        "type": "text",
+        "x": 123.12,
+        "y": 265.25
+      }
+    ],
+    "panes": [
+      {
+        "clip": false,
+        "index": 0,
+        "rect": {
+          "height": 171.5,
+          "width": 500.88,
+          "x": 131.12,
+          "y": 8
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            1000
+          ],
+          "field": "m0",
+          "range": [
+            131.12,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 1,
+        "rect": {
+          "height": 171.5,
+          "width": 500.88,
+          "x": 131.12,
+          "y": 179.5
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            1000
+          ],
+          "field": "m0",
+          "range": [
+            131.12,
+            632
+          ],
+          "time": false
+        }
+      }
+    ],
+    "series": [],
+    "style": {
+      "dimOpacity": 0.22,
+      "fonts": {
+        "mono": "monospace",
+        "sans": "sans-serif"
+      },
+      "hover": "#111",
+      "surface": "#fff"
+    },
+    "under": [
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 131.5,
+        "x2": 131.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 231.5,
+        "x2": 231.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 331.5,
+        "x2": 331.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 432.5,
+        "x2": 432.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 532.5,
+        "x2": 532.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 131.5,
+        "x2": 131.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 231.5,
+        "x2": 231.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 331.5,
+        "x2": 331.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 432.5,
+        "x2": 432.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 532.5,
+        "x2": 532.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 179.5,
+        "y2": 351
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 131.5,
+        "x2": 131.5,
+        "y1": 8,
+        "y2": 179.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 131.5,
+        "x2": 131.5,
+        "y1": 179.5,
+        "y2": 351
+      }
+    ],
+    "width": 640
+  },
+  "size": {
+    "height": 400,
+    "width": 640
+  },
+  "theme": "src/render/testing.ts testTheme"
+}

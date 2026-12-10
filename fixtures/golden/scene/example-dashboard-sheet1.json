@@ -1,0 +1,1482 @@
+{
+  "assemble": "golden/assemble/example-dashboard-sheet1.json",
+  "input": {
+    "encoding": {
+      "color": {
+        "field": "d1",
+        "type": "discrete"
+      },
+      "detail": [],
+      "fields": {
+        "d0": {
+          "label": "Region"
+        },
+        "d1": {
+          "label": "Category"
+        },
+        "m0": {
+          "label": "SUM(Sales)"
+        },
+        "m1": {
+          "label": "AGG(Profit Ratio)"
+        },
+        "m2": {
+          "label": "SUM(Profit)"
+        }
+      },
+      "label": [
+        "m1"
+      ],
+      "markType": "bar",
+      "stack": true,
+      "tooltip": [
+        "m2"
+      ]
+    },
+    "layout": {
+      "axes": [
+        {
+          "domain": [
+            0,
+            5107.4
+          ],
+          "field": "m0",
+          "id": "y:p2",
+          "orientation": "y",
+          "sharedBy": "row"
+        }
+      ],
+      "colHeaders": [
+        {
+          "children": [],
+          "field": "d0",
+          "value": "East"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "North"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "South"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "West"
+        }
+      ],
+      "panes": [
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 0,
+            "1": 1
+          },
+          "row": 0,
+          "yAxis": "y:p2"
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 2,
+            "1": 3
+          },
+          "row": 0,
+          "yAxis": "y:p2"
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 4,
+            "1": 5
+          },
+          "row": 0,
+          "yAxis": "y:p2"
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 6,
+            "1": 7
+          },
+          "row": 0,
+          "yAxis": "y:p2"
+        }
+      ],
+      "rowHeaders": []
+    },
+    "rows": [
+      {
+        "d0": "East",
+        "d1": "Furniture",
+        "m0": 883,
+        "m1": 0.15549263873159686,
+        "m2": 137.3
+      },
+      {
+        "d0": "East",
+        "d1": "Technology",
+        "m0": 1178.2,
+        "m1": 0.013546087251739943,
+        "m2": 15.96
+      },
+      {
+        "d0": "North",
+        "d1": "Furniture",
+        "m0": 441.5,
+        "m1": 0.22310305775764439,
+        "m2": 98.5
+      },
+      {
+        "d0": "North",
+        "d1": "Technology",
+        "m0": 2208,
+        "m1": 0.13822463768115942,
+        "m2": 305.2
+      },
+      {
+        "d0": "South",
+        "d1": "Furniture",
+        "m0": 750.8,
+        "m1": -0.054608417687799685,
+        "m2": -41
+      },
+      {
+        "d0": "South",
+        "d1": "Technology",
+        "m0": 506,
+        "m1": 0.2349802371541502,
+        "m2": 118.9
+      },
+      {
+        "d0": "West",
+        "d1": "Furniture",
+        "m0": 1467.2,
+        "m1": -0.03704334787350055,
+        "m2": -54.35000000000001
+      },
+      {
+        "d0": "West",
+        "d1": "Technology",
+        "m0": 3640.2,
+        "m1": 0.17620460414262956,
+        "m2": 641.4200000000001
+      }
+    ]
+  },
+  "scene": {
+    "axes": [
+      {
+        "id": "y:p2",
+        "rect": {
+          "height": 358,
+          "width": 58,
+          "x": 8,
+          "y": 34
+        }
+      }
+    ],
+    "background": "#fff",
+    "headers": [
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "East"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 141.5,
+          "x": 66,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "North"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 141.5,
+          "x": 207.5,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "South"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 141.5,
+          "x": 349,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "West"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 141.5,
+          "x": 490.5,
+          "y": 8
+        }
+      }
+    ],
+    "height": 400,
+    "legends": [
+      {
+        "entries": [
+          {
+            "color": "#c01",
+            "label": "Furniture",
+            "value": "Furniture"
+          },
+          {
+            "color": "#c02",
+            "label": "Technology",
+            "value": "Technology"
+          }
+        ],
+        "kind": "categorical",
+        "title": "Category"
+      }
+    ],
+    "markType": "bar",
+    "marks": [
+      {
+        "bounds": {
+          "height": 56.47527272727274,
+          "width": 24,
+          "x": 124.75,
+          "y": 335.52472727272726
+        },
+        "color": "#c01",
+        "id": 0,
+        "key": [
+          "East",
+          "Furniture"
+        ],
+        "keyId": "[\"East\",\"Furniture\"]",
+        "pane": 0,
+        "row": 0,
+        "shape": {
+          "fill": "#c01",
+          "height": 56.47527272727274,
+          "radii": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 124.75,
+          "y": 335.52472727272726
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "883"
+            },
+            {
+              "label": "AGG(Profit Ratio)",
+              "value": "0.16"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "137.3"
+            }
+          ],
+          "title": "East · Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 75.69010909090906,
+          "width": 24,
+          "x": 124.75,
+          "y": 257.8346181818182
+        },
+        "color": "#c02",
+        "id": 1,
+        "key": [
+          "East",
+          "Technology"
+        ],
+        "keyId": "[\"East\",\"Technology\"]",
+        "pane": 0,
+        "row": 1,
+        "shape": {
+          "fill": "#c02",
+          "height": 75.69010909090906,
+          "radii": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 124.75,
+          "y": 257.8346181818182
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,178.2"
+            },
+            {
+              "label": "AGG(Profit Ratio)",
+              "value": "0.01"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "15.96"
+            }
+          ],
+          "title": "East · Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 27.73763636363634,
+          "width": 24,
+          "x": 266.25,
+          "y": 364.26236363636366
+        },
+        "color": "#c01",
+        "id": 2,
+        "key": [
+          "North",
+          "Furniture"
+        ],
+        "keyId": "[\"North\",\"Furniture\"]",
+        "pane": 1,
+        "row": 2,
+        "shape": {
+          "fill": "#c01",
+          "height": 27.73763636363634,
+          "radii": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 266.25,
+          "y": 364.26236363636366
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "441.5"
+            },
+            {
+              "label": "AGG(Profit Ratio)",
+              "value": "0.22"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "98.5"
+            }
+          ],
+          "title": "North · Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 142.7207272727273,
+          "width": 24,
+          "x": 266.25,
+          "y": 219.54163636363637
+        },
+        "color": "#c02",
+        "id": 3,
+        "key": [
+          "North",
+          "Technology"
+        ],
+        "keyId": "[\"North\",\"Technology\"]",
+        "pane": 1,
+        "row": 3,
+        "shape": {
+          "fill": "#c02",
+          "height": 142.7207272727273,
+          "radii": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 266.25,
+          "y": 219.54163636363637
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "2,208"
+            },
+            {
+              "label": "AGG(Profit Ratio)",
+              "value": "0.14"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "305.2"
+            }
+          ],
+          "title": "North · Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 47.87025454545454,
+          "width": 24,
+          "x": 407.75,
+          "y": 344.12974545454546
+        },
+        "color": "#c01",
+        "id": 4,
+        "key": [
+          "South",
+          "Furniture"
+        ],
+        "keyId": "[\"South\",\"Furniture\"]",
+        "pane": 2,
+        "row": 4,
+        "shape": {
+          "fill": "#c01",
+          "height": 47.87025454545454,
+          "radii": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 407.75,
+          "y": 344.12974545454546
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "750.8"
+            },
+            {
+              "label": "AGG(Profit Ratio)",
+              "value": "−0.05"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "−41"
+            }
+          ],
+          "title": "South · Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 31.93599999999998,
+          "width": 24,
+          "x": 407.75,
+          "y": 310.1937454545455
+        },
+        "color": "#c02",
+        "id": 5,
+        "key": [
+          "South",
+          "Technology"
+        ],
+        "keyId": "[\"South\",\"Technology\"]",
+        "pane": 2,
+        "row": 5,
+        "shape": {
+          "fill": "#c02",
+          "height": 31.93599999999998,
+          "radii": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 407.75,
+          "y": 310.1937454545455
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "506"
+            },
+            {
+              "label": "AGG(Profit Ratio)",
+              "value": "0.23"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "118.9"
+            }
+          ],
+          "title": "South · Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 94.50138181818181,
+          "width": 24,
+          "x": 549.25,
+          "y": 297.4986181818182
+        },
+        "color": "#c01",
+        "id": 6,
+        "key": [
+          "West",
+          "Furniture"
+        ],
+        "keyId": "[\"West\",\"Furniture\"]",
+        "pane": 3,
+        "row": 6,
+        "shape": {
+          "fill": "#c01",
+          "height": 94.50138181818181,
+          "radii": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 549.25,
+          "y": 297.4986181818182
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,467.2"
+            },
+            {
+              "label": "AGG(Profit Ratio)",
+              "value": "−0.04"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "−54.35"
+            }
+          ],
+          "title": "West · Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 235.94392727272725,
+          "width": 24,
+          "x": 549.25,
+          "y": 59.55469090909094
+        },
+        "color": "#c02",
+        "id": 7,
+        "key": [
+          "West",
+          "Technology"
+        ],
+        "keyId": "[\"West\",\"Technology\"]",
+        "pane": 3,
+        "row": 7,
+        "shape": {
+          "fill": "#c02",
+          "height": 235.94392727272725,
+          "radii": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 549.25,
+          "y": 59.55469090909094
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "3,640.2"
+            },
+            {
+              "label": "AGG(Profit Ratio)",
+              "value": "0.18"
+            },
+            {
+              "label": "SUM(Profit)",
+              "value": "641.42"
+            }
+          ],
+          "title": "West · Technology"
+        }
+      }
+    ],
+    "over": [
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "0",
+        "type": "text",
+        "x": 60,
+        "y": 392
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "500",
+        "type": "text",
+        "x": 60,
+        "y": 359.45454545454544
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "1,000",
+        "type": "text",
+        "x": 60,
+        "y": 326.9090909090909
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "1,500",
+        "type": "text",
+        "x": 60,
+        "y": 294.3636363636364
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "2,000",
+        "type": "text",
+        "x": 60,
+        "y": 261.8181818181818
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "2,500",
+        "type": "text",
+        "x": 60,
+        "y": 229.27272727272728
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "3,000",
+        "type": "text",
+        "x": 60,
+        "y": 196.72727272727275
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "3,500",
+        "type": "text",
+        "x": 60,
+        "y": 164.1818181818182
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "4,000",
+        "type": "text",
+        "x": 60,
+        "y": 131.63636363636363
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "4,500",
+        "type": "text",
+        "x": 60,
+        "y": 99.09090909090907
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "5,000",
+        "type": "text",
+        "x": 60,
+        "y": 66.54545454545456
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "5,500",
+        "type": "text",
+        "x": 60,
+        "y": 34
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "rotate": -90,
+        "text": "SUM(Sales)",
+        "type": "text",
+        "x": 17,
+        "y": 213
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "East",
+        "type": "text",
+        "x": 136.75,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "North",
+        "type": "text",
+        "x": 278.25,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "South",
+        "type": "text",
+        "x": 419.75,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "West",
+        "type": "text",
+        "x": 561.25,
+        "y": 21
+      }
+    ],
+    "panes": [
+      {
+        "clip": false,
+        "index": 0,
+        "rect": {
+          "height": 358,
+          "width": 141.5,
+          "x": 66,
+          "y": 34
+        },
+        "y": {
+          "axis": "y:p2",
+          "domain": [
+            0,
+            5500
+          ],
+          "field": "m0",
+          "range": [
+            392,
+            34
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 1,
+        "rect": {
+          "height": 358,
+          "width": 141.5,
+          "x": 207.5,
+          "y": 34
+        },
+        "y": {
+          "axis": "y:p2",
+          "domain": [
+            0,
+            5500
+          ],
+          "field": "m0",
+          "range": [
+            392,
+            34
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 2,
+        "rect": {
+          "height": 358,
+          "width": 141.5,
+          "x": 349,
+          "y": 34
+        },
+        "y": {
+          "axis": "y:p2",
+          "domain": [
+            0,
+            5500
+          ],
+          "field": "m0",
+          "range": [
+            392,
+            34
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 3,
+        "rect": {
+          "height": 358,
+          "width": 141.5,
+          "x": 490.5,
+          "y": 34
+        },
+        "y": {
+          "axis": "y:p2",
+          "domain": [
+            0,
+            5500
+          ],
+          "field": "m0",
+          "range": [
+            392,
+            34
+          ],
+          "time": false
+        }
+      }
+    ],
+    "series": [],
+    "style": {
+      "dimOpacity": 0.22,
+      "fonts": {
+        "mono": "monospace",
+        "sans": "sans-serif"
+      },
+      "hover": "#111",
+      "surface": "#fff"
+    },
+    "under": [
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 207.5,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 207.5,
+        "y1": 359.5,
+        "y2": 359.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 207.5,
+        "y1": 327.5,
+        "y2": 327.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 207.5,
+        "y1": 294.5,
+        "y2": 294.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 207.5,
+        "y1": 262.5,
+        "y2": 262.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 207.5,
+        "y1": 229.5,
+        "y2": 229.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 207.5,
+        "y1": 197.5,
+        "y2": 197.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 207.5,
+        "y1": 164.5,
+        "y2": 164.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 207.5,
+        "y1": 132.5,
+        "y2": 132.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 207.5,
+        "y1": 99.5,
+        "y2": 99.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 207.5,
+        "y1": 67.5,
+        "y2": 67.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 207.5,
+        "y1": 34.5,
+        "y2": 34.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 349,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 349,
+        "y1": 359.5,
+        "y2": 359.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 349,
+        "y1": 327.5,
+        "y2": 327.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 349,
+        "y1": 294.5,
+        "y2": 294.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 349,
+        "y1": 262.5,
+        "y2": 262.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 349,
+        "y1": 229.5,
+        "y2": 229.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 349,
+        "y1": 197.5,
+        "y2": 197.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 349,
+        "y1": 164.5,
+        "y2": 164.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 349,
+        "y1": 132.5,
+        "y2": 132.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 349,
+        "y1": 99.5,
+        "y2": 99.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 349,
+        "y1": 67.5,
+        "y2": 67.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 349,
+        "y1": 34.5,
+        "y2": 34.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 490.5,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 490.5,
+        "y1": 359.5,
+        "y2": 359.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 490.5,
+        "y1": 327.5,
+        "y2": 327.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 490.5,
+        "y1": 294.5,
+        "y2": 294.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 490.5,
+        "y1": 262.5,
+        "y2": 262.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 490.5,
+        "y1": 229.5,
+        "y2": 229.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 490.5,
+        "y1": 197.5,
+        "y2": 197.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 490.5,
+        "y1": 164.5,
+        "y2": 164.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 490.5,
+        "y1": 132.5,
+        "y2": 132.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 490.5,
+        "y1": 99.5,
+        "y2": 99.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 490.5,
+        "y1": 67.5,
+        "y2": 67.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 490.5,
+        "y1": 34.5,
+        "y2": 34.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 632,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 632,
+        "y1": 359.5,
+        "y2": 359.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 632,
+        "y1": 327.5,
+        "y2": 327.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 632,
+        "y1": 294.5,
+        "y2": 294.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 632,
+        "y1": 262.5,
+        "y2": 262.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 632,
+        "y1": 229.5,
+        "y2": 229.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 632,
+        "y1": 197.5,
+        "y2": 197.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 632,
+        "y1": 164.5,
+        "y2": 164.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 632,
+        "y1": 132.5,
+        "y2": 132.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 632,
+        "y1": 99.5,
+        "y2": 99.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 632,
+        "y1": 67.5,
+        "y2": 67.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 632,
+        "y1": 34.5,
+        "y2": 34.5
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 632,
+        "y1": 34.5,
+        "y2": 34.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 66,
+        "x2": 207.5,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 207.5,
+        "x2": 349,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 349,
+        "x2": 490.5,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 490.5,
+        "x2": 632,
+        "y1": 392.5,
+        "y2": 392.5
+      }
+    ],
+    "width": 640
+  },
+  "size": {
+    "height": 400,
+    "width": 640
+  },
+  "theme": "src/render/testing.ts testTheme"
+}

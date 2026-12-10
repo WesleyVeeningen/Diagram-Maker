@@ -1,0 +1,504 @@
+{
+  "cases": [
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "SUM([Sales])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(SUM [Sales])",
+      "sql": "SUM(\"sales\")",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "SUM([Sales]) / SUM([Profit])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales",
+        "profit"
+      ],
+      "sexpr": "(/ (SUM [Sales]) (SUM [Profit]))",
+      "sql": "(SUM(\"sales\") / NULLIF(SUM(\"profit\"), 0))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "SUM([Sales] * [Quantity])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales",
+        "quantity"
+      ],
+      "sexpr": "(SUM (* [Sales] [Quantity]))",
+      "sql": "SUM((\"sales\" * \"quantity\"))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [
+        {
+          "from": 4,
+          "message": "Argument to SUM is already an aggregation and can't be aggregated again.",
+          "severity": "error",
+          "to": 16
+        }
+      ],
+      "formula": "SUM(SUM([Sales]))",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(SUM (SUM [Sales]))",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 4,
+          "message": "Argument to SUM is already an aggregation and can't be aggregated again.",
+          "severity": "error",
+          "to": 16
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "unknown",
+      "diagnostics": [
+        {
+          "from": 4,
+          "message": "Argument 1 of SUM must be a number, found string.",
+          "severity": "error",
+          "to": 12
+        }
+      ],
+      "formula": "SUM([Region])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "region"
+      ],
+      "sexpr": "(SUM [Region])",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 4,
+          "message": "Argument 1 of SUM must be a number, found string.",
+          "severity": "error",
+          "to": 12
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [
+        {
+          "from": 15,
+          "message": "Cannot mix aggregate and non-aggregate values in '+'.",
+          "severity": "error",
+          "to": 22
+        }
+      ],
+      "formula": "AVG([Sales]) + [Sales]",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(+ (AVG [Sales]) [Sales])",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 15,
+          "message": "Cannot mix aggregate and non-aggregate values in '+'.",
+          "severity": "error",
+          "to": 22
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "COUNT([Region])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "region"
+      ],
+      "sexpr": "(COUNT [Region])",
+      "sql": "COUNT(\"region\")",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "integer",
+      "diagnostics": [],
+      "formula": "COUNTD([Customer Name])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "customer_name"
+      ],
+      "sexpr": "(COUNTD [Customer Name])",
+      "sql": "COUNT(DISTINCT \"customer_name\")",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "date",
+      "diagnostics": [],
+      "formula": "MIN([Order Date])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "order_date"
+      ],
+      "sexpr": "(MIN [Order Date])",
+      "sql": "MIN(\"order_date\")",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "date",
+      "diagnostics": [],
+      "formula": "MIN([Order Date])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "order_date"
+      ],
+      "sexpr": "(MIN [Order Date])",
+      "sql": "MIN(\"order_date\")",
+      "sqlDiagnostics": [],
+      "weekStart": "monday"
+    },
+    {
+      "dataType": "string",
+      "diagnostics": [],
+      "formula": "MAX([Region])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "region"
+      ],
+      "sexpr": "(MAX [Region])",
+      "sql": "MAX(\"region\")",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "string",
+      "diagnostics": [],
+      "formula": "ATTR([Region])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "region"
+      ],
+      "sexpr": "(ATTR [Region])",
+      "sql": "CASE WHEN MIN(\"region\") IS NOT DISTINCT FROM MAX(\"region\") THEN MIN(\"region\") END",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "MEDIAN([Sales])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(MEDIAN [Sales])",
+      "sql": "MEDIAN(\"sales\")",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "STDEV([Sales])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(STDEV [Sales])",
+      "sql": "stddev_samp(\"sales\")",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "STDEVP([Sales])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(STDEVP [Sales])",
+      "sql": "stddev_pop(\"sales\")",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "VAR([Sales])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(VAR [Sales])",
+      "sql": "var_samp(\"sales\")",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "VARP([Sales])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(VARP [Sales])",
+      "sql": "var_pop(\"sales\")",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "PERCENTILE([Sales], 0.9)",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(PERCENTILE [Sales] 0.9f)",
+      "sql": "quantile_cont(\"sales\", CAST(0.9 AS DOUBLE))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "CORR([Sales], [Profit])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales",
+        "profit"
+      ],
+      "sexpr": "(CORR [Sales] [Profit])",
+      "sql": "corr(\"sales\", \"profit\")",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "COVAR([Sales], [Profit])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales",
+        "profit"
+      ],
+      "sexpr": "(COVAR [Sales] [Profit])",
+      "sql": "covar_samp(\"sales\", \"profit\")",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "COVARP([Sales], [Profit])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales",
+        "profit"
+      ],
+      "sexpr": "(COVARP [Sales] [Profit])",
+      "sql": "covar_pop(\"sales\", \"profit\")",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "SUM([Sales]) > 100",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(> (SUM [Sales]) 100)",
+      "sql": "(SUM(\"sales\") > 100)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "string",
+      "diagnostics": [],
+      "formula": "IF SUM([Sales]) > 100 THEN \"big\" ELSE \"small\" END",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(IF (> (SUM [Sales]) 100) \"big\" ELSE \"small\")",
+      "sql": "CASE WHEN (SUM(\"sales\") > 100) THEN 'big' ELSE 'small' END",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [
+        {
+          "from": 4,
+          "message": "Argument to SUM is already an aggregation and can't be aggregated again.",
+          "severity": "error",
+          "to": 12
+        }
+      ],
+      "formula": "SUM([Margin])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "margin"
+      ],
+      "sexpr": "(SUM [Margin])",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 4,
+          "message": "Argument to SUM is already an aggregation and can't be aggregated again.",
+          "severity": "error",
+          "to": 12
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "[Margin] * 100",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "margin"
+      ],
+      "sexpr": "(* [Margin] 100)",
+      "sql": "(((SUM(\"profit\") / NULLIF(SUM(\"sales\"), 0))) * 100)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "unknown",
+      "diagnostics": [
+        {
+          "from": 0,
+          "message": "Unknown function AGG.",
+          "severity": "error",
+          "to": 3
+        }
+      ],
+      "formula": "AGG([Margin])",
+      "level": "constant",
+      "parameters": [],
+      "refs": [
+        "margin"
+      ],
+      "sexpr": "(AGG [Margin])",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 0,
+          "message": "Unknown function AGG.",
+          "severity": "error",
+          "to": 3
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "SUM([Sales]) - [Parameters].[Minimum sales]",
+      "level": "aggregate",
+      "parameters": [
+        "min_sales"
+      ],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(- (SUM [Sales]) [Parameters].[Minimum sales])",
+      "sql": "(SUM(\"sales\") - CAST(10.5 AS DOUBLE))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "SUM([Sales]) / [Parameters].[Top N]",
+      "level": "aggregate",
+      "parameters": [
+        "top_n"
+      ],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(/ (SUM [Sales]) [Parameters].[Top N])",
+      "sql": "(SUM(\"sales\") / NULLIF(3, 0))",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "unknown",
+      "diagnostics": [
+        {
+          "from": 4,
+          "message": "Argument 1 of SUM must be a number, found boolean.",
+          "severity": "error",
+          "to": 19
+        }
+      ],
+      "formula": "SUM([Top customers])",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "top_customers"
+      ],
+      "sexpr": "(SUM [Top customers])",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 4,
+          "message": "Argument 1 of SUM must be a number, found boolean.",
+          "severity": "error",
+          "to": 19
+        }
+      ],
+      "weekStart": "sunday"
+    }
+  ],
+  "description": "Per formula: S-expression, data type, level, references, diagnostics with positions and the SQL. Scope: the fields and parameters of spec/valid/everything-data.dmw."
+}

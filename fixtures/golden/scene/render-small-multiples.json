@@ -1,0 +1,5044 @@
+{
+  "input": {
+    "encoding": {
+      "fields": {
+        "category": {
+          "label": "Category"
+        },
+        "customer": {
+          "label": "Customer"
+        },
+        "discount": {
+          "format": "percent",
+          "label": "Discount"
+        },
+        "month": {
+          "format": "month",
+          "label": "Month of Order Date"
+        },
+        "profit": {
+          "format": "currency",
+          "label": "Profit"
+        },
+        "quantity": {
+          "format": "number",
+          "label": "Quantity"
+        },
+        "region": {
+          "label": "Region"
+        },
+        "sales": {
+          "format": "currency",
+          "label": "Sales"
+        },
+        "segment": {
+          "label": "Segment"
+        },
+        "sub_category": {
+          "label": "Sub-Category"
+        },
+        "year": {
+          "format": {
+            "d3": "d"
+          },
+          "label": "Year of Order Date"
+        }
+      },
+      "markType": "bar"
+    },
+    "layout": {
+      "axes": [
+        {
+          "domain": [
+            0,
+            179475
+          ],
+          "field": "sales",
+          "id": "x:sales",
+          "orientation": "x",
+          "sharedBy": "column"
+        }
+      ],
+      "colHeaders": [
+        {
+          "children": [],
+          "field": "region",
+          "value": "Central"
+        },
+        {
+          "children": [],
+          "field": "region",
+          "value": "East"
+        },
+        {
+          "children": [],
+          "field": "region",
+          "value": "South"
+        },
+        {
+          "children": [],
+          "field": "region",
+          "value": "West"
+        }
+      ],
+      "panes": [
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 0
+          },
+          "row": 0,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 1
+          },
+          "row": 0,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 2
+          },
+          "row": 0,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 3
+          },
+          "row": 0,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 4
+          },
+          "row": 1,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 5
+          },
+          "row": 1,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 6
+          },
+          "row": 1,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 7
+          },
+          "row": 1,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 8
+          },
+          "row": 2,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 9
+          },
+          "row": 2,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 10
+          },
+          "row": 2,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 11
+          },
+          "row": 2,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 12
+          },
+          "row": 3,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 13
+          },
+          "row": 3,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 14
+          },
+          "row": 3,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 15
+          },
+          "row": 3,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 16
+          },
+          "row": 4,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 17
+          },
+          "row": 4,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 18
+          },
+          "row": 4,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 19
+          },
+          "row": 4,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 20
+          },
+          "row": 5,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 21
+          },
+          "row": 5,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 22
+          },
+          "row": 5,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 23
+          },
+          "row": 5,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 24
+          },
+          "row": 6,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 25
+          },
+          "row": 6,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 26
+          },
+          "row": 6,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 27
+          },
+          "row": 6,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 28
+          },
+          "row": 7,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 29
+          },
+          "row": 7,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 30
+          },
+          "row": 7,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 31
+          },
+          "row": 7,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 32
+          },
+          "row": 8,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 33
+          },
+          "row": 8,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 34
+          },
+          "row": 8,
+          "xAxis": "x:sales"
+        },
+        {
+          "col": 3,
+          "layer": 0,
+          "marks": {
+            "0": 35
+          },
+          "row": 8,
+          "xAxis": "x:sales"
+        }
+      ],
+      "rowHeaders": [
+        {
+          "children": [
+            {
+              "children": [],
+              "field": "category",
+              "value": "Furniture"
+            },
+            {
+              "children": [],
+              "field": "category",
+              "value": "Office Supplies"
+            },
+            {
+              "children": [],
+              "field": "category",
+              "value": "Technology"
+            }
+          ],
+          "field": "segment",
+          "value": "Consumer"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "field": "category",
+              "value": "Furniture"
+            },
+            {
+              "children": [],
+              "field": "category",
+              "value": "Office Supplies"
+            },
+            {
+              "children": [],
+              "field": "category",
+              "value": "Technology"
+            }
+          ],
+          "field": "segment",
+          "value": "Corporate"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "field": "category",
+              "value": "Furniture"
+            },
+            {
+              "children": [],
+              "field": "category",
+              "value": "Office Supplies"
+            },
+            {
+              "children": [],
+              "field": "category",
+              "value": "Technology"
+            }
+          ],
+          "field": "segment",
+          "value": "Home Office"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "category": "Furniture",
+        "region": "Central",
+        "sales": 100319,
+        "segment": "Consumer"
+      },
+      {
+        "category": "Furniture",
+        "region": "East",
+        "sales": 166798,
+        "segment": "Consumer"
+      },
+      {
+        "category": "Furniture",
+        "region": "South",
+        "sales": 130611,
+        "segment": "Consumer"
+      },
+      {
+        "category": "Furniture",
+        "region": "West",
+        "sales": 148336,
+        "segment": "Consumer"
+      },
+      {
+        "category": "Office Supplies",
+        "region": "Central",
+        "sales": 93187,
+        "segment": "Consumer"
+      },
+      {
+        "category": "Office Supplies",
+        "region": "East",
+        "sales": 91735,
+        "segment": "Consumer"
+      },
+      {
+        "category": "Office Supplies",
+        "region": "South",
+        "sales": 52366,
+        "segment": "Consumer"
+      },
+      {
+        "category": "Office Supplies",
+        "region": "West",
+        "sales": 33370,
+        "segment": "Consumer"
+      },
+      {
+        "category": "Technology",
+        "region": "Central",
+        "sales": 25460,
+        "segment": "Consumer"
+      },
+      {
+        "category": "Technology",
+        "region": "East",
+        "sales": 179475,
+        "segment": "Consumer"
+      },
+      {
+        "category": "Technology",
+        "region": "South",
+        "sales": 167535,
+        "segment": "Consumer"
+      },
+      {
+        "category": "Technology",
+        "region": "West",
+        "sales": 40692,
+        "segment": "Consumer"
+      },
+      {
+        "category": "Furniture",
+        "region": "Central",
+        "sales": 82844,
+        "segment": "Corporate"
+      },
+      {
+        "category": "Furniture",
+        "region": "East",
+        "sales": 82090,
+        "segment": "Corporate"
+      },
+      {
+        "category": "Furniture",
+        "region": "South",
+        "sales": 91090,
+        "segment": "Corporate"
+      },
+      {
+        "category": "Furniture",
+        "region": "West",
+        "sales": 168107,
+        "segment": "Corporate"
+      },
+      {
+        "category": "Office Supplies",
+        "region": "Central",
+        "sales": 66582,
+        "segment": "Corporate"
+      },
+      {
+        "category": "Office Supplies",
+        "region": "East",
+        "sales": 149306,
+        "segment": "Corporate"
+      },
+      {
+        "category": "Office Supplies",
+        "region": "South",
+        "sales": 169767,
+        "segment": "Corporate"
+      },
+      {
+        "category": "Office Supplies",
+        "region": "West",
+        "sales": 45262,
+        "segment": "Corporate"
+      },
+      {
+        "category": "Technology",
+        "region": "Central",
+        "sales": 82193,
+        "segment": "Corporate"
+      },
+      {
+        "category": "Technology",
+        "region": "East",
+        "sales": 131261,
+        "segment": "Corporate"
+      },
+      {
+        "category": "Technology",
+        "region": "South",
+        "sales": 103293,
+        "segment": "Corporate"
+      },
+      {
+        "category": "Technology",
+        "region": "West",
+        "sales": 97089,
+        "segment": "Corporate"
+      },
+      {
+        "category": "Furniture",
+        "region": "Central",
+        "sales": 67133,
+        "segment": "Home Office"
+      },
+      {
+        "category": "Furniture",
+        "region": "East",
+        "sales": 74773,
+        "segment": "Home Office"
+      },
+      {
+        "category": "Furniture",
+        "region": "South",
+        "sales": 81438,
+        "segment": "Home Office"
+      },
+      {
+        "category": "Furniture",
+        "region": "West",
+        "sales": 102756,
+        "segment": "Home Office"
+      },
+      {
+        "category": "Office Supplies",
+        "region": "Central",
+        "sales": 27338,
+        "segment": "Home Office"
+      },
+      {
+        "category": "Office Supplies",
+        "region": "East",
+        "sales": 102033,
+        "segment": "Home Office"
+      },
+      {
+        "category": "Office Supplies",
+        "region": "South",
+        "sales": 26158,
+        "segment": "Home Office"
+      },
+      {
+        "category": "Office Supplies",
+        "region": "West",
+        "sales": 31891,
+        "segment": "Home Office"
+      },
+      {
+        "category": "Technology",
+        "region": "Central",
+        "sales": 52648,
+        "segment": "Home Office"
+      },
+      {
+        "category": "Technology",
+        "region": "East",
+        "sales": 43445,
+        "segment": "Home Office"
+      },
+      {
+        "category": "Technology",
+        "region": "South",
+        "sales": 33615,
+        "segment": "Home Office"
+      },
+      {
+        "category": "Technology",
+        "region": "West",
+        "sales": 42874,
+        "segment": "Home Office"
+      }
+    ]
+  },
+  "scene": {
+    "axes": [
+      {
+        "id": "x:sales",
+        "rect": {
+          "height": 41,
+          "width": 108.09,
+          "x": 199.64000000000001,
+          "y": 351
+        }
+      },
+      {
+        "id": "x:sales",
+        "rect": {
+          "height": 41,
+          "width": 108.09,
+          "x": 307.73,
+          "y": 351
+        }
+      },
+      {
+        "id": "x:sales",
+        "rect": {
+          "height": 41,
+          "width": 108.09,
+          "x": 415.82000000000005,
+          "y": 351
+        }
+      },
+      {
+        "id": "x:sales",
+        "rect": {
+          "height": 41,
+          "width": 108.09,
+          "x": 523.91,
+          "y": 351
+        }
+      }
+    ],
+    "background": "#fff",
+    "headers": [
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Consumer"
+          ]
+        },
+        "rect": {
+          "height": 105.66666666666666,
+          "width": 87.11000000000001,
+          "x": 8,
+          "y": 34
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Corporate"
+          ]
+        },
+        "rect": {
+          "height": 105.66666666666666,
+          "width": 87.11000000000001,
+          "x": 8,
+          "y": 139.66666666666666
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Home Office"
+          ]
+        },
+        "rect": {
+          "height": 105.66666666666666,
+          "width": 87.11000000000001,
+          "x": 8,
+          "y": 245.33333333333331
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Consumer",
+            "Furniture"
+          ]
+        },
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 104.53,
+          "x": 95.11000000000001,
+          "y": 34
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Consumer",
+            "Office Supplies"
+          ]
+        },
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 104.53,
+          "x": 95.11000000000001,
+          "y": 69.22222222222223
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Consumer",
+            "Technology"
+          ]
+        },
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 104.53,
+          "x": 95.11000000000001,
+          "y": 104.44444444444444
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Corporate",
+            "Furniture"
+          ]
+        },
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 104.53,
+          "x": 95.11000000000001,
+          "y": 139.66666666666666
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Corporate",
+            "Office Supplies"
+          ]
+        },
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 104.53,
+          "x": 95.11000000000001,
+          "y": 174.88888888888889
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Corporate",
+            "Technology"
+          ]
+        },
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 104.53,
+          "x": 95.11000000000001,
+          "y": 210.11111111111111
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Home Office",
+            "Furniture"
+          ]
+        },
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 104.53,
+          "x": 95.11000000000001,
+          "y": 245.33333333333331
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Home Office",
+            "Office Supplies"
+          ]
+        },
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 104.53,
+          "x": 95.11000000000001,
+          "y": 280.55555555555554
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            "Home Office",
+            "Technology"
+          ]
+        },
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 104.53,
+          "x": 95.11000000000001,
+          "y": 315.77777777777777
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "Central"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 108.09,
+          "x": 199.64000000000001,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "East"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 108.09,
+          "x": 307.73,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "South"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 108.09,
+          "x": 415.82000000000005,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "West"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 108.09,
+          "x": 523.91,
+          "y": 8
+        }
+      }
+    ],
+    "height": 400,
+    "legends": [],
+    "markType": "bar",
+    "marks": [
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 54.21740355,
+          "x": 199.64000000000001,
+          "y": 40.69222222222223
+        },
+        "color": "#c01",
+        "id": 0,
+        "key": [
+          "Consumer",
+          "Furniture",
+          "Central"
+        ],
+        "keyId": "[\"Consumer\",\"Furniture\",\"Central\"]",
+        "pane": 0,
+        "row": 0,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 54.21740355,
+          "x": 199.64000000000001,
+          "y": 40.69222222222223
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$100,319"
+            }
+          ],
+          "title": "Consumer · Furniture · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 90.14597909999998,
+          "x": 307.73,
+          "y": 40.69222222222223
+        },
+        "color": "#c01",
+        "id": 1,
+        "key": [
+          "Consumer",
+          "Furniture",
+          "East"
+        ],
+        "keyId": "[\"Consumer\",\"Furniture\",\"East\"]",
+        "pane": 1,
+        "row": 1,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 90.14597909999998,
+          "x": 307.73,
+          "y": 40.69222222222223
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$166,798"
+            }
+          ],
+          "title": "Consumer · Furniture · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 70.58871495,
+          "x": 415.82000000000005,
+          "y": 40.69222222222223
+        },
+        "color": "#c01",
+        "id": 2,
+        "key": [
+          "Consumer",
+          "Furniture",
+          "South"
+        ],
+        "keyId": "[\"Consumer\",\"Furniture\",\"South\"]",
+        "pane": 2,
+        "row": 2,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 70.58871495,
+          "x": 415.82000000000005,
+          "y": 40.69222222222223
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$130,611"
+            }
+          ],
+          "title": "Consumer · Furniture · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 80.16819120000002,
+          "x": 523.91,
+          "y": 40.69222222222223
+        },
+        "color": "#c01",
+        "id": 3,
+        "key": [
+          "Consumer",
+          "Furniture",
+          "West"
+        ],
+        "keyId": "[\"Consumer\",\"Furniture\",\"West\"]",
+        "pane": 3,
+        "row": 3,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 80.16819120000002,
+          "x": 523.91,
+          "y": 40.69222222222223
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$148,336"
+            }
+          ],
+          "title": "Consumer · Furniture · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 50.362914149999995,
+          "x": 199.64000000000001,
+          "y": 75.91444444444446
+        },
+        "color": "#c01",
+        "id": 4,
+        "key": [
+          "Consumer",
+          "Office Supplies",
+          "Central"
+        ],
+        "keyId": "[\"Consumer\",\"Office Supplies\",\"Central\"]",
+        "pane": 4,
+        "row": 4,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 50.362914149999995,
+          "x": 199.64000000000001,
+          "y": 75.91444444444446
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$93,187"
+            }
+          ],
+          "title": "Consumer · Office Supplies · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 49.57818075,
+          "x": 307.73,
+          "y": 75.91444444444446
+        },
+        "color": "#c01",
+        "id": 5,
+        "key": [
+          "Consumer",
+          "Office Supplies",
+          "East"
+        ],
+        "keyId": "[\"Consumer\",\"Office Supplies\",\"East\"]",
+        "pane": 5,
+        "row": 5,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 49.57818075,
+          "x": 307.73,
+          "y": 75.91444444444446
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$91,735"
+            }
+          ],
+          "title": "Consumer · Office Supplies · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 28.301204700000028,
+          "x": 415.82000000000005,
+          "y": 75.91444444444446
+        },
+        "color": "#c01",
+        "id": 6,
+        "key": [
+          "Consumer",
+          "Office Supplies",
+          "South"
+        ],
+        "keyId": "[\"Consumer\",\"Office Supplies\",\"South\"]",
+        "pane": 6,
+        "row": 6,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 28.301204700000028,
+          "x": 415.82000000000005,
+          "y": 75.91444444444446
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$52,366"
+            }
+          ],
+          "title": "Consumer · Office Supplies · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 18.034816500000034,
+          "x": 523.91,
+          "y": 75.91444444444446
+        },
+        "color": "#c01",
+        "id": 7,
+        "key": [
+          "Consumer",
+          "Office Supplies",
+          "West"
+        ],
+        "keyId": "[\"Consumer\",\"Office Supplies\",\"West\"]",
+        "pane": 7,
+        "row": 7,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 18.034816500000034,
+          "x": 523.91,
+          "y": 75.91444444444446
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$33,370"
+            }
+          ],
+          "title": "Consumer · Office Supplies · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 13.75985700000001,
+          "x": 199.64000000000001,
+          "y": 111.13666666666667
+        },
+        "color": "#c01",
+        "id": 8,
+        "key": [
+          "Consumer",
+          "Technology",
+          "Central"
+        ],
+        "keyId": "[\"Consumer\",\"Technology\",\"Central\"]",
+        "pane": 8,
+        "row": 8,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 13.75985700000001,
+          "x": 199.64000000000001,
+          "y": 111.13666666666667
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$25,460"
+            }
+          ],
+          "title": "Consumer · Technology · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 96.99726375,
+          "x": 307.73,
+          "y": 111.13666666666667
+        },
+        "color": "#c01",
+        "id": 9,
+        "key": [
+          "Consumer",
+          "Technology",
+          "East"
+        ],
+        "keyId": "[\"Consumer\",\"Technology\",\"East\"]",
+        "pane": 9,
+        "row": 9,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 96.99726375,
+          "x": 307.73,
+          "y": 111.13666666666667
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$179,475"
+            }
+          ],
+          "title": "Consumer · Technology · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 90.54429075000002,
+          "x": 415.82000000000005,
+          "y": 111.13666666666667
+        },
+        "color": "#c01",
+        "id": 10,
+        "key": [
+          "Consumer",
+          "Technology",
+          "South"
+        ],
+        "keyId": "[\"Consumer\",\"Technology\",\"South\"]",
+        "pane": 10,
+        "row": 10,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 90.54429075000002,
+          "x": 415.82000000000005,
+          "y": 111.13666666666667
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$167,535"
+            }
+          ],
+          "title": "Consumer · Technology · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 21.99199139999996,
+          "x": 523.91,
+          "y": 111.13666666666667
+        },
+        "color": "#c01",
+        "id": 11,
+        "key": [
+          "Consumer",
+          "Technology",
+          "West"
+        ],
+        "keyId": "[\"Consumer\",\"Technology\",\"West\"]",
+        "pane": 11,
+        "row": 11,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 21.99199139999996,
+          "x": 523.91,
+          "y": 111.13666666666667
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$40,692"
+            }
+          ],
+          "title": "Consumer · Technology · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 44.77303979999999,
+          "x": 199.64000000000001,
+          "y": 146.35888888888888
+        },
+        "color": "#c01",
+        "id": 12,
+        "key": [
+          "Corporate",
+          "Furniture",
+          "Central"
+        ],
+        "keyId": "[\"Corporate\",\"Furniture\",\"Central\"]",
+        "pane": 12,
+        "row": 12,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 44.77303979999999,
+          "x": 199.64000000000001,
+          "y": 146.35888888888888
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$82,844"
+            }
+          ],
+          "title": "Corporate · Furniture · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 44.36554050000001,
+          "x": 307.73,
+          "y": 146.35888888888888
+        },
+        "color": "#c01",
+        "id": 13,
+        "key": [
+          "Corporate",
+          "Furniture",
+          "East"
+        ],
+        "keyId": "[\"Corporate\",\"Furniture\",\"East\"]",
+        "pane": 13,
+        "row": 13,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 44.36554050000001,
+          "x": 307.73,
+          "y": 146.35888888888888
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$82,090"
+            }
+          ],
+          "title": "Corporate · Furniture · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 49.22959049999997,
+          "x": 415.82000000000005,
+          "y": 146.35888888888888
+        },
+        "color": "#c01",
+        "id": 14,
+        "key": [
+          "Corporate",
+          "Furniture",
+          "South"
+        ],
+        "keyId": "[\"Corporate\",\"Furniture\",\"South\"]",
+        "pane": 14,
+        "row": 14,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 49.22959049999997,
+          "x": 415.82000000000005,
+          "y": 146.35888888888888
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$91,090"
+            }
+          ],
+          "title": "Corporate · Furniture · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 90.85342815000001,
+          "x": 523.91,
+          "y": 146.35888888888888
+        },
+        "color": "#c01",
+        "id": 15,
+        "key": [
+          "Corporate",
+          "Furniture",
+          "West"
+        ],
+        "keyId": "[\"Corporate\",\"Furniture\",\"West\"]",
+        "pane": 15,
+        "row": 15,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 90.85342815000001,
+          "x": 523.91,
+          "y": 146.35888888888888
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$168,107"
+            }
+          ],
+          "title": "Corporate · Furniture · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 35.9842419,
+          "x": 199.64000000000001,
+          "y": 181.5811111111111
+        },
+        "color": "#c01",
+        "id": 16,
+        "key": [
+          "Corporate",
+          "Office Supplies",
+          "Central"
+        ],
+        "keyId": "[\"Corporate\",\"Office Supplies\",\"Central\"]",
+        "pane": 16,
+        "row": 16,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 35.9842419,
+          "x": 199.64000000000001,
+          "y": 181.5811111111111
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$66,582"
+            }
+          ],
+          "title": "Corporate · Office Supplies · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 80.6924277,
+          "x": 307.73,
+          "y": 181.5811111111111
+        },
+        "color": "#c01",
+        "id": 17,
+        "key": [
+          "Corporate",
+          "Office Supplies",
+          "East"
+        ],
+        "keyId": "[\"Corporate\",\"Office Supplies\",\"East\"]",
+        "pane": 17,
+        "row": 17,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 80.6924277,
+          "x": 307.73,
+          "y": 181.5811111111111
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$149,306"
+            }
+          ],
+          "title": "Corporate · Office Supplies · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 91.75057515000003,
+          "x": 415.82000000000005,
+          "y": 181.5811111111111
+        },
+        "color": "#c01",
+        "id": 18,
+        "key": [
+          "Corporate",
+          "Office Supplies",
+          "South"
+        ],
+        "keyId": "[\"Corporate\",\"Office Supplies\",\"South\"]",
+        "pane": 18,
+        "row": 18,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 91.75057515000003,
+          "x": 415.82000000000005,
+          "y": 181.5811111111111
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$169,767"
+            }
+          ],
+          "title": "Corporate · Office Supplies · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 24.461847899999952,
+          "x": 523.91,
+          "y": 181.5811111111111
+        },
+        "color": "#c01",
+        "id": 19,
+        "key": [
+          "Corporate",
+          "Office Supplies",
+          "West"
+        ],
+        "keyId": "[\"Corporate\",\"Office Supplies\",\"West\"]",
+        "pane": 19,
+        "row": 19,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 24.461847899999952,
+          "x": 523.91,
+          "y": 181.5811111111111
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$45,262"
+            }
+          ],
+          "title": "Corporate · Office Supplies · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 44.421206850000004,
+          "x": 199.64000000000001,
+          "y": 216.80333333333334
+        },
+        "color": "#c01",
+        "id": 20,
+        "key": [
+          "Corporate",
+          "Technology",
+          "Central"
+        ],
+        "keyId": "[\"Corporate\",\"Technology\",\"Central\"]",
+        "pane": 20,
+        "row": 20,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 44.421206850000004,
+          "x": 199.64000000000001,
+          "y": 216.80333333333334
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$82,193"
+            }
+          ],
+          "title": "Corporate · Technology · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 70.94000745,
+          "x": 307.73,
+          "y": 216.80333333333334
+        },
+        "color": "#c01",
+        "id": 21,
+        "key": [
+          "Corporate",
+          "Technology",
+          "East"
+        ],
+        "keyId": "[\"Corporate\",\"Technology\",\"East\"]",
+        "pane": 21,
+        "row": 21,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 70.94000745,
+          "x": 307.73,
+          "y": 216.80333333333334
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$131,261"
+            }
+          ],
+          "title": "Corporate · Technology · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 55.82470185,
+          "x": 415.82000000000005,
+          "y": 216.80333333333334
+        },
+        "color": "#c01",
+        "id": 22,
+        "key": [
+          "Corporate",
+          "Technology",
+          "South"
+        ],
+        "keyId": "[\"Corporate\",\"Technology\",\"South\"]",
+        "pane": 22,
+        "row": 22,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 55.82470185,
+          "x": 415.82000000000005,
+          "y": 216.80333333333334
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$103,293"
+            }
+          ],
+          "title": "Corporate · Technology · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 52.47175004999997,
+          "x": 523.91,
+          "y": 216.80333333333334
+        },
+        "color": "#c01",
+        "id": 23,
+        "key": [
+          "Corporate",
+          "Technology",
+          "West"
+        ],
+        "keyId": "[\"Corporate\",\"Technology\",\"West\"]",
+        "pane": 23,
+        "row": 23,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 52.47175004999997,
+          "x": 523.91,
+          "y": 216.80333333333334
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$97,089"
+            }
+          ],
+          "title": "Corporate · Technology · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 36.28202984999999,
+          "x": 199.64000000000001,
+          "y": 252.0255555555555
+        },
+        "color": "#c01",
+        "id": 24,
+        "key": [
+          "Home Office",
+          "Furniture",
+          "Central"
+        ],
+        "keyId": "[\"Home Office\",\"Furniture\",\"Central\"]",
+        "pane": 24,
+        "row": 24,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 36.28202984999999,
+          "x": 199.64000000000001,
+          "y": 252.0255555555555
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$67,133"
+            }
+          ],
+          "title": "Home Office · Furniture · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 40.411067849999995,
+          "x": 307.73,
+          "y": 252.0255555555555
+        },
+        "color": "#c01",
+        "id": 25,
+        "key": [
+          "Home Office",
+          "Furniture",
+          "East"
+        ],
+        "keyId": "[\"Home Office\",\"Furniture\",\"East\"]",
+        "pane": 25,
+        "row": 25,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 40.411067849999995,
+          "x": 307.73,
+          "y": 252.0255555555555
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$74,773"
+            }
+          ],
+          "title": "Home Office · Furniture · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 44.01316710000003,
+          "x": 415.82000000000005,
+          "y": 252.0255555555555
+        },
+        "color": "#c01",
+        "id": 26,
+        "key": [
+          "Home Office",
+          "Furniture",
+          "South"
+        ],
+        "keyId": "[\"Home Office\",\"Furniture\",\"South\"]",
+        "pane": 26,
+        "row": 26,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 44.01316710000003,
+          "x": 415.82000000000005,
+          "y": 252.0255555555555
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$81,438"
+            }
+          ],
+          "title": "Home Office · Furniture · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 55.53448019999996,
+          "x": 523.91,
+          "y": 252.0255555555555
+        },
+        "color": "#c01",
+        "id": 27,
+        "key": [
+          "Home Office",
+          "Furniture",
+          "West"
+        ],
+        "keyId": "[\"Home Office\",\"Furniture\",\"West\"]",
+        "pane": 27,
+        "row": 27,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 55.53448019999996,
+          "x": 523.91,
+          "y": 252.0255555555555
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$102,756"
+            }
+          ],
+          "title": "Home Office · Furniture · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 14.774822099999994,
+          "x": 199.64000000000001,
+          "y": 287.24777777777774
+        },
+        "color": "#c01",
+        "id": 28,
+        "key": [
+          "Home Office",
+          "Office Supplies",
+          "Central"
+        ],
+        "keyId": "[\"Home Office\",\"Office Supplies\",\"Central\"]",
+        "pane": 28,
+        "row": 28,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 14.774822099999994,
+          "x": 199.64000000000001,
+          "y": 287.24777777777774
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$27,338"
+            }
+          ],
+          "title": "Home Office · Office Supplies · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 55.14373484999999,
+          "x": 307.73,
+          "y": 287.24777777777774
+        },
+        "color": "#c01",
+        "id": 29,
+        "key": [
+          "Home Office",
+          "Office Supplies",
+          "East"
+        ],
+        "keyId": "[\"Home Office\",\"Office Supplies\",\"East\"]",
+        "pane": 29,
+        "row": 29,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 55.14373484999999,
+          "x": 307.73,
+          "y": 287.24777777777774
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$102,033"
+            }
+          ],
+          "title": "Home Office · Office Supplies · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 14.13709110000002,
+          "x": 415.82000000000005,
+          "y": 287.24777777777774
+        },
+        "color": "#c01",
+        "id": 30,
+        "key": [
+          "Home Office",
+          "Office Supplies",
+          "South"
+        ],
+        "keyId": "[\"Home Office\",\"Office Supplies\",\"South\"]",
+        "pane": 30,
+        "row": 30,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 14.13709110000002,
+          "x": 415.82000000000005,
+          "y": 287.24777777777774
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$26,158"
+            }
+          ],
+          "title": "Home Office · Office Supplies · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 17.235490949999985,
+          "x": 523.91,
+          "y": 287.24777777777774
+        },
+        "color": "#c01",
+        "id": 31,
+        "key": [
+          "Home Office",
+          "Office Supplies",
+          "West"
+        ],
+        "keyId": "[\"Home Office\",\"Office Supplies\",\"West\"]",
+        "pane": 31,
+        "row": 31,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 17.235490949999985,
+          "x": 523.91,
+          "y": 287.24777777777774
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$31,891"
+            }
+          ],
+          "title": "Home Office · Office Supplies · West"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 28.453611599999988,
+          "x": 199.64000000000001,
+          "y": 322.46999999999997
+        },
+        "color": "#c01",
+        "id": 32,
+        "key": [
+          "Home Office",
+          "Technology",
+          "Central"
+        ],
+        "keyId": "[\"Home Office\",\"Technology\",\"Central\"]",
+        "pane": 32,
+        "row": 32,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 28.453611599999988,
+          "x": 199.64000000000001,
+          "y": 322.46999999999997
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$52,648"
+            }
+          ],
+          "title": "Home Office · Technology · Central"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 23.479850250000027,
+          "x": 307.73,
+          "y": 322.46999999999997
+        },
+        "color": "#c01",
+        "id": 33,
+        "key": [
+          "Home Office",
+          "Technology",
+          "East"
+        ],
+        "keyId": "[\"Home Office\",\"Technology\",\"East\"]",
+        "pane": 33,
+        "row": 33,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 23.479850250000027,
+          "x": 307.73,
+          "y": 322.46999999999997
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$43,445"
+            }
+          ],
+          "title": "Home Office · Technology · East"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 18.167226749999998,
+          "x": 415.82000000000005,
+          "y": 322.46999999999997
+        },
+        "color": "#c01",
+        "id": 34,
+        "key": [
+          "Home Office",
+          "Technology",
+          "South"
+        ],
+        "keyId": "[\"Home Office\",\"Technology\",\"South\"]",
+        "pane": 34,
+        "row": 34,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 18.167226749999998,
+          "x": 415.82000000000005,
+          "y": 322.46999999999997
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$33,615"
+            }
+          ],
+          "title": "Home Office · Technology · South"
+        }
+      },
+      {
+        "bounds": {
+          "height": 21.837777777777777,
+          "width": 23.17125329999999,
+          "x": 523.91,
+          "y": 322.46999999999997
+        },
+        "color": "#c01",
+        "id": 35,
+        "key": [
+          "Home Office",
+          "Technology",
+          "West"
+        ],
+        "keyId": "[\"Home Office\",\"Technology\",\"West\"]",
+        "pane": 35,
+        "row": 35,
+        "shape": {
+          "fill": "#c01",
+          "height": 21.837777777777777,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 23.17125329999999,
+          "x": 523.91,
+          "y": 322.46999999999997
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Sales",
+              "value": "$42,874"
+            }
+          ],
+          "title": "Home Office · Technology · West"
+        }
+      }
+    ],
+    "over": [
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "$0",
+        "type": "text",
+        "x": 199.64000000000001,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "$100k",
+        "type": "text",
+        "x": 253.685,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "bottom",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "text": "Sales",
+        "type": "text",
+        "x": 253.685,
+        "y": 390
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "$100k",
+        "type": "text",
+        "x": 361.77500000000003,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "bottom",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "text": "Sales",
+        "type": "text",
+        "x": 361.77500000000003,
+        "y": 390
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "$100k",
+        "type": "text",
+        "x": 469.86500000000007,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "bottom",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "text": "Sales",
+        "type": "text",
+        "x": 469.86500000000007,
+        "y": 390
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "$100k",
+        "type": "text",
+        "x": 577.9549999999999,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "$200k",
+        "type": "text",
+        "x": 622.27,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "bottom",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "text": "Sales",
+        "type": "text",
+        "x": 577.9549999999999,
+        "y": 390
+      },
+      {
+        "align": "left",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 500
+        },
+        "text": "Consumer",
+        "type": "text",
+        "x": 16,
+        "y": 51.611111111111114
+      },
+      {
+        "align": "left",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 500
+        },
+        "text": "Corporate",
+        "type": "text",
+        "x": 16,
+        "y": 157.27777777777777
+      },
+      {
+        "align": "left",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 500
+        },
+        "text": "Home Office",
+        "type": "text",
+        "x": 16,
+        "y": 262.9444444444444
+      },
+      {
+        "align": "left",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 500
+        },
+        "text": "Segment",
+        "type": "text",
+        "x": 16,
+        "y": 21
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Furniture",
+        "type": "text",
+        "x": 191.64000000000001,
+        "y": 51.611111111111114
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Office Supplies",
+        "type": "text",
+        "x": 191.64000000000001,
+        "y": 86.83333333333334
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Technology",
+        "type": "text",
+        "x": 191.64000000000001,
+        "y": 122.05555555555556
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Furniture",
+        "type": "text",
+        "x": 191.64000000000001,
+        "y": 157.27777777777777
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Office Supplies",
+        "type": "text",
+        "x": 191.64000000000001,
+        "y": 192.5
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Technology",
+        "type": "text",
+        "x": 191.64000000000001,
+        "y": 227.72222222222223
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Furniture",
+        "type": "text",
+        "x": 191.64000000000001,
+        "y": 262.9444444444444
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Office Supplies",
+        "type": "text",
+        "x": 191.64000000000001,
+        "y": 298.16666666666663
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Technology",
+        "type": "text",
+        "x": 191.64000000000001,
+        "y": 333.38888888888886
+      },
+      {
+        "align": "left",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 500
+        },
+        "text": "Category",
+        "type": "text",
+        "x": 103.11000000000001,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Central",
+        "type": "text",
+        "x": 253.685,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "East",
+        "type": "text",
+        "x": 361.77500000000003,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "South",
+        "type": "text",
+        "x": 469.86500000000007,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "West",
+        "type": "text",
+        "x": 577.9549999999999,
+        "y": 21
+      }
+    ],
+    "panes": [
+      {
+        "clip": false,
+        "index": 0,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 199.64000000000001,
+          "y": 34
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            199.64000000000001,
+            307.73
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 1,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 307.73,
+          "y": 34
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            307.73,
+            415.82000000000005
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 2,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 415.82000000000005,
+          "y": 34
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            415.82000000000005,
+            523.9100000000001
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 3,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 523.91,
+          "y": 34
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            523.91,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 4,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 199.64000000000001,
+          "y": 69.22222222222223
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            199.64000000000001,
+            307.73
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 5,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 307.73,
+          "y": 69.22222222222223
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            307.73,
+            415.82000000000005
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 6,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 415.82000000000005,
+          "y": 69.22222222222223
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            415.82000000000005,
+            523.9100000000001
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 7,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 523.91,
+          "y": 69.22222222222223
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            523.91,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 8,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 199.64000000000001,
+          "y": 104.44444444444444
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            199.64000000000001,
+            307.73
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 9,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 307.73,
+          "y": 104.44444444444444
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            307.73,
+            415.82000000000005
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 10,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 415.82000000000005,
+          "y": 104.44444444444444
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            415.82000000000005,
+            523.9100000000001
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 11,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 523.91,
+          "y": 104.44444444444444
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            523.91,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 12,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 199.64000000000001,
+          "y": 139.66666666666666
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            199.64000000000001,
+            307.73
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 13,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 307.73,
+          "y": 139.66666666666666
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            307.73,
+            415.82000000000005
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 14,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 415.82000000000005,
+          "y": 139.66666666666666
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            415.82000000000005,
+            523.9100000000001
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 15,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 523.91,
+          "y": 139.66666666666666
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            523.91,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 16,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 199.64000000000001,
+          "y": 174.88888888888889
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            199.64000000000001,
+            307.73
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 17,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 307.73,
+          "y": 174.88888888888889
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            307.73,
+            415.82000000000005
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 18,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 415.82000000000005,
+          "y": 174.88888888888889
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            415.82000000000005,
+            523.9100000000001
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 19,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 523.91,
+          "y": 174.88888888888889
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            523.91,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 20,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 199.64000000000001,
+          "y": 210.11111111111111
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            199.64000000000001,
+            307.73
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 21,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 307.73,
+          "y": 210.11111111111111
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            307.73,
+            415.82000000000005
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 22,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 415.82000000000005,
+          "y": 210.11111111111111
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            415.82000000000005,
+            523.9100000000001
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 23,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 523.91,
+          "y": 210.11111111111111
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            523.91,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 24,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 199.64000000000001,
+          "y": 245.33333333333331
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            199.64000000000001,
+            307.73
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 25,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 307.73,
+          "y": 245.33333333333331
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            307.73,
+            415.82000000000005
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 26,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 415.82000000000005,
+          "y": 245.33333333333331
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            415.82000000000005,
+            523.9100000000001
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 27,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 523.91,
+          "y": 245.33333333333331
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            523.91,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 28,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 199.64000000000001,
+          "y": 280.55555555555554
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            199.64000000000001,
+            307.73
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 29,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 307.73,
+          "y": 280.55555555555554
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            307.73,
+            415.82000000000005
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 30,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 415.82000000000005,
+          "y": 280.55555555555554
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            415.82000000000005,
+            523.9100000000001
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 31,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 523.91,
+          "y": 280.55555555555554
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            523.91,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 32,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 199.64000000000001,
+          "y": 315.77777777777777
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            199.64000000000001,
+            307.73
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 33,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 307.73,
+          "y": 315.77777777777777
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            307.73,
+            415.82000000000005
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 34,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 415.82000000000005,
+          "y": 315.77777777777777
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            415.82000000000005,
+            523.9100000000001
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 35,
+        "rect": {
+          "height": 35.22222222222222,
+          "width": 108.09,
+          "x": 523.91,
+          "y": 315.77777777777777
+        },
+        "x": {
+          "axis": "x:sales",
+          "domain": [
+            0,
+            200000
+          ],
+          "field": "sales",
+          "range": [
+            523.91,
+            632
+          ],
+          "time": false
+        }
+      }
+    ],
+    "series": [],
+    "style": {
+      "dimOpacity": 0.22,
+      "fonts": {
+        "mono": "monospace",
+        "sans": "sans-serif"
+      },
+      "hover": "#111",
+      "surface": "#fff"
+    },
+    "under": [
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 34,
+        "y2": 69.22222222222223
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 254.5,
+        "x2": 254.5,
+        "y1": 34,
+        "y2": 69.22222222222223
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 34,
+        "y2": 69.22222222222223
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 34,
+        "y2": 69.22222222222223
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 362.5,
+        "x2": 362.5,
+        "y1": 34,
+        "y2": 69.22222222222223
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 34,
+        "y2": 69.22222222222223
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 34,
+        "y2": 69.22222222222223
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 470.5,
+        "x2": 470.5,
+        "y1": 34,
+        "y2": 69.22222222222223
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 34,
+        "y2": 69.22222222222223
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 34,
+        "y2": 69.22222222222223
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 578.5,
+        "x2": 578.5,
+        "y1": 34,
+        "y2": 69.22222222222223
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 34,
+        "y2": 69.22222222222223
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 69.22222222222223,
+        "y2": 104.44444444444446
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 254.5,
+        "x2": 254.5,
+        "y1": 69.22222222222223,
+        "y2": 104.44444444444446
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 69.22222222222223,
+        "y2": 104.44444444444446
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 69.22222222222223,
+        "y2": 104.44444444444446
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 362.5,
+        "x2": 362.5,
+        "y1": 69.22222222222223,
+        "y2": 104.44444444444446
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 69.22222222222223,
+        "y2": 104.44444444444446
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 69.22222222222223,
+        "y2": 104.44444444444446
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 470.5,
+        "x2": 470.5,
+        "y1": 69.22222222222223,
+        "y2": 104.44444444444446
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 69.22222222222223,
+        "y2": 104.44444444444446
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 69.22222222222223,
+        "y2": 104.44444444444446
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 578.5,
+        "x2": 578.5,
+        "y1": 69.22222222222223,
+        "y2": 104.44444444444446
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 69.22222222222223,
+        "y2": 104.44444444444446
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 104.44444444444444,
+        "y2": 139.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 254.5,
+        "x2": 254.5,
+        "y1": 104.44444444444444,
+        "y2": 139.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 104.44444444444444,
+        "y2": 139.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 104.44444444444444,
+        "y2": 139.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 362.5,
+        "x2": 362.5,
+        "y1": 104.44444444444444,
+        "y2": 139.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 104.44444444444444,
+        "y2": 139.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 104.44444444444444,
+        "y2": 139.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 470.5,
+        "x2": 470.5,
+        "y1": 104.44444444444444,
+        "y2": 139.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 104.44444444444444,
+        "y2": 139.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 104.44444444444444,
+        "y2": 139.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 578.5,
+        "x2": 578.5,
+        "y1": 104.44444444444444,
+        "y2": 139.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 104.44444444444444,
+        "y2": 139.66666666666666
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 139.66666666666666,
+        "y2": 174.88888888888889
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 254.5,
+        "x2": 254.5,
+        "y1": 139.66666666666666,
+        "y2": 174.88888888888889
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 139.66666666666666,
+        "y2": 174.88888888888889
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 139.66666666666666,
+        "y2": 174.88888888888889
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 362.5,
+        "x2": 362.5,
+        "y1": 139.66666666666666,
+        "y2": 174.88888888888889
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 139.66666666666666,
+        "y2": 174.88888888888889
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 139.66666666666666,
+        "y2": 174.88888888888889
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 470.5,
+        "x2": 470.5,
+        "y1": 139.66666666666666,
+        "y2": 174.88888888888889
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 139.66666666666666,
+        "y2": 174.88888888888889
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 139.66666666666666,
+        "y2": 174.88888888888889
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 578.5,
+        "x2": 578.5,
+        "y1": 139.66666666666666,
+        "y2": 174.88888888888889
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 139.66666666666666,
+        "y2": 174.88888888888889
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 174.88888888888889,
+        "y2": 210.11111111111111
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 254.5,
+        "x2": 254.5,
+        "y1": 174.88888888888889,
+        "y2": 210.11111111111111
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 174.88888888888889,
+        "y2": 210.11111111111111
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 174.88888888888889,
+        "y2": 210.11111111111111
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 362.5,
+        "x2": 362.5,
+        "y1": 174.88888888888889,
+        "y2": 210.11111111111111
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 174.88888888888889,
+        "y2": 210.11111111111111
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 174.88888888888889,
+        "y2": 210.11111111111111
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 470.5,
+        "x2": 470.5,
+        "y1": 174.88888888888889,
+        "y2": 210.11111111111111
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 174.88888888888889,
+        "y2": 210.11111111111111
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 174.88888888888889,
+        "y2": 210.11111111111111
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 578.5,
+        "x2": 578.5,
+        "y1": 174.88888888888889,
+        "y2": 210.11111111111111
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 174.88888888888889,
+        "y2": 210.11111111111111
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 210.11111111111111,
+        "y2": 245.33333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 254.5,
+        "x2": 254.5,
+        "y1": 210.11111111111111,
+        "y2": 245.33333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 210.11111111111111,
+        "y2": 245.33333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 210.11111111111111,
+        "y2": 245.33333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 362.5,
+        "x2": 362.5,
+        "y1": 210.11111111111111,
+        "y2": 245.33333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 210.11111111111111,
+        "y2": 245.33333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 210.11111111111111,
+        "y2": 245.33333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 470.5,
+        "x2": 470.5,
+        "y1": 210.11111111111111,
+        "y2": 245.33333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 210.11111111111111,
+        "y2": 245.33333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 210.11111111111111,
+        "y2": 245.33333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 578.5,
+        "x2": 578.5,
+        "y1": 210.11111111111111,
+        "y2": 245.33333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 210.11111111111111,
+        "y2": 245.33333333333334
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 245.33333333333331,
+        "y2": 280.55555555555554
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 254.5,
+        "x2": 254.5,
+        "y1": 245.33333333333331,
+        "y2": 280.55555555555554
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 245.33333333333331,
+        "y2": 280.55555555555554
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 245.33333333333331,
+        "y2": 280.55555555555554
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 362.5,
+        "x2": 362.5,
+        "y1": 245.33333333333331,
+        "y2": 280.55555555555554
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 245.33333333333331,
+        "y2": 280.55555555555554
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 245.33333333333331,
+        "y2": 280.55555555555554
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 470.5,
+        "x2": 470.5,
+        "y1": 245.33333333333331,
+        "y2": 280.55555555555554
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 245.33333333333331,
+        "y2": 280.55555555555554
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 245.33333333333331,
+        "y2": 280.55555555555554
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 578.5,
+        "x2": 578.5,
+        "y1": 245.33333333333331,
+        "y2": 280.55555555555554
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 245.33333333333331,
+        "y2": 280.55555555555554
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 280.55555555555554,
+        "y2": 315.77777777777777
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 254.5,
+        "x2": 254.5,
+        "y1": 280.55555555555554,
+        "y2": 315.77777777777777
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 280.55555555555554,
+        "y2": 315.77777777777777
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 280.55555555555554,
+        "y2": 315.77777777777777
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 362.5,
+        "x2": 362.5,
+        "y1": 280.55555555555554,
+        "y2": 315.77777777777777
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 280.55555555555554,
+        "y2": 315.77777777777777
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 280.55555555555554,
+        "y2": 315.77777777777777
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 470.5,
+        "x2": 470.5,
+        "y1": 280.55555555555554,
+        "y2": 315.77777777777777
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 280.55555555555554,
+        "y2": 315.77777777777777
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 280.55555555555554,
+        "y2": 315.77777777777777
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 578.5,
+        "x2": 578.5,
+        "y1": 280.55555555555554,
+        "y2": 315.77777777777777
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 280.55555555555554,
+        "y2": 315.77777777777777
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 315.77777777777777,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 254.5,
+        "x2": 254.5,
+        "y1": 315.77777777777777,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 315.77777777777777,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 315.77777777777777,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 362.5,
+        "x2": 362.5,
+        "y1": 315.77777777777777,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 315.77777777777777,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 315.77777777777777,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 470.5,
+        "x2": 470.5,
+        "y1": 315.77777777777777,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 315.77777777777777,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 315.77777777777777,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 578.5,
+        "x2": 578.5,
+        "y1": 315.77777777777777,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 315.77777777777777,
+        "y2": 351
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 8,
+        "x2": 632,
+        "y1": 140.5,
+        "y2": 140.5
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 8,
+        "x2": 632,
+        "y1": 245.5,
+        "y2": 245.5
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 8,
+        "y2": 388
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 8,
+        "y2": 388
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 8,
+        "y2": 388
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 199.64000000000001,
+        "x2": 632,
+        "y1": 34.5,
+        "y2": 34.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 34,
+        "y2": 69.22222222222223
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 34,
+        "y2": 69.22222222222223
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 34,
+        "y2": 69.22222222222223
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 34,
+        "y2": 69.22222222222223
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 69.22222222222223,
+        "y2": 104.44444444444446
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 69.22222222222223,
+        "y2": 104.44444444444446
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 69.22222222222223,
+        "y2": 104.44444444444446
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 69.22222222222223,
+        "y2": 104.44444444444446
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 104.44444444444444,
+        "y2": 139.66666666666666
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 104.44444444444444,
+        "y2": 139.66666666666666
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 104.44444444444444,
+        "y2": 139.66666666666666
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 104.44444444444444,
+        "y2": 139.66666666666666
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 139.66666666666666,
+        "y2": 174.88888888888889
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 139.66666666666666,
+        "y2": 174.88888888888889
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 139.66666666666666,
+        "y2": 174.88888888888889
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 139.66666666666666,
+        "y2": 174.88888888888889
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 174.88888888888889,
+        "y2": 210.11111111111111
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 174.88888888888889,
+        "y2": 210.11111111111111
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 174.88888888888889,
+        "y2": 210.11111111111111
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 174.88888888888889,
+        "y2": 210.11111111111111
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 210.11111111111111,
+        "y2": 245.33333333333334
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 210.11111111111111,
+        "y2": 245.33333333333334
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 210.11111111111111,
+        "y2": 245.33333333333334
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 210.11111111111111,
+        "y2": 245.33333333333334
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 245.33333333333331,
+        "y2": 280.55555555555554
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 245.33333333333331,
+        "y2": 280.55555555555554
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 245.33333333333331,
+        "y2": 280.55555555555554
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 245.33333333333331,
+        "y2": 280.55555555555554
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 280.55555555555554,
+        "y2": 315.77777777777777
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 280.55555555555554,
+        "y2": 315.77777777777777
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 280.55555555555554,
+        "y2": 315.77777777777777
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 280.55555555555554,
+        "y2": 315.77777777777777
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 200.5,
+        "x2": 200.5,
+        "y1": 315.77777777777777,
+        "y2": 351
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 308.5,
+        "x2": 308.5,
+        "y1": 315.77777777777777,
+        "y2": 351
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 416.5,
+        "x2": 416.5,
+        "y1": 315.77777777777777,
+        "y2": 351
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 524.5,
+        "x2": 524.5,
+        "y1": 315.77777777777777,
+        "y2": 351
+      }
+    ],
+    "width": 640
+  },
+  "size": {
+    "height": 400,
+    "width": 640
+  },
+  "theme": "src/render/testing.ts testTheme"
+}

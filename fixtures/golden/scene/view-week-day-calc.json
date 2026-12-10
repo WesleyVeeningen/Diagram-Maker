@@ -1,0 +1,1687 @@
+{
+  "assemble": "golden/assemble/view-week-day-calc.json",
+  "input": {
+    "encoding": {
+      "detail": [],
+      "fields": {
+        "d0": {
+          "label": "Week Day"
+        },
+        "m0": {
+          "label": "SUM(Sales)"
+        }
+      },
+      "label": [],
+      "markType": "bar",
+      "stack": true,
+      "tooltip": []
+    },
+    "layout": {
+      "axes": [
+        {
+          "domain": [
+            0,
+            4069
+          ],
+          "field": "m0",
+          "id": "x:p2",
+          "orientation": "x",
+          "sharedBy": "column"
+        }
+      ],
+      "colHeaders": [],
+      "panes": [
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 0
+          },
+          "row": 0,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 1
+          },
+          "row": 1,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 2
+          },
+          "row": 2,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 3
+          },
+          "row": 3,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 4
+          },
+          "row": 4,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 5
+          },
+          "row": 5,
+          "xAxis": "x:p2"
+        },
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 6
+          },
+          "row": 6,
+          "xAxis": "x:p2"
+        }
+      ],
+      "rowHeaders": [
+        {
+          "children": [],
+          "field": "d0",
+          "value": 1
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": 2
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": 3
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": 4
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": 5
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": 6
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": 7
+        }
+      ]
+    },
+    "rows": [
+      {
+        "d0": 1,
+        "m0": 145
+      },
+      {
+        "d0": 2,
+        "m0": 412.7
+      },
+      {
+        "d0": 3,
+        "m0": 2331.5
+      },
+      {
+        "d0": 4,
+        "m0": 2048.5
+      },
+      {
+        "d0": 5,
+        "m0": 3708.05
+      },
+      {
+        "d0": 6,
+        "m0": 3283.0000000000005
+      },
+      {
+        "d0": 7,
+        "m0": 4069
+      }
+    ]
+  },
+  "scene": {
+    "axes": [
+      {
+        "id": "x:p2",
+        "rect": {
+          "height": 41,
+          "width": 592,
+          "x": 40,
+          "y": 351
+        }
+      }
+    ],
+    "background": "#fff",
+    "headers": [
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            1
+          ]
+        },
+        "rect": {
+          "height": 49,
+          "width": 32,
+          "x": 8,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            2
+          ]
+        },
+        "rect": {
+          "height": 49,
+          "width": 32,
+          "x": 8,
+          "y": 57
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            3
+          ]
+        },
+        "rect": {
+          "height": 49,
+          "width": 32,
+          "x": 8,
+          "y": 106
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            4
+          ]
+        },
+        "rect": {
+          "height": 49,
+          "width": 32,
+          "x": 8,
+          "y": 155
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            5
+          ]
+        },
+        "rect": {
+          "height": 49,
+          "width": 32,
+          "x": 8,
+          "y": 204
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            6
+          ]
+        },
+        "rect": {
+          "height": 49,
+          "width": 32,
+          "x": 8,
+          "y": 253
+        }
+      },
+      {
+        "key": {
+          "axis": "row",
+          "path": [
+            7
+          ]
+        },
+        "rect": {
+          "height": 49,
+          "width": 32,
+          "x": 8,
+          "y": 302
+        }
+      }
+    ],
+    "height": 400,
+    "legends": [],
+    "markType": "bar",
+    "marks": [
+      {
+        "bounds": {
+          "height": 24,
+          "width": 19.075555555555553,
+          "x": 40,
+          "y": 20.5
+        },
+        "color": "#c01",
+        "id": 0,
+        "key": [
+          1
+        ],
+        "keyId": "[1]",
+        "pane": 0,
+        "row": 0,
+        "shape": {
+          "fill": "#c01",
+          "height": 24,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 19.075555555555553,
+          "x": 40,
+          "y": 20.5
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "145"
+            }
+          ],
+          "title": "1"
+        }
+      },
+      {
+        "bounds": {
+          "height": 24,
+          "width": 54.292977777777764,
+          "x": 40,
+          "y": 69.5
+        },
+        "color": "#c01",
+        "id": 1,
+        "key": [
+          2
+        ],
+        "keyId": "[2]",
+        "pane": 1,
+        "row": 1,
+        "shape": {
+          "fill": "#c01",
+          "height": 24,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 54.292977777777764,
+          "x": 40,
+          "y": 69.5
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "412.7"
+            }
+          ],
+          "title": "2"
+        }
+      },
+      {
+        "bounds": {
+          "height": 24,
+          "width": 306.72177777777773,
+          "x": 40,
+          "y": 118.5
+        },
+        "color": "#c01",
+        "id": 2,
+        "key": [
+          3
+        ],
+        "keyId": "[3]",
+        "pane": 2,
+        "row": 2,
+        "shape": {
+          "fill": "#c01",
+          "height": 24,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 306.72177777777773,
+          "x": 40,
+          "y": 118.5
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "2,331.5"
+            }
+          ],
+          "title": "3"
+        }
+      },
+      {
+        "bounds": {
+          "height": 24,
+          "width": 269.4915555555555,
+          "x": 40,
+          "y": 167.5
+        },
+        "color": "#c01",
+        "id": 3,
+        "key": [
+          4
+        ],
+        "keyId": "[4]",
+        "pane": 3,
+        "row": 3,
+        "shape": {
+          "fill": "#c01",
+          "height": 24,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 269.4915555555555,
+          "x": 40,
+          "y": 167.5
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "2,048.5"
+            }
+          ],
+          "title": "4"
+        }
+      },
+      {
+        "bounds": {
+          "height": 24,
+          "width": 487.8145777777778,
+          "x": 40,
+          "y": 216.5
+        },
+        "color": "#c01",
+        "id": 4,
+        "key": [
+          5
+        ],
+        "keyId": "[5]",
+        "pane": 4,
+        "row": 4,
+        "shape": {
+          "fill": "#c01",
+          "height": 24,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 487.8145777777778,
+          "x": 40,
+          "y": 216.5
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "3,708.05"
+            }
+          ],
+          "title": "5"
+        }
+      },
+      {
+        "bounds": {
+          "height": 24,
+          "width": 431.89688888888895,
+          "x": 40,
+          "y": 265.5
+        },
+        "color": "#c01",
+        "id": 5,
+        "key": [
+          6
+        ],
+        "keyId": "[6]",
+        "pane": 5,
+        "row": 5,
+        "shape": {
+          "fill": "#c01",
+          "height": 24,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 431.89688888888895,
+          "x": 40,
+          "y": 265.5
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "3,283"
+            }
+          ],
+          "title": "6"
+        }
+      },
+      {
+        "bounds": {
+          "height": 24,
+          "width": 535.2995555555556,
+          "x": 40,
+          "y": 314.5
+        },
+        "color": "#c01",
+        "id": 6,
+        "key": [
+          7
+        ],
+        "keyId": "[7]",
+        "pane": 6,
+        "row": 6,
+        "shape": {
+          "fill": "#c01",
+          "height": 24,
+          "radii": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "type": "rect",
+          "width": 535.2995555555556,
+          "x": 40,
+          "y": 314.5
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "4,069"
+            }
+          ],
+          "title": "7"
+        }
+      }
+    ],
+    "over": [
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "0",
+        "type": "text",
+        "x": 40,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "500",
+        "type": "text",
+        "x": 105.77777777777777,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "1,000",
+        "type": "text",
+        "x": 171.55555555555554,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "1,500",
+        "type": "text",
+        "x": 237.33333333333331,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "2,000",
+        "type": "text",
+        "x": 303.1111111111111,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "2,500",
+        "type": "text",
+        "x": 368.8888888888889,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "3,000",
+        "type": "text",
+        "x": 434.66666666666663,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "3,500",
+        "type": "text",
+        "x": 500.44444444444446,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "4,000",
+        "type": "text",
+        "x": 566.2222222222222,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "4,500",
+        "type": "text",
+        "x": 623.15,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "bottom",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "text": "SUM(Sales)",
+        "type": "text",
+        "x": 336,
+        "y": 390
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "1",
+        "type": "text",
+        "x": 32,
+        "y": 32.5
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "2",
+        "type": "text",
+        "x": 32,
+        "y": 81.5
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "3",
+        "type": "text",
+        "x": 32,
+        "y": 130.5
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "4",
+        "type": "text",
+        "x": 32,
+        "y": 179.5
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "5",
+        "type": "text",
+        "x": 32,
+        "y": 228.5
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "6",
+        "type": "text",
+        "x": 32,
+        "y": 277.5
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "7",
+        "type": "text",
+        "x": 32,
+        "y": 326.5
+      }
+    ],
+    "panes": [
+      {
+        "clip": false,
+        "index": 0,
+        "rect": {
+          "height": 49,
+          "width": 592,
+          "x": 40,
+          "y": 8
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            4500
+          ],
+          "field": "m0",
+          "range": [
+            40,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 1,
+        "rect": {
+          "height": 49,
+          "width": 592,
+          "x": 40,
+          "y": 57
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            4500
+          ],
+          "field": "m0",
+          "range": [
+            40,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 2,
+        "rect": {
+          "height": 49,
+          "width": 592,
+          "x": 40,
+          "y": 106
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            4500
+          ],
+          "field": "m0",
+          "range": [
+            40,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 3,
+        "rect": {
+          "height": 49,
+          "width": 592,
+          "x": 40,
+          "y": 155
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            4500
+          ],
+          "field": "m0",
+          "range": [
+            40,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 4,
+        "rect": {
+          "height": 49,
+          "width": 592,
+          "x": 40,
+          "y": 204
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            4500
+          ],
+          "field": "m0",
+          "range": [
+            40,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 5,
+        "rect": {
+          "height": 49,
+          "width": 592,
+          "x": 40,
+          "y": 253
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            4500
+          ],
+          "field": "m0",
+          "range": [
+            40,
+            632
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 6,
+        "rect": {
+          "height": 49,
+          "width": 592,
+          "x": 40,
+          "y": 302
+        },
+        "x": {
+          "axis": "x:p2",
+          "domain": [
+            0,
+            4500
+          ],
+          "field": "m0",
+          "range": [
+            40,
+            632
+          ],
+          "time": false
+        }
+      }
+    ],
+    "series": [],
+    "style": {
+      "dimOpacity": 0.22,
+      "fonts": {
+        "mono": "monospace",
+        "sans": "sans-serif"
+      },
+      "hover": "#111",
+      "surface": "#fff"
+    },
+    "under": [
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 40.5,
+        "x2": 40.5,
+        "y1": 8,
+        "y2": 57
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 106.5,
+        "x2": 106.5,
+        "y1": 8,
+        "y2": 57
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 172.5,
+        "x2": 172.5,
+        "y1": 8,
+        "y2": 57
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 237.5,
+        "x2": 237.5,
+        "y1": 8,
+        "y2": 57
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 303.5,
+        "x2": 303.5,
+        "y1": 8,
+        "y2": 57
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 369.5,
+        "x2": 369.5,
+        "y1": 8,
+        "y2": 57
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 435.5,
+        "x2": 435.5,
+        "y1": 8,
+        "y2": 57
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 500.5,
+        "x2": 500.5,
+        "y1": 8,
+        "y2": 57
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 566.5,
+        "x2": 566.5,
+        "y1": 8,
+        "y2": 57
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 8,
+        "y2": 57
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 40.5,
+        "x2": 40.5,
+        "y1": 57,
+        "y2": 106
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 106.5,
+        "x2": 106.5,
+        "y1": 57,
+        "y2": 106
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 172.5,
+        "x2": 172.5,
+        "y1": 57,
+        "y2": 106
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 237.5,
+        "x2": 237.5,
+        "y1": 57,
+        "y2": 106
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 303.5,
+        "x2": 303.5,
+        "y1": 57,
+        "y2": 106
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 369.5,
+        "x2": 369.5,
+        "y1": 57,
+        "y2": 106
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 435.5,
+        "x2": 435.5,
+        "y1": 57,
+        "y2": 106
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 500.5,
+        "x2": 500.5,
+        "y1": 57,
+        "y2": 106
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 566.5,
+        "x2": 566.5,
+        "y1": 57,
+        "y2": 106
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 57,
+        "y2": 106
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 40.5,
+        "x2": 40.5,
+        "y1": 106,
+        "y2": 155
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 106.5,
+        "x2": 106.5,
+        "y1": 106,
+        "y2": 155
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 172.5,
+        "x2": 172.5,
+        "y1": 106,
+        "y2": 155
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 237.5,
+        "x2": 237.5,
+        "y1": 106,
+        "y2": 155
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 303.5,
+        "x2": 303.5,
+        "y1": 106,
+        "y2": 155
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 369.5,
+        "x2": 369.5,
+        "y1": 106,
+        "y2": 155
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 435.5,
+        "x2": 435.5,
+        "y1": 106,
+        "y2": 155
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 500.5,
+        "x2": 500.5,
+        "y1": 106,
+        "y2": 155
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 566.5,
+        "x2": 566.5,
+        "y1": 106,
+        "y2": 155
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 106,
+        "y2": 155
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 40.5,
+        "x2": 40.5,
+        "y1": 155,
+        "y2": 204
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 106.5,
+        "x2": 106.5,
+        "y1": 155,
+        "y2": 204
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 172.5,
+        "x2": 172.5,
+        "y1": 155,
+        "y2": 204
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 237.5,
+        "x2": 237.5,
+        "y1": 155,
+        "y2": 204
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 303.5,
+        "x2": 303.5,
+        "y1": 155,
+        "y2": 204
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 369.5,
+        "x2": 369.5,
+        "y1": 155,
+        "y2": 204
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 435.5,
+        "x2": 435.5,
+        "y1": 155,
+        "y2": 204
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 500.5,
+        "x2": 500.5,
+        "y1": 155,
+        "y2": 204
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 566.5,
+        "x2": 566.5,
+        "y1": 155,
+        "y2": 204
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 155,
+        "y2": 204
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 40.5,
+        "x2": 40.5,
+        "y1": 204,
+        "y2": 253
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 106.5,
+        "x2": 106.5,
+        "y1": 204,
+        "y2": 253
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 172.5,
+        "x2": 172.5,
+        "y1": 204,
+        "y2": 253
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 237.5,
+        "x2": 237.5,
+        "y1": 204,
+        "y2": 253
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 303.5,
+        "x2": 303.5,
+        "y1": 204,
+        "y2": 253
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 369.5,
+        "x2": 369.5,
+        "y1": 204,
+        "y2": 253
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 435.5,
+        "x2": 435.5,
+        "y1": 204,
+        "y2": 253
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 500.5,
+        "x2": 500.5,
+        "y1": 204,
+        "y2": 253
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 566.5,
+        "x2": 566.5,
+        "y1": 204,
+        "y2": 253
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 204,
+        "y2": 253
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 40.5,
+        "x2": 40.5,
+        "y1": 253,
+        "y2": 302
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 106.5,
+        "x2": 106.5,
+        "y1": 253,
+        "y2": 302
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 172.5,
+        "x2": 172.5,
+        "y1": 253,
+        "y2": 302
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 237.5,
+        "x2": 237.5,
+        "y1": 253,
+        "y2": 302
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 303.5,
+        "x2": 303.5,
+        "y1": 253,
+        "y2": 302
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 369.5,
+        "x2": 369.5,
+        "y1": 253,
+        "y2": 302
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 435.5,
+        "x2": 435.5,
+        "y1": 253,
+        "y2": 302
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 500.5,
+        "x2": 500.5,
+        "y1": 253,
+        "y2": 302
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 566.5,
+        "x2": 566.5,
+        "y1": 253,
+        "y2": 302
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 253,
+        "y2": 302
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 40.5,
+        "x2": 40.5,
+        "y1": 302,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 106.5,
+        "x2": 106.5,
+        "y1": 302,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 172.5,
+        "x2": 172.5,
+        "y1": 302,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 237.5,
+        "x2": 237.5,
+        "y1": 302,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 303.5,
+        "x2": 303.5,
+        "y1": 302,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 369.5,
+        "x2": 369.5,
+        "y1": 302,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 435.5,
+        "x2": 435.5,
+        "y1": 302,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 500.5,
+        "x2": 500.5,
+        "y1": 302,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 566.5,
+        "x2": 566.5,
+        "y1": 302,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 632.5,
+        "x2": 632.5,
+        "y1": 302,
+        "y2": 351
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 40.5,
+        "x2": 40.5,
+        "y1": 8,
+        "y2": 57
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 40.5,
+        "x2": 40.5,
+        "y1": 57,
+        "y2": 106
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 40.5,
+        "x2": 40.5,
+        "y1": 106,
+        "y2": 155
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 40.5,
+        "x2": 40.5,
+        "y1": 155,
+        "y2": 204
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 40.5,
+        "x2": 40.5,
+        "y1": 204,
+        "y2": 253
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 40.5,
+        "x2": 40.5,
+        "y1": 253,
+        "y2": 302
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 40.5,
+        "x2": 40.5,
+        "y1": 302,
+        "y2": 351
+      }
+    ],
+    "width": 640
+  },
+  "size": {
+    "height": 400,
+    "width": 640
+  },
+  "theme": "src/render/testing.ts testTheme"
+}

@@ -1,0 +1,173 @@
+{
+  "compile": "golden/compile/view-sorted-by-field.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          6440.349999999999
+        ],
+        "id": "x:p2",
+        "orientation": "x",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [],
+    "cols": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "marks": [
+      {
+        "d0": "West",
+        "m0": 6440.349999999999,
+        "s0": 771.3199999999998
+      },
+      {
+        "d0": "North",
+        "m0": 2832.8,
+        "s0": 457.44
+      },
+      {
+        "d0": "East",
+        "m0": 4073.0000000000005,
+        "s0": 344.51000000000005
+      },
+      {
+        "d0": "South",
+        "m0": 2651.6,
+        "s0": 67.21
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          1
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          2
+        ],
+        "row": 2,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          3
+        ],
+        "row": 3,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      }
+    ],
+    "rowHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": "West"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": "North"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 2,
+        "value": "East"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 3,
+        "value": "South"
+      }
+    ],
+    "rows": [
+      {
+        "tuple": [
+          "West"
+        ]
+      },
+      {
+        "tuple": [
+          "North"
+        ]
+      },
+      {
+        "tuple": [
+          "East"
+        ]
+      },
+      {
+        "tuple": [
+          "South"
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "West",
+      "m0": 6440.349999999999,
+      "s0": 771.3199999999998
+    },
+    {
+      "d0": "North",
+      "m0": 2832.8,
+      "s0": 457.44
+    },
+    {
+      "d0": "East",
+      "m0": 4073.0000000000005,
+      "s0": 344.51000000000005
+    },
+    {
+      "d0": "South",
+      "m0": 2651.6,
+      "s0": 67.21
+    }
+  ]
+}

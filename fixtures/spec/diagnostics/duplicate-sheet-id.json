@@ -1,0 +1,12 @@
+{
+  "diagnostics": [
+    {
+      "message": "Duplicate sheet, dashboard or story id \"sheet1\"",
+      "path": [
+        "sheets"
+      ],
+      "severity": "error"
+    }
+  ],
+  "why": "Two sheets with one id"
+}

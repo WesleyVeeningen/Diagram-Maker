@@ -1,0 +1,6 @@
+{
+  "reason": "A dashboard layout node without a type",
+  "webMessages": [
+    "The workbook doesn't match the spec: dashboards.0.root.type: Invalid discriminator value. Expected 'container' | 'item'"
+  ]
+}

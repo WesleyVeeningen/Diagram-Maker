@@ -1,0 +1,1060 @@
+{
+  "compile": "golden/compile/example-ex7-sheet1.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          1842.2
+        ],
+        "id": "x:p2",
+        "orientation": "x",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": "East"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": "North"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 2,
+        "value": "South"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 3,
+        "value": "West"
+      }
+    ],
+    "cols": [
+      {
+        "slot": 0,
+        "tuple": [
+          "East"
+        ]
+      },
+      {
+        "slot": 0,
+        "tuple": [
+          "North"
+        ]
+      },
+      {
+        "slot": 0,
+        "tuple": [
+          "South"
+        ]
+      },
+      {
+        "slot": 0,
+        "tuple": [
+          "West"
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "d0": "East",
+        "d1": "Consumer",
+        "d2": "Furniture",
+        "m0": 358
+      },
+      {
+        "d0": "North",
+        "d1": "Consumer",
+        "d2": "Furniture",
+        "m0": 441.5
+      },
+      {
+        "d0": "South",
+        "d1": "Consumer",
+        "d2": "Furniture",
+        "m0": 238.8
+      },
+      {
+        "d0": "West",
+        "d1": "Consumer",
+        "d2": "Furniture",
+        "m0": 433.2
+      },
+      {
+        "d0": "East",
+        "d1": "Consumer",
+        "d2": "Office Supplies",
+        "m0": 19.5
+      },
+      {
+        "d0": "North",
+        "d1": "Consumer",
+        "d2": "Office Supplies",
+        "m0": 60.3
+      },
+      {
+        "d0": "South",
+        "d1": "Consumer",
+        "d2": "Office Supplies",
+        "m0": 35.2
+      },
+      {
+        "d0": "West",
+        "d1": "Consumer",
+        "d2": "Office Supplies",
+        "m0": 14.7
+      },
+      {
+        "d0": "East",
+        "d1": "Consumer",
+        "d2": "Technology",
+        "m0": 13.3
+      },
+      {
+        "d0": "North",
+        "d1": "Consumer",
+        "d2": "Technology",
+        "m0": 1309
+      },
+      {
+        "d0": "West",
+        "d1": "Consumer",
+        "d2": "Technology",
+        "m0": 1798
+      },
+      {
+        "d0": "East",
+        "d1": "Corporate",
+        "d2": "Furniture",
+        "m0": 525
+      },
+      {
+        "d0": "South",
+        "d1": "Corporate",
+        "d2": "Furniture",
+        "m0": 512
+      },
+      {
+        "d0": "West",
+        "d1": "Corporate",
+        "d2": "Furniture",
+        "m0": 1034
+      },
+      {
+        "d0": "East",
+        "d1": "Corporate",
+        "d2": "Office Supplies",
+        "m0": 112
+      },
+      {
+        "d0": "North",
+        "d1": "Corporate",
+        "d2": "Office Supplies",
+        "m0": 123
+      },
+      {
+        "d0": "South",
+        "d1": "Corporate",
+        "d2": "Office Supplies",
+        "m0": 98
+      },
+      {
+        "d0": "West",
+        "d1": "Corporate",
+        "d2": "Office Supplies",
+        "m0": 269.5
+      },
+      {
+        "d0": "East",
+        "d1": "Corporate",
+        "d2": "Technology",
+        "m0": 1164.9
+      },
+      {
+        "d0": "North",
+        "d1": "Corporate",
+        "d2": "Technology",
+        "m0": 899
+      },
+      {
+        "d0": "South",
+        "d1": "Corporate",
+        "d2": "Technology",
+        "m0": 506
+      },
+      {
+        "d0": "West",
+        "d1": "Corporate",
+        "d2": "Technology",
+        "m0": 1842.2
+      },
+      {
+        "d0": "East",
+        "d1": "Home Office",
+        "d2": "Furniture",
+        "m0": 72.5
+      },
+      {
+        "d0": "South",
+        "d1": "Home Office",
+        "d2": "Furniture",
+        "m0": 179
+      },
+      {
+        "d0": "West",
+        "d1": "Home Office",
+        "d2": "Furniture",
+        "m0": 68
+      },
+      {
+        "d0": "East",
+        "d1": "Home Office",
+        "d2": "Office Supplies",
+        "m0": 9.8
+      },
+      {
+        "d0": "South",
+        "d1": "Home Office",
+        "d2": "Office Supplies",
+        "m0": 56
+      },
+      {
+        "d0": "West",
+        "d1": "Home Office",
+        "d2": "Office Supplies",
+        "m0": 56
+      },
+      {
+        "d0": "East",
+        "d1": "Home Office",
+        "d2": "Technology",
+        "m0": 1798
+      },
+      {
+        "d0": "South",
+        "d1": "Home Office",
+        "d2": "Technology",
+        "m0": 1026.6
+      },
+      {
+        "d0": "West",
+        "d1": "Home Office",
+        "d2": "Technology",
+        "m0": 913.05
+      },
+      {
+        "d0": "West",
+        "d1": null,
+        "d2": "Office Supplies",
+        "m0": 11.7
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 1,
+        "marks": [
+          1
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 2,
+        "marks": [
+          2
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 3,
+        "marks": [
+          3
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          4
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 1,
+        "marks": [
+          5
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 2,
+        "marks": [
+          6
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 3,
+        "marks": [
+          7
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          8
+        ],
+        "row": 2,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 1,
+        "marks": [
+          9
+        ],
+        "row": 2,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 2,
+        "marks": [],
+        "row": 2,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 3,
+        "marks": [
+          10
+        ],
+        "row": 2,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          11
+        ],
+        "row": 3,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 1,
+        "marks": [],
+        "row": 3,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 2,
+        "marks": [
+          12
+        ],
+        "row": 3,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 3,
+        "marks": [
+          13
+        ],
+        "row": 3,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          14
+        ],
+        "row": 4,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 1,
+        "marks": [
+          15
+        ],
+        "row": 4,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 2,
+        "marks": [
+          16
+        ],
+        "row": 4,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 3,
+        "marks": [
+          17
+        ],
+        "row": 4,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          18
+        ],
+        "row": 5,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 1,
+        "marks": [
+          19
+        ],
+        "row": 5,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 2,
+        "marks": [
+          20
+        ],
+        "row": 5,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 3,
+        "marks": [
+          21
+        ],
+        "row": 5,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          22
+        ],
+        "row": 6,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 1,
+        "marks": [],
+        "row": 6,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 2,
+        "marks": [
+          23
+        ],
+        "row": 6,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 3,
+        "marks": [
+          24
+        ],
+        "row": 6,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          25
+        ],
+        "row": 7,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 1,
+        "marks": [],
+        "row": 7,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 2,
+        "marks": [
+          26
+        ],
+        "row": 7,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 3,
+        "marks": [
+          27
+        ],
+        "row": 7,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          28
+        ],
+        "row": 8,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 1,
+        "marks": [],
+        "row": 8,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 2,
+        "marks": [
+          29
+        ],
+        "row": 8,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 3,
+        "marks": [
+          30
+        ],
+        "row": 8,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [],
+        "row": 9,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 1,
+        "marks": [],
+        "row": 9,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 2,
+        "marks": [],
+        "row": 9,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 3,
+        "marks": [
+          31
+        ],
+        "row": 9,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      }
+    ],
+    "rowHeaders": [
+      {
+        "children": [
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 0,
+            "value": "Furniture"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 1,
+            "value": "Office Supplies"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 2,
+            "value": "Technology"
+          }
+        ],
+        "level": 0,
+        "span": 3,
+        "start": 0,
+        "value": "Consumer"
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 3,
+            "value": "Furniture"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 4,
+            "value": "Office Supplies"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 5,
+            "value": "Technology"
+          }
+        ],
+        "level": 0,
+        "span": 3,
+        "start": 3,
+        "value": "Corporate"
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 6,
+            "value": "Furniture"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 7,
+            "value": "Office Supplies"
+          },
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 8,
+            "value": "Technology"
+          }
+        ],
+        "level": 0,
+        "span": 3,
+        "start": 6,
+        "value": "Home Office"
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "level": 1,
+            "span": 1,
+            "start": 9,
+            "value": "Office Supplies"
+          }
+        ],
+        "level": 0,
+        "span": 1,
+        "start": 9,
+        "value": null
+      }
+    ],
+    "rows": [
+      {
+        "tuple": [
+          "Consumer",
+          "Furniture"
+        ]
+      },
+      {
+        "tuple": [
+          "Consumer",
+          "Office Supplies"
+        ]
+      },
+      {
+        "tuple": [
+          "Consumer",
+          "Technology"
+        ]
+      },
+      {
+        "tuple": [
+          "Corporate",
+          "Furniture"
+        ]
+      },
+      {
+        "tuple": [
+          "Corporate",
+          "Office Supplies"
+        ]
+      },
+      {
+        "tuple": [
+          "Corporate",
+          "Technology"
+        ]
+      },
+      {
+        "tuple": [
+          "Home Office",
+          "Furniture"
+        ]
+      },
+      {
+        "tuple": [
+          "Home Office",
+          "Office Supplies"
+        ]
+      },
+      {
+        "tuple": [
+          "Home Office",
+          "Technology"
+        ]
+      },
+      {
+        "tuple": [
+          null,
+          "Office Supplies"
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "East",
+      "d1": "Consumer",
+      "d2": "Furniture",
+      "m0": 358
+    },
+    {
+      "d0": "North",
+      "d1": "Consumer",
+      "d2": "Furniture",
+      "m0": 441.5
+    },
+    {
+      "d0": "South",
+      "d1": "Consumer",
+      "d2": "Furniture",
+      "m0": 238.8
+    },
+    {
+      "d0": "West",
+      "d1": "Consumer",
+      "d2": "Furniture",
+      "m0": 433.2
+    },
+    {
+      "d0": "East",
+      "d1": "Consumer",
+      "d2": "Office Supplies",
+      "m0": 19.5
+    },
+    {
+      "d0": "North",
+      "d1": "Consumer",
+      "d2": "Office Supplies",
+      "m0": 60.3
+    },
+    {
+      "d0": "South",
+      "d1": "Consumer",
+      "d2": "Office Supplies",
+      "m0": 35.2
+    },
+    {
+      "d0": "West",
+      "d1": "Consumer",
+      "d2": "Office Supplies",
+      "m0": 14.7
+    },
+    {
+      "d0": "East",
+      "d1": "Consumer",
+      "d2": "Technology",
+      "m0": 13.3
+    },
+    {
+      "d0": "North",
+      "d1": "Consumer",
+      "d2": "Technology",
+      "m0": 1309
+    },
+    {
+      "d0": "West",
+      "d1": "Consumer",
+      "d2": "Technology",
+      "m0": 1798
+    },
+    {
+      "d0": "East",
+      "d1": "Corporate",
+      "d2": "Furniture",
+      "m0": 525
+    },
+    {
+      "d0": "South",
+      "d1": "Corporate",
+      "d2": "Furniture",
+      "m0": 512
+    },
+    {
+      "d0": "West",
+      "d1": "Corporate",
+      "d2": "Furniture",
+      "m0": 1034
+    },
+    {
+      "d0": "East",
+      "d1": "Corporate",
+      "d2": "Office Supplies",
+      "m0": 112
+    },
+    {
+      "d0": "North",
+      "d1": "Corporate",
+      "d2": "Office Supplies",
+      "m0": 123
+    },
+    {
+      "d0": "South",
+      "d1": "Corporate",
+      "d2": "Office Supplies",
+      "m0": 98
+    },
+    {
+      "d0": "West",
+      "d1": "Corporate",
+      "d2": "Office Supplies",
+      "m0": 269.5
+    },
+    {
+      "d0": "East",
+      "d1": "Corporate",
+      "d2": "Technology",
+      "m0": 1164.9
+    },
+    {
+      "d0": "North",
+      "d1": "Corporate",
+      "d2": "Technology",
+      "m0": 899
+    },
+    {
+      "d0": "South",
+      "d1": "Corporate",
+      "d2": "Technology",
+      "m0": 506
+    },
+    {
+      "d0": "West",
+      "d1": "Corporate",
+      "d2": "Technology",
+      "m0": 1842.2
+    },
+    {
+      "d0": "East",
+      "d1": "Home Office",
+      "d2": "Furniture",
+      "m0": 72.5
+    },
+    {
+      "d0": "South",
+      "d1": "Home Office",
+      "d2": "Furniture",
+      "m0": 179
+    },
+    {
+      "d0": "West",
+      "d1": "Home Office",
+      "d2": "Furniture",
+      "m0": 68
+    },
+    {
+      "d0": "East",
+      "d1": "Home Office",
+      "d2": "Office Supplies",
+      "m0": 9.8
+    },
+    {
+      "d0": "South",
+      "d1": "Home Office",
+      "d2": "Office Supplies",
+      "m0": 56
+    },
+    {
+      "d0": "West",
+      "d1": "Home Office",
+      "d2": "Office Supplies",
+      "m0": 56
+    },
+    {
+      "d0": "East",
+      "d1": "Home Office",
+      "d2": "Technology",
+      "m0": 1798
+    },
+    {
+      "d0": "South",
+      "d1": "Home Office",
+      "d2": "Technology",
+      "m0": 1026.6
+    },
+    {
+      "d0": "West",
+      "d1": "Home Office",
+      "d2": "Technology",
+      "m0": 913.05
+    },
+    {
+      "d0": "West",
+      "d1": null,
+      "d2": "Office Supplies",
+      "m0": 11.7
+    }
+  ]
+}

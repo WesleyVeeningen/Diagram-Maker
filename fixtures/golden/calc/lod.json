@@ -1,0 +1,224 @@
+{
+  "cases": [
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "{FIXED [Region] : SUM([Sales])}",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "region",
+        "sales"
+      ],
+      "sexpr": "{FIXED ([Region]) (SUM [Sales])}",
+      "sql": "\"$lod_1265593545f92943\"",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "{FIXED [Region], [Category] : SUM([Sales])}",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "region",
+        "category",
+        "sales"
+      ],
+      "sexpr": "{FIXED ([Region] [Category]) (SUM [Sales])}",
+      "sql": "\"$lod_e7630dac65eca226\"",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "{FIXED : SUM([Sales])}",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "{FIXED () (SUM [Sales])}",
+      "sql": "\"$lod_883f647e08ae0d48\"",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "{INCLUDE [Customer Name] : AVG([Sales])}",
+      "level": "viewLod",
+      "parameters": [],
+      "refs": [
+        "customer_name",
+        "sales"
+      ],
+      "sexpr": "{INCLUDE ([Customer Name]) (AVG [Sales])}",
+      "sql": "\"$vlod_0b0089b84f228d0a\"",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "{EXCLUDE [Region] : SUM([Sales])}",
+      "level": "viewLod",
+      "parameters": [],
+      "refs": [
+        "region",
+        "sales"
+      ],
+      "sexpr": "{EXCLUDE ([Region]) (SUM [Sales])}",
+      "sql": "\"$vlod_e89acd05b414998b\"",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [],
+      "formula": "{SUM([Sales])}",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "{FIXED () (SUM [Sales])}",
+      "sql": "\"$lod_883f647e08ae0d48\"",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [
+        {
+          "from": 18,
+          "message": "The body of a level of detail expression must be an aggregation, like SUM([Sales]).",
+          "severity": "error",
+          "to": 25
+        }
+      ],
+      "formula": "{FIXED [Region] : [Sales]}",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "region",
+        "sales"
+      ],
+      "sexpr": "{FIXED ([Region]) [Sales]}",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 18,
+          "message": "The body of a level of detail expression must be an aggregation, like SUM([Sales]).",
+          "severity": "error",
+          "to": 25
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [
+        {
+          "from": 7,
+          "message": "Unknown field [Nope].",
+          "severity": "error",
+          "to": 13
+        }
+      ],
+      "formula": "{FIXED [Nope] : SUM([Sales])}",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "{FIXED ([Nope]) (SUM [Sales])}",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 7,
+          "message": "Unknown field [Nope].",
+          "severity": "error",
+          "to": 13
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "float",
+      "diagnostics": [
+        {
+          "from": 15,
+          "message": "Cannot mix aggregate and non-aggregate values in '/'.",
+          "severity": "error",
+          "to": 37
+        }
+      ],
+      "formula": "SUM([Sales]) / {FIXED : SUM([Sales])}",
+      "level": "aggregate",
+      "parameters": [],
+      "refs": [
+        "sales"
+      ],
+      "sexpr": "(/ (SUM [Sales]) {FIXED () (SUM [Sales])})",
+      "sql": null,
+      "sqlDiagnostics": [
+        {
+          "from": 15,
+          "message": "Cannot mix aggregate and non-aggregate values in '/'.",
+          "severity": "error",
+          "to": 37
+        }
+      ],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "boolean",
+      "diagnostics": [],
+      "formula": "{FIXED [Region] : SUM([Sales])} > 100",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "region",
+        "sales"
+      ],
+      "sexpr": "(> {FIXED ([Region]) (SUM [Sales])} 100)",
+      "sql": "(\"$lod_1265593545f92943\" > 100)",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "date",
+      "diagnostics": [],
+      "formula": "{FIXED [Customer Name] : MIN([Order Date])}",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "customer_name",
+        "order_date"
+      ],
+      "sexpr": "{FIXED ([Customer Name]) (MIN [Order Date])}",
+      "sql": "\"$lod_1ef09ee1577b538f\"",
+      "sqlDiagnostics": [],
+      "weekStart": "sunday"
+    },
+    {
+      "dataType": "date",
+      "diagnostics": [],
+      "formula": "{FIXED [Customer Name] : MIN([Order Date])}",
+      "level": "row",
+      "parameters": [],
+      "refs": [
+        "customer_name",
+        "order_date"
+      ],
+      "sexpr": "{FIXED ([Customer Name]) (MIN [Order Date])}",
+      "sql": "\"$lod_1ef09ee1577b538f\"",
+      "sqlDiagnostics": [],
+      "weekStart": "monday"
+    }
+  ],
+  "description": "Per formula: S-expression, data type, level, references, diagnostics with positions and the SQL. Scope: the fields and parameters of spec/valid/everything-data.dmw."
+}

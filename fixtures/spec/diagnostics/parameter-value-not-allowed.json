@@ -1,0 +1,14 @@
+{
+  "diagnostics": [
+    {
+      "message": "Current value is not in the list of allowed values",
+      "path": [
+        "parameters",
+        0,
+        "value"
+      ],
+      "severity": "warning"
+    }
+  ],
+  "why": "A parameter whose value is outside its list"
+}

@@ -1,0 +1,6 @@
+{
+  "reason": "NaN is not JSON",
+  "webMessages": [
+    "This file isn't a workbook: it isn't valid JSON (Unexpected token 'N', \"{\"version\": NaN}\n\" is not valid JSON)"
+  ]
+}

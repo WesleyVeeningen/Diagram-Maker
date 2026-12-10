@@ -1,0 +1,6 @@
+{
+  "reason": "An unknown key inside a pill",
+  "webMessages": [
+    "The workbook doesn't match the spec: sheets.0.columns.0: Unrecognized key: \"colour\""
+  ]
+}

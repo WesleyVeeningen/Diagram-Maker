@@ -1,0 +1,661 @@
+{
+  "cases": [
+    {
+      "box": {
+        "extent": {
+          "high": 10,
+          "low": 1,
+          "median": 5.5,
+          "q1": 3.25,
+          "q3": 7.75
+        },
+        "iqr": {
+          "high": 10,
+          "low": 1,
+          "median": 5.5,
+          "q1": 3.25,
+          "q3": 7.75
+        }
+      },
+      "max": 10,
+      "mean": 5.5,
+      "meanInterval": [
+        {
+          "interval": [
+            3.7449279866963416,
+            7.255072013303659
+          ],
+          "level": 0.9
+        },
+        {
+          "interval": [
+            3.3341494103321487,
+            7.665850589667851
+          ],
+          "level": 0.95
+        },
+        {
+          "interval": [
+            2.388519356729633,
+            8.611480643270367
+          ],
+          "level": 0.99
+        }
+      ],
+      "median": 5.5,
+      "medianInterval": [
+        {
+          "interval": [
+            2,
+            9
+          ],
+          "level": 0.95
+        }
+      ],
+      "min": 1,
+      "quantiles": [
+        {
+          "p": 0,
+          "value": 1
+        },
+        {
+          "p": 0.1,
+          "value": 1.9
+        },
+        {
+          "p": 0.25,
+          "value": 3.25
+        },
+        {
+          "p": 0.5,
+          "value": 5.5
+        },
+        {
+          "p": 0.75,
+          "value": 7.75
+        },
+        {
+          "p": 0.9,
+          "value": 9.1
+        },
+        {
+          "p": 1,
+          "value": 10
+        }
+      ],
+      "sample": "plain",
+      "stddevPopulation": 2.8722813232690143,
+      "stddevSample": 3.0276503540974917,
+      "sum": 55,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "box": {
+        "extent": {
+          "high": 90,
+          "low": 10,
+          "median": 11.5,
+          "q1": 10.75,
+          "q3": 12.25
+        },
+        "iqr": {
+          "high": 13,
+          "low": 10,
+          "median": 11.5,
+          "q1": 10.75,
+          "q3": 12.25
+        }
+      },
+      "max": 90,
+      "mean": 21.125,
+      "meanInterval": [
+        {
+          "interval": [
+            2.470932832036091,
+            39.77906716796391
+          ],
+          "level": 0.9
+        },
+        {
+          "interval": [
+            -2.1571480711941433,
+            44.40714807119414
+          ],
+          "level": 0.95
+        },
+        {
+          "interval": [
+            -13.330997923009484,
+            55.580997923009484
+          ],
+          "level": 0.99
+        }
+      ],
+      "median": 11.5,
+      "medianInterval": [
+        {
+          "interval": [
+            10,
+            90
+          ],
+          "level": 0.95
+        }
+      ],
+      "min": 10,
+      "quantiles": [
+        {
+          "p": 0,
+          "value": 10
+        },
+        {
+          "p": 0.1,
+          "value": 10
+        },
+        {
+          "p": 0.25,
+          "value": 10.75
+        },
+        {
+          "p": 0.5,
+          "value": 11.5
+        },
+        {
+          "p": 0.75,
+          "value": 12.25
+        },
+        {
+          "p": 0.9,
+          "value": 36.09999999999999
+        },
+        {
+          "p": 1,
+          "value": 90
+        }
+      ],
+      "sample": "outlier",
+      "stddevPopulation": 26.050131957439294,
+      "stddevSample": 27.84876247571104,
+      "sum": 169,
+      "values": [
+        10,
+        12,
+        11,
+        13,
+        12,
+        11,
+        10,
+        90
+      ]
+    },
+    {
+      "box": {
+        "extent": {
+          "high": 42,
+          "low": 42,
+          "median": 42,
+          "q1": 42,
+          "q3": 42
+        },
+        "iqr": {
+          "high": 42,
+          "low": 42,
+          "median": 42,
+          "q1": 42,
+          "q3": 42
+        }
+      },
+      "max": 42,
+      "mean": 42,
+      "meanInterval": [
+        {
+          "interval": null,
+          "level": 0.9
+        },
+        {
+          "interval": null,
+          "level": 0.95
+        },
+        {
+          "interval": null,
+          "level": 0.99
+        }
+      ],
+      "median": 42,
+      "medianInterval": [
+        {
+          "interval": null,
+          "level": 0.95
+        }
+      ],
+      "min": 42,
+      "quantiles": [
+        {
+          "p": 0,
+          "value": 42
+        },
+        {
+          "p": 0.1,
+          "value": 42
+        },
+        {
+          "p": 0.25,
+          "value": 42
+        },
+        {
+          "p": 0.5,
+          "value": 42
+        },
+        {
+          "p": 0.75,
+          "value": 42
+        },
+        {
+          "p": 0.9,
+          "value": 42
+        },
+        {
+          "p": 1,
+          "value": 42
+        }
+      ],
+      "sample": "single",
+      "stddevPopulation": 0,
+      "stddevSample": null,
+      "sum": 42,
+      "values": [
+        42
+      ]
+    },
+    {
+      "box": {
+        "extent": {
+          "high": 2,
+          "low": 1,
+          "median": 1.5,
+          "q1": 1.25,
+          "q3": 1.75
+        },
+        "iqr": {
+          "high": 2,
+          "low": 1,
+          "median": 1.5,
+          "q1": 1.25,
+          "q3": 1.75
+        }
+      },
+      "max": 2,
+      "mean": 1.5,
+      "meanInterval": [
+        {
+          "interval": [
+            -1.656875757337696,
+            4.656875757337696
+          ],
+          "level": 0.9
+        },
+        {
+          "interval": [
+            -4.853102368087393,
+            7.853102368087393
+          ],
+          "level": 0.95
+        },
+        {
+          "interval": [
+            -30.328370581435507,
+            33.32837058143551
+          ],
+          "level": 0.99
+        }
+      ],
+      "median": 1.5,
+      "medianInterval": [
+        {
+          "interval": [
+            1,
+            2
+          ],
+          "level": 0.95
+        }
+      ],
+      "min": 1,
+      "quantiles": [
+        {
+          "p": 0,
+          "value": 1
+        },
+        {
+          "p": 0.1,
+          "value": 1.1
+        },
+        {
+          "p": 0.25,
+          "value": 1.25
+        },
+        {
+          "p": 0.5,
+          "value": 1.5
+        },
+        {
+          "p": 0.75,
+          "value": 1.75
+        },
+        {
+          "p": 0.9,
+          "value": 1.9
+        },
+        {
+          "p": 1,
+          "value": 2
+        }
+      ],
+      "sample": "pair",
+      "stddevPopulation": 0.5,
+      "stddevSample": 0.7071067811865476,
+      "sum": 3,
+      "values": [
+        1,
+        2
+      ]
+    },
+    {
+      "box": {
+        "extent": {
+          "high": 5,
+          "low": 5,
+          "median": 5,
+          "q1": 5,
+          "q3": 5
+        },
+        "iqr": {
+          "high": 5,
+          "low": 5,
+          "median": 5,
+          "q1": 5,
+          "q3": 5
+        }
+      },
+      "max": 5,
+      "mean": 5,
+      "meanInterval": [
+        {
+          "interval": [
+            5,
+            5
+          ],
+          "level": 0.9
+        },
+        {
+          "interval": [
+            5,
+            5
+          ],
+          "level": 0.95
+        },
+        {
+          "interval": [
+            5,
+            5
+          ],
+          "level": 0.99
+        }
+      ],
+      "median": 5,
+      "medianInterval": [
+        {
+          "interval": [
+            5,
+            5
+          ],
+          "level": 0.95
+        }
+      ],
+      "min": 5,
+      "quantiles": [
+        {
+          "p": 0,
+          "value": 5
+        },
+        {
+          "p": 0.1,
+          "value": 5
+        },
+        {
+          "p": 0.25,
+          "value": 5
+        },
+        {
+          "p": 0.5,
+          "value": 5
+        },
+        {
+          "p": 0.75,
+          "value": 5
+        },
+        {
+          "p": 0.9,
+          "value": 5
+        },
+        {
+          "p": 1,
+          "value": 5
+        }
+      ],
+      "sample": "duplicates",
+      "stddevPopulation": 0,
+      "stddevSample": 0,
+      "sum": 20,
+      "values": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "box": {
+        "extent": {
+          "high": 9,
+          "low": 1,
+          "median": 5,
+          "q1": 3,
+          "q3": 7
+        },
+        "iqr": {
+          "high": 9,
+          "low": 1,
+          "median": 5,
+          "q1": 3,
+          "q3": 7
+        }
+      },
+      "max": 9,
+      "mean": 5,
+      "meanInterval": [
+        {
+          "interval": [
+            3.3024726551330437,
+            6.697527344866956
+          ],
+          "level": 0.9
+        },
+        {
+          "interval": [
+            2.8949158624137987,
+            7.105084137586202
+          ],
+          "level": 0.95
+        },
+        {
+          "interval": [
+            1.9369644491024798,
+            8.06303555089752
+          ],
+          "level": 0.99
+        }
+      ],
+      "median": 5,
+      "medianInterval": [
+        {
+          "interval": [
+            2,
+            8
+          ],
+          "level": 0.95
+        }
+      ],
+      "min": 1,
+      "quantiles": [
+        {
+          "p": 0,
+          "value": 1
+        },
+        {
+          "p": 0.1,
+          "value": 1.8
+        },
+        {
+          "p": 0.25,
+          "value": 3
+        },
+        {
+          "p": 0.5,
+          "value": 5
+        },
+        {
+          "p": 0.75,
+          "value": 7
+        },
+        {
+          "p": 0.9,
+          "value": 8.2
+        },
+        {
+          "p": 1,
+          "value": 9
+        }
+      ],
+      "sample": "unsorted",
+      "stddevPopulation": 2.581988897471611,
+      "stddevSample": 2.7386127875258306,
+      "sum": 45,
+      "values": [
+        9,
+        1,
+        8,
+        2,
+        7,
+        3,
+        6,
+        4,
+        5
+      ]
+    },
+    {
+      "box": {
+        "extent": {
+          "high": 8,
+          "low": -5,
+          "median": 0,
+          "q1": -1.5,
+          "q3": 2.25
+        },
+        "iqr": {
+          "high": 2.25,
+          "low": -5,
+          "median": 0,
+          "q1": -1.5,
+          "q3": 2.25
+        }
+      },
+      "max": 8,
+      "mean": 0.75,
+      "meanInterval": [
+        {
+          "interval": [
+            -3.859425465036633,
+            5.359425465036633
+          ],
+          "level": 0.9
+        },
+        {
+          "interval": [
+            -5.253159726233201,
+            6.753159726233201
+          ],
+          "level": 0.95
+        },
+        {
+          "interval": [
+            -9.204858050571442,
+            10.704858050571442
+          ],
+          "level": 0.99
+        }
+      ],
+      "median": 0,
+      "medianInterval": [
+        {
+          "interval": [
+            -5,
+            8
+          ],
+          "level": 0.95
+        }
+      ],
+      "min": -5,
+      "quantiles": [
+        {
+          "p": 0,
+          "value": -5
+        },
+        {
+          "p": 0.1,
+          "value": -3.5999999999999996
+        },
+        {
+          "p": 0.25,
+          "value": -1.5
+        },
+        {
+          "p": 0.5,
+          "value": 0
+        },
+        {
+          "p": 0.75,
+          "value": 2.25
+        },
+        {
+          "p": 0.9,
+          "value": 5.700000000000001
+        },
+        {
+          "p": 1,
+          "value": 8
+        }
+      ],
+      "sample": "negative",
+      "stddevPopulation": 4.324349662087931,
+      "stddevSample": 4.834769901453429,
+      "sum": 3.75,
+      "values": [
+        -5,
+        -1.5,
+        0,
+        2.25,
+        8
+      ]
+    }
+  ]
+}

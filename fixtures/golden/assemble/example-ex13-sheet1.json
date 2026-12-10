@@ -1,0 +1,337 @@
+{
+  "compile": "golden/compile/example-ex13-sheet1.json",
+  "grid": {
+    "axes": [],
+    "colHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": "p4"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": "p5"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 2,
+        "value": "p6"
+      }
+    ],
+    "cols": [
+      {
+        "tuple": [
+          "p4"
+        ]
+      },
+      {
+        "tuple": [
+          "p5"
+        ]
+      },
+      {
+        "tuple": [
+          "p6"
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "$measure_names": "p4",
+        "$measure_values": 4073.0000000000005,
+        "d0": "East",
+        "m0": 4073.0000000000005,
+        "m1": 344.51000000000005,
+        "m2": 27
+      },
+      {
+        "$measure_names": "p5",
+        "$measure_values": 344.51000000000005,
+        "d0": "East",
+        "m0": 4073.0000000000005,
+        "m1": 344.51000000000005,
+        "m2": 27
+      },
+      {
+        "$measure_names": "p6",
+        "$measure_values": 27,
+        "d0": "East",
+        "m0": 4073.0000000000005,
+        "m1": 344.51000000000005,
+        "m2": 27
+      },
+      {
+        "$measure_names": "p4",
+        "$measure_values": 2832.8,
+        "d0": "North",
+        "m0": 2832.8,
+        "m1": 457.44,
+        "m2": 30
+      },
+      {
+        "$measure_names": "p5",
+        "$measure_values": 457.44,
+        "d0": "North",
+        "m0": 2832.8,
+        "m1": 457.44,
+        "m2": 30
+      },
+      {
+        "$measure_names": "p6",
+        "$measure_values": 30,
+        "d0": "North",
+        "m0": 2832.8,
+        "m1": 457.44,
+        "m2": 30
+      },
+      {
+        "$measure_names": "p4",
+        "$measure_values": 2651.6,
+        "d0": "South",
+        "m0": 2651.6,
+        "m1": 67.21,
+        "m2": 42
+      },
+      {
+        "$measure_names": "p5",
+        "$measure_values": 67.21,
+        "d0": "South",
+        "m0": 2651.6,
+        "m1": 67.21,
+        "m2": 42
+      },
+      {
+        "$measure_names": "p6",
+        "$measure_values": 42,
+        "d0": "South",
+        "m0": 2651.6,
+        "m1": 67.21,
+        "m2": 42
+      },
+      {
+        "$measure_names": "p4",
+        "$measure_values": 6440.349999999999,
+        "d0": "West",
+        "m0": 6440.349999999999,
+        "m1": 771.3199999999998,
+        "m2": 87
+      },
+      {
+        "$measure_names": "p5",
+        "$measure_values": 771.3199999999998,
+        "d0": "West",
+        "m0": 6440.349999999999,
+        "m1": 771.3199999999998,
+        "m2": 87
+      },
+      {
+        "$measure_names": "p6",
+        "$measure_values": 87,
+        "d0": "West",
+        "m0": 6440.349999999999,
+        "m1": 771.3199999999998,
+        "m2": 87
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": []
+      },
+      {
+        "col": 1,
+        "marks": [
+          1
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": []
+      },
+      {
+        "col": 2,
+        "marks": [
+          2
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          3
+        ],
+        "row": 1,
+        "xAxes": [],
+        "yAxes": []
+      },
+      {
+        "col": 1,
+        "marks": [
+          4
+        ],
+        "row": 1,
+        "xAxes": [],
+        "yAxes": []
+      },
+      {
+        "col": 2,
+        "marks": [
+          5
+        ],
+        "row": 1,
+        "xAxes": [],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          6
+        ],
+        "row": 2,
+        "xAxes": [],
+        "yAxes": []
+      },
+      {
+        "col": 1,
+        "marks": [
+          7
+        ],
+        "row": 2,
+        "xAxes": [],
+        "yAxes": []
+      },
+      {
+        "col": 2,
+        "marks": [
+          8
+        ],
+        "row": 2,
+        "xAxes": [],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          9
+        ],
+        "row": 3,
+        "xAxes": [],
+        "yAxes": []
+      },
+      {
+        "col": 1,
+        "marks": [
+          10
+        ],
+        "row": 3,
+        "xAxes": [],
+        "yAxes": []
+      },
+      {
+        "col": 2,
+        "marks": [
+          11
+        ],
+        "row": 3,
+        "xAxes": [],
+        "yAxes": []
+      }
+    ],
+    "rowHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": "East"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": "North"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 2,
+        "value": "South"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 3,
+        "value": "West"
+      }
+    ],
+    "rows": [
+      {
+        "tuple": [
+          "East"
+        ]
+      },
+      {
+        "tuple": [
+          "North"
+        ]
+      },
+      {
+        "tuple": [
+          "South"
+        ]
+      },
+      {
+        "tuple": [
+          "West"
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "East",
+      "m0": 4073.0000000000005,
+      "m1": 344.51000000000005,
+      "m2": 27
+    },
+    {
+      "d0": "North",
+      "m0": 2832.8,
+      "m1": 457.44,
+      "m2": 30
+    },
+    {
+      "d0": "South",
+      "m0": 2651.6,
+      "m1": 67.21,
+      "m2": 42
+    },
+    {
+      "d0": "West",
+      "m0": 6440.349999999999,
+      "m1": 771.3199999999998,
+      "m2": 87
+    }
+  ]
+}

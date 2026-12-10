@@ -1,0 +1,6 @@
+{
+  "reason": "An unknown key inside a sheet",
+  "webMessages": [
+    "The workbook doesn't match the spec: sheets.0: Unrecognized key: \"zoom\""
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "compile": "golden/compile/view-week-day-calc.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          4069
+        ],
+        "id": "x:p2",
+        "orientation": "x",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [],
+    "cols": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "marks": [
+      {
+        "d0": 1,
+        "m0": 145
+      },
+      {
+        "d0": 2,
+        "m0": 412.7
+      },
+      {
+        "d0": 3,
+        "m0": 2331.5
+      },
+      {
+        "d0": 4,
+        "m0": 2048.5
+      },
+      {
+        "d0": 5,
+        "m0": 3708.05
+      },
+      {
+        "d0": 6,
+        "m0": 3283.0000000000005
+      },
+      {
+        "d0": 7,
+        "m0": 4069
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          1
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          2
+        ],
+        "row": 2,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          3
+        ],
+        "row": 3,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          4
+        ],
+        "row": 4,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          5
+        ],
+        "row": 5,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          6
+        ],
+        "row": 6,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      }
+    ],
+    "rowHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": 1
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": 2
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 2,
+        "value": 3
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 3,
+        "value": 4
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 4,
+        "value": 5
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 5,
+        "value": 6
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 6,
+        "value": 7
+      }
+    ],
+    "rows": [
+      {
+        "tuple": [
+          1
+        ]
+      },
+      {
+        "tuple": [
+          2
+        ]
+      },
+      {
+        "tuple": [
+          3
+        ]
+      },
+      {
+        "tuple": [
+          4
+        ]
+      },
+      {
+        "tuple": [
+          5
+        ]
+      },
+      {
+        "tuple": [
+          6
+        ]
+      },
+      {
+        "tuple": [
+          7
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": 1,
+      "m0": 145
+    },
+    {
+      "d0": 2,
+      "m0": 412.7
+    },
+    {
+      "d0": 3,
+      "m0": 2331.5
+    },
+    {
+      "d0": 4,
+      "m0": 2048.5
+    },
+    {
+      "d0": 5,
+      "m0": 3708.05
+    },
+    {
+      "d0": 6,
+      "m0": 3283.0000000000005
+    },
+    {
+      "d0": 7,
+      "m0": 4069
+    }
+  ]
+}

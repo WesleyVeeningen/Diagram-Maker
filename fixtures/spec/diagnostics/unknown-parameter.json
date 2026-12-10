@@ -1,0 +1,16 @@
+{
+  "diagnostics": [
+    {
+      "message": "Unknown parameter \"none\"",
+      "path": [
+        "sheets",
+        0,
+        "filters",
+        0,
+        "condition"
+      ],
+      "severity": "error"
+    }
+  ],
+  "why": "A filter reads a parameter that does not exist"
+}

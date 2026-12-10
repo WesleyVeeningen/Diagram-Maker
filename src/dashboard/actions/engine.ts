@@ -2,6 +2,7 @@
 // navigation and links out. Pure. Actions run in a fixed order (dashboards-sharing.md
 // §2.2): parameter, set, filter, go to sheet, highlight, URL, and by name within a kind,
 // so a parameter action has changed the workbook before a filter action reads it.
+import { compareText } from '../../compiler/assemble.ts';
 import type { Action, Dashboard, Workbook } from '../../spec/index.ts';
 import { runFilterAction } from './filter.ts';
 import { highlightMatch } from './highlight.ts';
@@ -23,7 +24,8 @@ export function sortActions(actions: readonly Action[]): Action[] {
     return [...actions].sort(
         (a, b) =>
             KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) ||
-            a.name.localeCompare(b.name) ||
+            // Code-point order, not localeCompare: that follows the machine's locale
+            compareText(a.name, b.name) ||
             (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
     );
 }

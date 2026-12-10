@@ -1,0 +1,6 @@
+{
+  "reason": "A Top N that is not a whole number",
+  "webMessages": [
+    "The workbook doesn't match the spec: sheets.0.filters.0.condition.n: Invalid input"
+  ]
+}

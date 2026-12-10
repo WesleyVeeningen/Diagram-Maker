@@ -1,0 +1,16 @@
+{
+  "diagnostics": [
+    {
+      "message": "Dual axis needs a continuous pill right after another one on Rows or Columns",
+      "path": [
+        "sheets",
+        0,
+        "rows",
+        0,
+        "dualAxis"
+      ],
+      "severity": "error"
+    }
+  ],
+  "why": "A dual axis flag on the first pill"
+}

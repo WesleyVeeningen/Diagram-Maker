@@ -1,0 +1,6 @@
+{
+  "reason": "An unknown key at the root: strict objects reject it",
+  "webMessages": [
+    "The workbook doesn't match the spec: (root): Unrecognized key: \"colour\""
+  ]
+}

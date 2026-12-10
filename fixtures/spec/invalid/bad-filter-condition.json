@@ -1,0 +1,6 @@
+{
+  "reason": "A filter condition of a kind that does not exist",
+  "webMessages": [
+    "The workbook doesn't match the spec: sheets.0.filters.0.condition.kind: Invalid discriminator value. Expected 'list' | 'range' | 'special' | 'wildcard' | 'relativeDate' | 'formula' | 'compare' | 'topN' | 'tuples'"
+  ]
+}

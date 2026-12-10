@@ -1,0 +1,3 @@
+{
+  "why": "Strings are rewritten with only the escapes JSON.stringify writes: é, / and \\u2028 stay as characters; a lone surrogate stays escaped"
+}

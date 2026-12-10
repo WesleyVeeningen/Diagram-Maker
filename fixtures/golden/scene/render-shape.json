@@ -1,0 +1,3521 @@
+{
+  "input": {
+    "encoding": {
+      "color": {
+        "field": "category",
+        "type": "discrete"
+      },
+      "detail": [
+        "sub_category",
+        "region"
+      ],
+      "fields": {
+        "category": {
+          "label": "Category"
+        },
+        "customer": {
+          "label": "Customer"
+        },
+        "discount": {
+          "format": "percent",
+          "label": "Discount"
+        },
+        "month": {
+          "format": "month",
+          "label": "Month of Order Date"
+        },
+        "profit": {
+          "format": "currency",
+          "label": "Profit"
+        },
+        "quantity": {
+          "format": "number",
+          "label": "Quantity"
+        },
+        "region": {
+          "label": "Region"
+        },
+        "sales": {
+          "format": "currency",
+          "label": "Sales"
+        },
+        "segment": {
+          "label": "Segment"
+        },
+        "sub_category": {
+          "label": "Sub-Category"
+        },
+        "year": {
+          "format": {
+            "d3": "d"
+          },
+          "label": "Year of Order Date"
+        }
+      },
+      "markType": "shape",
+      "shape": {
+        "field": "category"
+      }
+    },
+    "layout": {
+      "axes": [
+        {
+          "domain": [
+            0.02,
+            0.39
+          ],
+          "field": "discount",
+          "id": "x:discount",
+          "orientation": "x",
+          "sharedBy": "column"
+        },
+        {
+          "domain": [
+            -3832,
+            5575
+          ],
+          "field": "profit",
+          "id": "y:profit",
+          "orientation": "y",
+          "sharedBy": "row"
+        }
+      ],
+      "colHeaders": [],
+      "panes": [
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 0,
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 4,
+            "5": 5,
+            "6": 6,
+            "7": 7,
+            "8": 8,
+            "9": 9,
+            "10": 10,
+            "11": 11,
+            "12": 12,
+            "13": 13,
+            "14": 14,
+            "15": 15,
+            "16": 16,
+            "17": 17,
+            "18": 18,
+            "19": 19,
+            "20": 20,
+            "21": 21,
+            "22": 22,
+            "23": 23,
+            "24": 24,
+            "25": 25,
+            "26": 26,
+            "27": 27,
+            "28": 28,
+            "29": 29,
+            "30": 30,
+            "31": 31,
+            "32": 32,
+            "33": 33,
+            "34": 34,
+            "35": 35,
+            "36": 36,
+            "37": 37,
+            "38": 38,
+            "39": 39,
+            "40": 40,
+            "41": 41,
+            "42": 42,
+            "43": 43,
+            "44": 44,
+            "45": 45,
+            "46": 46,
+            "47": 47,
+            "48": 48,
+            "49": 49,
+            "50": 50,
+            "51": 51,
+            "52": 52,
+            "53": 53,
+            "54": 54,
+            "55": 55,
+            "56": 56,
+            "57": 57,
+            "58": 58,
+            "59": 59
+          },
+          "row": 0,
+          "xAxis": "x:discount",
+          "yAxis": "y:profit"
+        }
+      ],
+      "rowHeaders": []
+    },
+    "rows": [
+      {
+        "category": "Furniture",
+        "discount": 0.08,
+        "profit": -2572,
+        "region": "Central",
+        "sub_category": "Bookcases"
+      },
+      {
+        "category": "Furniture",
+        "discount": 0.06,
+        "profit": -2288,
+        "region": "East",
+        "sub_category": "Bookcases"
+      },
+      {
+        "category": "Furniture",
+        "discount": 0.29,
+        "profit": -1013,
+        "region": "South",
+        "sub_category": "Bookcases"
+      },
+      {
+        "category": "Furniture",
+        "discount": 0.11,
+        "profit": -3227,
+        "region": "West",
+        "sub_category": "Bookcases"
+      },
+      {
+        "category": "Furniture",
+        "discount": 0.05,
+        "profit": -470,
+        "region": "Central",
+        "sub_category": "Chairs"
+      },
+      {
+        "category": "Furniture",
+        "discount": 0.28,
+        "profit": -38,
+        "region": "East",
+        "sub_category": "Chairs"
+      },
+      {
+        "category": "Furniture",
+        "discount": 0.11,
+        "profit": -3403,
+        "region": "South",
+        "sub_category": "Chairs"
+      },
+      {
+        "category": "Furniture",
+        "discount": 0.11,
+        "profit": -1411,
+        "region": "West",
+        "sub_category": "Chairs"
+      },
+      {
+        "category": "Furniture",
+        "discount": 0.26,
+        "profit": 2077,
+        "region": "Central",
+        "sub_category": "Furnishings"
+      },
+      {
+        "category": "Furniture",
+        "discount": 0.21,
+        "profit": -3015,
+        "region": "East",
+        "sub_category": "Furnishings"
+      },
+      {
+        "category": "Furniture",
+        "discount": 0.35,
+        "profit": 1229,
+        "region": "South",
+        "sub_category": "Furnishings"
+      },
+      {
+        "category": "Furniture",
+        "discount": 0.35,
+        "profit": 3778,
+        "region": "West",
+        "sub_category": "Furnishings"
+      },
+      {
+        "category": "Furniture",
+        "discount": 0.27,
+        "profit": 2398,
+        "region": "Central",
+        "sub_category": "Tables"
+      },
+      {
+        "category": "Furniture",
+        "discount": 0.02,
+        "profit": -2813,
+        "region": "East",
+        "sub_category": "Tables"
+      },
+      {
+        "category": "Furniture",
+        "discount": 0.08,
+        "profit": 547,
+        "region": "South",
+        "sub_category": "Tables"
+      },
+      {
+        "category": "Furniture",
+        "discount": 0.2,
+        "profit": 4883,
+        "region": "West",
+        "sub_category": "Tables"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.33,
+        "profit": -1156,
+        "region": "Central",
+        "sub_category": "Appliances"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.08,
+        "profit": 4944,
+        "region": "East",
+        "sub_category": "Appliances"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.2,
+        "profit": 2627,
+        "region": "South",
+        "sub_category": "Appliances"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.26,
+        "profit": 2795,
+        "region": "West",
+        "sub_category": "Appliances"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.22,
+        "profit": -3588,
+        "region": "Central",
+        "sub_category": "Art"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.23,
+        "profit": 4063,
+        "region": "East",
+        "sub_category": "Art"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.21,
+        "profit": 2477,
+        "region": "South",
+        "sub_category": "Art"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.21,
+        "profit": -2078,
+        "region": "West",
+        "sub_category": "Art"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.23,
+        "profit": -291,
+        "region": "Central",
+        "sub_category": "Binders"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.21,
+        "profit": -703,
+        "region": "East",
+        "sub_category": "Binders"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.2,
+        "profit": 3874,
+        "region": "South",
+        "sub_category": "Binders"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.37,
+        "profit": -130,
+        "region": "West",
+        "sub_category": "Binders"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.26,
+        "profit": 291,
+        "region": "Central",
+        "sub_category": "Envelopes"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.26,
+        "profit": -3832,
+        "region": "East",
+        "sub_category": "Envelopes"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.37,
+        "profit": 5394,
+        "region": "South",
+        "sub_category": "Envelopes"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.29,
+        "profit": 4688,
+        "region": "West",
+        "sub_category": "Envelopes"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.27,
+        "profit": -545,
+        "region": "Central",
+        "sub_category": "Labels"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.39,
+        "profit": -1451,
+        "region": "East",
+        "sub_category": "Labels"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.36,
+        "profit": -2027,
+        "region": "South",
+        "sub_category": "Labels"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.09,
+        "profit": -987,
+        "region": "West",
+        "sub_category": "Labels"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.38,
+        "profit": 4422,
+        "region": "Central",
+        "sub_category": "Paper"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.38,
+        "profit": -980,
+        "region": "East",
+        "sub_category": "Paper"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.32,
+        "profit": 2279,
+        "region": "South",
+        "sub_category": "Paper"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.31,
+        "profit": 2501,
+        "region": "West",
+        "sub_category": "Paper"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.29,
+        "profit": -2631,
+        "region": "Central",
+        "sub_category": "Storage"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.03,
+        "profit": -2,
+        "region": "East",
+        "sub_category": "Storage"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.22,
+        "profit": 2526,
+        "region": "South",
+        "sub_category": "Storage"
+      },
+      {
+        "category": "Office Supplies",
+        "discount": 0.21,
+        "profit": 2876,
+        "region": "West",
+        "sub_category": "Storage"
+      },
+      {
+        "category": "Technology",
+        "discount": 0.2,
+        "profit": 3813,
+        "region": "Central",
+        "sub_category": "Accessories"
+      },
+      {
+        "category": "Technology",
+        "discount": 0.33,
+        "profit": -1049,
+        "region": "East",
+        "sub_category": "Accessories"
+      },
+      {
+        "category": "Technology",
+        "discount": 0.23,
+        "profit": -3456,
+        "region": "South",
+        "sub_category": "Accessories"
+      },
+      {
+        "category": "Technology",
+        "discount": 0.34,
+        "profit": 5266,
+        "region": "West",
+        "sub_category": "Accessories"
+      },
+      {
+        "category": "Technology",
+        "discount": 0.09,
+        "profit": -119,
+        "region": "Central",
+        "sub_category": "Copiers"
+      },
+      {
+        "category": "Technology",
+        "discount": 0.27,
+        "profit": 3701,
+        "region": "East",
+        "sub_category": "Copiers"
+      },
+      {
+        "category": "Technology",
+        "discount": 0.11,
+        "profit": -2985,
+        "region": "South",
+        "sub_category": "Copiers"
+      },
+      {
+        "category": "Technology",
+        "discount": 0.26,
+        "profit": 5575,
+        "region": "West",
+        "sub_category": "Copiers"
+      },
+      {
+        "category": "Technology",
+        "discount": 0.18,
+        "profit": 4727,
+        "region": "Central",
+        "sub_category": "Machines"
+      },
+      {
+        "category": "Technology",
+        "discount": 0.08,
+        "profit": 4527,
+        "region": "East",
+        "sub_category": "Machines"
+      },
+      {
+        "category": "Technology",
+        "discount": 0.07,
+        "profit": 3760,
+        "region": "South",
+        "sub_category": "Machines"
+      },
+      {
+        "category": "Technology",
+        "discount": 0.12,
+        "profit": -2331,
+        "region": "West",
+        "sub_category": "Machines"
+      },
+      {
+        "category": "Technology",
+        "discount": 0.06,
+        "profit": -2611,
+        "region": "Central",
+        "sub_category": "Phones"
+      },
+      {
+        "category": "Technology",
+        "discount": 0.28,
+        "profit": -2392,
+        "region": "East",
+        "sub_category": "Phones"
+      },
+      {
+        "category": "Technology",
+        "discount": 0.15,
+        "profit": -3501,
+        "region": "South",
+        "sub_category": "Phones"
+      },
+      {
+        "category": "Technology",
+        "discount": 0.21,
+        "profit": -3550,
+        "region": "West",
+        "sub_category": "Phones"
+      }
+    ]
+  },
+  "scene": {
+    "axes": [
+      {
+        "id": "y:profit",
+        "rect": {
+          "height": 343,
+          "width": 70,
+          "x": 8,
+          "y": 8
+        }
+      },
+      {
+        "id": "x:discount",
+        "rect": {
+          "height": 41,
+          "width": 554,
+          "x": 78,
+          "y": 351
+        }
+      }
+    ],
+    "background": "#fff",
+    "headers": [],
+    "height": 400,
+    "legends": [
+      {
+        "entries": [
+          {
+            "color": "#c01",
+            "label": "Furniture",
+            "symbol": "circle",
+            "value": "Furniture"
+          },
+          {
+            "color": "#c02",
+            "label": "Office Supplies",
+            "symbol": "square",
+            "value": "Office Supplies"
+          },
+          {
+            "color": "#c03",
+            "label": "Technology",
+            "symbol": "triangle",
+            "value": "Technology"
+          }
+        ],
+        "kind": "categorical",
+        "title": "Category"
+      }
+    ],
+    "markType": "shape",
+    "marks": [
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 187.6,
+          "y": 290.3044
+        },
+        "color": "#c01",
+        "id": 0,
+        "key": [
+          "Furniture",
+          "Bookcases",
+          "Central"
+        ],
+        "keyId": "[\"Furniture\",\"Bookcases\",\"Central\"]",
+        "pane": 0,
+        "row": 0,
+        "shape": {
+          "cx": 193.6,
+          "cy": 296.3044,
+          "fill": "#c01",
+          "size": 64,
+          "symbol": "circle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "8%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$2,572"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 160.7,
+          "y": 281.0176
+        },
+        "color": "#c01",
+        "id": 1,
+        "key": [
+          "Furniture",
+          "Bookcases",
+          "East"
+        ],
+        "keyId": "[\"Furniture\",\"Bookcases\",\"East\"]",
+        "pane": 0,
+        "row": 1,
+        "shape": {
+          "cx": 166.7,
+          "cy": 287.0176,
+          "fill": "#c01",
+          "size": 64,
+          "symbol": "circle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "6%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$2,288"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 470.04999999999995,
+          "y": 239.3251
+        },
+        "color": "#c01",
+        "id": 2,
+        "key": [
+          "Furniture",
+          "Bookcases",
+          "South"
+        ],
+        "keyId": "[\"Furniture\",\"Bookcases\",\"South\"]",
+        "pane": 0,
+        "row": 2,
+        "shape": {
+          "cx": 476.04999999999995,
+          "cy": 245.3251,
+          "fill": "#c01",
+          "size": 64,
+          "symbol": "circle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "29%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$1,013"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 227.95,
+          "y": 311.7229
+        },
+        "color": "#c01",
+        "id": 3,
+        "key": [
+          "Furniture",
+          "Bookcases",
+          "West"
+        ],
+        "keyId": "[\"Furniture\",\"Bookcases\",\"West\"]",
+        "pane": 0,
+        "row": 3,
+        "shape": {
+          "cx": 233.95,
+          "cy": 317.7229,
+          "fill": "#c01",
+          "size": 64,
+          "symbol": "circle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "11%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$3,227"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 147.25,
+          "y": 221.56900000000002
+        },
+        "color": "#c01",
+        "id": 4,
+        "key": [
+          "Furniture",
+          "Chairs",
+          "Central"
+        ],
+        "keyId": "[\"Furniture\",\"Chairs\",\"Central\"]",
+        "pane": 0,
+        "row": 4,
+        "shape": {
+          "cx": 153.25,
+          "cy": 227.56900000000002,
+          "fill": "#c01",
+          "size": 64,
+          "symbol": "circle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "5%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$470"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 456.6,
+          "y": 207.4426
+        },
+        "color": "#c01",
+        "id": 5,
+        "key": [
+          "Furniture",
+          "Chairs",
+          "East"
+        ],
+        "keyId": "[\"Furniture\",\"Chairs\",\"East\"]",
+        "pane": 0,
+        "row": 5,
+        "shape": {
+          "cx": 462.6,
+          "cy": 213.4426,
+          "fill": "#c01",
+          "size": 64,
+          "symbol": "circle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "28%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$38"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 227.95,
+          "y": 317.4781
+        },
+        "color": "#c01",
+        "id": 6,
+        "key": [
+          "Furniture",
+          "Chairs",
+          "South"
+        ],
+        "keyId": "[\"Furniture\",\"Chairs\",\"South\"]",
+        "pane": 0,
+        "row": 6,
+        "shape": {
+          "cx": 233.95,
+          "cy": 323.4781,
+          "fill": "#c01",
+          "size": 64,
+          "symbol": "circle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "11%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$3,403"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 227.95,
+          "y": 252.3397
+        },
+        "color": "#c01",
+        "id": 7,
+        "key": [
+          "Furniture",
+          "Chairs",
+          "West"
+        ],
+        "keyId": "[\"Furniture\",\"Chairs\",\"West\"]",
+        "pane": 0,
+        "row": 7,
+        "shape": {
+          "cx": 233.95,
+          "cy": 258.3397,
+          "fill": "#c01",
+          "size": 64,
+          "symbol": "circle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "11%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$1,411"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 429.7,
+          "y": 138.28209999999999
+        },
+        "color": "#c01",
+        "id": 8,
+        "key": [
+          "Furniture",
+          "Furnishings",
+          "Central"
+        ],
+        "keyId": "[\"Furniture\",\"Furnishings\",\"Central\"]",
+        "pane": 0,
+        "row": 8,
+        "shape": {
+          "cx": 435.7,
+          "cy": 144.28209999999999,
+          "fill": "#c01",
+          "size": 64,
+          "symbol": "circle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "26%"
+            },
+            {
+              "label": "Profit",
+              "value": "$2,077"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 362.44999999999993,
+          "y": 304.7905
+        },
+        "color": "#c01",
+        "id": 9,
+        "key": [
+          "Furniture",
+          "Furnishings",
+          "East"
+        ],
+        "keyId": "[\"Furniture\",\"Furnishings\",\"East\"]",
+        "pane": 0,
+        "row": 9,
+        "shape": {
+          "cx": 368.44999999999993,
+          "cy": 310.7905,
+          "fill": "#c01",
+          "size": 64,
+          "symbol": "circle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "21%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$3,015"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 550.75,
+          "y": 166.0117
+        },
+        "color": "#c01",
+        "id": 10,
+        "key": [
+          "Furniture",
+          "Furnishings",
+          "South"
+        ],
+        "keyId": "[\"Furniture\",\"Furnishings\",\"South\"]",
+        "pane": 0,
+        "row": 10,
+        "shape": {
+          "cx": 556.75,
+          "cy": 172.0117,
+          "fill": "#c01",
+          "size": 64,
+          "symbol": "circle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "35%"
+            },
+            {
+              "label": "Profit",
+              "value": "$1,229"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 550.75,
+          "y": 82.65939999999998
+        },
+        "color": "#c01",
+        "id": 11,
+        "key": [
+          "Furniture",
+          "Furnishings",
+          "West"
+        ],
+        "keyId": "[\"Furniture\",\"Furnishings\",\"West\"]",
+        "pane": 0,
+        "row": 11,
+        "shape": {
+          "cx": 556.75,
+          "cy": 88.65939999999998,
+          "fill": "#c01",
+          "size": 64,
+          "symbol": "circle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "35%"
+            },
+            {
+              "label": "Profit",
+              "value": "$3,778"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 443.15000000000003,
+          "y": 127.78539999999998
+        },
+        "color": "#c01",
+        "id": 12,
+        "key": [
+          "Furniture",
+          "Tables",
+          "Central"
+        ],
+        "keyId": "[\"Furniture\",\"Tables\",\"Central\"]",
+        "pane": 0,
+        "row": 12,
+        "shape": {
+          "cx": 449.15000000000003,
+          "cy": 133.78539999999998,
+          "fill": "#c01",
+          "size": 64,
+          "symbol": "circle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "27%"
+            },
+            {
+              "label": "Profit",
+              "value": "$2,398"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 106.9,
+          "y": 298.1851
+        },
+        "color": "#c01",
+        "id": 13,
+        "key": [
+          "Furniture",
+          "Tables",
+          "East"
+        ],
+        "keyId": "[\"Furniture\",\"Tables\",\"East\"]",
+        "pane": 0,
+        "row": 13,
+        "shape": {
+          "cx": 112.9,
+          "cy": 304.1851,
+          "fill": "#c01",
+          "size": 64,
+          "symbol": "circle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "2%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$2,813"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 187.6,
+          "y": 188.3131
+        },
+        "color": "#c01",
+        "id": 14,
+        "key": [
+          "Furniture",
+          "Tables",
+          "South"
+        ],
+        "keyId": "[\"Furniture\",\"Tables\",\"South\"]",
+        "pane": 0,
+        "row": 14,
+        "shape": {
+          "cx": 193.6,
+          "cy": 194.3131,
+          "fill": "#c01",
+          "size": 64,
+          "symbol": "circle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "8%"
+            },
+            {
+              "label": "Profit",
+              "value": "$547"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 349,
+          "y": 46.52589999999998
+        },
+        "color": "#c01",
+        "id": 15,
+        "key": [
+          "Furniture",
+          "Tables",
+          "West"
+        ],
+        "keyId": "[\"Furniture\",\"Tables\",\"West\"]",
+        "pane": 0,
+        "row": 15,
+        "shape": {
+          "cx": 355,
+          "cy": 52.52589999999998,
+          "fill": "#c01",
+          "size": 64,
+          "symbol": "circle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "20%"
+            },
+            {
+              "label": "Profit",
+              "value": "$4,883"
+            }
+          ],
+          "title": "Furniture"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 523.8499999999999,
+          "y": 244.0012
+        },
+        "color": "#c02",
+        "id": 16,
+        "key": [
+          "Office Supplies",
+          "Appliances",
+          "Central"
+        ],
+        "keyId": "[\"Office Supplies\",\"Appliances\",\"Central\"]",
+        "pane": 0,
+        "row": 16,
+        "shape": {
+          "cx": 529.8499999999999,
+          "cy": 250.0012,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "33%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$1,156"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 187.6,
+          "y": 44.53120000000001
+        },
+        "color": "#c02",
+        "id": 17,
+        "key": [
+          "Office Supplies",
+          "Appliances",
+          "East"
+        ],
+        "keyId": "[\"Office Supplies\",\"Appliances\",\"East\"]",
+        "pane": 0,
+        "row": 17,
+        "shape": {
+          "cx": 193.6,
+          "cy": 50.53120000000001,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "8%"
+            },
+            {
+              "label": "Profit",
+              "value": "$4,944"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 349,
+          "y": 120.2971
+        },
+        "color": "#c02",
+        "id": 18,
+        "key": [
+          "Office Supplies",
+          "Appliances",
+          "South"
+        ],
+        "keyId": "[\"Office Supplies\",\"Appliances\",\"South\"]",
+        "pane": 0,
+        "row": 18,
+        "shape": {
+          "cx": 355,
+          "cy": 126.2971,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "20%"
+            },
+            {
+              "label": "Profit",
+              "value": "$2,627"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 429.7,
+          "y": 114.80350000000001
+        },
+        "color": "#c02",
+        "id": 19,
+        "key": [
+          "Office Supplies",
+          "Appliances",
+          "West"
+        ],
+        "keyId": "[\"Office Supplies\",\"Appliances\",\"West\"]",
+        "pane": 0,
+        "row": 19,
+        "shape": {
+          "cx": 435.7,
+          "cy": 120.80350000000001,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "26%"
+            },
+            {
+              "label": "Profit",
+              "value": "$2,795"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 375.9,
+          "y": 323.5276
+        },
+        "color": "#c02",
+        "id": 20,
+        "key": [
+          "Office Supplies",
+          "Art",
+          "Central"
+        ],
+        "keyId": "[\"Office Supplies\",\"Art\",\"Central\"]",
+        "pane": 0,
+        "row": 20,
+        "shape": {
+          "cx": 381.9,
+          "cy": 329.5276,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "22%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$3,588"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 389.34999999999997,
+          "y": 73.3399
+        },
+        "color": "#c02",
+        "id": 21,
+        "key": [
+          "Office Supplies",
+          "Art",
+          "East"
+        ],
+        "keyId": "[\"Office Supplies\",\"Art\",\"East\"]",
+        "pane": 0,
+        "row": 21,
+        "shape": {
+          "cx": 395.34999999999997,
+          "cy": 79.3399,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "23%"
+            },
+            {
+              "label": "Profit",
+              "value": "$4,063"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 362.44999999999993,
+          "y": 125.20209999999997
+        },
+        "color": "#c02",
+        "id": 22,
+        "key": [
+          "Office Supplies",
+          "Art",
+          "South"
+        ],
+        "keyId": "[\"Office Supplies\",\"Art\",\"South\"]",
+        "pane": 0,
+        "row": 22,
+        "shape": {
+          "cx": 368.44999999999993,
+          "cy": 131.20209999999997,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "21%"
+            },
+            {
+              "label": "Profit",
+              "value": "$2,477"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 362.44999999999993,
+          "y": 274.1506
+        },
+        "color": "#c02",
+        "id": 23,
+        "key": [
+          "Office Supplies",
+          "Art",
+          "West"
+        ],
+        "keyId": "[\"Office Supplies\",\"Art\",\"West\"]",
+        "pane": 0,
+        "row": 23,
+        "shape": {
+          "cx": 368.44999999999993,
+          "cy": 280.1506,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "21%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$2,078"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 389.34999999999997,
+          "y": 215.7157
+        },
+        "color": "#c02",
+        "id": 24,
+        "key": [
+          "Office Supplies",
+          "Binders",
+          "Central"
+        ],
+        "keyId": "[\"Office Supplies\",\"Binders\",\"Central\"]",
+        "pane": 0,
+        "row": 24,
+        "shape": {
+          "cx": 395.34999999999997,
+          "cy": 221.7157,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "23%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$291"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 362.44999999999993,
+          "y": 229.18810000000002
+        },
+        "color": "#c02",
+        "id": 25,
+        "key": [
+          "Office Supplies",
+          "Binders",
+          "East"
+        ],
+        "keyId": "[\"Office Supplies\",\"Binders\",\"East\"]",
+        "pane": 0,
+        "row": 25,
+        "shape": {
+          "cx": 368.44999999999993,
+          "cy": 235.18810000000002,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "21%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$703"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 349,
+          "y": 79.52019999999999
+        },
+        "color": "#c02",
+        "id": 26,
+        "key": [
+          "Office Supplies",
+          "Binders",
+          "South"
+        ],
+        "keyId": "[\"Office Supplies\",\"Binders\",\"South\"]",
+        "pane": 0,
+        "row": 26,
+        "shape": {
+          "cx": 355,
+          "cy": 85.52019999999999,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "20%"
+            },
+            {
+              "label": "Profit",
+              "value": "$3,874"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 577.65,
+          "y": 210.451
+        },
+        "color": "#c02",
+        "id": 27,
+        "key": [
+          "Office Supplies",
+          "Binders",
+          "West"
+        ],
+        "keyId": "[\"Office Supplies\",\"Binders\",\"West\"]",
+        "pane": 0,
+        "row": 27,
+        "shape": {
+          "cx": 583.65,
+          "cy": 216.451,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "37%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$130"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 429.7,
+          "y": 196.6843
+        },
+        "color": "#c02",
+        "id": 28,
+        "key": [
+          "Office Supplies",
+          "Envelopes",
+          "Central"
+        ],
+        "keyId": "[\"Office Supplies\",\"Envelopes\",\"Central\"]",
+        "pane": 0,
+        "row": 28,
+        "shape": {
+          "cx": 435.7,
+          "cy": 202.6843,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "26%"
+            },
+            {
+              "label": "Profit",
+              "value": "$291"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 429.7,
+          "y": 331.5064
+        },
+        "color": "#c02",
+        "id": 29,
+        "key": [
+          "Office Supplies",
+          "Envelopes",
+          "East"
+        ],
+        "keyId": "[\"Office Supplies\",\"Envelopes\",\"East\"]",
+        "pane": 0,
+        "row": 29,
+        "shape": {
+          "cx": 435.7,
+          "cy": 337.5064,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "26%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$3,832"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 577.65,
+          "y": 29.81619999999998
+        },
+        "color": "#c02",
+        "id": 30,
+        "key": [
+          "Office Supplies",
+          "Envelopes",
+          "South"
+        ],
+        "keyId": "[\"Office Supplies\",\"Envelopes\",\"South\"]",
+        "pane": 0,
+        "row": 30,
+        "shape": {
+          "cx": 583.65,
+          "cy": 35.81619999999998,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "37%"
+            },
+            {
+              "label": "Profit",
+              "value": "$5,394"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 470.04999999999995,
+          "y": 52.9024
+        },
+        "color": "#c02",
+        "id": 31,
+        "key": [
+          "Office Supplies",
+          "Envelopes",
+          "West"
+        ],
+        "keyId": "[\"Office Supplies\",\"Envelopes\",\"West\"]",
+        "pane": 0,
+        "row": 31,
+        "shape": {
+          "cx": 476.04999999999995,
+          "cy": 58.9024,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "29%"
+            },
+            {
+              "label": "Profit",
+              "value": "$4,688"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 443.15000000000003,
+          "y": 224.0215
+        },
+        "color": "#c02",
+        "id": 32,
+        "key": [
+          "Office Supplies",
+          "Labels",
+          "Central"
+        ],
+        "keyId": "[\"Office Supplies\",\"Labels\",\"Central\"]",
+        "pane": 0,
+        "row": 32,
+        "shape": {
+          "cx": 449.15000000000003,
+          "cy": 230.0215,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "27%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$545"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 604.55,
+          "y": 253.6477
+        },
+        "color": "#c02",
+        "id": 33,
+        "key": [
+          "Office Supplies",
+          "Labels",
+          "East"
+        ],
+        "keyId": "[\"Office Supplies\",\"Labels\",\"East\"]",
+        "pane": 0,
+        "row": 33,
+        "shape": {
+          "cx": 610.55,
+          "cy": 259.6477,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "39%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$1,451"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 564.1999999999999,
+          "y": 272.4829
+        },
+        "color": "#c02",
+        "id": 34,
+        "key": [
+          "Office Supplies",
+          "Labels",
+          "South"
+        ],
+        "keyId": "[\"Office Supplies\",\"Labels\",\"South\"]",
+        "pane": 0,
+        "row": 34,
+        "shape": {
+          "cx": 570.1999999999999,
+          "cy": 278.4829,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "36%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$2,027"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 201.04999999999998,
+          "y": 238.4749
+        },
+        "color": "#c02",
+        "id": 35,
+        "key": [
+          "Office Supplies",
+          "Labels",
+          "West"
+        ],
+        "keyId": "[\"Office Supplies\",\"Labels\",\"West\"]",
+        "pane": 0,
+        "row": 35,
+        "shape": {
+          "cx": 207.04999999999998,
+          "cy": 244.4749,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "9%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$987"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 591.0999999999999,
+          "y": 61.60060000000004
+        },
+        "color": "#c02",
+        "id": 36,
+        "key": [
+          "Office Supplies",
+          "Paper",
+          "Central"
+        ],
+        "keyId": "[\"Office Supplies\",\"Paper\",\"Central\"]",
+        "pane": 0,
+        "row": 36,
+        "shape": {
+          "cx": 597.0999999999999,
+          "cy": 67.60060000000004,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "38%"
+            },
+            {
+              "label": "Profit",
+              "value": "$4,422"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 591.0999999999999,
+          "y": 238.246
+        },
+        "color": "#c02",
+        "id": 37,
+        "key": [
+          "Office Supplies",
+          "Paper",
+          "East"
+        ],
+        "keyId": "[\"Office Supplies\",\"Paper\",\"East\"]",
+        "pane": 0,
+        "row": 37,
+        "shape": {
+          "cx": 597.0999999999999,
+          "cy": 244.246,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "38%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$980"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 510.4,
+          "y": 131.67669999999998
+        },
+        "color": "#c02",
+        "id": 38,
+        "key": [
+          "Office Supplies",
+          "Paper",
+          "South"
+        ],
+        "keyId": "[\"Office Supplies\",\"Paper\",\"South\"]",
+        "pane": 0,
+        "row": 38,
+        "shape": {
+          "cx": 516.4,
+          "cy": 137.67669999999998,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "32%"
+            },
+            {
+              "label": "Profit",
+              "value": "$2,279"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 496.94999999999993,
+          "y": 124.41729999999998
+        },
+        "color": "#c02",
+        "id": 39,
+        "key": [
+          "Office Supplies",
+          "Paper",
+          "West"
+        ],
+        "keyId": "[\"Office Supplies\",\"Paper\",\"West\"]",
+        "pane": 0,
+        "row": 39,
+        "shape": {
+          "cx": 502.94999999999993,
+          "cy": 130.41729999999998,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "31%"
+            },
+            {
+              "label": "Profit",
+              "value": "$2,501"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 470.04999999999995,
+          "y": 292.2337
+        },
+        "color": "#c02",
+        "id": 40,
+        "key": [
+          "Office Supplies",
+          "Storage",
+          "Central"
+        ],
+        "keyId": "[\"Office Supplies\",\"Storage\",\"Central\"]",
+        "pane": 0,
+        "row": 40,
+        "shape": {
+          "cx": 476.04999999999995,
+          "cy": 298.2337,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "29%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$2,631"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 120.35,
+          "y": 206.2654
+        },
+        "color": "#c02",
+        "id": 41,
+        "key": [
+          "Office Supplies",
+          "Storage",
+          "East"
+        ],
+        "keyId": "[\"Office Supplies\",\"Storage\",\"East\"]",
+        "pane": 0,
+        "row": 41,
+        "shape": {
+          "cx": 126.35,
+          "cy": 212.2654,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "3%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$2"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 375.9,
+          "y": 123.59980000000002
+        },
+        "color": "#c02",
+        "id": 42,
+        "key": [
+          "Office Supplies",
+          "Storage",
+          "South"
+        ],
+        "keyId": "[\"Office Supplies\",\"Storage\",\"South\"]",
+        "pane": 0,
+        "row": 42,
+        "shape": {
+          "cx": 381.9,
+          "cy": 129.59980000000002,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "22%"
+            },
+            {
+              "label": "Profit",
+              "value": "$2,526"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 362.44999999999993,
+          "y": 112.1548
+        },
+        "color": "#c02",
+        "id": 43,
+        "key": [
+          "Office Supplies",
+          "Storage",
+          "West"
+        ],
+        "keyId": "[\"Office Supplies\",\"Storage\",\"West\"]",
+        "pane": 0,
+        "row": 43,
+        "shape": {
+          "cx": 368.44999999999993,
+          "cy": 118.1548,
+          "fill": "#c02",
+          "size": 64,
+          "symbol": "square",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "21%"
+            },
+            {
+              "label": "Profit",
+              "value": "$2,876"
+            }
+          ],
+          "title": "Office Supplies"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 349,
+          "y": 81.51490000000001
+        },
+        "color": "#c03",
+        "id": 44,
+        "key": [
+          "Technology",
+          "Accessories",
+          "Central"
+        ],
+        "keyId": "[\"Technology\",\"Accessories\",\"Central\"]",
+        "pane": 0,
+        "row": 44,
+        "shape": {
+          "cx": 355,
+          "cy": 87.51490000000001,
+          "fill": "#c03",
+          "size": 64,
+          "symbol": "triangle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "20%"
+            },
+            {
+              "label": "Profit",
+              "value": "$3,813"
+            }
+          ],
+          "title": "Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 523.8499999999999,
+          "y": 240.5023
+        },
+        "color": "#c03",
+        "id": 45,
+        "key": [
+          "Technology",
+          "Accessories",
+          "East"
+        ],
+        "keyId": "[\"Technology\",\"Accessories\",\"East\"]",
+        "pane": 0,
+        "row": 45,
+        "shape": {
+          "cx": 529.8499999999999,
+          "cy": 246.5023,
+          "fill": "#c03",
+          "size": 64,
+          "symbol": "triangle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "33%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$1,049"
+            }
+          ],
+          "title": "Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 389.34999999999997,
+          "y": 319.2112
+        },
+        "color": "#c03",
+        "id": 46,
+        "key": [
+          "Technology",
+          "Accessories",
+          "South"
+        ],
+        "keyId": "[\"Technology\",\"Accessories\",\"South\"]",
+        "pane": 0,
+        "row": 46,
+        "shape": {
+          "cx": 395.34999999999997,
+          "cy": 325.2112,
+          "fill": "#c03",
+          "size": 64,
+          "symbol": "triangle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "23%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$3,456"
+            }
+          ],
+          "title": "Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 537.3,
+          "y": 34.0018
+        },
+        "color": "#c03",
+        "id": 47,
+        "key": [
+          "Technology",
+          "Accessories",
+          "West"
+        ],
+        "keyId": "[\"Technology\",\"Accessories\",\"West\"]",
+        "pane": 0,
+        "row": 47,
+        "shape": {
+          "cx": 543.3,
+          "cy": 40.0018,
+          "fill": "#c03",
+          "size": 64,
+          "symbol": "triangle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "34%"
+            },
+            {
+              "label": "Profit",
+              "value": "$5,266"
+            }
+          ],
+          "title": "Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 201.04999999999998,
+          "y": 210.0913
+        },
+        "color": "#c03",
+        "id": 48,
+        "key": [
+          "Technology",
+          "Copiers",
+          "Central"
+        ],
+        "keyId": "[\"Technology\",\"Copiers\",\"Central\"]",
+        "pane": 0,
+        "row": 48,
+        "shape": {
+          "cx": 207.04999999999998,
+          "cy": 216.0913,
+          "fill": "#c03",
+          "size": 64,
+          "symbol": "triangle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "9%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$119"
+            }
+          ],
+          "title": "Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 443.15000000000003,
+          "y": 85.1773
+        },
+        "color": "#c03",
+        "id": 49,
+        "key": [
+          "Technology",
+          "Copiers",
+          "East"
+        ],
+        "keyId": "[\"Technology\",\"Copiers\",\"East\"]",
+        "pane": 0,
+        "row": 49,
+        "shape": {
+          "cx": 449.15000000000003,
+          "cy": 91.1773,
+          "fill": "#c03",
+          "size": 64,
+          "symbol": "triangle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "27%"
+            },
+            {
+              "label": "Profit",
+              "value": "$3,701"
+            }
+          ],
+          "title": "Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 227.95,
+          "y": 303.8095
+        },
+        "color": "#c03",
+        "id": 50,
+        "key": [
+          "Technology",
+          "Copiers",
+          "South"
+        ],
+        "keyId": "[\"Technology\",\"Copiers\",\"South\"]",
+        "pane": 0,
+        "row": 50,
+        "shape": {
+          "cx": 233.95,
+          "cy": 309.8095,
+          "fill": "#c03",
+          "size": 64,
+          "symbol": "triangle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "11%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$2,985"
+            }
+          ],
+          "title": "Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 429.7,
+          "y": 23.89749999999998
+        },
+        "color": "#c03",
+        "id": 51,
+        "key": [
+          "Technology",
+          "Copiers",
+          "West"
+        ],
+        "keyId": "[\"Technology\",\"Copiers\",\"West\"]",
+        "pane": 0,
+        "row": 51,
+        "shape": {
+          "cx": 435.7,
+          "cy": 29.89749999999998,
+          "fill": "#c03",
+          "size": 64,
+          "symbol": "triangle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "26%"
+            },
+            {
+              "label": "Profit",
+              "value": "$5,575"
+            }
+          ],
+          "title": "Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 322.09999999999997,
+          "y": 51.627099999999984
+        },
+        "color": "#c03",
+        "id": 52,
+        "key": [
+          "Technology",
+          "Machines",
+          "Central"
+        ],
+        "keyId": "[\"Technology\",\"Machines\",\"Central\"]",
+        "pane": 0,
+        "row": 52,
+        "shape": {
+          "cx": 328.09999999999997,
+          "cy": 57.627099999999984,
+          "fill": "#c03",
+          "size": 64,
+          "symbol": "triangle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "18%"
+            },
+            {
+              "label": "Profit",
+              "value": "$4,727"
+            }
+          ],
+          "title": "Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 187.6,
+          "y": 58.167100000000005
+        },
+        "color": "#c03",
+        "id": 53,
+        "key": [
+          "Technology",
+          "Machines",
+          "East"
+        ],
+        "keyId": "[\"Technology\",\"Machines\",\"East\"]",
+        "pane": 0,
+        "row": 53,
+        "shape": {
+          "cx": 193.6,
+          "cy": 64.1671,
+          "fill": "#c03",
+          "size": 64,
+          "symbol": "triangle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "8%"
+            },
+            {
+              "label": "Profit",
+              "value": "$4,527"
+            }
+          ],
+          "title": "Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 174.15,
+          "y": 83.24799999999999
+        },
+        "color": "#c03",
+        "id": 54,
+        "key": [
+          "Technology",
+          "Machines",
+          "South"
+        ],
+        "keyId": "[\"Technology\",\"Machines\",\"South\"]",
+        "pane": 0,
+        "row": 54,
+        "shape": {
+          "cx": 180.15,
+          "cy": 89.24799999999999,
+          "fill": "#c03",
+          "size": 64,
+          "symbol": "triangle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "7%"
+            },
+            {
+              "label": "Profit",
+              "value": "$3,760"
+            }
+          ],
+          "title": "Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 241.4,
+          "y": 282.4237
+        },
+        "color": "#c03",
+        "id": 55,
+        "key": [
+          "Technology",
+          "Machines",
+          "West"
+        ],
+        "keyId": "[\"Technology\",\"Machines\",\"West\"]",
+        "pane": 0,
+        "row": 55,
+        "shape": {
+          "cx": 247.4,
+          "cy": 288.4237,
+          "fill": "#c03",
+          "size": 64,
+          "symbol": "triangle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "12%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$2,331"
+            }
+          ],
+          "title": "Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 160.7,
+          "y": 291.5797
+        },
+        "color": "#c03",
+        "id": 56,
+        "key": [
+          "Technology",
+          "Phones",
+          "Central"
+        ],
+        "keyId": "[\"Technology\",\"Phones\",\"Central\"]",
+        "pane": 0,
+        "row": 56,
+        "shape": {
+          "cx": 166.7,
+          "cy": 297.5797,
+          "fill": "#c03",
+          "size": 64,
+          "symbol": "triangle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "6%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$2,611"
+            }
+          ],
+          "title": "Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 456.6,
+          "y": 284.4184
+        },
+        "color": "#c03",
+        "id": 57,
+        "key": [
+          "Technology",
+          "Phones",
+          "East"
+        ],
+        "keyId": "[\"Technology\",\"Phones\",\"East\"]",
+        "pane": 0,
+        "row": 57,
+        "shape": {
+          "cx": 462.6,
+          "cy": 290.4184,
+          "fill": "#c03",
+          "size": 64,
+          "symbol": "triangle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "28%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$2,392"
+            }
+          ],
+          "title": "Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 281.75,
+          "y": 320.6827
+        },
+        "color": "#c03",
+        "id": 58,
+        "key": [
+          "Technology",
+          "Phones",
+          "South"
+        ],
+        "keyId": "[\"Technology\",\"Phones\",\"South\"]",
+        "pane": 0,
+        "row": 58,
+        "shape": {
+          "cx": 287.75,
+          "cy": 326.6827,
+          "fill": "#c03",
+          "size": 64,
+          "symbol": "triangle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "15%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$3,501"
+            }
+          ],
+          "title": "Technology"
+        }
+      },
+      {
+        "bounds": {
+          "height": 12,
+          "width": 12,
+          "x": 362.44999999999993,
+          "y": 322.285
+        },
+        "color": "#c03",
+        "id": 59,
+        "key": [
+          "Technology",
+          "Phones",
+          "West"
+        ],
+        "keyId": "[\"Technology\",\"Phones\",\"West\"]",
+        "pane": 0,
+        "row": 59,
+        "shape": {
+          "cx": 368.44999999999993,
+          "cy": 328.285,
+          "fill": "#c03",
+          "size": 64,
+          "symbol": "triangle",
+          "type": "symbol"
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "Discount",
+              "value": "21%"
+            },
+            {
+              "label": "Profit",
+              "value": "-$3,550"
+            }
+          ],
+          "title": "Technology"
+        }
+      }
+    ],
+    "over": [
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "-$4,000",
+        "type": "text",
+        "x": 72,
+        "y": 343
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "-$3,000",
+        "type": "text",
+        "x": 72,
+        "y": 310.3
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "-$2,000",
+        "type": "text",
+        "x": 72,
+        "y": 277.6
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "-$1,000",
+        "type": "text",
+        "x": 72,
+        "y": 244.9
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "$0",
+        "type": "text",
+        "x": 72,
+        "y": 212.2
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "$1,000",
+        "type": "text",
+        "x": 72,
+        "y": 179.5
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "$2,000",
+        "type": "text",
+        "x": 72,
+        "y": 146.8
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "$3,000",
+        "type": "text",
+        "x": 72,
+        "y": 114.10000000000002
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "$4,000",
+        "type": "text",
+        "x": 72,
+        "y": 81.39999999999998
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "$5,000",
+        "type": "text",
+        "x": 72,
+        "y": 48.69999999999999
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "$6,000",
+        "type": "text",
+        "x": 72,
+        "y": 16
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "rotate": -90,
+        "text": "Profit",
+        "type": "text",
+        "x": 17,
+        "y": 179.5
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "0%",
+        "type": "text",
+        "x": 86,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "5%",
+        "type": "text",
+        "x": 153.25,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "10%",
+        "type": "text",
+        "x": 220.5,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "15%",
+        "type": "text",
+        "x": 287.75,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "20%",
+        "type": "text",
+        "x": 355,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "25%",
+        "type": "text",
+        "x": 422.25,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "30%",
+        "type": "text",
+        "x": 489.49999999999994,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "35%",
+        "type": "text",
+        "x": 556.75,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "top",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "40%",
+        "type": "text",
+        "x": 624,
+        "y": 357
+      },
+      {
+        "align": "center",
+        "baseline": "bottom",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "text": "Discount",
+        "type": "text",
+        "x": 355,
+        "y": 390
+      }
+    ],
+    "panes": [
+      {
+        "clip": false,
+        "index": 0,
+        "rect": {
+          "height": 343,
+          "width": 554,
+          "x": 78,
+          "y": 8
+        },
+        "x": {
+          "axis": "x:discount",
+          "domain": [
+            0,
+            0.4
+          ],
+          "field": "discount",
+          "range": [
+            86,
+            624
+          ],
+          "time": false
+        },
+        "y": {
+          "axis": "y:profit",
+          "domain": [
+            -4000,
+            6000
+          ],
+          "field": "profit",
+          "range": [
+            343,
+            16
+          ],
+          "time": false
+        }
+      }
+    ],
+    "series": [],
+    "style": {
+      "dimOpacity": 0.22,
+      "fonts": {
+        "mono": "monospace",
+        "sans": "sans-serif"
+      },
+      "hover": "#111",
+      "surface": "#fff"
+    },
+    "under": [
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 78,
+        "x2": 632,
+        "y1": 343.5,
+        "y2": 343.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 78,
+        "x2": 632,
+        "y1": 310.5,
+        "y2": 310.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 78,
+        "x2": 632,
+        "y1": 278.5,
+        "y2": 278.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 78,
+        "x2": 632,
+        "y1": 245.5,
+        "y2": 245.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 78,
+        "x2": 632,
+        "y1": 212.5,
+        "y2": 212.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 78,
+        "x2": 632,
+        "y1": 180.5,
+        "y2": 180.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 78,
+        "x2": 632,
+        "y1": 147.5,
+        "y2": 147.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 78,
+        "x2": 632,
+        "y1": 114.5,
+        "y2": 114.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 78,
+        "x2": 632,
+        "y1": 81.5,
+        "y2": 81.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 78,
+        "x2": 632,
+        "y1": 49.5,
+        "y2": 49.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 78,
+        "x2": 632,
+        "y1": 16.5,
+        "y2": 16.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 86.5,
+        "x2": 86.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 153.5,
+        "x2": 153.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 221.5,
+        "x2": 221.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 288.5,
+        "x2": 288.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 355.5,
+        "x2": 355.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 422.5,
+        "x2": 422.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 489.5,
+        "x2": 489.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 557.5,
+        "x2": 557.5,
+        "y1": 8,
+        "y2": 351
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 624.5,
+        "x2": 624.5,
+        "y1": 8,
+        "y2": 351
+      }
+    ],
+    "width": 640
+  },
+  "size": {
+    "height": 400,
+    "width": 640
+  },
+  "theme": "src/render/testing.ts testTheme"
+}

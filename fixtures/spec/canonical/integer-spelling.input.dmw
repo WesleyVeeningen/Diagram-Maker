@@ -1,0 +1,609 @@
+{
+    "dashboards": [],
+    "dataSources": [
+        {
+            "connection": {
+                "embedded": true,
+                "fileName": "orders.csv",
+                "format": "csv",
+                "kind": "file"
+            },
+            "dataSourceFilters": [
+                {
+                    "condition": {
+                        "exclude": true,
+                        "kind": "wildcard",
+                        "mode": "contains",
+                        "pattern": "Desk"
+                    },
+                    "field": "product",
+                    "id": "sf1"
+                },
+                {
+                    "condition": {
+                        "anchor": "2025-01-01",
+                        "includeNull": true,
+                        "kind": "relativeDate",
+                        "mode": "lastN",
+                        "n": 5,
+                        "unit": "year"
+                    },
+                    "date": {
+                        "mode": "exact"
+                    },
+                    "field": "order_date",
+                    "id": "sf2"
+                },
+                {
+                    "condition": {
+                        "includeNull": true,
+                        "kind": "range",
+                        "min": {
+                            "parameter": "min_sales"
+                        }
+                    },
+                    "field": "sales",
+                    "id": "sf3"
+                },
+                {
+                    "condition": {
+                        "includeNull": true,
+                        "kind": "range",
+                        "max": {
+                            "parameter": "min_sales"
+                        }
+                    },
+                    "field": "sales",
+                    "id": "sf4"
+                },
+                {
+                    "condition": {
+                        "anchor": {
+                            "parameter": "anchor_date"
+                        },
+                        "includeNull": false,
+                        "kind": "relativeDate",
+                        "mode": "this",
+                        "unit": "month"
+                    },
+                    "field": "order_date",
+                    "id": "sf5"
+                },
+                {
+                    "condition": {
+                        "formula": "[Sales] > 0",
+                        "kind": "formula"
+                    },
+                    "field": "sales",
+                    "id": "sf6"
+                },
+                {
+                    "condition": {
+                        "includeNull": false,
+                        "kind": "range",
+                        "max": 100000,
+                        "min": 0
+                    },
+                    "field": "sales",
+                    "id": "sf7"
+                }
+            ],
+            "extractFilters": [
+                {
+                    "condition": {
+                        "exclude": false,
+                        "kind": "list",
+                        "values": [
+                            "East",
+                            "West"
+                        ]
+                    },
+                    "field": "region",
+                    "id": "xf1"
+                },
+                {
+                    "condition": {
+                        "includeNull": false,
+                        "kind": "range",
+                        "max": "2024-12-31",
+                        "min": "2023-01-01"
+                    },
+                    "date": {
+                        "level": "year",
+                        "mode": "trunc"
+                    },
+                    "field": "order_date",
+                    "id": "xf2"
+                },
+                {
+                    "condition": {
+                        "keep": "nonNull",
+                        "kind": "special"
+                    },
+                    "field": "ship_date",
+                    "id": "xf3"
+                }
+            ],
+            "fields": [
+                {
+                    "column": "order_id",
+                    "dataType": "string",
+                    "defaultAggregation": "countd",
+                    "id": "order_id",
+                    "kind": "discrete",
+                    "name": "Order ID",
+                    "role": "dimension",
+                    "source": "column"
+                },
+                {
+                    "column": "order_date",
+                    "dataType": "date",
+                    "defaultAggregation": "max",
+                    "id": "order_date",
+                    "kind": "discrete",
+                    "name": "Order Date",
+                    "role": "dimension",
+                    "source": "column"
+                },
+                {
+                    "column": "ship_date",
+                    "dataType": "date",
+                    "defaultAggregation": "max",
+                    "id": "ship_date",
+                    "kind": "discrete",
+                    "name": "Ship Date",
+                    "role": "dimension",
+                    "source": "column"
+                },
+                {
+                    "column": "customer_name",
+                    "dataType": "string",
+                    "defaultAggregation": "countd",
+                    "id": "customer_name",
+                    "kind": "discrete",
+                    "name": "Customer Name",
+                    "role": "dimension",
+                    "source": "column"
+                },
+                {
+                    "column": "region",
+                    "dataType": "string",
+                    "defaultAggregation": "countd",
+                    "id": "region",
+                    "kind": "discrete",
+                    "name": "Region",
+                    "role": "dimension",
+                    "source": "column"
+                },
+                {
+                    "column": "state",
+                    "dataType": "string",
+                    "defaultAggregation": "countd",
+                    "id": "state",
+                    "kind": "discrete",
+                    "name": "State",
+                    "role": "dimension",
+                    "source": "column"
+                },
+                {
+                    "column": "city",
+                    "dataType": "string",
+                    "defaultAggregation": "countd",
+                    "id": "city",
+                    "kind": "discrete",
+                    "name": "City",
+                    "role": "dimension",
+                    "source": "column"
+                },
+                {
+                    "column": "category",
+                    "dataType": "string",
+                    "defaultAggregation": "countd",
+                    "id": "category",
+                    "kind": "discrete",
+                    "name": "Category",
+                    "role": "dimension",
+                    "source": "column"
+                },
+                {
+                    "column": "sub_category",
+                    "dataType": "string",
+                    "defaultAggregation": "countd",
+                    "id": "sub_category",
+                    "kind": "discrete",
+                    "name": "Sub-Category",
+                    "role": "dimension",
+                    "source": "column"
+                },
+                {
+                    "aliases": {
+                        "Consumer": "People"
+                    },
+                    "column": "segment",
+                    "dataType": "string",
+                    "defaultAggregation": "countd",
+                    "description": "Customer segment",
+                    "format": "@",
+                    "geoRole": "city",
+                    "hidden": true,
+                    "id": "segment",
+                    "kind": "discrete",
+                    "name": "Segment",
+                    "role": "dimension",
+                    "source": "column",
+                    "table": "orders"
+                },
+                {
+                    "column": "product",
+                    "dataType": "string",
+                    "defaultAggregation": "countd",
+                    "id": "product",
+                    "kind": "discrete",
+                    "name": "Product",
+                    "role": "dimension",
+                    "source": "column"
+                },
+                {
+                    "column": "sales",
+                    "dataType": "float",
+                    "defaultAggregation": "sum",
+                    "id": "sales",
+                    "kind": "continuous",
+                    "name": "Sales",
+                    "role": "measure",
+                    "source": "column"
+                },
+                {
+                    "column": "quantity",
+                    "dataType": "integer",
+                    "defaultAggregation": "sum",
+                    "id": "quantity",
+                    "kind": "continuous",
+                    "name": "Quantity",
+                    "role": "measure",
+                    "source": "column"
+                },
+                {
+                    "column": "discount",
+                    "dataType": "float",
+                    "defaultAggregation": "avg",
+                    "id": "discount",
+                    "kind": "continuous",
+                    "name": "Discount",
+                    "role": "measure",
+                    "source": "column"
+                },
+                {
+                    "column": "profit",
+                    "dataType": "float",
+                    "defaultAggregation": "sum",
+                    "id": "profit",
+                    "kind": "continuous",
+                    "name": "Profit",
+                    "role": "measure",
+                    "source": "column"
+                },
+                {
+                    "aliases": {
+                        "0": "zero"
+                    },
+                    "dataType": "float",
+                    "defaultAggregation": "agg",
+                    "description": "Profit as a share of sales",
+                    "format": ".1%",
+                    "formula": "SUM([Profit]) / SUM([Sales])",
+                    "geoRole": "latitude",
+                    "hidden": false,
+                    "id": "margin",
+                    "kind": "continuous",
+                    "name": "Margin",
+                    "role": "measure",
+                    "source": "calc"
+                },
+                {
+                    "aliases": {
+                        "Coasts": "Both coasts"
+                    },
+                    "dataType": "string",
+                    "defaultAggregation": "count",
+                    "description": "Regions in two groups",
+                    "format": "@",
+                    "geoRole": "state",
+                    "groups": [
+                        {
+                            "label": "Coasts",
+                            "members": [
+                                "East",
+                                "West"
+                            ]
+                        },
+                        {
+                            "label": "Inland",
+                            "members": [
+                                "North",
+                                "South"
+                            ]
+                        }
+                    ],
+                    "hidden": true,
+                    "id": "region_group",
+                    "includeOther": true,
+                    "kind": "discrete",
+                    "name": "Region (group)",
+                    "of": "region",
+                    "role": "dimension",
+                    "source": "group"
+                },
+                {
+                    "aliases": {
+                        "0": "zero",
+                        "50": "fifty"
+                    },
+                    "dataType": "float",
+                    "defaultAggregation": "count",
+                    "description": "Sales in steps of 50",
+                    "format": ",.0f",
+                    "geoRole": "longitude",
+                    "hidden": true,
+                    "id": "sales_bin",
+                    "kind": "discrete",
+                    "name": "Sales (bin)",
+                    "of": "sales",
+                    "role": "dimension",
+                    "size": 50,
+                    "source": "bin"
+                },
+                {
+                    "dataType": "integer",
+                    "defaultAggregation": "count",
+                    "id": "quantity_bin",
+                    "kind": "discrete",
+                    "name": "Quantity (bin)",
+                    "of": "quantity",
+                    "role": "dimension",
+                    "size": {
+                        "parameter": "bin_size"
+                    },
+                    "source": "bin"
+                },
+                {
+                    "dataType": "boolean",
+                    "defaultAggregation": "count",
+                    "definition": {
+                        "aggregation": "sum",
+                        "by": "sales",
+                        "direction": "top",
+                        "kind": "topN",
+                        "n": {
+                            "parameter": "top_n"
+                        }
+                    },
+                    "id": "top_customers",
+                    "kind": "discrete",
+                    "name": "Top customers",
+                    "of": "customer_name",
+                    "role": "dimension",
+                    "source": "set"
+                },
+                {
+                    "dataType": "boolean",
+                    "defaultAggregation": "count",
+                    "definition": {
+                        "aggregation": "sum",
+                        "by": "profit",
+                        "direction": "bottom",
+                        "kind": "topN",
+                        "n": 2
+                    },
+                    "id": "bottom_customers",
+                    "kind": "discrete",
+                    "name": "Bottom customers",
+                    "of": "customer_name",
+                    "role": "dimension",
+                    "source": "set"
+                },
+                {
+                    "dataType": "boolean",
+                    "defaultAggregation": "count",
+                    "definition": {
+                        "condition": {
+                            "aggregation": "sum",
+                            "by": "sales",
+                            "kind": "compare",
+                            "op": ">=",
+                            "value": 1000
+                        },
+                        "kind": "condition"
+                    },
+                    "id": "big_customers",
+                    "kind": "discrete",
+                    "name": "Big customers",
+                    "of": "customer_name",
+                    "role": "dimension",
+                    "source": "set"
+                },
+                {
+                    "dataType": "boolean",
+                    "defaultAggregation": "count",
+                    "definition": {
+                        "condition": {
+                            "formula": "SUM([Profit]) > 0",
+                            "kind": "formula"
+                        },
+                        "kind": "condition"
+                    },
+                    "id": "formula_customers",
+                    "kind": "discrete",
+                    "name": "Profitable customers",
+                    "of": "customer_name",
+                    "role": "dimension",
+                    "source": "set"
+                },
+                {
+                    "aliases": {
+                        "false": "Out",
+                        "true": "In"
+                    },
+                    "dataType": "boolean",
+                    "defaultAggregation": "count",
+                    "definition": {
+                        "kind": "fixed",
+                        "members": [
+                            "Hiro Tanaka",
+                            "Jonas Müller"
+                        ]
+                    },
+                    "description": "Hand-picked customers",
+                    "format": "@",
+                    "geoRole": "country",
+                    "hidden": false,
+                    "id": "picked_customers",
+                    "kind": "discrete",
+                    "name": "Picked customers",
+                    "of": "customer_name",
+                    "role": "dimension",
+                    "source": "set"
+                },
+                {
+                    "dataType": "boolean",
+                    "defaultAggregation": "count",
+                    "definition": {
+                        "kind": "combined",
+                        "left": "big_customers",
+                        "op": "union",
+                        "right": "picked_customers"
+                    },
+                    "id": "either_customers",
+                    "kind": "discrete",
+                    "name": "Either set",
+                    "of": "customer_name",
+                    "role": "dimension",
+                    "source": "set"
+                }
+            ],
+            "hierarchies": [
+                {
+                    "id": "geo",
+                    "levels": [
+                        "region",
+                        "state",
+                        "city"
+                    ],
+                    "name": "Geography"
+                }
+            ],
+            "id": "orders",
+            "name": "Orders",
+            "transforms": [
+                {
+                    "columns": [
+                        "sales",
+                        "profit"
+                    ],
+                    "kind": "pivot",
+                    "namesColumn": "measure",
+                    "valuesColumn": "amount"
+                },
+                {
+                    "column": "product",
+                    "into": [
+                        "product_word"
+                    ],
+                    "keep": {
+                        "mode": "all"
+                    },
+                    "kind": "split",
+                    "separator": " "
+                },
+                {
+                    "column": "city",
+                    "into": [
+                        "city_first"
+                    ],
+                    "keep": {
+                        "count": 1,
+                        "mode": "first"
+                    },
+                    "kind": "split",
+                    "separator": ","
+                },
+                {
+                    "column": "state",
+                    "into": [
+                        "state_last"
+                    ],
+                    "keep": {
+                        "count": 2,
+                        "mode": "last"
+                    },
+                    "kind": "split",
+                    "separator": "-"
+                }
+            ],
+            "weekStart": "monday"
+        }
+    ],
+    "order": [
+        "sheet1"
+    ],
+    "parameters": [
+        {
+            "id": "p",
+            "name": "P",
+            "dataType": "float",
+            "value": 1e2,
+            "allowed": {
+                "kind": "all"
+            }
+        }
+    ],
+    "sheets": [
+        {
+            "analytics": [],
+            "columns": [
+                {
+                    "aggregation": "agg",
+                    "field": "margin",
+                    "id": "p2"
+                }
+            ],
+            "dataSourceId": "orders",
+            "filters": [],
+            "id": "sheet1",
+            "layers": [
+                {
+                    "encodings": {
+                        "detail": [],
+                        "label": [],
+                        "tooltip": []
+                    },
+                    "id": "l1",
+                    "markType": "auto"
+                }
+            ],
+            "measureValues": [],
+            "name": "Margin by region group",
+            "options": {
+                "aggregateMeasures": true,
+                "showEmptyColumns": false,
+                "showEmptyRows": false,
+                "stack": "auto"
+            },
+            "pages": [],
+            "rows": [
+                {
+                    "field": "region_group",
+                    "id": "p1"
+                }
+            ],
+            "totals": {
+                "columnGrandTotals": false,
+                "columnGrandTotalsAt": "bottom",
+                "rowGrandTotals": false,
+                "rowGrandTotalsAt": "right",
+                "using": "automatic"
+            }
+        }
+    ],
+    "version": 1
+}

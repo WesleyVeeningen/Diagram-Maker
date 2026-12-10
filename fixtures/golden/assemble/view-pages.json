@@ -1,0 +1,224 @@
+{
+  "compile": "golden/compile/view-pages.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          3145.7
+        ],
+        "id": "x:p2",
+        "orientation": "x",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [],
+    "cols": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "marks": [
+      {
+        "d0": "East",
+        "d1": "Consumer",
+        "m0": 390.8
+      },
+      {
+        "d0": "North",
+        "d1": "Consumer",
+        "m0": 1810.8
+      },
+      {
+        "d0": "South",
+        "d1": "Consumer",
+        "m0": 274
+      },
+      {
+        "d0": "West",
+        "d1": "Consumer",
+        "m0": 2245.9
+      }
+    ],
+    "page": 0,
+    "pages": [
+      [
+        "Consumer"
+      ],
+      [
+        "Corporate"
+      ],
+      [
+        "Home Office"
+      ],
+      [
+        null
+      ]
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0
+        ],
+        "row": 0,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          1
+        ],
+        "row": 1,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          2
+        ],
+        "row": 2,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      },
+      {
+        "col": 0,
+        "marks": [
+          3
+        ],
+        "row": 3,
+        "xAxes": [
+          "x:p2"
+        ],
+        "yAxes": []
+      }
+    ],
+    "rowHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": "East"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": "North"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 2,
+        "value": "South"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 3,
+        "value": "West"
+      }
+    ],
+    "rows": [
+      {
+        "tuple": [
+          "East"
+        ]
+      },
+      {
+        "tuple": [
+          "North"
+        ]
+      },
+      {
+        "tuple": [
+          "South"
+        ]
+      },
+      {
+        "tuple": [
+          "West"
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "East",
+      "d1": "Consumer",
+      "m0": 390.8
+    },
+    {
+      "d0": "North",
+      "d1": "Consumer",
+      "m0": 1810.8
+    },
+    {
+      "d0": "South",
+      "d1": "Consumer",
+      "m0": 274
+    },
+    {
+      "d0": "West",
+      "d1": "Consumer",
+      "m0": 2245.9
+    },
+    {
+      "d0": "East",
+      "d1": "Corporate",
+      "m0": 1801.9
+    },
+    {
+      "d0": "North",
+      "d1": "Corporate",
+      "m0": 1022
+    },
+    {
+      "d0": "South",
+      "d1": "Corporate",
+      "m0": 1116
+    },
+    {
+      "d0": "West",
+      "d1": "Corporate",
+      "m0": 3145.7
+    },
+    {
+      "d0": "East",
+      "d1": "Home Office",
+      "m0": 1880.3
+    },
+    {
+      "d0": "South",
+      "d1": "Home Office",
+      "m0": 1261.6
+    },
+    {
+      "d0": "West",
+      "d1": "Home Office",
+      "m0": 1037.05
+    },
+    {
+      "d0": "West",
+      "d1": null,
+      "m0": 11.7
+    }
+  ]
+}

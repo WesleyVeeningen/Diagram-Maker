@@ -1,0 +1,1108 @@
+{
+  "assemble": "golden/assemble/example-ex8-sheet1.json",
+  "input": {
+    "encoding": {
+      "color": {
+        "field": "d1",
+        "type": "discrete"
+      },
+      "detail": [],
+      "fields": {
+        "d0": {
+          "label": "Category"
+        },
+        "d1": {
+          "label": "Segment"
+        },
+        "m0": {
+          "label": "SUM(Sales)"
+        }
+      },
+      "label": [],
+      "markType": "bar",
+      "stack": true,
+      "tooltip": []
+    },
+    "layout": {
+      "axes": [
+        {
+          "domain": [
+            0,
+            11270.050000000001
+          ],
+          "field": "m0",
+          "id": "y:p2",
+          "orientation": "y",
+          "sharedBy": "row"
+        }
+      ],
+      "colHeaders": [
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Furniture"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Office Supplies"
+        },
+        {
+          "children": [],
+          "field": "d0",
+          "value": "Technology"
+        }
+      ],
+      "panes": [
+        {
+          "col": 0,
+          "layer": 0,
+          "marks": {
+            "0": 0,
+            "1": 1,
+            "2": 2
+          },
+          "row": 0,
+          "yAxis": "y:p2"
+        },
+        {
+          "col": 1,
+          "layer": 0,
+          "marks": {
+            "0": 3,
+            "1": 4,
+            "2": 5,
+            "3": 6
+          },
+          "row": 0,
+          "yAxis": "y:p2"
+        },
+        {
+          "col": 2,
+          "layer": 0,
+          "marks": {
+            "0": 7,
+            "1": 8,
+            "2": 9
+          },
+          "row": 0,
+          "yAxis": "y:p2"
+        }
+      ],
+      "rowHeaders": []
+    },
+    "rows": [
+      {
+        "d0": "Furniture",
+        "d1": "Consumer",
+        "m0": 1471.5
+      },
+      {
+        "d0": "Furniture",
+        "d1": "Corporate",
+        "m0": 2071
+      },
+      {
+        "d0": "Furniture",
+        "d1": "Home Office",
+        "m0": 319.5
+      },
+      {
+        "d0": "Office Supplies",
+        "d1": "Consumer",
+        "m0": 129.70000000000002
+      },
+      {
+        "d0": "Office Supplies",
+        "d1": "Corporate",
+        "m0": 602.5
+      },
+      {
+        "d0": "Office Supplies",
+        "d1": "Home Office",
+        "m0": 121.8
+      },
+      {
+        "d0": "Office Supplies",
+        "d1": null,
+        "m0": 11.7
+      },
+      {
+        "d0": "Technology",
+        "d1": "Consumer",
+        "m0": 3120.3
+      },
+      {
+        "d0": "Technology",
+        "d1": "Corporate",
+        "m0": 4412.1
+      },
+      {
+        "d0": "Technology",
+        "d1": "Home Office",
+        "m0": 3737.65
+      }
+    ]
+  },
+  "scene": {
+    "axes": [
+      {
+        "id": "y:p2",
+        "rect": {
+          "height": 358,
+          "width": 48,
+          "x": 8,
+          "y": 34
+        }
+      }
+    ],
+    "background": "#fff",
+    "headers": [
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "Furniture"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 192,
+          "x": 56,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "Office Supplies"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 192,
+          "x": 248,
+          "y": 8
+        }
+      },
+      {
+        "key": {
+          "axis": "col",
+          "path": [
+            "Technology"
+          ]
+        },
+        "rect": {
+          "height": 26,
+          "width": 192,
+          "x": 440,
+          "y": 8
+        }
+      }
+    ],
+    "height": 400,
+    "legends": [
+      {
+        "entries": [
+          {
+            "color": "#c01",
+            "label": "Consumer",
+            "value": "Consumer"
+          },
+          {
+            "color": "#c02",
+            "label": "Corporate",
+            "value": "Corporate"
+          },
+          {
+            "color": "#c03",
+            "label": "Home Office",
+            "value": "Home Office"
+          },
+          {
+            "color": "#c04",
+            "label": "Null",
+            "value": null
+          }
+        ],
+        "kind": "categorical",
+        "title": "Segment"
+      }
+    ],
+    "markType": "bar",
+    "marks": [
+      {
+        "bounds": {
+          "height": 42.89974999999998,
+          "width": 24,
+          "x": 140,
+          "y": 349.10025
+        },
+        "color": "#c01",
+        "id": 0,
+        "key": [
+          "Furniture",
+          "Consumer"
+        ],
+        "keyId": "[\"Furniture\",\"Consumer\"]",
+        "pane": 0,
+        "row": 0,
+        "shape": {
+          "fill": "#c01",
+          "height": 42.89974999999998,
+          "radii": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 140,
+          "y": 349.10025
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "1,471.5"
+            }
+          ],
+          "title": "Furniture · Consumer"
+        }
+      },
+      {
+        "bounds": {
+          "height": 59.784833333333324,
+          "width": 24,
+          "x": 140,
+          "y": 287.3154166666667
+        },
+        "color": "#c02",
+        "id": 1,
+        "key": [
+          "Furniture",
+          "Corporate"
+        ],
+        "keyId": "[\"Furniture\",\"Corporate\"]",
+        "pane": 0,
+        "row": 1,
+        "shape": {
+          "fill": "#c02",
+          "height": 59.784833333333324,
+          "radii": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 140,
+          "y": 287.3154166666667
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "2,071"
+            }
+          ],
+          "title": "Furniture · Corporate"
+        }
+      },
+      {
+        "bounds": {
+          "height": 8.531750000000045,
+          "width": 24,
+          "x": 140,
+          "y": 276.78366666666665
+        },
+        "color": "#c03",
+        "id": 2,
+        "key": [
+          "Furniture",
+          "Home Office"
+        ],
+        "keyId": "[\"Furniture\",\"Home Office\"]",
+        "pane": 0,
+        "row": 2,
+        "shape": {
+          "fill": "#c03",
+          "height": 8.531750000000045,
+          "radii": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 140,
+          "y": 276.78366666666665
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "319.5"
+            }
+          ],
+          "title": "Furniture · Home Office"
+        }
+      },
+      {
+        "bounds": {
+          "height": 2.86938333333336,
+          "width": 24,
+          "x": 332,
+          "y": 389.13061666666664
+        },
+        "color": "#c01",
+        "id": 3,
+        "key": [
+          "Office Supplies",
+          "Consumer"
+        ],
+        "keyId": "[\"Office Supplies\",\"Consumer\"]",
+        "pane": 1,
+        "row": 3,
+        "shape": {
+          "fill": "#c01",
+          "height": 2.86938333333336,
+          "radii": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 332,
+          "y": 389.13061666666664
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "129.7"
+            }
+          ],
+          "title": "Office Supplies · Consumer"
+        }
+      },
+      {
+        "bounds": {
+          "height": 15.974583333333328,
+          "width": 24,
+          "x": 332,
+          "y": 371.1560333333333
+        },
+        "color": "#c02",
+        "id": 4,
+        "key": [
+          "Office Supplies",
+          "Corporate"
+        ],
+        "keyId": "[\"Office Supplies\",\"Corporate\"]",
+        "pane": 1,
+        "row": 4,
+        "shape": {
+          "fill": "#c02",
+          "height": 15.974583333333328,
+          "radii": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 332,
+          "y": 371.1560333333333
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "602.5"
+            }
+          ],
+          "title": "Office Supplies · Corporate"
+        }
+      },
+      {
+        "bounds": {
+          "height": 1.6336999999999762,
+          "width": 24,
+          "x": 332,
+          "y": 367.52233333333334
+        },
+        "color": "#c03",
+        "id": 5,
+        "key": [
+          "Office Supplies",
+          "Home Office"
+        ],
+        "keyId": "[\"Office Supplies\",\"Home Office\"]",
+        "pane": 1,
+        "row": 5,
+        "shape": {
+          "fill": "#c03",
+          "height": 1.6336999999999762,
+          "radii": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 332,
+          "y": 367.52233333333334
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "121.8"
+            }
+          ],
+          "title": "Office Supplies · Home Office"
+        }
+      },
+      {
+        "bounds": {
+          "height": 1,
+          "width": 24,
+          "x": 332,
+          "y": 365.52233333333334
+        },
+        "color": "#c04",
+        "id": 6,
+        "key": [
+          "Office Supplies",
+          null
+        ],
+        "keyId": "[\"Office Supplies\",null]",
+        "pane": 1,
+        "row": 6,
+        "shape": {
+          "fill": "#c04",
+          "height": 0.6509499999999662,
+          "radii": [
+            0.6509499999999662,
+            0.6509499999999662,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 332,
+          "y": 365.52233333333334
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "11.7"
+            }
+          ],
+          "title": "Office Supplies · Null"
+        }
+      },
+      {
+        "bounds": {
+          "height": 92.08895000000001,
+          "width": 24,
+          "x": 524,
+          "y": 299.91105
+        },
+        "color": "#c01",
+        "id": 7,
+        "key": [
+          "Technology",
+          "Consumer"
+        ],
+        "keyId": "[\"Technology\",\"Consumer\"]",
+        "pane": 2,
+        "row": 7,
+        "shape": {
+          "fill": "#c01",
+          "height": 92.08895000000001,
+          "radii": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 524,
+          "y": 299.91105
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "3,120.3"
+            }
+          ],
+          "title": "Technology · Consumer"
+        }
+      },
+      {
+        "bounds": {
+          "height": 129.62765,
+          "width": 24,
+          "x": 524,
+          "y": 168.2834
+        },
+        "color": "#c02",
+        "id": 8,
+        "key": [
+          "Technology",
+          "Corporate"
+        ],
+        "keyId": "[\"Technology\",\"Corporate\"]",
+        "pane": 2,
+        "row": 8,
+        "shape": {
+          "fill": "#c02",
+          "height": 129.62765,
+          "radii": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 524,
+          "y": 168.2834
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "4,412.1"
+            }
+          ],
+          "title": "Technology · Corporate"
+        }
+      },
+      {
+        "bounds": {
+          "height": 110.50655833333334,
+          "width": 24,
+          "x": 524,
+          "y": 55.776841666666655
+        },
+        "color": "#c03",
+        "id": 9,
+        "key": [
+          "Technology",
+          "Home Office"
+        ],
+        "keyId": "[\"Technology\",\"Home Office\"]",
+        "pane": 2,
+        "row": 9,
+        "shape": {
+          "fill": "#c03",
+          "height": 110.50655833333334,
+          "radii": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "type": "rect",
+          "width": 24,
+          "x": 524,
+          "y": 55.776841666666655
+        },
+        "tooltip": {
+          "rows": [
+            {
+              "label": "SUM(Sales)",
+              "value": "3,737.65"
+            }
+          ],
+          "title": "Technology · Home Office"
+        }
+      }
+    ],
+    "over": [
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "0",
+        "type": "text",
+        "x": 50,
+        "y": 392
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "2k",
+        "type": "text",
+        "x": 50,
+        "y": 332.3333333333333
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "4k",
+        "type": "text",
+        "x": 50,
+        "y": 272.6666666666667
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "6k",
+        "type": "text",
+        "x": 50,
+        "y": 213
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "8k",
+        "type": "text",
+        "x": 50,
+        "y": 153.33333333333334
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "10k",
+        "type": "text",
+        "x": 50,
+        "y": 93.66666666666663
+      },
+      {
+        "align": "right",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 11,
+          "weight": 400
+        },
+        "text": "12k",
+        "type": "text",
+        "x": 50,
+        "y": 34
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#444",
+        "font": {
+          "family": "sans",
+          "size": 12,
+          "weight": 500
+        },
+        "rotate": -90,
+        "text": "SUM(Sales)",
+        "type": "text",
+        "x": 17,
+        "y": 213
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Furniture",
+        "type": "text",
+        "x": 152,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Office Supplies",
+        "type": "text",
+        "x": 344,
+        "y": 21
+      },
+      {
+        "align": "center",
+        "baseline": "middle",
+        "fill": "#111",
+        "font": {
+          "family": "sans",
+          "size": 13,
+          "weight": 400
+        },
+        "text": "Technology",
+        "type": "text",
+        "x": 536,
+        "y": 21
+      }
+    ],
+    "panes": [
+      {
+        "clip": false,
+        "index": 0,
+        "rect": {
+          "height": 358,
+          "width": 192,
+          "x": 56,
+          "y": 34
+        },
+        "y": {
+          "axis": "y:p2",
+          "domain": [
+            0,
+            12000
+          ],
+          "field": "m0",
+          "range": [
+            392,
+            34
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 1,
+        "rect": {
+          "height": 358,
+          "width": 192,
+          "x": 248,
+          "y": 34
+        },
+        "y": {
+          "axis": "y:p2",
+          "domain": [
+            0,
+            12000
+          ],
+          "field": "m0",
+          "range": [
+            392,
+            34
+          ],
+          "time": false
+        }
+      },
+      {
+        "clip": false,
+        "index": 2,
+        "rect": {
+          "height": 358,
+          "width": 192,
+          "x": 440,
+          "y": 34
+        },
+        "y": {
+          "axis": "y:p2",
+          "domain": [
+            0,
+            12000
+          ],
+          "field": "m0",
+          "range": [
+            392,
+            34
+          ],
+          "time": false
+        }
+      }
+    ],
+    "series": [],
+    "style": {
+      "dimOpacity": 0.22,
+      "fonts": {
+        "mono": "monospace",
+        "sans": "sans-serif"
+      },
+      "hover": "#111",
+      "surface": "#fff"
+    },
+    "under": [
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 248,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 248,
+        "y1": 332.5,
+        "y2": 332.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 248,
+        "y1": 273.5,
+        "y2": 273.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 248,
+        "y1": 213.5,
+        "y2": 213.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 248,
+        "y1": 153.5,
+        "y2": 153.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 248,
+        "y1": 94.5,
+        "y2": 94.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 248,
+        "y1": 34.5,
+        "y2": 34.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 248,
+        "x2": 440,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 248,
+        "x2": 440,
+        "y1": 332.5,
+        "y2": 332.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 248,
+        "x2": 440,
+        "y1": 273.5,
+        "y2": 273.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 248,
+        "x2": 440,
+        "y1": 213.5,
+        "y2": 213.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 248,
+        "x2": 440,
+        "y1": 153.5,
+        "y2": 153.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 248,
+        "x2": 440,
+        "y1": 94.5,
+        "y2": 94.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 248,
+        "x2": 440,
+        "y1": 34.5,
+        "y2": 34.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 440,
+        "x2": 632,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 440,
+        "x2": 632,
+        "y1": 332.5,
+        "y2": 332.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 440,
+        "x2": 632,
+        "y1": 273.5,
+        "y2": 273.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 440,
+        "x2": 632,
+        "y1": 213.5,
+        "y2": 213.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 440,
+        "x2": 632,
+        "y1": 153.5,
+        "y2": 153.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 440,
+        "x2": 632,
+        "y1": 94.5,
+        "y2": 94.5
+      },
+      {
+        "stroke": "#eee",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 440,
+        "x2": 632,
+        "y1": 34.5,
+        "y2": 34.5
+      },
+      {
+        "stroke": "#ddd",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 632,
+        "y1": 34.5,
+        "y2": 34.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 56,
+        "x2": 248,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 248,
+        "x2": 440,
+        "y1": 392.5,
+        "y2": 392.5
+      },
+      {
+        "stroke": "#ccc",
+        "strokeWidth": 1,
+        "type": "line",
+        "x1": 440,
+        "x2": 632,
+        "y1": 392.5,
+        "y2": 392.5
+      }
+    ],
+    "width": 640
+  },
+  "size": {
+    "height": 400,
+    "width": 640
+  },
+  "theme": "src/render/testing.ts testTheme"
+}

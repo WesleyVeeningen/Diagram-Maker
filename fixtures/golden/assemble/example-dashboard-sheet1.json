@@ -1,0 +1,249 @@
+{
+  "compile": "golden/compile/example-dashboard-sheet1.json",
+  "grid": {
+    "axes": [
+      {
+        "caption": "SUM(Sales)",
+        "column": "m0",
+        "domain": [
+          0,
+          5107.4
+        ],
+        "id": "y:p2",
+        "orientation": "y",
+        "pill": "p2",
+        "side": "primary"
+      }
+    ],
+    "colHeaders": [
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 0,
+        "value": "East"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 1,
+        "value": "North"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 2,
+        "value": "South"
+      },
+      {
+        "children": [],
+        "level": 0,
+        "span": 1,
+        "start": 3,
+        "value": "West"
+      }
+    ],
+    "cols": [
+      {
+        "tuple": [
+          "East"
+        ]
+      },
+      {
+        "tuple": [
+          "North"
+        ]
+      },
+      {
+        "tuple": [
+          "South"
+        ]
+      },
+      {
+        "tuple": [
+          "West"
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "d0": "East",
+        "d1": "Furniture",
+        "m0": 883,
+        "m1": 0.15549263873159686,
+        "m2": 137.3
+      },
+      {
+        "d0": "East",
+        "d1": "Technology",
+        "m0": 1178.2,
+        "m1": 0.013546087251739943,
+        "m2": 15.96
+      },
+      {
+        "d0": "North",
+        "d1": "Furniture",
+        "m0": 441.5,
+        "m1": 0.22310305775764439,
+        "m2": 98.5
+      },
+      {
+        "d0": "North",
+        "d1": "Technology",
+        "m0": 2208,
+        "m1": 0.13822463768115942,
+        "m2": 305.2
+      },
+      {
+        "d0": "South",
+        "d1": "Furniture",
+        "m0": 750.8,
+        "m1": -0.054608417687799685,
+        "m2": -41
+      },
+      {
+        "d0": "South",
+        "d1": "Technology",
+        "m0": 506,
+        "m1": 0.2349802371541502,
+        "m2": 118.9
+      },
+      {
+        "d0": "West",
+        "d1": "Furniture",
+        "m0": 1467.2,
+        "m1": -0.03704334787350055,
+        "m2": -54.35000000000001
+      },
+      {
+        "d0": "West",
+        "d1": "Technology",
+        "m0": 3640.2,
+        "m1": 0.17620460414262956,
+        "m2": 641.4200000000001
+      }
+    ],
+    "page": 0,
+    "pages": [
+      []
+    ],
+    "panes": [
+      {
+        "col": 0,
+        "marks": [
+          0,
+          1
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 1,
+        "marks": [
+          2,
+          3
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 2,
+        "marks": [
+          4,
+          5
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      },
+      {
+        "col": 3,
+        "marks": [
+          6,
+          7
+        ],
+        "row": 0,
+        "xAxes": [],
+        "yAxes": [
+          "y:p2"
+        ]
+      }
+    ],
+    "rowHeaders": [],
+    "rows": [
+      {
+        "slot": 0,
+        "tuple": []
+      }
+    ],
+    "warnings": []
+  },
+  "rows": [
+    {
+      "d0": "East",
+      "d1": "Furniture",
+      "m0": 883,
+      "m1": 0.15549263873159686,
+      "m2": 137.3
+    },
+    {
+      "d0": "East",
+      "d1": "Technology",
+      "m0": 1178.2,
+      "m1": 0.013546087251739943,
+      "m2": 15.96
+    },
+    {
+      "d0": "North",
+      "d1": "Furniture",
+      "m0": 441.5,
+      "m1": 0.22310305775764439,
+      "m2": 98.5
+    },
+    {
+      "d0": "North",
+      "d1": "Technology",
+      "m0": 2208,
+      "m1": 0.13822463768115942,
+      "m2": 305.2
+    },
+    {
+      "d0": "South",
+      "d1": "Furniture",
+      "m0": 750.8,
+      "m1": -0.054608417687799685,
+      "m2": -41
+    },
+    {
+      "d0": "South",
+      "d1": "Technology",
+      "m0": 506,
+      "m1": 0.2349802371541502,
+      "m2": 118.9
+    },
+    {
+      "d0": "West",
+      "d1": "Furniture",
+      "m0": 1467.2,
+      "m1": -0.03704334787350055,
+      "m2": -54.35000000000001
+    },
+    {
+      "d0": "West",
+      "d1": "Technology",
+      "m0": 3640.2,
+      "m1": 0.17620460414262956,
+      "m2": 641.4200000000001
+    }
+  ]
+}

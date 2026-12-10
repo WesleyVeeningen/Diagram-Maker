@@ -1,0 +1,12 @@
+{
+  "diagnostics": [
+    {
+      "message": "Tab order lists unknown \"ghost\"",
+      "path": [
+        "order"
+      ],
+      "severity": "error"
+    }
+  ],
+  "why": "The tab order names an id that is not in the workbook"
+}
