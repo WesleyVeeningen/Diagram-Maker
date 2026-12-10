@@ -224,8 +224,9 @@ struct FiltersCard: View {
                 controller?.session.drop(.filter(filter.id), on: .remove, slot: nil)
             }
             .accessibilityElement(children: .ignore)
+            .filterChipActions(filter, title: pillTitle(text))
             .accessibilityLabel("Filter on \(pillTitle(text))")
-            .accessibilityHint("Delete to remove")
+            .accessibilityHint("Return to edit, Delete to remove")
     }
 
     private func filterText(_ filter: Filter) -> PillText {

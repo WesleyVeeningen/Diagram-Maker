@@ -63,7 +63,7 @@ enum Output {
 @MainActor
 enum ShellSnapshot {
     static func render(
-        _ document: WorkbookDocument, size: CGSize, appearance: NSAppearance.Name
+        _ document: WorkbookDocument, size: CGSize, appearance: NSAppearance.Name, turns: Int = 3
     ) throws -> Data {
         let window = NSWindow(
             contentRect: CGRect(origin: .zero, size: size), styleMask: [.borderless],
@@ -77,7 +77,7 @@ enum ShellSnapshot {
         window.contentView = hosting
         defer { window.close() }
 
-        settle(hosting)
+        settle(hosting, turns: turns)
         let scale: CGFloat = 2
         let bitmap = try #require(
             NSBitmapImageRep(
@@ -92,8 +92,8 @@ enum ShellSnapshot {
     }
 
     /// Layout and a few run-loop turns, so geometry callbacks run and the chart reports its size
-    static func settle(_ view: NSView) {
-        for _ in 0..<3 {
+    static func settle(_ view: NSView, turns: Int = 3) {
+        for _ in 0..<turns {
             view.layoutSubtreeIfNeeded()
             RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
         }

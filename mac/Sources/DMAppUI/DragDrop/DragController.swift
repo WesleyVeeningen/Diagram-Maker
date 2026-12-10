@@ -53,6 +53,8 @@ public final class DragController {
     public private(set) var flights: [Flight] = []
     /// A view whose item should take focus (after a keyboard move, the pill in its new place)
     public var focusRequest: DragItem?
+    /// A drop on Filters added this filter: the shell opens its dialog
+    @ObservationIgnored public var onFilterAdded: ((Id) -> Void)?
 
     public init(session: any ShellSession) {
         self.session = session
@@ -165,6 +167,7 @@ public final class DragController {
             return .refused
         }
         let outcome = land(current.item, on: slot, animated: !reduceMotion)
+        filterAdded(current.item, outcome)
         switch outcome {
         case .refused:
             fly(current, from: origin, velocity: velocity, kind: .returning, at: time)
@@ -336,6 +339,7 @@ public final class DragController {
         let outcome = withoutAnimation {
             session.drop(move.item, on: slot.target, slot: slot.index)
         }
+        filterAdded(move.item, outcome)
         if case .accepted(let settle) = outcome {
             switch settle {
             case .pill(let id): focusRequest = .pill(id)
@@ -345,6 +349,12 @@ public final class DragController {
             announce(session.lastChange ?? "Dropped")
         }
         return outcome
+    }
+
+    private func filterAdded(_ item: DragItem, _ outcome: DropOutcome) {
+        guard case .accepted(.filter(let id)?) = outcome else { return }
+        if case .filter = item { return }
+        onFilterAdded?(id)
     }
 
     public func cancelKeyboard() {

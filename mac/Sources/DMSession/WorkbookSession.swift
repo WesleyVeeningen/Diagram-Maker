@@ -69,8 +69,13 @@ public final class WorkbookSession {
     @ObservationIgnored private var engineStore: DuckDBEngine?
     @ObservationIgnored private var views: [Id: SheetView] = [:]
     @ObservationIgnored private var cache = ResultCache()
+    /// Filter card members and bounds, and colour domains, apart from the marks so a busy filter
+    /// card never pushes a sheet's rows out (FilterDomains.swift)
+    @ObservationIgnored var domainCache = ResultCache(capacity: 64)
+    /// Domain queries on their way, so the same one asked twice at once runs once
+    @ObservationIgnored var domainQueries: [ResultCache.Key: Task<MarkTable, any Error>] = [:]
     /// Data sources whose table is in DuckDB, with a generation that goes up on every load
-    @ObservationIgnored private var loaded: [Id: Int] = [:]
+    @ObservationIgnored private(set) var loaded: [Id: Int] = [:]
     @ObservationIgnored private var loadCount = 0
     /// The file each data source was last read from, for the document's bookmarks (#94)
     @ObservationIgnored private var loadedFiles: [Id: URL] = [:]
@@ -108,7 +113,7 @@ public final class WorkbookSession {
         refreshViews(force: true)
     }
 
-    private func engine() throws -> DuckDBEngine {
+    func engine() throws -> DuckDBEngine {
         if let engineStore { return engineStore }
         let made = try DuckDBEngine()
         engineStore = made
@@ -406,11 +411,19 @@ public final class WorkbookSession {
             return
         }
 
-        // 2. Query, unless this SQL already ran on this data
+        // 2. Query, unless this SQL already ran on this data. With a dimension on Color, its
+        // members too: the colours follow the full member list, so a filter that takes a member
+        // away doesn't repaint the others.
         let key = ResultCache.Key(dataSource: dataSource, generation: generation, sql: sql)
-        if let table = cache.table(for: key) {
+        let colorKey = colorDomainQuery(
+            input.sheet, dataSource, compiled,
+            options: CompileOptions(now: today(), parameters: input.parameters)
+        ).map { ResultCache.Key(dataSource: dataSource, generation: generation, sql: $0.sql) }
+        var cachedColors: MarkTable?
+        if let colorKey { cachedColors = domainCache.table(for: colorKey) }
+        if let table = cache.table(for: key), colorKey == nil || cachedColors != nil {
             show(
-                view, compiled, table,
+                view, compiled, table, colors: cachedColors.flatMap(colorDomain),
                 timings: StageTimings(
                     compile: compileTime, query: .zero, assemble: .zero, scene: .zero,
                     cached: true))
@@ -433,13 +446,17 @@ public final class WorkbookSession {
                 let queryStart = clock.now
                 let answer = try await engine.run(sql, tag: tag)
                 let table = markTable(answer)
+                var colors: [Scalar]?
+                if let colorKey, let self {
+                    colors = colorDomain(try await self.domainTable(colorKey, tag: "\(tag):color"))
+                }
                 let queryTime = clock.now - queryStart
                 await self?.afterQuery?()
                 // An answer for an older revision is dropped, cancelled or not
                 guard let self, let view, view.revision == revision else { return }
                 self.cache.insert(table, for: key)
                 self.show(
-                    view, compiled, table,
+                    view, compiled, table, colors: colors,
                     timings: StageTimings(
                         compile: compileTime, query: queryTime, assemble: .zero, scene: .zero,
                         cached: false))
@@ -474,12 +491,14 @@ public final class WorkbookSession {
 
     /// 3. Assemble and adapt for the renderer, 4. the scene
     private func show(
-        _ view: SheetView, _ compiled: CompiledView, _ table: MarkTable, timings: StageTimings
+        _ view: SheetView, _ compiled: CompiledView, _ table: MarkTable, colors: [Scalar]?,
+        timings: StageTimings
     ) {
         let clock = ContinuousClock()
         let start = clock.now
         let grid = assemble(compiled, table)
-        let input = renderInput(grid: grid, view: compiled)
+        var input = renderInput(grid: grid, view: compiled)
+        input.encoding.color?.domain = colors
         var timings = timings
         timings.assemble = clock.now - start
         view.prepared = PreparedView(compiled: compiled, grid: grid, input: input)

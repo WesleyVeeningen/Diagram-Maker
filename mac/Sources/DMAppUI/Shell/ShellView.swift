@@ -23,6 +23,8 @@ import SwiftUI
 public struct ShellView: View {
     let controller: DragController
     @Bindable var layout: ShellLayout
+    /// The filter dialog and the quick filter cards of this window
+    @State private var filters: FilterEditor
 
     @State private var search = ""
     /// Files from Finder are over the window
@@ -33,6 +35,7 @@ public struct ShellView: View {
     public init(controller: DragController, layout: ShellLayout) {
         self.controller = controller
         self.layout = layout
+        _filters = State(initialValue: FilterEditor(session: controller.session))
     }
 
     private var session: any ShellSession { controller.session }
@@ -66,6 +69,14 @@ public struct ShellView: View {
         .coordinateSpace(.shell)
         .overlay { DragLayer(controller: controller) }
         .environment(\.dragController, controller)
+        .environment(\.filterEditor, filters)
+        .sheet(
+            item: Binding(
+                get: { filters.dialog },
+                set: { if $0 == nil, filters.dialog != nil { filters.cancelDialog() } })
+        ) { _ in FilterDialog(editor: filters) }
+        .onAppear { controller.onFilterAdded = { [filters] id in filters.filterAdded(id) } }
+        .onChange(of: session.workbook) { filters.workbookChanged() }
         .onChange(of: reduceMotion, initial: true) { _, reduce in controller.reduceMotion = reduce }
         .onChange(of: layout.searchFocusRequest) { _, _ in
             layout.dataPane.isCollapsed = false
@@ -97,7 +108,12 @@ public struct ShellView: View {
                 VStack(spacing: 0) {
                     ShelfRow(shelf: .columns, sheet: sheet, dataSource: dataSource)
                     ShelfRow(shelf: .rows, sheet: sheet, dataSource: dataSource)
-                    ChartCanvas(session: session, sheet: sheet)
+                    HStack(spacing: 0) {
+                        ChartCanvas(session: session, sheet: sheet)
+                        if !sheet.filters.isEmpty {
+                            QuickFilterColumn(editor: filters, sheet: sheet, dataSource: dataSource)
+                        }
+                    }
                 }
             }
         } else {
