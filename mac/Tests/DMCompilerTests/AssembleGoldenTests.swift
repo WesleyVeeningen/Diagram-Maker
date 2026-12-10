@@ -30,15 +30,12 @@ import Testing
         #expect(difference == nil, "\(difference ?? "")")
     }
 
-    @Test(
-        .enabled(if: DuckDB.executable != nil || DuckDB.required, "needs the duckdb tool"),
-        arguments: covered)
-    func `the emitted SQL on native DuckDB gives the web grid`(name: String) throws {
+    @Test(arguments: covered)
+    func `the emitted SQL on native DuckDB gives the web grid`(name: String) async throws {
         let (view, goldenRows, expected) = try load(name)
-        let golden = try CompileCase(name: name)
         let sql = try #require(view.sql)
 
-        let native = try DuckDB.rows(of: sql, dataSource: golden.dataSource)
+        let native = try await DuckDB.rows(of: sql)
         let nativeDifference = firstDifference(
             .array(native), .array(goldenRows), tolerance: Self.tolerance)
         #expect(nativeDifference == nil, "rows: \(nativeDifference ?? "")")

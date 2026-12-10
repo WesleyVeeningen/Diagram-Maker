@@ -1,95 +1,53 @@
 import DMCore
+import DMQuery
 import DMSpec
 import Foundation
 
-// Runs the compiler's SQL on native DuckDB, for the assemble goldens. DMQuery (#85) will own the
-// engine inside the app; this is the smallest thing that lets #86 check its SQL against real
-// DuckDB without waiting for it: the `duckdb` command line tool (`brew install duckdb`), one
-// process per query, loaded the way the web test loads it (`src/compiler/duckdbTesting.ts`).
-//
-// DMCompiler never imports DuckDB. The tests find the tool in `DUCKDB_PATH`, then on the usual
-// install paths. Without it the run-on-DuckDB tests are skipped, unless `DM_REQUIRE_DUCKDB=1`,
-// which turns a missing tool into a failure (for CI).
+// Runs the compiler's SQL on the native engine (DMQuery, #85), for the assemble goldens. Only the
+// tests import it: DMCompiler never imports DuckDB. The orders file is loaded by the engine's
+// own loader into `ds_orders` and the view `dsv_orders`, which is what the compiler reads.
 enum DuckDB {
-    static let executable: URL? = {
-        let environment = ProcessInfo.processInfo.environment
-        var candidates: [String] = []
-        if let path = environment["DUCKDB_PATH"] { candidates.append(path) }
-        candidates += ["/opt/homebrew/bin/duckdb", "/usr/local/bin/duckdb"]
-        for directory in (environment["PATH"] ?? "").split(separator: ":") {
-            candidates.append("\(directory)/duckdb")
+    /// `fixtures/orders.csv` loaded, then `sql` run. The rows come back as the JSON objects the
+    /// goldens hold, dates as ISO text.
+    static func rows(of sql: String) async throws -> [JSONValue] {
+        let engine = try DuckDBEngine()
+        do {
+            _ = try await engine.loadDataSource(
+                .url(Fixtures.url("orders.csv")), options: LoadOptions(id: "orders"))
+            let result = try await engine.run(sql, tag: "test:marks")
+            await engine.close()
+            return objects(result)
+        } catch {
+            await engine.close()
+            throw error
         }
-        return candidates.first { FileManager.default.isExecutableFile(atPath: $0) }
-            .map { URL(fileURLWithPath: $0) }
-    }()
-
-    static var required: Bool { ProcessInfo.processInfo.environment["DM_REQUIRE_DUCKDB"] == "1" }
-
-    struct Failure: Error, CustomStringConvertible {
-        var description: String
     }
 
-    private static let sqlTypes: [DataType: String] = [
-        .string: "VARCHAR", .integer: "INTEGER", .float: "DOUBLE", .boolean: "BOOLEAN",
-        .date: "DATE", .datetime: "TIMESTAMP",
-    ]
-
-    /// `fixtures/orders.csv` as table `ds_orders` typed the way the data source says, with the
-    /// view `dsv_orders` over it (every column field by its id), then `sql`. The rows come back as
-    /// objects, dates as ISO text.
-    static func rows(of sql: String, dataSource: DataSource) throws -> [JSONValue] {
-        guard let executable else { throw Failure(description: "duckdb is not installed") }
-        let columns = dataSource.fields.compactMap {
-            field -> (id: String, column: String, type: String)? in
-            guard case .column(let column) = field else { return nil }
-            return (field.id.string, column.column.string, sqlTypes[field.dataType] ?? "VARCHAR")
+    private static func objects(_ result: QueryResult) -> [JSONValue] {
+        (0..<result.rowCount).map { row in
+            var record = OrderedRecord<JSONValue>()
+            for column in result.columns { record[column.name] = value(column, row) }
+            return .object(record)
         }
-        let typed = columns.map { "'\($0.column)': '\($0.type)'" }.joined(separator: ", ")
-        let view = columns.map { "\"\($0.column)\" AS \"\($0.id)\"" }.joined(separator: ", ")
-        let csv = Fixtures.url("orders.csv").path
-        let script = """
-            CREATE TABLE ds_orders AS SELECT * FROM read_csv('\(csv)', header = true, columns = {\(typed)});
-            CREATE VIEW dsv_orders AS SELECT \(view) FROM ds_orders;
-            \(sql);
-            """
-
-        let process = Process()
-        process.executableURL = executable
-        process.arguments = ["-json", ":memory:", "-c", script]
-        let output = Pipe()
-        let errors = Pipe()
-        process.standardOutput = output
-        process.standardError = errors
-        try process.run()
-        // Read before waiting, so a full pipe can't block the child
-        let data = output.fileHandleForReading.readDataToEndOfFile()
-        let errorData = errors.fileHandleForReading.readDataToEndOfFile()
-        process.waitUntilExit()
-        guard process.terminationStatus == 0 else {
-            throw Failure(description: String(decoding: errorData, as: UTF8.self))
-        }
-
-        let text = String(decoding: data, as: UTF8.self).trimmingCharacters(
-            in: .whitespacesAndNewlines)
-        // A query without rows prints nothing in JSON mode
-        if text.isEmpty { return [] }
-        guard case .array(let rows) = try JSONParser.parse(text) else {
-            throw Failure(description: "duckdb printed something that is not a list of rows")
-        }
-        return rows.map(isoTimestamps)
     }
 
-    /// The web reads a TIMESTAMP as `2024-02-29T00:00:00`; the CLI prints `2024-02-29 00:00:00`
-    private static func isoTimestamps(_ row: JSONValue) -> JSONValue {
-        guard case .object(var record) = row else { return row }
-        for entry in record.entries {
-            guard case .string(let text) = entry.value else { continue }
-            let value = text.string
-            let shape = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/
-            if value.firstMatch(of: shape) != nil {
-                record[entry.key] = .string(String(value.prefix(19)).replacing(" ", with: "T"))
-            }
+    private static func value(_ column: Column, _ row: Int) -> JSONValue {
+        guard column.isValid(row) else { return .null }
+        switch column.data {
+        case .boolean(let values): return .bool(values[row])
+        case .int64(let values): return .number(Double(values[row]))
+        case .double(let values): return .number(values[row])
+        case .decimal(let unscaled, let scale):
+            return .number(Double(unscaled[row]) / pow(10, Double(scale)))
+        case .string(let buffer): return .string(buffer[row])
+        case .date(let days): return .string(CivilDate(daysSinceEpoch: Int(days[row])).iso)
+        case .timestamp(let micros):
+            let seconds = Int(micros[row] / 1_000_000)
+            let day = CivilDate(daysSinceEpoch: Int((Double(seconds) / 86400).rounded(.down)))
+            let rest = seconds - day.daysSinceEpoch * 86400
+            let clock = String(
+                format: "%02d:%02d:%02d", rest / 3600, rest % 3600 / 60, rest % 60)
+            return .string("\(day.iso)T\(clock)")
         }
-        return .object(record)
     }
 }

@@ -36,10 +36,8 @@ import Testing
             measures: [("sales", "sum"), ("profit", "sum")], tolerance: 0.005),
     ]
 
-    @Test(
-        .enabled(if: DuckDB.executable != nil || DuckDB.required, "needs the duckdb tool"),
-        arguments: cases)
-    func `reproduces the reference answer`(_ plain: Case) throws {
+    @Test(arguments: cases)
+    func `reproduces the reference answer`(_ plain: Case) async throws {
         let expected = try Fixtures.json("expected/\(plain.name).json")
         let reference = try #require(expected["result"]?.array)
 
@@ -54,7 +52,7 @@ import Testing
                 })
         // Rows and measures on one shelf is a table of numbers: discrete first, then continuous
         let view = try TestSheets.view(sheet)
-        let native = try DuckDB.rows(of: try #require(view.sql), dataSource: TestSheets.orders)
+        let native = try await DuckDB.rows(of: try #require(view.sql))
 
         #expect(native.count == reference.count)
         // The result has d0.. then m0.., the reference has the same values in the same order
