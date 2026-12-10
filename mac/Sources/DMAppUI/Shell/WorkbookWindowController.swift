@@ -90,7 +90,7 @@ public final class WorkbookWindowController: NSWindowController, NSToolbarDelega
     public func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
         [
             Self.dataPaneItem, .sidebarTrackingSeparator, Self.cardsItem, .flexibleSpace,
-            Self.showMeItem,
+            Self.showMeItem, .share,
         ]
     }
 
@@ -102,6 +102,10 @@ public final class WorkbookWindowController: NSWindowController, NSToolbarDelega
         _ toolbar: NSToolbar, itemForItemIdentifier identifier: NSToolbarItem.Identifier,
         willBeInsertedIntoToolbar flag: Bool
     ) -> NSToolbarItem? {
+        if identifier == .share {
+            // Share/: the share picker with the workbook and an image of the sheet (#105)
+            return ShareToolbarItem { [weak self] in self?.document as? WorkbookDocument }
+        }
         let item = NSToolbarItem(itemIdentifier: identifier)
         switch identifier {
         case Self.dataPaneItem:
