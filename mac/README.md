@@ -38,6 +38,6 @@ Nothing here may open a window, activate the app or call `open`. Tests go throug
 | Xcode           | 27.1 (27A9275), selected with `xcode-select`                           |
 | XcodeGen        | 2.46.0, downloaded from its release page in CI                         |
 | Swift tools     | `swift-tools-version: 6.2`, the lowest that has `defaultIsolation`     |
-| Metal on runner | see below                                                              |
+| Metal on runner | yes, `Apple Paravirtual device`                                        |
 
-The Metal test prints a `METAL:` line. Local result: `Apple M4`. Hosted runner result: METAL_RESULT_PLACEHOLDER
+`Scripts/metal-probe.swift` prints a `METAL:` line in its own CI step. Local result: `Apple M4`. Hosted runner result: `Apple Paravirtual device` (the virtual GPU of GitHub's macOS VMs), so Metal tests can run in CI. Its output can differ from a real GPU's, so Metal-vs-Core Graphics parity tests compare within a tolerance (§7.1).
