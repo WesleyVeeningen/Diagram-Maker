@@ -72,6 +72,18 @@ func number(_ mark: DrawnMark, _ caption: String) -> Double? {
         await session.close()
     }
 
+    @Test func `a text column with nulls draws, instead of trapping`() async throws {
+        // orders.csv's ORD-1043 has no city
+        let session = WorkbookSession()
+        session.debounce = .zero
+        try await session.openDataFile(ordersURL)
+        let view = session.view(for: "sheet1")
+        session.addField("city", to: .rows)
+        #expect(await view.settled() == .ready)
+        #expect(!view.drawnMarks().isEmpty)
+        await session.close()
+    }
+
     @Test func `an empty sheet is idle, and a pill makes it ready with a scene`() async throws {
         let session = WorkbookSession()
         session.debounce = .zero

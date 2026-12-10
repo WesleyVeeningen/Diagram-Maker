@@ -40,18 +40,23 @@ public struct Validity: Hashable, Sendable {
     }
 }
 
-/// Text of a column, each distinct value once. `indices[row]` points into `dictionary`.
-/// Values are kept as DuckDB sent them: two strings that differ only in Unicode normalisation
-/// stay two entries, as they do on the web.
+/// Text of a column, each distinct value once. `indices[row]` points into `dictionary`, and is -1
+/// for a null row (an all-null column has an empty dictionary). Values are kept as DuckDB sent
+/// them: two strings that differ only in Unicode normalisation stay two entries, as they do on
+/// the web.
 public struct StringBuffer: Hashable, Sendable {
     public var indices: [Int32]
     public var dictionary: [String]
 
-    public subscript(row: Int) -> String { dictionary[Int(indices[row])] }
+    /// The row's text, or "" for a null row: read `Column.validity` to tell
+    public subscript(row: Int) -> String {
+        let index = Int(indices[row])
+        return dictionary.indices.contains(index) ? dictionary[index] : ""
+    }
 }
 
-/// The values of one column as one typed, contiguous buffer. A null row holds a zero (or the
-/// first dictionary entry); read `Column.validity` to tell.
+/// The values of one column as one typed, contiguous buffer. A null row holds a zero (or a -1
+/// string index); read `Column.validity` to tell.
 public enum ColumnData: Hashable, Sendable {
     case boolean([Bool])
     /// TINYINT up to BIGINT, their unsigned twins, and a HUGEINT (so every integer `SUM`) that
