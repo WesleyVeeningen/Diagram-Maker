@@ -32,3 +32,9 @@ playwright/.cache
 
 # DuckDB extensions, downloaded by scripts/fetch-duckdb-extensions.mjs (#51)
 public/duckdb-extensions/
+
+# Native Mac app (mac/): generated Xcode project and SwiftPM output
+mac/*.xcodeproj
+mac/.build/
+mac/.swiftpm/
+mac/Vendor/

@@ -1,0 +1,96 @@
+// swift-tools-version: 6.2
+//
+// The one package behind the native Mac app (docs/mac/architecture.md §3).
+// Every module and its test target is declared here, up front, with exactly the
+// dependencies §3.2 allows. A new target or dependency is a small PR of its own.
+import PackageDescription
+
+/// Settings shared by every target: Swift 6 language mode (package-wide below) and
+/// approachable concurrency, which is `NonisolatedNonsendingByDefault` plus
+/// `InferIsolatedConformances`. Libraries stay `nonisolated`; the caller decides
+/// where their work runs.
+let approachableConcurrency: [SwiftSetting] = [
+    .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+    .enableUpcomingFeature("InferIsolatedConformances"),
+]
+
+/// Only `DMSession`, `DMAppUI` and `dmtool` are main actor by default.
+let mainActorByDefault: [SwiftSetting] =
+    approachableConcurrency + [.defaultIsolation(MainActor.self)]
+
+/// One library module: its sources under `Sources/<name>`, its tests under
+/// `Tests/<name>Tests`, and the dependencies §3.2 lists for it.
+struct Module {
+    let name: String
+    let dependencies: [String]
+    var mainActor = false
+}
+
+let modules: [Module] = [
+    Module(name: "DMCore", dependencies: []),
+    Module(name: "DMSpec", dependencies: ["DMCore"]),
+    Module(name: "DMCalc", dependencies: ["DMCore", "DMSpec"]),
+    Module(name: "DMShowMe", dependencies: ["DMSpec"]),
+    Module(name: "DMCompiler", dependencies: ["DMCore", "DMSpec", "DMCalc", "DMShowMe"]),
+    // CDuckDB joins DMQuery's dependencies when the engine lands.
+    Module(name: "DMQuery", dependencies: ["DMCore", "DMSpec"]),
+    // PostgresNIO joins DMPostgres's dependencies when the driver lands.
+    Module(name: "DMPostgres", dependencies: ["DMSpec", "DMQuery"]),
+    Module(name: "DMRender", dependencies: ["DMCore", "DMSpec", "DMCompiler"]),
+    Module(name: "DMRenderMetal", dependencies: ["DMRender"]),
+    Module(name: "DMDashboard", dependencies: ["DMSpec", "DMCompiler"]),
+    Module(name: "DMStories", dependencies: ["DMSpec"]),
+    Module(name: "DMWorkbook", dependencies: ["DMCore", "DMSpec"]),
+    Module(name: "DMExport", dependencies: ["DMRender", "DMCompiler"]),
+    Module(
+        name: "DMSession",
+        dependencies: [
+            "DMCore", "DMSpec", "DMCalc", "DMShowMe", "DMCompiler", "DMQuery", "DMPostgres",
+            "DMRender", "DMDashboard", "DMStories", "DMWorkbook", "DMExport",
+        ],
+        mainActor: true),
+    Module(name: "DMPreview", dependencies: ["DMWorkbook", "DMSession", "DMExport"]),
+    Module(
+        name: "DMAppUI",
+        dependencies: [
+            "DMCore", "DMSpec", "DMCalc", "DMShowMe", "DMCompiler", "DMQuery", "DMPostgres",
+            "DMRender", "DMRenderMetal", "DMDashboard", "DMStories", "DMWorkbook", "DMExport",
+            "DMSession", "DMPreview",
+        ],
+        mainActor: true),
+]
+
+func settings(mainActor: Bool) -> [SwiftSetting] {
+    mainActor ? mainActorByDefault : approachableConcurrency
+}
+
+let libraryTargets: [Target] = modules.flatMap { module -> [Target] in
+    [
+        .target(
+            name: module.name,
+            dependencies: module.dependencies.map { .byName(name: $0) },
+            swiftSettings: settings(mainActor: module.mainActor)),
+        .testTarget(
+            name: "\(module.name)Tests",
+            dependencies: [.byName(name: module.name)],
+            swiftSettings: settings(mainActor: module.mainActor)),
+    ]
+}
+
+let package = Package(
+    name: "DiagramMaker",
+    platforms: [.macOS(.v15)],
+    products: modules.map { .library(name: $0.name, targets: [$0.name]) }
+        + [.executable(name: "dmtool", targets: ["dmtool"])],
+    targets: libraryTargets + [
+        .executableTarget(
+            name: "dmtool",
+            dependencies: ["DMSession", "DMExport"],
+            swiftSettings: mainActorByDefault),
+        .testTarget(
+            name: "dmtoolTests",
+            dependencies: ["dmtool"],
+            swiftSettings: mainActorByDefault),
+    ],
+    swiftLanguageModes: [.v6]
+)
