@@ -183,6 +183,18 @@ public final class DuckDBEngine: QueryEngine {
         }
     }
 
+    /// Appends a batch on the least busy connection (Appender.swift)
+    func appendOnLeastBusy(_ batch: AppendBatch, to table: String) async throws {
+        let index = try state.withLock { state -> Int in
+            if state.closed { throw DuckDBError.closed }
+            let index = state.load.indices.min { state.load[$0] < state.load[$1] } ?? 0
+            state.load[index] += 1
+            return index
+        }
+        defer { state.withLock { $0.load[index] -= 1 } }
+        try await workers[index].append(batch, to: table)
+    }
+
     /// Stops every running query, then removes the working folder (when the engine made it).
     /// Later calls throw `DuckDBError.closed`.
     public func close() async {

@@ -7,12 +7,16 @@ on:
       - 'mac/**'
       - 'fixtures/**'
       - 'src/spec/**'
+      # The Postgres suite's tables and role (mac-postgres)
+      - 'server/test/pg.ts'
       - '.github/workflows/mac.yml'
   pull_request:
     paths:
       - 'mac/**'
       - 'fixtures/**'
       - 'src/spec/**'
+      # The Postgres suite's tables and role (mac-postgres)
+      - 'server/test/pg.ts'
       - '.github/workflows/mac.yml'
 
 concurrency:
@@ -110,3 +114,82 @@ jobs:
           name: e2e-output
           path: ${{ runner.temp }}/e2e
           if-no-files-found: ignore
+
+  # The DMPostgres suite against a real Postgres (#104): Homebrew's, started for this job only,
+  # loaded by the web's own setup (server/test/pg.ts) so both apps test against the same tables
+  # and the same dm_reader role. The passwords are random per run and masked.
+  mac-postgres:
+    name: Postgres suite
+    runs-on: xcode-27
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      DM_TEST_PG_HOST: 127.0.0.1
+      DM_TEST_PG_PORT: '5432'
+      DM_TEST_PG_USER: postgres
+      DM_TEST_PG_DATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
+          swift --version
+
+      - name: Cache DuckDB
+        uses: actions/cache@v4
+        with:
+          path: mac/Vendor
+          key: duckdb-${{ runner.os }}-${{ hashFiles('mac/Scripts/fetch-duckdb.sh') }}
+
+      - name: Fetch DuckDB
+        working-directory: mac
+        run: Scripts/fetch-duckdb.sh
+
+      # Before the passwords exist, so no third-party step runs with them in its environment
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Start Postgres
+        run: |
+          brew install postgresql@17
+          bin="$(brew --prefix postgresql@17)/bin"
+          admin="$(openssl rand -hex 24)"
+          reader="$(openssl rand -hex 24)"
+          echo "::add-mask::$admin"
+          echo "::add-mask::$reader"
+          echo "DM_TEST_PG_PASSWORD=$admin" >> "$GITHUB_ENV"
+          echo "DM_TEST_PG_READER_PASSWORD=$reader" >> "$GITHUB_ENV"
+          umask 077
+          printf '%s' "$admin" > "$RUNNER_TEMP/pg-admin"
+          "$bin/initdb" -D "$RUNNER_TEMP/pg-data" -U postgres -E UTF8 --locale=C \
+            --auth=scram-sha-256 --pwfile="$RUNNER_TEMP/pg-admin"
+          rm "$RUNNER_TEMP/pg-admin"
+          # TCP on this machine only, no Unix socket
+          "$bin/pg_ctl" -D "$RUNNER_TEMP/pg-data" -l "$RUNNER_TEMP/postgres.log" -w \
+            -o "-p 5432 -c listen_addresses=127.0.0.1 -c unix_socket_directories=" start
+
+      - name: Load the web's test tables and the dm_reader role
+        run: >-
+          node --input-type=module
+          -e "const { setUpDatabase } = await import('./server/test/pg.ts'); await setUpDatabase();"
+
+      - name: Postgres suite
+        working-directory: mac
+        run: swift test --filter DMPostgresTests
+
+      - name: Postgres log
+        if: failure()
+        run: tail -n 200 "$RUNNER_TEMP/postgres.log"
+
+      - name: Stop Postgres
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/pg-data" ]; then
+            "$(brew --prefix postgresql@17)/bin/pg_ctl" -D "$RUNNER_TEMP/pg-data" -m fast stop || true
+          fi
