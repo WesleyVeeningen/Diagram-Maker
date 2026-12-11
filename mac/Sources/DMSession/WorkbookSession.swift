@@ -1,5 +1,6 @@
 import DMCompiler
 import DMCore
+import DMPostgres
 import DMQuery
 import DMRender
 import DMSpec
@@ -256,6 +257,88 @@ public final class WorkbookSession {
                 fileName: url.lastPathComponent, message: Self.message(error))
             throw error
         }
+    }
+
+    // MARK: Database tables (#104)
+
+    /// Reads a database table into DuckDB and opens a workbook on it, one undo step, like
+    /// `openDataFile`. The connection is the connect sheet's: the session keeps no login. Nothing
+    /// is logged, since a database message could carry what was typed into the sheet.
+    ///
+    /// - Parameter onRows: the rows read so far, after each batch
+    public func openDatabaseTable(
+        _ request: DatabaseTableRequest, from database: DatabaseConnection,
+        onRows: (@Sendable (Int) -> Void)? = nil
+    ) async throws {
+        let name = request.table
+        try checkNotLoading()
+        dataStatus = .loading(fileName: name)
+        do {
+            let dataSource = try await engine().loadDatabaseTable(
+                request, from: database, onBatch: onRows)
+            markLoaded(dataSource.id)
+            let workbook = try addSheet(
+                addDataSource(createWorkbook(), dataSource),
+                NewSheet(dataSourceId: dataSource.id, id: "sheet1", name: "Sheet 1"))
+            dataStatus = .idle
+            commit(workbook, label: "Open \(name)", select: "sheet1")
+        } catch {
+            databaseReadFailed(name, error)
+            throw error
+        }
+    }
+
+    /// Reads the table behind a database source of the open workbook (again): a reopened
+    /// workbook, Refresh Data Source. Keeps its id, name, connection and the user's field edits.
+    /// Not an undo step. A failed or cancelled read leaves the last extract in place.
+    public func attachDatabaseTable(
+        from database: DatabaseConnection, to dataSourceId: Id,
+        onRows: (@Sendable (Int) -> Void)? = nil
+    ) async throws {
+        try checkNotLoading()
+        guard let existing = findDataSource(workbook, dataSourceId),
+            case .server(let connection) = existing.connection
+        else { throw SpecError("Unknown database source \"\(dataSourceId)\"") }
+        let name = existing.name.string
+        // DuckDB folds the case of names, so `ds_A` is `ds_a`: rows from a database must never
+        // land in another source's table, whose data a .dmwx packs
+        let folded = dataSourceId.string.lowercased()
+        guard
+            !workbook.dataSources.contains(where: {
+                $0.id != dataSourceId && $0.id.string.lowercased() == folded
+            })
+        else {
+            let error = DatabaseError(
+                .refused,
+                "Another data source's id differs from \"\(dataSourceId)\" only in letter case, so this table isn't read"
+            )
+            dataStatus = .failed(fileName: name, message: error.message)
+            throw error
+        }
+        dataStatus = .loading(fileName: name)
+        do {
+            let dataSource = try await engine().loadDatabaseTable(
+                DatabaseTableRequest(connection), from: database, existing: existing,
+                onBatch: onRows)
+            markLoaded(dataSource.id)
+            var after = workbook
+            if let index = after.dataSources.firstIndex(where: { $0.id == dataSourceId }) {
+                after.dataSources[index] = dataSource
+            }
+            dataStatus = .idle
+            workbook = after
+            refreshViews(force: true)
+        } catch {
+            databaseReadFailed(name, error)
+            throw error
+        }
+    }
+
+    /// A read the user cancelled isn't a failure: the status goes back to idle
+    private func databaseReadFailed(_ name: String, _ error: any Error) {
+        dataStatus =
+            error is CancellationError
+            ? .idle : .failed(fileName: name, message: Self.message(error))
     }
 
     // MARK: Packaged data (#94)

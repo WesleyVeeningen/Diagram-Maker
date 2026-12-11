@@ -82,7 +82,7 @@ public enum MainMenu {
                 system("Move To…", #selector(NSDocument.move(_:))),
                 system("Revert To Saved", #selector(NSDocument.revertToSaved(_:))),
                 .separator,
-                later("Connect to Data…", .connectToData),
+                .command(DatabaseCommands.connect),
                 .submenu(
                     "Export",
                     [
@@ -137,7 +137,7 @@ public enum MainMenu {
             title: "Data",
             items: [
                 later("New Data Source…", .newDataSource),
-                later("Refresh Data Source", .refreshDataSource, key: "r"),
+                .command(DatabaseCommands.refresh),
                 later("Edit Data Source…", .editDataSource),
             ])
     }
