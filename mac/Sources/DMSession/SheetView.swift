@@ -67,6 +67,8 @@ struct PreparedView: Sendable {
 @Observable
 public final class SheetView {
     public let sheetId: Id
+    /// The dashboard tile this view draws, or nil for the sheet's own view
+    public let tile: TileRef?
     public internal(set) var phase: ViewPhase = .idle
     /// Compile errors and warnings, the layout's warnings
     public internal(set) var diagnostics: [Diagnostic] = []
@@ -89,8 +91,9 @@ public final class SheetView {
     @ObservationIgnored private var hitIndexCache: (scene: Int, index: HitIndex)?
     @ObservationIgnored var sceneSerial = 0
 
-    init(sheetId: Id, viewport: Viewport) {
+    init(sheetId: Id, tile: TileRef? = nil, viewport: Viewport) {
         self.sheetId = sheetId
+        self.tile = tile
         self.viewport = viewport
     }
 

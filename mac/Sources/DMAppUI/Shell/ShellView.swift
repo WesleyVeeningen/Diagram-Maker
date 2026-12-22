@@ -25,6 +25,8 @@ public struct ShellView: View {
     @Bindable var layout: ShellLayout
     /// The filter dialog and the quick filter cards of this window
     @State private var filters: FilterEditor
+    /// The data pane's dialogs, the calc editor, the parameter cards and drilling of this window
+    @State private var dataPane: DataPaneEditor
 
     @State private var search = ""
     /// Files from Finder are over the window
@@ -36,6 +38,7 @@ public struct ShellView: View {
         self.controller = controller
         self.layout = layout
         _filters = State(initialValue: FilterEditor(session: controller.session))
+        _dataPane = State(initialValue: DataPaneEditor(session: controller.session))
     }
 
     private var session: any ShellSession { controller.session }
@@ -43,18 +46,10 @@ public struct ShellView: View {
     public var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 0) {
-                if !layout.dataPane.isCollapsed, let dataSource = session.activeDataSource {
-                    DataPane(
-                        dataSource: dataSource, parameters: session.workbook.parameters,
-                        search: $search, searchFocused: $searchFocused
-                    )
-                    .frame(width: layout.dataPane.width)
-                    .transition(.move(edge: .leading).combined(with: .opacity))
-                }
-                PaneDivider(pane: $layout.dataPane)
-                VStack(spacing: 0) {
-                    workArea
-                    SheetTabs(session: session)
+                if let dashboardEditor {
+                    dashboardEditor
+                } else {
+                    sheetEditor
                 }
             }
             StatusBar(session: session)
@@ -76,6 +71,7 @@ public struct ShellView: View {
                 get: { filters.dialog },
                 set: { if $0 == nil, filters.dialog != nil { filters.cancelDialog() } })
         ) { _ in FilterDialog(editor: filters) }
+        .dataPaneSheets(dataPane)
         .onAppear { controller.onFilterAdded = { [filters] id in filters.filterAdded(id) } }
         .onChange(of: session.workbook) { filters.workbookChanged() }
         .onChange(of: reduceMotion, initial: true) { _, reduce in controller.reduceMotion = reduce }
@@ -84,6 +80,23 @@ public struct ShellView: View {
             searchFocused = true
         }
         .font(.ui())
+    }
+
+    /// The data pane, the cards, the shelves and the chart, with the tabs under them
+    @ViewBuilder private var sheetEditor: some View {
+        if !layout.dataPane.isCollapsed, let dataSource = session.activeDataSource {
+            DataPane(
+                dataSource: dataSource, parameters: session.workbook.parameters,
+                search: $search, searchFocused: $searchFocused
+            )
+            .frame(width: layout.dataPane.width)
+            .transition(.move(edge: .leading).combined(with: .opacity))
+        }
+        PaneDivider(pane: $layout.dataPane)
+        VStack(spacing: 0) {
+            workArea
+            SheetTabs(session: session)
+        }
     }
 
     @ViewBuilder private var workArea: some View {
@@ -113,6 +126,10 @@ public struct ShellView: View {
                         ChartCanvas(session: session, sheet: sheet)
                         if !sheet.filters.isEmpty {
                             QuickFilterColumn(editor: filters, sheet: sheet, dataSource: dataSource)
+                        }
+                        if !session.workbook.parameters.isEmpty {
+                            ParameterControlColumn(
+                                editor: dataPane, parameters: session.workbook.parameters)
                         }
                     }
                 }
@@ -240,7 +257,8 @@ struct SheetCanvas: View {
     }
 }
 
-/// One tab per sheet in tab order. Dashboards and stories get their tabs with their issues.
+/// One tab per sheet and dashboard in tab order, then New Dashboard. Stories get their tabs with
+/// their issue.
 struct SheetTabs: View {
     let session: any ShellSession
 
@@ -249,12 +267,17 @@ struct SheetTabs: View {
             ForEach(session.workbook.order, id: \.self) { id in
                 if let sheet = findSheet(session.workbook, id) {
                     SheetTab(
-                        name: sheet.name.string, isActive: id == session.activeSheetId
+                        name: sheet.name.string,
+                        isActive: id == session.activeSheetId && session.activeDashboardId == nil
                     ) {
                         withoutAnimation { session.selectSheet(id) }
                     }
+                } else if let dashboard = session.workbook.dashboards.first(where: { $0.id == id })
+                {
+                    DashboardTab(session: session, dashboard: dashboard)
                 }
             }
+            NewDashboardButton(session: session)
             Spacer()
         }
         .frame(height: Tokens.Layout.tabBarHeight)
@@ -268,6 +291,7 @@ struct SheetTabs: View {
 struct SheetTab: View {
     let name: String
     let isActive: Bool
+    var symbol = "chart.bar"
     let select: () -> Void
 
     @State private var isHovered = false
@@ -275,7 +299,7 @@ struct SheetTab: View {
     var body: some View {
         Button(action: select) {
             HStack(spacing: Tokens.space[3]) {
-                Image(systemName: "chart.bar")
+                Image(systemName: symbol)
                     .font(.system(size: 11))
                     .foregroundStyle(isActive ? Theme.accentStrong : Theme.ink3)
                 Text(name)

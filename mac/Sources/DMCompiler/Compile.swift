@@ -320,6 +320,10 @@ public func compile(_ sheet: Sheet, _ dataSource: DataSource, options: CompileOp
 
     if report.hasErrors { return .failed(diagnostics: report.diagnostics) }
 
+    // A stage can rewrite a column's SQL (LODs look their value up per mark)
+    let plannedColumns =
+        context.columns.filter { $0.role == .dimension }
+        + context.columns.filter { $0.role == .measure }
     let sql = set.columns.isEmpty ? nil : renderSql(context.stages)
     let x = shelfAlgebra(headers: columns.headers, axes: columns.axes)
     let y = shelfAlgebra(headers: rows.headers, axes: rows.axes)
@@ -330,6 +334,6 @@ public func compile(_ sheet: Sheet, _ dataSource: DataSource, options: CompileOp
                 columns: columns, rows: rows, pages: pages, layers: layers,
                 measureValues: usesMeasureValues ? members : nil),
             plan: QueryPlan(
-                x: x, y: y, lod: lod, columns: dimensions + measures, post: context.post),
+                x: x, y: y, lod: lod, columns: plannedColumns, post: context.post),
             diagnostics: report.diagnostics))
 }
