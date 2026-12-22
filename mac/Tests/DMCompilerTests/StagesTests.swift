@@ -169,16 +169,6 @@ import Testing
         }
     }
 
-    @Test func `a calc with a level of detail expression is an error until #107`() throws {
-        let golden = try CompileCase(name: "view-fixed-lod")
-        let result = compile(golden.sheet, golden.dataSource, options: golden.options)
-        #expect(result.view == nil)
-        #expect(
-            result.diagnostics.contains {
-                $0.message.hasSuffix("Level of detail expressions are not supported yet")
-            })
-    }
-
     @Test func `sorting by a field builds a CTE and a value column`() throws {
         let golden = try CompileCase(name: "view-sorted-by-field")
         let view = try #require(

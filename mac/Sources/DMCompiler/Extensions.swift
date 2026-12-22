@@ -31,6 +31,8 @@ struct StageContext {
     /// Header levels sorted by a field (Sorting.swift)
     var sorts: [SortRequest]
     var report: Report
+    /// The LOD planner (DMCalc/LOD), made by the first hook that needs it and shared by both
+    var lodPlanner: LodPlanner?
 }
 
 typealias StageHook = @Sendable (inout StageContext) -> Void
@@ -76,6 +78,7 @@ func addRowCalcs(_ context: inout StageContext) {
             context.stages.rowColumns.append("\(sql) AS \(quoteId(calc.base.id))")
         }
     }
+    addFixedLodStage(&context)
 }
 
 /// The field a bin, group or set is made from
@@ -89,7 +92,9 @@ private func derivedFrom(_ field: Field) -> Id? {
 }
 
 /// Step 6: INCLUDE / EXCLUDE LODs (#107) → CTEs over dimf, looked up into the marks
-func addViewLod(_ context: inout StageContext) {}
+func addViewLod(_ context: inout StageContext) {
+    addViewLodStage(&context)
+}
 
 // Sort by field: `addSorts` in Filters/Sorting.swift builds CTEs over dimf, looked up into the marks
 
