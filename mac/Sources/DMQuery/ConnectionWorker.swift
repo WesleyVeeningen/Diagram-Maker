@@ -97,4 +97,12 @@ actor ConnectionWorker {
         return QueryResult(
             columns: columns, rowCount: columns.first?.rowCount ?? 0, elapsed: clock.now - start)
     }
+
+    /// Appends a batch to a table through DuckDB's appender (Appender.swift), on this
+    /// connection's thread. A batch is small, so it isn't interrupted: the task is checked first.
+    func append(_ batch: AppendBatch, to table: String) throws {
+        try Task.checkCancellation()
+        var appender = try DuckAppender(connection: connection, table: table)
+        try appender.append(batch)
+    }
 }

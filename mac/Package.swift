@@ -28,6 +28,8 @@ struct Module {
     var testExclude: [String] = []
     /// Modules only the tests use, beyond the module itself
     var testDependencies: [String] = []
+    /// Products of packages outside this repository
+    var external: [Target.Dependency] = []
 }
 
 let modules: [Module] = [
@@ -40,8 +42,10 @@ let modules: [Module] = [
         // The assemble goldens run the compiler's SQL on the real engine; DMCompiler itself never imports it
         testDependencies: ["DMQuery"]),
     Module(name: "DMQuery", dependencies: ["DMCore", "DMSpec", "CDuckDB"]),
-    // PostgresNIO joins DMPostgres's dependencies when the driver lands.
-    Module(name: "DMPostgres", dependencies: ["DMSpec", "DMQuery"]),
+    // PostgresNIO is the one package from outside, and only DMPostgres may import it
+    Module(
+        name: "DMPostgres", dependencies: ["DMSpec", "DMQuery"],
+        external: [.product(name: "PostgresNIO", package: "postgres-nio")]),
     Module(name: "DMRender", dependencies: ["DMCore", "DMSpec", "DMCompiler"]),
     Module(name: "DMRenderMetal", dependencies: ["DMRender"]),
     Module(name: "DMDashboard", dependencies: ["DMSpec", "DMCompiler"]),
@@ -76,7 +80,7 @@ let libraryTargets: [Target] = modules.flatMap { module -> [Target] in
     [
         .target(
             name: module.name,
-            dependencies: module.dependencies.map { .byName(name: $0) },
+            dependencies: module.dependencies.map { .byName(name: $0) } + module.external,
             swiftSettings: settings(mainActor: module.mainActor)),
         .testTarget(
             name: "\(module.name)Tests",
@@ -91,6 +95,10 @@ let package = Package(
     platforms: [.macOS(.v15)],
     products: modules.map { .library(name: $0.name, targets: [$0.name]) }
         + [.executable(name: "dmtool", targets: ["dmtool"])],
+    dependencies: [
+        // The Postgres driver behind DMPostgres (docs/mac/architecture.md §6.3)
+        .package(url: "https://github.com/vapor/postgres-nio.git", from: "1.33.0")
+    ],
     targets: libraryTargets + [
         // The official DuckDB library, wrapped by Scripts/fetch-duckdb.sh (run it once before
         // building). No DuckDB source is compiled (docs/mac/architecture.md §6.1).

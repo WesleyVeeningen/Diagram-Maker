@@ -78,6 +78,10 @@ public class WorkbookDocument: NSDocument {
     public private(set) var packageWarning: String?
     /// The data sources whose file this Mac has no bookmark for: their sheets say "Locate …"
     public private(set) var missingDataFiles: [Id: String] = [:]
+    /// The databases this workbook reads, the connect sheet, and the Keychain rule on reopen
+    public private(set) lazy var databases = DatabaseSources(session: session) { [weak self] in
+        self?.windowControllers.first?.window
+    }
 
     nonisolated let pending = Mutex<SaveBody?>(nil)
     nonisolated let packageState = Mutex<PackageState>(PackageState())
@@ -104,6 +108,7 @@ public class WorkbookDocument: NSDocument {
 
     public override func close() {
         loadTask?.cancel()
+        databases.closeAll()
         let session = session
         super.close()
         Task { await session.close() }
@@ -162,14 +167,31 @@ public class WorkbookDocument: NSDocument {
     nonisolated private func deliver(_ workbook: Workbook, package: (URL, [Id: String])?) {
         let apply = { [self] in
             MainActor.assumeIsolated {
+                let before = session.workbook
                 session.load(workbook)
-                // A `.dmw` keeps the data already read; a package brings its own
-                if package != nil { session.forgetLoadedData(except: []) }
+                // A `.dmw` keeps the data already read for each source read the same way as
+                // before; a package brings its own
+                session.forgetLoadedData(
+                    except: package == nil ? Self.readTheSameWay(before, workbook) : [])
                 undoManager?.removeAllActions()
                 loadData(package: package)
             }
         }
         if Thread.isMainThread { apply() } else { DispatchQueue.main.sync(execute: apply) }
+    }
+
+    /// The sources whose table can stay across a revert: read from a file before and after, or
+    /// from the same database table. Rows read from a database never stay under a source that
+    /// now names a file, which a package would then carry (#104).
+    static func readTheSameWay(_ before: Workbook, _ after: Workbook) -> Set<Id> {
+        Set(
+            after.dataSources.compactMap { source in
+                switch (findDataSource(before, source.id)?.connection, source.connection) {
+                case (.file?, .file): source.id
+                case (.server(let old)?, .server(let new)) where old == new: source.id
+                default: nil
+                }
+            })
     }
 
     /// Loads the data the workbook needs, one source after the other, off the main thread: the
@@ -180,6 +202,11 @@ public class WorkbookDocument: NSDocument {
         let session = session
         loadTask = Task { [weak self] in
             for source in sources {
+                // A database table: the Keychain login, else the connect sheet (#104)
+                if case .server = source.connection, !Task.isCancelled {
+                    await self?.databases.reconnect(source.id)
+                    continue
+                }
                 guard !Task.isCancelled, case .file(let file) = source.connection else { continue }
                 if file.embedded, let package {
                     guard let path = package.paths[source.id] else { continue }
@@ -197,6 +224,7 @@ public class WorkbookDocument: NSDocument {
                 }
             }
             self?.persistBookmarks()
+            self?.databases.showWaiting()
         }
     }
 
@@ -394,6 +422,7 @@ public class WorkbookDocument: NSDocument {
 
     public override func makeWindowControllers() {
         addWindowController(WorkbookWindowController(document: self))
+        databases.showWaiting()
     }
 }
 
