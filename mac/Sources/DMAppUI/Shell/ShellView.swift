@@ -25,6 +25,8 @@ public struct ShellView: View {
     @Bindable var layout: ShellLayout
     /// The filter dialog and the quick filter cards of this window
     @State private var filters: FilterEditor
+    /// The Analytics pane's tab, drag and dialogs
+    @State private var analytics: AnalyticsModel
     /// The data pane's dialogs, the calc editor, the parameter cards and drilling of this window
     @State private var dataPane: DataPaneEditor
 
@@ -38,6 +40,7 @@ public struct ShellView: View {
         self.controller = controller
         self.layout = layout
         _filters = State(initialValue: FilterEditor(session: controller.session))
+        _analytics = State(initialValue: AnalyticsModel(session: controller.session))
         _dataPane = State(initialValue: DataPaneEditor(session: controller.session))
     }
 
@@ -64,6 +67,7 @@ public struct ShellView: View {
         }
         .coordinateSpace(.shell)
         .overlay { DragLayer(controller: controller) }
+        .overlay { AnalyticsDragLayer(analytics: analytics) }
         .environment(\.dragController, controller)
         .environment(\.filterEditor, filters)
         .sheet(
@@ -77,6 +81,7 @@ public struct ShellView: View {
         .onChange(of: reduceMotion, initial: true) { _, reduce in controller.reduceMotion = reduce }
         .onChange(of: layout.searchFocusRequest) { _, _ in
             layout.dataPane.isCollapsed = false
+            analytics.tab = .data
             searchFocused = true
         }
         .font(.ui())
@@ -85,10 +90,12 @@ public struct ShellView: View {
     /// The data pane, the cards, the shelves and the chart, with the tabs under them
     @ViewBuilder private var sheetEditor: some View {
         if !layout.dataPane.isCollapsed, let dataSource = session.activeDataSource {
-            DataPane(
-                dataSource: dataSource, parameters: session.workbook.parameters,
-                search: $search, searchFocused: $searchFocused
-            )
+            AnalyticsSidebar(analytics: analytics) {
+                DataPane(
+                    dataSource: dataSource, parameters: session.workbook.parameters,
+                    search: $search, searchFocused: $searchFocused
+                )
+            }
             .frame(width: layout.dataPane.width)
             .transition(.move(edge: .leading).combined(with: .opacity))
         }
@@ -124,6 +131,7 @@ public struct ShellView: View {
                     ShelfRow(shelf: .rows, sheet: sheet, dataSource: dataSource)
                     HStack(spacing: 0) {
                         ChartCanvas(session: session, sheet: sheet)
+                            .analyticsDropArea(analytics)
                         if !sheet.filters.isEmpty {
                             QuickFilterColumn(editor: filters, sheet: sheet, dataSource: dataSource)
                         }

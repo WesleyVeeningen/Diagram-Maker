@@ -18,12 +18,21 @@ enum CompiledInput {
     /// The renderer input for a golden of `golden/compile`, with the rows of `golden/assemble`.
     /// `nil` when the compiler does not compile the sheet yet (a later stage).
     static func renderInput(named name: String) throws -> RenderInput? {
+        try compiled(named: name)?.input
+    }
+
+    /// The golden's sheet (changed by `edit` first, which must leave the marks query alone),
+    /// its compiled view and the renderer input
+    static func compiled(
+        named name: String, edit: (inout Sheet) -> Void = { _ in }
+    ) throws -> (sheet: Sheet, view: CompiledView, input: RenderInput)? {
         let golden = try Fixtures.json("fixtures/golden/compile/\(name).json")
         let assembled = try Fixtures.json("fixtures/golden/assemble/\(name).json")
         guard let input = golden["input"], let sheetJSON = input["sheet"],
             let sourceJSON = input["dataSource"], let options = golden["options"]
         else { throw Failure("\(name): not a compile golden") }
-        let sheet = try Sheet(json: sheetJSON)
+        var sheet = try Sheet(json: sheetJSON)
+        edit(&sheet)
         let source = try DataSource(json: sourceJSON)
         let parameters = try (options["parameters"]?.array ?? []).map { try Parameter(json: $0) }
         let compileOptions = CompileOptions(
@@ -37,7 +46,7 @@ enum CompiledInput {
             names = view.plan.columns.map(\.name)
         }
         let grid = assemble(view, try table(rows, names))
-        return DMRender.renderInput(grid: grid, view: view)
+        return (sheet, view, DMRender.renderInput(grid: grid, view: view))
     }
 
     private static func table(_ rows: [JSONValue], _ names: [String]) throws -> MarkTable {

@@ -167,6 +167,13 @@ func planJSON(_ plan: QueryPlan) -> JSONValue {
                     "kind": str("tableCalcFilter"), "filter": .string(filter),
                     "column": str(column), "keep": markTestJSON(keep),
                 ])
+            case .totals(let step):
+                obj([
+                    "kind": str("totals"), "sql": step.sql.map(str) ?? .null,
+                    "dims": list(step.dims, str),
+                    "rowLevels": list(step.rowLevels) { .number(Double($0)) },
+                    "colLevels": list(step.colLevels) { .number(Double($0)) },
+                ])
             }
         },
     ])

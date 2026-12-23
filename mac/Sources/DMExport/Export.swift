@@ -87,7 +87,9 @@ public func exportData(
             bom: settings.bom, escapeFormulas: settings.escapeFormulas)
         if settings.visibleOnly {
             guard let scene = content.scene else { throw ExportFailure.nothingToExport(.csv) }
+            // Total rows (analytics) are drawn after the table's own rows: they aren't marks
             options.rows = visibleRows(of: scene, hidden: content.interaction?.hidden ?? [])
+                .filter { $0 < table.rowCount }
         }
         // A table with no plan to caption it keeps its own column names
         if content.columns.isEmpty { options.columns = nil }
