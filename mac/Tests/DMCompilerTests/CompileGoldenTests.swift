@@ -10,27 +10,20 @@ import Testing
 /// right. When an issue lands its stage, its cases leave this list.
 ///
 ///   #106 table calculations
-///   #107 LOD expressions
 ///   #108 parameters, sets, groups, bins and hierarchies
 let deferredCompileGoldens: [String: String] = [
     "everything-dashboard-sheet1": "#106",
-    "everything-data-sheet1": "#108 group",
     "everything-sheet-sheet1": "#106",
     "example-dashboard-sheet2": "#106",
-    "example-dashboard-sheet3": "#108 group",
     "oop-2-3-real-percent-of-total": "#106",
     "oop-2-4-real-running-total": "#106",
     "view-difference": "#106",
-    "view-exclude-lod": "#107",
-    "view-fixed-lod": "#107",
-    "view-group": "#108 group",
     "view-moving-average": "#106",
     "view-percent-difference": "#106",
     "view-percent-of-total": "#106",
     "view-percentile": "#106",
     "view-rank": "#106",
     "view-running-total": "#106",
-    "view-set": "#108 set",
 ]
 
 /// The web compiler's output on every compile golden (`fixtures/golden/compile`). The SQL is
